@@ -11,15 +11,34 @@ function dollars(value, exact = false, axis = false) {
   }) + suffix;
 }
 
+// Chart.js accepts arrays of lines for both the heading and the value.
+function tooltipLines(chart, text, bold = false) {
+  if (!chart || typeof text !== "string") return text;
+  const ctx = chart.ctx;
+  ctx.save();
+  ctx.font = (bold ? "bold " : "") + "12px " + Chart.defaults.font.family;
+  const width = chart.width - 40; // Allow for the colour key, padding and caret.
+  const result = ctx.measureText(text).width > width ? wrapTick(ctx, text, width) : text;
+  ctx.restore();
+  return result;
+}
+
 function chartPlugins(series, opts) {
-  const plugins = { legend: { display: series.length > 1 } };
-  if (opts?.currency) {
-    plugins.tooltip = { callbacks: {
-      label: item => item.dataset.label + " · " +
-        dollars(item.raw, document.body.classList.contains("exact-amounts")),
-    } };
-  }
-  return plugins;
+  const defaults = Chart.defaults.plugins.tooltip.callbacks;
+  return {
+    legend: { display: series.length > 1 },
+    tooltip: { callbacks: {
+      title(items) {
+        return tooltipLines(items[0]?.chart, defaults.title.call(this, items), true);
+      },
+      label(item) {
+        const text = opts?.currency
+          ? item.dataset.label + " · " + dollars(item.raw, document.body.classList.contains("exact-amounts"))
+          : defaults.label.call(this, item);
+        return tooltipLines(item.chart, text);
+      },
+    } },
+  };
 }
 
 function valueTicks(opts) {
@@ -215,22 +234,26 @@ function barChart(id, labels, series, opts) {
   const horizontal = !!opts?.horizontal;
   const limit = Number(ctx.dataset.limit) || labels.length;
   const ticks = {};
-  let setHeight;
+  let layoutBars;
   let visible = labels.slice(0, limit).map((_, i) => i);
   if (horizontal) {
     const drawing = ctx.getContext("2d");
-    drawing.save();
-    drawing.font = "12px " + Chart.defaults.font.family;
-    const width = Math.max(100, Math.min(260, window.innerWidth * 0.33));
-    const lines = labels.map(label => wrapTick(drawing, label, width));
-    drawing.restore();
+    let lines = [];
     ticks.autoSkip = false;
-    ticks.callback = value => lines[visible[value]];
-    setHeight = count => {
-      const rowHeight = 16 * Math.max(1, ...visible.map(i => lines[i].length)) + 8;
-      ctx.parentElement.style.minHeight = (56 + count * rowHeight) + "px";
+    ticks.callback = value => lines[value];
+    // Hidden tabs, orientation changes and searches all change the space
+    // available to the visible rows. Reflow just this page of categories.
+    layoutBars = width => {
+      if (!width) return;
+      const maxWidth = Math.max(100, Math.min(260, width * 0.36));
+      drawing.save();
+      drawing.font = "12px " + Chart.defaults.font.family;
+      lines = visible.map(i => wrapTick(drawing, labels[i], maxWidth));
+      drawing.restore();
+      const rowHeight = 16 * Math.max(1, ...lines.map(label => label.length)) + 8;
+      ctx.parentElement.style.minHeight = (56 + visible.length * rowHeight) + "px";
     };
-    setHeight(Math.min(limit, labels.length));
+    layoutBars(ctx.parentElement.clientWidth || window.innerWidth);
   } else if (series.length > 4) {
     ctx.parentElement.classList.add("tall");
   }
@@ -249,7 +272,10 @@ function barChart(id, labels, series, opts) {
     options: {
       indexAxis: opts && opts.horizontal ? "y" : "x",
       // Moving bars would briefly draw their value labels on top of one another.
-      ...(horizontal ? { animation: false } : {}),
+      ...(horizontal ? {
+        animation: false,
+        onResize: (_, size) => layoutBars(size.width),
+      } : {}),
       responsive: true,
       maintainAspectRatio: false,
       plugins: chartPlugins(series, opts),
@@ -269,7 +295,7 @@ function barChart(id, labels, series, opts) {
     });
     ctx.setAttribute("aria-label", title + " · " + status);
     ctx.parentElement.hidden = !indices.length;
-    setHeight(indices.length);
+    layoutBars(chart.width || ctx.parentElement.clientWidth);
     chart.resize();
     chart.update("none");
   });

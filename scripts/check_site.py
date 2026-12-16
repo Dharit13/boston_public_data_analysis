@@ -1,11 +1,13 @@
-"""Smoke-test the local Pages site with Playwright and Chromium.
+"""Test the local or published Pages site with Playwright and Chromium.
 
 Run from any folder with python3 scripts/check_site.py after installing Playwright
 and its Chromium browser. PLAYWRIGHT_CHROMIUM_EXECUTABLE can select a local binary.
 The HTML loads Chart.js from the same CDN used by the published site.
 """
 
+import argparse
 from collections import Counter
+from contextlib import contextmanager, nullcontext
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
@@ -20,6 +22,7 @@ from ranking_checks import expectations
 CHECK_PAGES = Path(__file__).with_name("check_rankings.js").read_text()
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+LIVE = "https://dharit13.github.io/boston_public_data_analysis/"
 PAGES = [
     "earnings",
     "fire",
@@ -134,6 +137,117 @@ def check_charts(panel, label):
     })""",
         label,
     )
+
+
+def check_phone_tooltip(page, chart_id, series, category, value):
+    """Tap the actual bar and check both text and the final tooltip bounds."""
+    canvas = page.locator("#" + chart_id)
+    if canvas.get_attribute("data-limit"):
+        toggle = page.locator(f'.ranking-toggle[aria-controls="{chart_id}"]')
+        toggle.tap()
+        page.locator(f'input[type=search][aria-controls="{chart_id}"]').fill(category)
+    # A search can shrink a 25-bar canvas to a single row. Wait for the
+    # resize before reading the bar centre used for the touch event.
+    canvas.scroll_into_view_if_needed()
+    check_layout(page, chart_id)
+    point = canvas.evaluate(
+        """(canvas, [series, category]) => {
+            const c = Chart.getChart(canvas);
+            c.stop();
+            c.update("none");
+            const k = c.data.datasets.findIndex(s => s.label === series);
+            const i = c.data.labels.map(String).indexOf(category);
+            if (i < 0 || k < 0) throw Error("Missing bar in " + canvas.id);
+            return c.getDatasetMeta(k).data[i].getCenterPoint();
+        }""",
+        [series, category],
+    )
+    canvas.tap(position=point)
+    page.wait_for_function(
+        "id => Chart.getChart(id).tooltip.opacity >= 0.99", arg=chart_id
+    )
+    tip = canvas.evaluate("""canvas => {
+        const c = Chart.getChart(canvas), t = c.tooltip;
+        const {x,y,width,height} = t.getProps(["x","y","width","height"], true);
+        return {
+            fits: x >= -1 && y >= -1 && x+width <= c.width+1 && y+height <= c.height+1,
+            title: t.title.join(" "),
+            body: t.body.flatMap(row => row.lines).join(" ")
+        };
+    }""")
+    require(
+        tip["fits"]
+        and tip["title"] == category
+        and tip["body"] == f"{series}: {value}",
+        f"{chart_id} clipped or incorrect tooltip for {category}: {tip}",
+    )
+
+
+def check_mobile_charts(browser, base):
+    """Long tooltip labels and resizing a visible ranking used to hide text."""
+    page = browser.new_page(
+        viewport={"width": 320, "height": 760},
+        has_touch=True,
+        is_mobile=True,
+        device_scale_factor=2,
+    )
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    try:
+        cases = [
+            (
+                "fire/#tab=loss",
+                "cFamily",
+                "Confined / contained fire (mostly cooking)",
+                "2023",
+                "2,482",
+            ),
+            (
+                "crime/#tab=overview",
+                "cMix",
+                "Selected offenses, assaults and threats",
+                "2016",
+                "12,090",
+            ),
+            (
+                "vision-zero/#tab=streets",
+                "streets_2025",
+                "Dispatches",
+                "Colonel Michael J. Mcdonough Way & General Lawrence J Logan Way",
+                "1",
+            ),
+            (
+                "building-permits/#tab=appeals",
+                "zba_districts_2025",
+                "Appeals",
+                "Newmarket Industrial Commercial Neighborhood District",
+                "3",
+            ),
+        ]
+        for path, *case in cases:
+            page.goto(base + path)
+            check_phone_tooltip(page, *case)
+
+        # Load in landscape first. A portrait reload masks stale line breaks.
+        page.set_viewport_size({"width": 812, "height": 375})
+        page.goto(base + "public-works/#tab=construction")
+        page.wait_for_function("Chart.getChart('cWzCat')?.width > 600")
+        page.locator('.ranking-toggle[aria-controls="cWzCat"]').tap()
+        panel = page.locator(".tab-panel.active")
+        before = page.evaluate("Chart.getChart('cWzCat').data.labels")
+        require(len(before) == 11, "Work zones ranking did not expand")
+        page.set_viewport_size({"width": 375, "height": 812})
+        page.wait_for_function("Chart.getChart('cWzCat')?.width < 375")
+        check_layout(page, "portrait after rotation")
+        check_charts(panel, "portrait after rotation")
+        require(
+            page.evaluate("Chart.getChart('cWzCat').data.labels") == before,
+            "Rotation changed the expanded ranking",
+        )
+        require(not errors, f"Mobile chart errors: {errors}")
+        print("Mobile tooltip and rotation checks passed", flush=True)
+    finally:
+        page.close()
 
 
 def check_rankings(page, panel, label, expected):
@@ -513,7 +627,13 @@ def check_ranking_sorts(panel, slug, key):
 
 def check_viewport(browser, base, width, height):
     counts = Counter()
-    page = browser.new_page(viewport={"width": width, "height": height})
+    mobile = width < 600
+    page = browser.new_page(
+        viewport={"width": width, "height": height},
+        has_touch=mobile,
+        is_mobile=mobile,
+        device_scale_factor=2 if mobile else 1,
+    )
     page.set_default_timeout(8000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -615,28 +735,40 @@ def check_viewport(browser, base, width, height):
     return counts
 
 
-def main():
+@contextmanager
+def local_site():
     with ThreadingHTTPServer(
         ("127.0.0.1", 0), partial(Handler, directory=str(DOCS))
     ) as server:
         worker = Thread(target=server.serve_forever, daemon=True)
         worker.start()
         try:
-            base = f"http://127.0.0.1:{server.server_port}/"
-            with sync_playwright() as pw:
-                browser = pw.chromium.launch(
-                    executable_path=os.getenv("PLAYWRIGHT_CHROMIUM_EXECUTABLE")
-                )
-                try:
-                    totals = Counter()
-                    for width, height in [(1440, 900), (390, 844), (320, 760)]:
-                        totals.update(check_viewport(browser, base, width, height))
-                    print("All desktop and mobile checks passed", dict(totals))
-                finally:
-                    browser.close()
+            yield f"http://127.0.0.1:{server.server_port}/"
         finally:
             server.shutdown()
             worker.join()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--live", action="store_true", help="Test the deployed GitHub Pages site"
+    )
+    args = parser.parse_args()
+    site = nullcontext(LIVE) if args.live else local_site()
+    with site as base, sync_playwright() as pw:
+        print(f"Checking {base}", flush=True)
+        browser = pw.chromium.launch(
+            executable_path=os.getenv("PLAYWRIGHT_CHROMIUM_EXECUTABLE")
+        )
+        try:
+            check_mobile_charts(browser, base)
+            totals = Counter()
+            for width, height in [(1440, 900), (390, 844), (320, 760)]:
+                totals.update(check_viewport(browser, base, width, height))
+            print("All desktop and mobile checks passed", dict(totals))
+        finally:
+            browser.close()
 
 
 if __name__ == "__main__":
