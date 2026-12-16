@@ -15,6 +15,8 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs/quality/index.html"
+# The year covered by the partial extracts, independent of the download date.
+PARTIAL_LABEL = "Partial year (2026)"
 
 # Use readable labels for the City's opaque download filenames.
 LABELS = {
@@ -199,9 +201,9 @@ def card(project, slug, title, files):
     tags, observed, caveat, target = observations(slug)
     badge = {
         "annual": "Annual files",
-        "partial": "Partial year",
-        "gaps": "Missing periods",
-        "overlap": "Service overlap",
+        "partial": PARTIAL_LABEL,
+        "gaps": "Partial 2025 and 2026 · Missing periods",
+        "overlap": f"{PARTIAL_LABEL} · Service overlap",
     }[tags.split()[-1]]
     tab, label = target or QUALITY_NOTES[slug]
     coverage = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in observed)
@@ -267,7 +269,7 @@ def render():
 <label>Search analyses<input id="quality-search" type="search" placeholder="Analysis, source or issue"></label>
 <label>Coverage<select id="quality-filter">
 <option value="all">All coverage</option>
-<option value="partial">Partial year</option>
+<option value="partial">{PARTIAL_LABEL}</option>
 <option value="gaps">Missing periods</option>
 <option value="overlap">Service overlap</option>
 <option value="annual">Annual files</option>

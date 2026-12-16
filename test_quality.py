@@ -83,6 +83,23 @@ class QualityTests(unittest.TestCase):
         self.assertIn('data-tags="partial overlap"', page)
         self.assertIn('data-tags="partial gaps"', page)
 
+    def test_partial_year_filter_and_cards_identify_the_year(self):
+        page = (ROOT / "docs/quality/index.html").read_text()
+        self.assertIn('<option value="partial">Partial year (2026)</option>', page)
+        cards = page.split('<article class="quality-card"')[1:]
+        for card in cards:
+            badge = card.split('<span class="badge">')[1].split("</span>")[0]
+            if 'data-tags="annual"' in card:
+                self.assertEqual(badge, "Annual files")
+                continue
+            self.assertIn("2026", badge)
+            self.assertIn("Partial", badge)
+            if 'id="fire"' in card:
+                self.assertIn("2025", badge)
+                self.assertIn("Missing periods", badge)
+            if 'id="311"' in card:
+                self.assertIn("Service overlap", badge)
+
     def test_dashboard_routes_lead_to_published_sections(self):
         import re
 
