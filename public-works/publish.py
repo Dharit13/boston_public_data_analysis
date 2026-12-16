@@ -202,8 +202,9 @@ page.table(["Legacy 311 service or group", "2025 requests"], [
     ("Improper trash storage in barrels", cases["y2025_improper_trash_storage_requests"]),
     ("CE Collection", cases["y2025_ce_collection_requests"]), ("Lights and signs", cases["y2025_lights_signs_family"]),
     ("Snow, including unshoveled sidewalks", cases["y2025_snow_family"])])
-page.paragraph(f"The City updated the citations and work-zone files on {updated}. We retrieved the Public Works "
-               f"and 311 files on {as_of}. The earliest recorded status dates for retained tickets span "
+page.paragraph("The City updated the citation file on December 16, 2026. "
+               f"The work-zone report was updated on {updated} and retrieved on {as_of}. "
+               "The earliest recorded status dates for retained tickets span "
                f"{q['citation_min']} to {q['citation_max']}. The last day may be incomplete.")
 page.links({"Public Works violations": "https://data.boston.gov/dataset/public-works-violations",
             "Active work zones": "https://data.boston.gov/dataset/public-works-active-work-zones",

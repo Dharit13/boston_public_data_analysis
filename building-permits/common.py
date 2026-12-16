@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import os
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BOSTON = ZoneInfo("America/New_York")
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("BOSTON_ANALYSIS_OUT", HERE / "outputs"))
@@ -59,15 +62,22 @@ def strip_null(value: str | None) -> str:
     return text
 
 
-def parse_dt(raw: str) -> datetime | None:
+def parse_dt(raw: str, *, assume_utc: bool = False) -> datetime | None:
     raw = strip_null(raw)
     if not raw:
         return None
     raw = raw.replace("Z", "+00:00")
     try:
-        return datetime.fromisoformat(raw.replace(" ", "T", 1)).replace(tzinfo=None)
+        dt = datetime.fromisoformat(raw.replace(" ", "T", 1))
     except ValueError:
         return None
+    # The permit DataStore dump omits the original CSV's +00 suffix.
+    # Date-only fields in the zoning tracker are already calendar dates.
+    if assume_utc and dt.tzinfo is None and len(raw) > 10:
+        dt = dt.replace(tzinfo=timezone.utc)
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(BOSTON).replace(tzinfo=None)
+    return dt
 
 
 def download_dump(resource_id: str, dest: Path, opener=urllib.request.urlopen) -> Path:

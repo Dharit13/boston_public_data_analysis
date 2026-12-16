@@ -177,7 +177,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(len(sources), 8)
         self.assertEqual(len({f for files in sources.values() for f in files}), 50)
         all_sources = [s for files in sources.values() for s in files.values()]
-        self.assertEqual(sum(s["raw_rows"] for s in all_sources), 7_550_700)
+        self.assertEqual(sum(s["raw_rows"] for s in all_sources), 7_552_195)
         self.assertEqual({s["downloaded"] for s in all_sources}, {"2026-12-16"})
         self.assertEqual(len({s["resource_id"] for s in all_sources}), 50)
         for files in sources.values():
@@ -234,6 +234,7 @@ class ReleaseTests(unittest.TestCase):
             ("fire", "cVol", 2024, 59890),
             ("crime", "cVol", 2025, 81225),
             ("311", "cVolume", 2025, 276093),
+            ("building-permits", "permits", 2025, 36780),
             ("building-permits", "appealCounts", 2025, 783),
             ("vision-zero", "fatalIncidents", 2025, 13),
             ("public-works", "cVolume", 2025, 63226),
@@ -243,7 +244,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(spec["labels"][-1], year)
                 self.assertEqual(spec["series"][0]["data"][-1], total)
         self.assertEqual(
-            chart("building-permits", "appealCounts")["series"][1]["data"][-1], 923
+            chart("building-permits", "appealCounts")["series"][1]["data"][-1], 924
         )
         self.assertEqual(
             chart("311", "cOutcomes")["series"][0]["data"],
@@ -254,7 +255,7 @@ class ReleaseTests(unittest.TestCase):
             "y2025"
         ]
         self.assertEqual(
-            (food["n"], food["fails"], food["fail_rate"]), (12020, 5001, 41.6)
+            (food["n"], food["fails"], food["fail_rate"]), (12022, 5001, 41.6)
         )
 
     def test_311_neighborhood_ranking_retains_all_named_areas(self):

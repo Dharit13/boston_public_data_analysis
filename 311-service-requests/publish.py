@@ -183,27 +183,28 @@ page.tab("notes", "Sources")
 page.heading("Source coverage")
 q = d["quality"]
 page.paragraph("The files were retrieved December 16, 2026. The City last updated the 2016–2025 legacy files "
-               "on September 18, 2026 and both current files on December 15. The opening dates span "
-               f"{d['date_span']['min']} to {d['date_span']['max']} in Boston. The 2026 counts are partial.")
+               "on September 18, 2026 and both current files on December 16. The opening dates span "
+               f"{d['date_span']['min']} to {d['date_span']['max']} in Boston. "
+               "Each 2026 file covers part of the year. The last day may also be incomplete.")
 page.table(["Files", "Raw rows", "Rows with ID and date"], [
     ("Legacy annual files", q["legacy_raw"], q["legacy_kept"]), ("New system", q["new_raw"], q["new_kept"])])
 page.paragraph(
     "The analysis checks IDs within each system and assigns groups by service name. Unmapped labels go to Other. "
     "It keeps offset-free legacy times as supplied and converts explicit time zones to Boston time."
 )
-page.paragraph(
-    "The December new-system export omits the time zone. We assume UTC before converting to Boston time. "
-    "The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained "
-    "the same UTC clock value to the second."
-)
 clock = transition["new_2026_clock"]
-year_effect = (f"{clock['changed_years']:,} would move between years." if clock["changed_years"]
-               else "The annual totals would stay the same.")
-page.paragraph(
-    f"If the new-system timestamps already represented Boston time, {clock['changed_dates']:,} cases in the "
-    f"2026 comparison would change calendar date, including {clock['changed_months']:,} that would change month. "
-    f"{year_effect}"
-)
+if any(clock.values()):
+    page.paragraph(
+        "Some DataStore exports omit the UTC offset. The analysis treats those new-system timestamps as UTC. "
+        f"Reading them as Boston time would change {clock['changed_dates']:,} dates in the 2026 comparison, "
+        f"including {clock['changed_months']:,} changes of month and {clock['changed_years']:,} changes of year."
+    )
+else:
+    page.paragraph(
+        f"All {q['new_raw']:,} opening timestamps in the December 16 new-system CSV include the UTC offset +00. "
+        "The analysis converts them to Boston time before assigning the opening date, month and year. "
+        "Some DataStore exports omit the offset. The analysis assumes UTC for those new-system timestamps only."
+    )
 page.links({"City 311 data": "https://data.boston.gov/dataset/311-service-requests",
             "New-system data dictionary": "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf",
             "City transition guide": "https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub"})

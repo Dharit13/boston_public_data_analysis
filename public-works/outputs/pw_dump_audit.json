@@ -1,10 +1,10 @@
 {
   "citations": {
-    "raw_rows": 938064,
-    "unique_tickets": 825677,
-    "multi_code_tickets": 104198,
+    "raw_rows": 938360,
+    "unique_tickets": 825932,
+    "multi_code_tickets": 104234,
     "exact_dup_rows": 387,
-    "void_tickets": 290,
+    "void_tickets": 291,
     "null_ticket_rows": 72,
     "closed_and_open_tickets": 40,
     "year_histogram_raw": {
@@ -26,28 +26,28 @@
       "2023": 64880,
       "2024": 72460,
       "2025": 73219,
-      "2026": 73514
+      "2026": 73810
     },
     "top_code_desc": [
       {
         "code": "1",
         "description": "Improper storage trash: res",
-        "n": 538255
+        "n": 538444
       },
       {
         "code": "3",
         "description": "Overfilling of barrel/dumpster",
-        "n": 110553
+        "n": 110598
       },
       {
         "code": "24",
         "description": "Overgrown Weeds On Property",
-        "n": 89049
+        "n": 89054
       },
       {
         "code": "2",
         "description": "Improper storage trash: com",
-        "n": 52726
+        "n": 52742
       },
       {
         "code": "17a",
@@ -57,12 +57,12 @@
       {
         "code": "9a",
         "description": "Illegal dumping < 1 cubic yd",
-        "n": 26638
+        "n": 26654
       },
       {
         "code": "27a",
         "description": "Occupying City prop wo permit",
-        "n": 10789
+        "n": 10795
       },
       {
         "code": "17c",
@@ -72,17 +72,17 @@
       {
         "code": "21b",
         "description": "illegal parking prop owner 2",
-        "n": 7669
+        "n": 7671
       },
       {
         "code": "21a",
         "description": "illegal parking prop owner 1",
-        "n": 7378
+        "n": 7379
       },
       {
         "code": "22b",
         "description": "Unregistered motor vehicles- 2",
-        "n": 5866
+        "n": 5871
       },
       {
         "code": "22a",
@@ -92,17 +92,17 @@
       {
         "code": "27c",
         "description": "Occupying City prop wo permit",
-        "n": 2633
+        "n": 2639
       },
       {
         "code": "4",
         "description": "Maint a dumpster wopermit",
-        "n": 2436
+        "n": 2438
       },
       {
         "code": "9b",
         "description": "Illegal dumping 1-5 cubic yd.:",
-        "n": 2369
+        "n": 2371
       },
       {
         "code": "19a",
@@ -147,7 +147,7 @@
       {
         "code": "33a",
         "description": "Graffiti on building- 1",
-        "n": 1098
+        "n": 1099
       },
       {
         "code": "40",

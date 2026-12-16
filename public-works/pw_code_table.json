@@ -3,28 +3,28 @@
     "code": "1",
     "description": "Improper storage trash: res",
     "family": "Trash storage and overflow",
-    "n": 538045,
+    "n": 538234,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "3",
     "description": "Overfilling of barrel/dumpster",
     "family": "Trash storage and overflow",
-    "n": 110525,
+    "n": 110570,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "24",
     "description": "Overgrown Weeds On Property",
     "family": "Overgrown weeds",
-    "n": 89004,
+    "n": 89009,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "2",
     "description": "Improper storage trash: com",
     "family": "Trash storage and overflow",
-    "n": 52711,
+    "n": 52727,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
@@ -38,14 +38,14 @@
     "code": "9a",
     "description": "Illegal dumping < 1 cubic yd",
     "family": "Illegal dumping",
-    "n": 26625,
+    "n": 26641,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "27a",
     "description": "Occupying City prop wo permit",
     "family": "Occupying city property",
-    "n": 10781,
+    "n": 10787,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
@@ -59,21 +59,21 @@
     "code": "21b",
     "description": "illegal parking prop owner 2",
     "family": "Illegal parking on property",
-    "n": 7665,
+    "n": 7667,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "21a",
     "description": "illegal parking prop owner 1",
     "family": "Illegal parking on property",
-    "n": 7377,
+    "n": 7378,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "22b",
     "description": "Unregistered motor vehicles- 2",
     "family": "Unregistered vehicles",
-    "n": 5865,
+    "n": 5870,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
@@ -87,21 +87,21 @@
     "code": "27c",
     "description": "Occupying City prop wo permit",
     "family": "Occupying city property",
-    "n": 2631,
+    "n": 2637,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "4",
     "description": "Maint a dumpster wopermit",
     "family": "Dumpster permits",
-    "n": 2436,
+    "n": 2438,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "9b",
     "description": "Illegal dumping 1-5 cubic yd.:",
     "family": "Illegal dumping",
-    "n": 2367,
+    "n": 2369,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
@@ -164,7 +164,7 @@
     "code": "33a",
     "description": "Graffiti on building- 1",
     "family": "Graffiti",
-    "n": 1098,
+    "n": 1099,
     "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {

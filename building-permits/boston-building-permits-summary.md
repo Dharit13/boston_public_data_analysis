@@ -6,12 +6,12 @@ Permits issued in 2012–2025 · Zoning appeals from 2013 · December 2026 extra
 
 ## Overview
 
-- **36,774** unique permits issued in 2025
+- **36,780** unique permits issued in 2025
 - **−18.8%** count change since 2019
 - **$12.47B** declared value in 2025
 - **$5.67B** excluding occupancy certificates
 
-Permit volume fell from 45,284 to 36,774 between 2019 and 2025. Declared value rose 12.4% across all permits. Excluding certificates of occupancy, declared value fell 24.2%. Neither sum measures spending on distinct projects.
+Permit volume fell from 45,284 to 36,780 between 2019 and 2025. Declared value rose 12.4% across all permits. Excluding certificates of occupancy, declared value fell 24.2%. Neither sum measures spending on distinct projects.
 
 | Year | Permits | Declared value | Excluding certificates |
 | --- | --- | --- | --- |
@@ -20,15 +20,15 @@ Permit volume fell from 45,284 to 36,774 between 2019 and 2025. Declared value r
 | 2014 | 43,744 | $6.89B | $4.34B |
 | 2015 | 43,519 | $8.62B | $5.37B |
 | 2016 | 44,689 | $8.82B | $4.77B |
-| 2017 | 45,019 | $10.87B | $6.52B |
-| 2018 | 43,912 | $10.07B | $5.13B |
+| 2017 | 45,020 | $10.87B | $6.52B |
+| 2018 | 43,911 | $10.07B | $5.13B |
 | 2019 | 45,284 | $11.09B | $7.48B |
-| 2020 | 32,098 | $8.56B | $5.71B |
-| 2021 | 37,883 | $11.80B | $5.18B |
-| 2022 | 39,910 | $16.63B | $9.54B |
-| 2023 | 38,514 | $17.66B | $9.56B |
+| 2020 | 32,102 | $8.56B | $5.71B |
+| 2021 | 37,879 | $11.80B | $5.18B |
+| 2022 | 39,914 | $16.63B | $9.54B |
+| 2023 | 38,509 | $17.66B | $9.56B |
 | 2024 | 37,309 | $13.10B | $5.73B |
-| 2025 | 36,774 | $12.47B | $5.67B |
+| 2025 | 36,780 | $12.47B | $5.67B |
 
 ## Declared values
 
@@ -65,14 +65,14 @@ The largest flagged entry, Plumbing Permit PL1407060, accounts for $2.10B (12.6%
 
 | Category | Permits |
 | --- | --- |
-| Short Form Bldg Permit | 11,437 |
+| Short Form Bldg Permit | 11,438 |
 | Electrical Permit | 8,603 |
-| Plumbing Permit | 4,990 |
-| Gas Permit | 2,942 |
+| Plumbing Permit | 4,993 |
+| Gas Permit | 2,945 |
 | Long Form/Alteration Permit | 2,888 |
 | Electrical Low Voltage | 1,967 |
 | Electrical Fire Alarms | 1,665 |
-| Certificate of Occupancy | 1,198 |
+| Certificate of Occupancy | 1,197 |
 | Electrical Temporary Service | 410 |
 | Amendment to a Long Form | 393 |
 
@@ -90,12 +90,12 @@ The largest flagged entry, Plumbing Permit PL1407060, accounts for $2.10B (12.6%
 
 | Category | Permits |
 | --- | --- |
-| 1–2 family | 14,489 |
+| 1–2 family | 14,491 |
 | Commercial | 9,920 |
-| Multifamily | 4,476 |
+| Multifamily | 4,478 |
 | 1–3 family | 3,690 |
 | Mixed | 1,510 |
-| Other | 1,270 |
+| Other | 1,272 |
 | 1–4 family | 1,180 |
 | Vacant land | 227 |
 | Unreported | 12 |
@@ -105,10 +105,10 @@ The largest flagged entry, Plumbing Permit PL1407060, accounts for $2.10B (12.6%
 | Category | Declared value |
 | --- | --- |
 | Commercial | $6.08B |
-| Mixed | $2.47B |
+| Mixed | $2.48B |
 | Multifamily | $1.72B |
-| Other | $956.92M |
-| 1–2 family | $797.30M |
+| Other | $956.93M |
+| 1–2 family | $797.31M |
 | 1–3 family | $208.17M |
 | Unreported | $123.91M |
 | 1–4 family | $90.65M |
@@ -118,21 +118,21 @@ The 2025 permits report $53.41M in total fees. Occupancy categories group the Ci
 
 ## Location and status
 
-ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The area ranking covers 36,595 permits and excludes 179 without a mapped ZIP code. Status is a snapshot of the 2025 issue cohort and can change over time.
+ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The area ranking covers 36,601 permits and excludes 179 without a mapped ZIP code. Status is a snapshot of the 2025 issue cohort and can change over time.
 
 ### Permits issued by ZIP-based area in 2025
 
 | Category | Permits |
 | --- | --- |
 | Dorchester | 5,740 |
-| Back Bay / Bay Village | 2,692 |
-| Jamaica Plain | 2,275 |
-| Hyde Park | 2,261 |
+| Back Bay / Bay Village | 2,693 |
+| Jamaica Plain | 2,278 |
+| Hyde Park | 2,260 |
 | West Roxbury | 2,208 |
 | Roslindale | 1,994 |
-| South Boston | 1,850 |
+| South Boston | 1,852 |
 | East Boston | 1,736 |
-| Brighton | 1,622 |
+| Brighton | 1,623 |
 | South End | 1,468 |
 
 <details><summary>Show remaining 14 of 24 rows</summary>
@@ -160,72 +160,72 @@ ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122,
 
 | Category | Permits |
 | --- | --- |
-| Closed | 19,967 |
-| Open | 16,807 |
+| Closed | 19,975 |
+| Open | 16,805 |
 
 ## Issue times
 
-These issue fields have no time zone offset. The charts use the clock as recorded and cannot identify construction hours or staff workloads.
+The City records issue times in UTC. We convert them to Boston time before grouping permits by year, month, weekday and hour. Issue times cannot establish construction hours or staff workloads.
 
-| Recorded hour | Permits |
+| Hour in boston | Permits |
 | --- | --- |
-| 00:00 | 281 |
-| 01:00 | 259 |
-| 02:00 | 145 |
-| 03:00 | 97 |
-| 04:00 | 131 |
-| 05:00 | 91 |
-| 06:00 | 33 |
-| 07:00 | 28 |
-| 08:00 | 76 |
-| 09:00 | 177 |
-| 10:00 | 407 |
-| 11:00 | 1,014 |
-| 12:00 | 3,210 |
-| 13:00 | 4,270 |
-| 14:00 | 4,486 |
-| 15:00 | 4,575 |
-| 16:00 | 4,187 |
-| 17:00 | 3,385 |
-| 18:00 | 3,398 |
-| 19:00 | 3,078 |
-| 20:00 | 1,732 |
-| 21:00 | 870 |
-| 22:00 | 546 |
-| 23:00 | 298 |
+| 00:00 | 167 |
+| 01:00 | 33 |
+| 02:00 | 29 |
+| 03:00 | 42 |
+| 04:00 | 84 |
+| 05:00 | 211 |
+| 06:00 | 542 |
+| 07:00 | 1,262 |
+| 08:00 | 4,041 |
+| 09:00 | 4,462 |
+| 10:00 | 4,429 |
+| 11:00 | 4,641 |
+| 12:00 | 3,801 |
+| 13:00 | 3,319 |
+| 14:00 | 3,455 |
+| 15:00 | 2,837 |
+| 16:00 | 1,317 |
+| 17:00 | 651 |
+| 18:00 | 457 |
+| 19:00 | 288 |
+| 20:00 | 293 |
+| 21:00 | 213 |
+| 22:00 | 112 |
+| 23:00 | 94 |
 
 | Weekday | Permits |
 | --- | --- |
-| Mon | 6,777 |
-| Tue | 8,109 |
-| Wed | 7,716 |
-| Thu | 7,306 |
-| Fri | 6,383 |
-| Sat | 309 |
-| Sun | 174 |
+| Mon | 6,854 |
+| Tue | 8,142 |
+| Wed | 7,751 |
+| Thu | 7,224 |
+| Fri | 6,295 |
+| Sat | 274 |
+| Sun | 240 |
 
 | Month | Permits |
 | --- | --- |
 | Jan | 2,989 |
-| Feb | 2,414 |
-| Mar | 2,971 |
-| Apr | 2,824 |
-| May | 3,014 |
+| Feb | 2,417 |
+| Mar | 2,973 |
+| Apr | 2,820 |
+| May | 3,013 |
 | Jun | 2,932 |
-| Jul | 3,510 |
-| Aug | 3,449 |
-| Sep | 3,220 |
-| Oct | 3,875 |
-| Nov | 2,794 |
-| Dec | 2,782 |
+| Jul | 3,512 |
+| Aug | 3,453 |
+| Sep | 3,216 |
+| Oct | 3,876 |
+| Nov | 2,792 |
+| Dec | 2,787 |
 
 ## Zoning appeals
 
 - **783** distinct appeal IDs in 2025
-- **923** dated tracker rows in 2025
+- **924** dated tracker rows in 2025
 - **−28.4%** appeal change since 2019
 
-One appeal can reference several applications. From 2019 to 2025, distinct appeals went from 1,094 to 783. Tracker rows went from 1,620 to 923 (−43.0%). In 2025, 31 tracker rows lack a parent application ID. Neither series is included in the permit counts.
+One appeal can reference several applications. From 2019 to 2025, distinct appeals went from 1,094 to 783. Tracker rows went from 1,620 to 924 (−43.0%). In 2025, 31 tracker rows lack a parent application ID. Neither series is included in the permit counts.
 
 | Year | Appeals | Tracker rows | No parent ID |
 | --- | --- | --- | --- |
@@ -238,18 +238,18 @@ One appeal can reference several applications. From 2019 to 2025, distinct appea
 | 2019 | 1,094 | 1,620 | 4 |
 | 2020 | 781 | 1,164 | 33 |
 | 2021 | 861 | 1,197 | 35 |
-| 2022 | 1,139 | 1,460 | 35 |
-| 2023 | 797 | 1,100 | 39 |
+| 2022 | 1,139 | 1,461 | 35 |
+| 2023 | 797 | 1,101 | 39 |
 | 2024 | 704 | 911 | 19 |
-| 2025 | 783 | 923 | 31 |
+| 2025 | 783 | 924 | 31 |
 
-### Decisions on all 11,850 dated appeals, including partial 2026
+### Decisions on all 11,855 dated appeals, including partial 2026
 
 | Category | Appeals |
 | --- | --- |
-| Approved | 8,851 |
-| No decision recorded | 1,382 |
-| Denied | 1,243 |
+| Approved | 8,852 |
+| No decision recorded | 1,387 |
+| Denied | 1,242 |
 | Withdrawn | 366 |
 | Void | 8 |
 
@@ -297,10 +297,10 @@ The 28 named districts account for 780 appeals in 2025. The ranking excludes 3 a
 
 ## Coverage and sources
 
-The City files contain 672,509 permit rows from 2006-09-26 through 2026-12-15. We found 10 permit numbers with multiple rows. After confirming agreement on the analyzed fields, we removed 13 extra rows, leaving 672,496 unique permit numbers. Annual comparisons start in 2012. The City revises past records, so earlier extracts may show different counts.
+The City files contain 672,631 permit rows from 2006-09-26 through 2026-12-16. We found 10 permit numbers with multiple rows. After confirming agreement on the analyzed fields, we removed 13 extra rows, leaving 672,618 unique permit numbers. Annual comparisons start in 2012. The City revises past records, so earlier extracts may show different counts.
 
-Of 16,645 tracker rows, 16,643 have usable dates and represent 11,850 distinct appeal IDs. We use the submitted date, then the received date, then the final decision date. Dates range from 2013-01-31 to 2026-12-10.
+Of 16,653 tracker rows, 16,651 have usable dates and represent 11,855 distinct appeal IDs. We use the submitted date, then the received date, then the final decision date. Dates range from 2013-01-31 to 2026-12-15.
 
-Partial 2026 contains 35,230 permits through 2026-12-15 with $13.51B in declared value. The tracker records 567 appeal IDs on 590 rows through 2026-12-10. Annual trend charts end in 2025.
+Partial 2026 contains 35,347 permits through 2026-12-16 with $13.59B in declared value. The tracker records 572 appeal IDs on 595 rows through 2026-12-15. Annual trend charts end in 2025.
 
 [Approved building permits](https://data.boston.gov/dataset/approved-building-permits) · [Zoning Board of Appeal tracker](https://data.boston.gov/dataset/zoning-board-of-appeal-tracker)

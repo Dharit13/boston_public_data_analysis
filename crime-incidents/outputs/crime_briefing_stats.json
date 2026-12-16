@@ -1,8 +1,8 @@
 {
   "quality": {
-    "raw": 975640,
-    "kept_offense": 975640,
-    "unique_incidents": 933567,
+    "raw": 975819,
+    "kept_offense": 975819,
+    "unique_incidents": 933746,
     "multi_offense_incidents": 31269,
     "march_2024_windows": [
       1267,
@@ -70,7 +70,7 @@
     "max_year": 2026,
     "y2015_partial": true,
     "y2026_months": 12,
-    "y2026_n": 80298
+    "y2026_n": 80477
   },
   "years": [
     2016,
@@ -142,8 +142,8 @@
     },
     {
       "year": 2026,
-      "incidents": 80298,
-      "offenses": 80298
+      "incidents": 80477,
+      "offenses": 80477
     }
   ],
   "stacked": {
@@ -538,9 +538,9 @@
     {
       "year": 2026,
       "volume_district": "D4 South End",
-      "volume": 11981,
+      "volume": 12019,
       "violence_district": "B2 Roxbury",
-      "violence": 1278,
+      "violence": 1279,
       "serious_district": "B2 Roxbury",
       "serious": 358
     }
@@ -1449,7 +1449,7 @@
       },
       {
         "year": 2026,
-        "reports": 77622,
+        "reports": 77624,
         "selected": 2064,
         "sick": 10762,
         "shop": 3960,
@@ -1471,25 +1471,25 @@
     7549,
     7254,
     7244,
-    6705,
-    2676
+    6707,
+    2853
   ],
   "y2026_ytd": {
-    "n": 80298,
-    "last_day_reports": 12,
+    "n": 80477,
+    "last_day_reports": 9,
     "through_month": 12,
-    "through": "2026-12-13",
+    "through": "2026-12-14",
     "victims": 107,
     "victims_fatal": 18,
     "victims_through": "2026-11-30",
     "shots_rows": 391,
     "shots_through": "2026-12-05",
-    "violence": 7768,
+    "violence": 7782,
     "serious": 2119,
-    "service": 38170,
-    "shop": 4088,
-    "sick": 11155,
-    "invest_person": 8746
+    "service": 38255,
+    "shop": 4099,
+    "sick": 11174,
+    "invest_person": 8771
   },
   "hour_2024": [
     6625,
@@ -4001,7 +4001,7 @@
       "min": "2014-08-20",
       "max": "2026-12-13"
     },
-    "last_row": "2026-12-15",
+    "last_row": "2026-12-16",
     "by_year": {
       "2014": {
         "crime": 146,

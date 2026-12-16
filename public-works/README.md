@@ -2,9 +2,9 @@
 
 [Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/public-works/) · [Written findings](boston-public-works-summary.md) · [Ticket statistics](outputs/pw_stats.json) · [Source audit](outputs/pw_dump_audit.json)
 
-In the [December 16, 2026 downloads](../sources.json), 938,064 status rows yielded 825,387 non-void ticket identifiers with first observed status dates from June 14, 2008 through December 15, 2026. The full-year chart covers 2012–2025. Partial 2026 contains 62,789 tickets with $4.19M in assessed fines. The year-over-year comparison uses January–November in both years because December is incomplete.
+In the [December 16, 2026 downloads](../sources.json), 938,360 status rows yielded 825,641 non-void ticket identifiers with first observed status dates from June 14, 2008 through December 16, 2026. The full-year chart covers 2012–2025. Partial 2026 contains 63,043 tickets with $4.21M in assessed fines. The year-over-year comparison uses January–November in both years because December is incomplete.
 
-The City last updated the ticket and work-zone files on December 15, 2026 and the snow routes on December 13, 2026. The City describes [Streetlight Locations](https://data.boston.gov/dataset/streetlight-locations) as a legacy inventory. Its 74,065 records contain 74,049 distinct latitude and longitude pairs. The file dates to December 2016 and cannot establish today’s streetlight count. Tickets, open caseload, work-zone entries, streetlights, snow routes and 311 requests each have their own counting unit.
+The City last updated the ticket and work-zone files on December 16, 2026 and the snow routes on December 13, 2026. The City describes [Streetlight Locations](https://data.boston.gov/dataset/streetlight-locations) as a legacy inventory. Its 74,065 records contain 74,049 distinct latitude and longitude pairs. The file dates to December 2016 and cannot establish today’s streetlight count. Tickets, open caseload, work-zone entries, streetlights, snow routes and 311 requests each have their own counting unit.
 
 ## Counting rules
 
@@ -14,7 +14,7 @@ The City last updated the ticket and work-zone files on December 15, 2026 and th
 4. Keep every work-zone row in the category and neighborhood charts. A permit string can occur at multiple sites and can have conflicting categories. Count distinct nonblank permit strings separately. The 726 rows contain 649 distinct nonblank permit strings. We flag 7 blank rows and 26 apparent placeholders, including `SINKHOLE`, `STATE PERMIT`, and `EMER-` or `EXCA-` followed by zeroes or no digits. The snapshot’s SHA-256 digest identifies its download and modification dates. Later downloads record a retrieval date and digest in a sibling metadata file. Other cached files without matching metadata have an unknown retrieval date.
 5. Count streetlight inventory records with coordinates. Two rows at the same coordinates may refer to different lights. Count each snow-route row as a segment and count distinct street names separately. [The 311 briefing](../311-service-requests/boston-311-summary.md) supplies the comparison values.
 
-Use **Show all** to search and page through the full 2025 rankings. The 44 codes represent 73,084 distinct ticket and code pairs. The 2,219 street labels cover all 63,226 tickets. The 24 ZIP-based areas cover 63,217 tickets, leaving 9 without a mapped ZIP. Of 118,982 open tickets across all years, 118,977 had a mapped ZIP code.
+Use **Show all** to search and page through the full 2025 rankings. The 44 codes represent 73,084 distinct ticket and code pairs. The 2,219 street labels cover all 63,226 tickets. The 24 ZIP-based areas cover 63,217 tickets, leaving 9 without a mapped ZIP. Of 119,044 open tickets across all years, 119,038 had a mapped ZIP code. The ranking excludes the other 6.
 
 ## How the ticket categories work
 

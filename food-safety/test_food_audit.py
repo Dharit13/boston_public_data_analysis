@@ -143,7 +143,7 @@ class PublishedBriefingTests(unittest.TestCase):
         self.assertEqual(self.summary, summary(self.stats))
         self.assertIn(intro(self.stats), self.html)
         for text in [self.html, self.canvas, self.summary]:
-            for number in ("12,020", "5,001", "41.6%", "38.1%", "11 a.m."):
+            for number in ("12,022", "5,001", "41.6%", "38.1%", "11 a.m."):
                 self.assertIn(number, text)
             for stale in ("4 p.m.", "40.3%", "80.7%", "Be cautious", "Always-pass"):
                 self.assertNotIn(stale, text)
@@ -201,24 +201,27 @@ class PublishedBriefingTests(unittest.TestCase):
             self.assertEqual(row["fail_rate"], round(100 * row["fails"] / row["n"], 1))
         for key, n in (("hour_2025", 24), ("weekday_2025", 7), ("month_2025", 12)):
             self.assertEqual(len(s[key]), n)
-            self.assertEqual(sum(s[key]), 12409)
+            self.assertEqual(sum(s[key]), 12411)
         self.assertEqual(s["hour_2025"].index(max(s["hour_2025"])), 11)
         self.assertEqual(s["hour_2025"][11], 2656)
         self.assertEqual(sum(v["value"] for v in s["license_cats"]), s["active_licenses"])
         self.assertEqual(sum(v["value"] for v in s["levels_2025"]), 40628)
         self.assertEqual(s["ranking_labels"], list(food.RANKING_ORDER))
-        self.assertEqual(s["y2025"]["passes"], 7019)
+        self.assertEqual(s["y2025"]["passes"], 7021)
         self.assertEqual(s["y2025"]["results"]["HE_Filed"], 830)
-        self.assertEqual(s["y2026_ytd"]["n"], 12066)
+        self.assertEqual(s["y2026_ytd"]["events"], 12638)
+        self.assertEqual(s["y2026_ytd"]["n"], 12131)
+        self.assertEqual(s["y2026_ytd"]["fail_rate"], 44.1)
         self.assertEqual(s["by_year"][10]["not_required"], 7402)
         self.assertEqual(s["by_year"][10]["n"], 11908)
         self.assertEqual(s["quality"]["conflicting_results"], 20)
-        self.assertEqual(s["quality"]["insp_raw"], 912218)
-        self.assertEqual(s["quality"]["insp_kept"], 221541)
-        self.assertEqual(s["quality"]["insp_max"], "2026-12-14")
-        self.assertEqual(s["active_licenses"], 3368)
-        self.assertEqual(s["quality"]["lic_distinct_name_address_zip_category"], 3365)
-        self.assertEqual(s["y2026_ytd"]["fails"], 5314)
+        self.assertEqual(s["quality"]["insp_raw"], 912460)
+        self.assertEqual(s["quality"]["insp_kept"], 221612)
+        self.assertEqual(s["quality"]["events_without_violation"], 59365)
+        self.assertEqual(s["quality"]["insp_max"], "2026-12-15")
+        self.assertEqual(s["active_licenses"], 3371)
+        self.assertEqual(s["quality"]["lic_distinct_name_address_zip_category"], 3368)
+        self.assertEqual(s["y2026_ytd"]["fails"], 5345)
         self.assertEqual(s["y2025"]["fails"], 5001)
         self.assertEqual(s["y2019"]["n"], 9805)
         self.assertEqual(s["quality"]["insp_raw"], s["quality"]["insp_kept_rows"] + s["quality"]["insp_drop"])
@@ -234,11 +237,18 @@ class PublishedBriefingTests(unittest.TestCase):
         self.assertEqual(s["fail_severity"]["y2025"]["major"], 3628)
         self.assertEqual(s["fail_severity"]["y2025"]["major_including_passed_checks"], 4032)
 
+    def test_revised_2025_passes_are_in_city_and_east_boston_totals(self):
+        city = self.stats["y2025"]
+        self.assertEqual((city["events"], city["n"], city["results"]["HE_Pass"]), (12411, 12022, 6191))
+        east = [r for r in self.stats["fail_rate_zip_year"] if r["year"] == 2025 and r["zip"] == "02128"]
+        self.assertEqual([(r["inspections"], r["fails"], r["fail_rate"]) for r in east], [(996, 310, 31.1)])
+        self.assertIn("| 02128 | East Boston | 996 | 310 | 31.1% |", self.summary)
+
     def test_each_year_and_category_is_available_without_ranking_names(self):
-        for key, counts in {"2019": (294, 344), "2024": (434, 749), "2025": (679, 856),
-                            "2026_ytd": (490, 937)}.items():
+        for key, counts in {"2019": (2074, 294, 344), "2024": (3181, 434, 748), "2025": (3528, 680, 855),
+                            "2026_ytd": (3955, 492, 943)}.items():
             window = self.stats["place_windows"][key]
-            self.assertEqual((window["always_pass_n"], window["repeat_n"]), counts)
+            self.assertEqual((window["active_with_outcomes"], window["always_pass_n"], window["repeat_n"]), counts)
             self.assertEqual(list(window["by_category"]), self.stats["ranking_labels"])
             for field in ("always_pass_n", "repeat_n", "active_with_outcomes"):
                 self.assertEqual(window[field], sum(b[field] for b in window["by_category"].values()))

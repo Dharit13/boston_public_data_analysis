@@ -59,7 +59,9 @@ class ServiceTests(unittest.TestCase):
         row = unify_new({"case_id": "BCS-1", "open_date": "2026-01-01 03:59:00+00"})
         self.assertEqual((row["year"], row["month"], row["hour"]), (2025, 12, 22))
         self.assertEqual(legacy(1)["hour"], 8)
-        # New-system timestamps in the December dump lost the previous +00 suffix.
+        # A DataStore dump can lose the +00 suffix present in the direct CSV.
+        self.assertEqual(unify_new({"case_id": "BCS-1", "open_date": "2026-01-01 03:59:00.175622+00"})["dt"],
+                         row["dt"])
         self.assertEqual(unify_new({"case_id": "BCS-1", "open_date": "2026-01-01T03:59:00"})["dt"], row["dt"])
         self.assertEqual(unify_new({"case_id": "BCS-1", "open_date": "2026-01-01T03:59:00-05:00"})["hour"], 3)
         self.assertEqual(unify_new({"case_id": "BCS-1", "open_date": "2026-01-01"})["year"], 2026)
@@ -138,27 +140,40 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(sum(r["value"] for r in places), len(labels) - 1)
         self.assertEqual({r["label"] for r in places}, set(labels) - {""})
 
+    def test_published_new_system_coverage(self):
+        root = Path(__file__).resolve().parent
+        summary = (root / "boston-311-summary.md").read_text()
+        page = (root.parent / "docs/311/index.html").read_text()
+        for text in (summary, page):
+            self.assertIn("106,161", text)
+            self.assertIn("New-system cases through 2026-12-16", text)
+            self.assertIn("110,290 opening timestamps", text)
+            self.assertIn("UTC offset +00", text)
+
     def test_saved_release_cohorts_and_families_reconcile(self):
         data = json.loads((Path(__file__).parent / "outputs/311_briefing_stats.json").read_text())
         sla = data["on_time_2025"]
         self.assertEqual(sla["eligible"] + sla["closed_no_target"] + sla["open"], data["y2025"]["n"])
         for i, row in enumerate(data["by_year"][:10]):
             self.assertEqual(sum(s["data"][i] for s in data["stacked"]["series"]), row["legacy"])
-        self.assertEqual(data["date_span"]["max"], "2026-12-15")
+        self.assertEqual(data["date_span"]["max"], "2026-12-16")
         self.assertEqual(data["y2026_ytd"]["last_day"], "2026-11-10")
         self.assertEqual(data["y2026_ytd"]["n"], 191730)
-        self.assertEqual(data["new_system_2026"]["n"], 105517)
+        self.assertEqual(data["new_system_2026"]["last_day"], "2026-12-16")
+        self.assertEqual(data["new_system_2026"]["n"], 106161)
+        self.assertEqual(data["new_system_2026"]["monthly"][-1], 9922)
         for key in ("y2026_ytd", "new_system_2026"):
             self.assertEqual(sum(data[key]["monthly"]), data[key]["n"])
             self.assertEqual(sum(r["value"] for r in data[key]["families"]), data[key]["n"])
-        self.assertEqual(data["quality"]["new_all"], 109646)
+        self.assertEqual(data["quality"]["new_all"], 110290)
+        self.assertEqual(data["quality"]["new_raw"], data["quality"]["new_all"])
         self.assertEqual(data["quality"]["new_2025"], 4129)
         self.assertEqual(data["transition"]["new_before_october_2025"], 957)
         self.assertEqual(sla["eligible"], 187544)
         self.assertEqual(sla["eligible_closed_later_year"], 3905)
         self.assertEqual(sum(r["eligible_closed_later_year"] for r in data["district_profile_2025"]), 3905)
         self.assertEqual(data["transition"]["new_2026_clock"],
-                         {"changed_dates": 2197, "changed_months": 62, "changed_years": 0})
+                         {"changed_dates": 0, "changed_months": 0, "changed_years": 0})
         self.assertEqual(sla["overdue"], 22956)
         self.assertEqual(sla["flag_disagreements"], 0)
         self.assertEqual(data["overlap_311"]["y2025_snow_family"], 7297)

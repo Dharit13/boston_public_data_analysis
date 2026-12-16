@@ -1,7 +1,7 @@
 {
   "quality": {
-    "permit_raw": 672509,
-    "permit_kept": 672496,
+    "permit_raw": 672631,
+    "permit_kept": 672618,
     "billion_plus_valuations": 3,
     "negative_valuations": 5,
     "permit_duplicates": 13,
@@ -10,7 +10,7 @@
       "groups": 51,
       "certificates": 102,
       "difference": 552909478.0,
-      "scenario_total": 11914365988.46,
+      "scenario_total": 11914695580.8,
       "examples": [
         {
           "ids": [
@@ -33,8 +33,8 @@
         "id": "A1530627",
         "year": 2023,
         "amount": 1308023100.0,
-        "year_total": 17662926266.12,
-        "year_excluding": 16354903166.12,
+        "year_total": 17662893766.12,
+        "year_excluding": 16354870666.12,
         "kind": "Amendment to a Long Form"
       },
       {
@@ -49,40 +49,40 @@
         "id": "A687464",
         "year": 2017,
         "amount": -900000.0,
-        "year_total": 10869255026.81,
-        "year_excluding": 10870155026.81,
+        "year_total": 10869255526.81,
+        "year_excluding": 10870155526.81,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "A748553",
         "year": 2017,
         "amount": -1000000.0,
-        "year_total": 10869255026.81,
-        "year_excluding": 10870255026.81,
+        "year_total": 10869255526.81,
+        "year_excluding": 10870255526.81,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "A771335",
         "year": 2018,
         "amount": -40000.0,
-        "year_total": 10066262877.04,
-        "year_excluding": 10066302877.04,
+        "year_total": 10066262377.04,
+        "year_excluding": 10066302377.04,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "A781148",
         "year": 2018,
         "amount": -200000.0,
-        "year_total": 10066262877.04,
-        "year_excluding": 10066462877.04,
+        "year_total": 10066262377.04,
+        "year_excluding": 10066462377.04,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "PL1407060",
         "year": 2022,
         "amount": 2100000000.0,
-        "year_total": 16631939203.86,
-        "year_excluding": 14531939203.86,
+        "year_total": 16631970703.86,
+        "year_excluding": 14531970703.86,
         "kind": "Plumbing Permit"
       },
       {
@@ -95,14 +95,14 @@
       }
     ],
     "permit_min": "2006-09-26",
-    "permit_max": "2026-12-15",
-    "zba_raw": 16645,
-    "zba_kept": 16643,
+    "permit_max": "2026-12-16",
+    "zba_raw": 16653,
+    "zba_kept": 16651,
     "zba_drop": 2,
-    "zba_appeals": 11850,
+    "zba_appeals": 11855,
     "zba_min": "2013-01-31",
-    "zba_max": "2026-12-10",
-    "note": "Count permit numbers and appeal IDs separately. One appeal may relate to several parent applications. Values are nominal and can repeat across project documents. Timestamps follow the offset-free issue fields as recorded. 2026 is partial."
+    "zba_max": "2026-12-15",
+    "note": "Count permit numbers and appeal IDs separately. One appeal may relate to several parent applications. Values are nominal and can repeat across project documents. Permit issue dates and hours use Boston time. 2026 is partial."
   },
   "years": [
     2012,
@@ -158,17 +158,17 @@
     },
     {
       "year": 2017,
-      "permits": 45019,
-      "valuation": 10869255026.81,
+      "permits": 45020,
+      "valuation": 10869255526.81,
       "certificates": 4345859636.37,
-      "without_certificates": 6523395390.44
+      "without_certificates": 6523395890.44
     },
     {
       "year": 2018,
-      "permits": 43912,
-      "valuation": 10066262877.04,
+      "permits": 43911,
+      "valuation": 10066262377.04,
       "certificates": 4934850129.13,
-      "without_certificates": 5131412747.91
+      "without_certificates": 5131412247.91
     },
     {
       "year": 2019,
@@ -179,31 +179,31 @@
     },
     {
       "year": 2020,
-      "permits": 32098,
-      "valuation": 8559577890.71,
+      "permits": 32102,
+      "valuation": 8559605890.71,
       "certificates": 2850468721.91,
-      "without_certificates": 5709109168.8
+      "without_certificates": 5709137168.8
     },
     {
       "year": 2021,
-      "permits": 37883,
-      "valuation": 11795178982.91,
+      "permits": 37879,
+      "valuation": 11795150982.91,
       "certificates": 6614367383.95,
-      "without_certificates": 5180811598.96
+      "without_certificates": 5180783598.96
     },
     {
       "year": 2022,
-      "permits": 39910,
-      "valuation": 16631939203.86,
+      "permits": 39914,
+      "valuation": 16631970703.86,
       "certificates": 7096172197.78,
-      "without_certificates": 9535767006.08
+      "without_certificates": 9535798506.08
     },
     {
       "year": 2023,
-      "permits": 38514,
-      "valuation": 17662926266.12,
+      "permits": 38509,
+      "valuation": 17662893766.12,
       "certificates": 8099752731.59,
-      "without_certificates": 9563173534.53
+      "without_certificates": 9563141034.53
     },
     {
       "year": 2024,
@@ -214,17 +214,17 @@
     },
     {
       "year": 2025,
-      "permits": 36774,
-      "valuation": 12467275466.46,
-      "certificates": 6794192817.31,
-      "without_certificates": 5673082649.15
+      "permits": 36780,
+      "valuation": 12467605058.8,
+      "certificates": 6794179109.65,
+      "without_certificates": 5673425949.15
     },
     {
       "year": 2026,
-      "permits": 35230,
-      "valuation": 13513200435.28,
-      "certificates": 7365700713.48,
-      "without_certificates": 6147499721.8
+      "permits": 35347,
+      "valuation": 13594225072.64,
+      "certificates": 7365906421.14,
+      "without_certificates": 6228318651.5
     }
   ],
   "zba_by_year": [
@@ -285,13 +285,13 @@
     {
       "year": 2022,
       "n": 1139,
-      "tracker_rows": 1460,
+      "tracker_rows": 1461,
       "missing_parent": 35
     },
     {
       "year": 2023,
       "n": 797,
-      "tracker_rows": 1100,
+      "tracker_rows": 1101,
       "missing_parent": 39
     },
     {
@@ -303,14 +303,14 @@
     {
       "year": 2025,
       "n": 783,
-      "tracker_rows": 923,
+      "tracker_rows": 924,
       "missing_parent": 31
     },
     {
       "year": 2026,
-      "n": 567,
-      "tracker_rows": 590,
-      "missing_parent": 28
+      "n": 572,
+      "tracker_rows": 595,
+      "missing_parent": 29
     }
   ],
   "stacked": {
@@ -347,7 +347,7 @@
           11819,
           11667,
           11711,
-          11437
+          11438
         ]
       },
       {
@@ -358,13 +358,13 @@
           8908,
           8874,
           9129,
-          9067,
-          9579,
+          9068,
+          9578,
           9779,
-          7080,
-          8719,
-          9362,
-          9046,
+          7081,
+          8718,
+          9364,
+          9043,
           9083,
           8603
         ]
@@ -380,12 +380,12 @@
           6366,
           5900,
           6352,
-          4334,
-          4987,
+          4335,
+          4986,
           5447,
           5260,
           5077,
-          4990
+          4993
         ]
       },
       {
@@ -399,12 +399,12 @@
           4807,
           4329,
           4758,
-          3242,
-          3520,
+          3243,
+          3519,
           3730,
           3374,
           3051,
-          2942
+          2945
         ]
       },
       {
@@ -420,8 +420,8 @@
           3385,
           2396,
           2188,
-          2380,
-          2138,
+          2381,
+          2137,
           2075,
           1967
         ]
@@ -456,10 +456,10 @@
           2773,
           2712,
           2661,
-          1857,
-          1745,
-          1896,
-          1780,
+          1858,
+          1744,
+          1897,
+          1779,
           1751,
           1665
         ]
@@ -480,7 +480,7 @@
           1395,
           1323,
           1215,
-          1198
+          1197
         ]
       }
     ]
@@ -488,96 +488,96 @@
   "y2019": {
     "n": 45284,
     "per_day": 124.1,
-    "peak_hour": 15,
-    "quiet_hour": 6,
+    "peak_hour": 11,
+    "quiet_hour": 2,
     "valuation": 11090712205.67,
     "certificates": 3610318990.07,
     "without_certificates": 7480393215.6,
     "fees": 70133176.12
   },
   "y2020": {
-    "n": 32098,
+    "n": 32102,
     "per_day": 87.7,
-    "peak_hour": 14,
-    "quiet_hour": 6,
-    "valuation": 8559577890.71,
+    "peak_hour": 10,
+    "quiet_hour": 1,
+    "valuation": 8559605890.71,
     "certificates": 2850468721.91,
-    "without_certificates": 5709109168.8,
-    "fees": 56872022.22
+    "without_certificates": 5709137168.8,
+    "fees": 56872575.22
   },
   "y2025": {
-    "n": 36774,
+    "n": 36780,
     "per_day": 100.8,
-    "peak_hour": 15,
-    "quiet_hour": 7,
-    "valuation": 12467275466.46,
-    "certificates": 6794192817.31,
-    "without_certificates": 5673082649.15,
-    "fees": 53405833.94
+    "peak_hour": 11,
+    "quiet_hour": 2,
+    "valuation": 12467605058.8,
+    "certificates": 6794179109.65,
+    "without_certificates": 5673425949.15,
+    "fees": 53411006.7
   },
   "y2026_ytd": {
-    "n": 35230,
-    "per_day": 100.9,
-    "peak_hour": 15,
-    "quiet_hour": 6,
-    "valuation": 13513200435.28,
-    "certificates": 7365700713.48,
-    "without_certificates": 6147499721.8,
-    "fees": 56290099.11
+    "n": 35347,
+    "per_day": 101.0,
+    "peak_hour": 9,
+    "quiet_hour": 1,
+    "valuation": 13594225072.64,
+    "certificates": 7365906421.14,
+    "without_certificates": 6228318651.5,
+    "fees": 56419095.35
   },
   "hour_2025": [
-    281,
-    259,
-    145,
-    97,
-    131,
-    91,
+    167,
     33,
-    28,
-    76,
-    177,
-    407,
-    1014,
-    3210,
-    4270,
-    4486,
-    4575,
-    4187,
-    3385,
-    3398,
-    3078,
-    1732,
-    870,
-    546,
-    298
+    29,
+    42,
+    84,
+    211,
+    542,
+    1262,
+    4041,
+    4462,
+    4429,
+    4641,
+    3801,
+    3319,
+    3455,
+    2837,
+    1317,
+    651,
+    457,
+    288,
+    293,
+    213,
+    112,
+    94
   ],
   "weekday_2025": [
-    6777,
-    8109,
-    7716,
-    7306,
-    6383,
-    309,
-    174
+    6854,
+    8142,
+    7751,
+    7224,
+    6295,
+    274,
+    240
   ],
   "month_2025": [
     2989,
-    2414,
-    2971,
-    2824,
-    3014,
+    2417,
+    2973,
+    2820,
+    3013,
     2932,
-    3510,
-    3449,
-    3220,
-    3875,
-    2794,
-    2782
+    3512,
+    3453,
+    3216,
+    3876,
+    2792,
+    2787
   ],
   "types_2025": [
     {
       "label": "Short Form Bldg Permit",
-      "value": 11437
+      "value": 11438
     },
     {
       "label": "Electrical Permit",
@@ -585,11 +585,11 @@
     },
     {
       "label": "Plumbing Permit",
-      "value": 4990
+      "value": 4993
     },
     {
       "label": "Gas Permit",
-      "value": 2942
+      "value": 2945
     },
     {
       "label": "Long Form/Alteration Permit",
@@ -605,7 +605,7 @@
     },
     {
       "label": "Certificate of Occupancy",
-      "value": 1198
+      "value": 1197
     },
     {
       "label": "Electrical Temporary Service",
@@ -631,7 +631,7 @@
   "occupancy_2025": [
     {
       "label": "1\u20132 family",
-      "value": 14489
+      "value": 14491
     },
     {
       "label": "Commercial",
@@ -639,7 +639,7 @@
     },
     {
       "label": "Multifamily",
-      "value": 4476
+      "value": 4478
     },
     {
       "label": "1\u20133 family",
@@ -651,7 +651,7 @@
     },
     {
       "label": "Other",
-      "value": 1270
+      "value": 1272
     },
     {
       "label": "1\u20134 family",
@@ -673,19 +673,19 @@
     },
     {
       "label": "Mixed",
-      "value": 2474852663.73
+      "value": 2475159756.07
     },
     {
       "label": "Multifamily",
-      "value": 1719100995.72
+      "value": 1719108495.72
     },
     {
       "label": "Other",
-      "value": 956921620.38
+      "value": 956929120.38
     },
     {
       "label": "1\u20132 family",
-      "value": 797299987.95
+      "value": 797307487.95
     },
     {
       "label": "1\u20133 family",
@@ -711,15 +711,15 @@
     },
     {
       "label": "Back Bay / Bay Village",
-      "value": 2692
+      "value": 2693
     },
     {
       "label": "Jamaica Plain",
-      "value": 2275
+      "value": 2278
     },
     {
       "label": "Hyde Park",
-      "value": 2261
+      "value": 2260
     },
     {
       "label": "West Roxbury",
@@ -731,7 +731,7 @@
     },
     {
       "label": "South Boston",
-      "value": 1850
+      "value": 1852
     },
     {
       "label": "East Boston",
@@ -739,7 +739,7 @@
     },
     {
       "label": "Brighton",
-      "value": 1622
+      "value": 1623
     },
     {
       "label": "South End",
@@ -805,11 +805,11 @@
   "status_2025": [
     {
       "label": "Closed",
-      "value": 19967
+      "value": 19975
     },
     {
       "label": "Open",
-      "value": 16807
+      "value": 16805
     }
   ],
   "zba_2019": {
@@ -819,26 +819,26 @@
   },
   "zba_2025": {
     "n": 783,
-    "tracker_rows": 923,
+    "tracker_rows": 924,
     "missing_parent": 31
   },
   "zba_2026_ytd": {
-    "n": 567,
-    "tracker_rows": 590,
-    "missing_parent": 28
+    "n": 572,
+    "tracker_rows": 595,
+    "missing_parent": 29
   },
   "zba_decisions": [
     {
       "label": "Approved",
-      "value": 8851
+      "value": 8852
     },
     {
       "label": "No decision recorded",
-      "value": 1382
+      "value": 1387
     },
     {
       "label": "Denied",
-      "value": 1243
+      "value": 1242
     },
     {
       "label": "Withdrawn",
@@ -968,6 +968,6 @@
     "valuation_pct": 12.4,
     "without_certificates_pct": -24.2,
     "n2019": 45284,
-    "n2025": 36774
+    "n2025": 36780
   }
 }

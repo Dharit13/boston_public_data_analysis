@@ -94,7 +94,7 @@ class PoliceAudit(unittest.TestCase):
         self.assertEqual(self.d["y2025"]["n"], 81225)
         self.assertEqual(self.d["y2025"]["sick_police"], 334)
         self.assertEqual(self.d["y2025"]["service"], 36876)
-        self.assertEqual(self.d["y2026_ytd"]["through"], "2026-12-13")
+        self.assertEqual(self.d["y2026_ytd"]["through"], "2026-12-14")
         self.assertNotIn("n_2025_through_aug", self.d["y2026_ytd"])
         self.assertEqual([sum(x) for x in zip(*(s["data"] for s in self.d["stacked"]["series"]))],
                          self.d["volume"])
@@ -126,29 +126,34 @@ class PoliceAudit(unittest.TestCase):
         summary = (HERE / "boston-police-summary.md").read_text()
         for row in days:
             self.assertIn(f"| {row['date']} |", summary)
-        self.assertIn("1,841 of the 2,635 additional reports (69.9%)", summary)
 
     def test_partial_periods_use_matching_months(self):
         recent = self.d["matched_periods"]
         for window, expected in [
             ("jan_jun", [(38962, 58, 296), (41440, 55, 214)]),
-            ("jan_nov", [(74987, 114, 560), (77622, 107, 383)]),
+            ("jan_nov", [(74987, 114, 560), (77624, 107, 383)]),
         ]:
             rows = recent[window]
             self.assertEqual([(r["reports"], r["victims"], r["shots_ids"]) for r in rows], expected)
         current = self.d["y2026_ytd"]
-        self.assertEqual((current["n"], current["last_day_reports"]), (80298, 12))
+        self.assertEqual((current["n"], current["last_day_reports"]), (80477, 9))
         self.assertEqual(current["victims_through"], "2026-11-30")
         self.assertEqual(current["shots_through"], "2026-12-05")
         self.assertEqual(sum(self.d["month_2026"][:11]), recent["jan_nov"][-1]["reports"])
         self.assertEqual(sum(self.d["month_2026"]), current["n"])
+        summary = (HERE / "boston-police-summary.md").read_text()
+        self.assertIn("1,841 of the 2,637 additional reports (69.8%)", summary)
+        self.assertIn("| RMS reports | 2026-12-14 | 80,477 |", summary)
 
     def test_recovery_placeholders_are_not_observations(self):
         guns = self.d["guns"]
         self.assertEqual(guns["span"]["max"], "2026-12-13")
-        self.assertEqual(guns["last_row"], "2026-12-15")
+        self.assertEqual(guns["last_row"], "2026-12-16")
         self.assertEqual(guns["by_year"]["2026"]["days"], 347)
         self.assertEqual(guns["by_year"]["2026"]["crime"], 521)
+        summary = (HERE / "boston-police-summary.md").read_text()
+        self.assertIn("| Crime firearm recoveries | 2026-12-13 | 521 |", summary)
+        self.assertIn("Later rows through 2026-12-16 have blank counts.", summary)
 
     def test_official_period_comparison_is_distinct(self):
         matched = self.d["y2025"]["through_dec13"]

@@ -56,7 +56,7 @@ ZBA_DECISION = {
 QUALITY_NOTE = (
     "Count permit numbers and appeal IDs separately. One appeal may relate to several parent "
     "applications. Values are nominal and can repeat across project documents. "
-    "Timestamps follow the offset-free issue fields as recorded. 2026 is partial."
+    "Permit issue dates and hours use Boston time. 2026 is partial."
 )
 
 
@@ -125,7 +125,7 @@ def load_permits(path: Path) -> tuple[list[dict], dict]:
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
         for raw in csv.DictReader(handle):
             quality["permit_raw"] += 1
-            dt = parse_dt(raw.get("issued_date", ""))
+            dt = parse_dt(raw.get("issued_date", ""), assume_utc=True)
             if dt is None or not _in_span(dt):
                 quality["permit_drop"] += 1
                 continue

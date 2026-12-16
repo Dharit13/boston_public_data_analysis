@@ -6,16 +6,16 @@ The City files retrieved December 16, 2026 contain **81,225 distinct RMS report 
 
 ## What the 2026 files cover
 
-The first half of 2026 has 41,440 public report IDs, compared with 38,962 in the first half of 2025. From January through November, the count rose from 74,987 to 77,622 (+3.5%). Reports with sick or medical descriptions increased from 8,921 to 10,762. That increase accounts for 1,841 of the 2,635 additional report IDs (69.9%). Total report volume includes service calls and cannot establish a change in crime. Over those same eleven months the separate shooting file recorded 114 victims in 2025 and 107 in 2026. The annual series end in 2025.
+The first half of 2026 has 41,440 public report IDs, compared with 38,962 in the first half of 2025. From January through November, the count rose from 74,987 to 77,624 (+3.5%). Reports with sick or medical descriptions increased from 8,921 to 10,762. That increase accounts for 1,841 of the 2,637 additional report IDs (69.8%). Total report volume includes service calls and cannot establish a change in crime. Over those same eleven months the separate shooting file recorded 114 victims in 2025 and 107 in 2026. The annual series end in 2025.
 
 | 2026 source | Latest observed date | Count in the partial file |
 | --- | --- | --- |
-| RMS reports | Dec 13 | 80,298 distinct IDs |
+| RMS reports | Dec 14 | 80,477 distinct IDs |
 | [Shooting victims](https://data.boston.gov/dataset/shootings) | Nov 30 | 107 people, 18 fatal |
 | [Shots fired](https://data.boston.gov/dataset/shots-fired) | Dec 5 | 391 rows |
 | [Firearm recovery counts](https://data.boston.gov/dataset/boston-police-department-firearm-recovery-counts) | Dec 13 | 521 in the crime category |
 
-Only 12 RMS reports fall on December 13. The last two recovery dates, December 14 and 15, contain blank counts. The shooting and shots-fired files have a seven-day reporting delay. A last event date cannot establish complete coverage. The matched comparisons exclude December and can change with later revisions.
+The RMS file contains nine reports on December 14. Recovery counts are blank for December 14–16. December 13 is the last date with reported values. The shooting and shots-fired files have a seven-day reporting delay. A last event date cannot establish complete coverage. The matched comparisons exclude December and can change with later revisions.
 
 ## Unusually low report counts in 2024
 

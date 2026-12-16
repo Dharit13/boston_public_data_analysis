@@ -31,6 +31,24 @@ class PermitsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_zba(self.src)
 
+    def test_permit_calendar_uses_boston_time_and_preserves_date_only_fields(self):
+        self.src.write_text(
+            "permitnumber,issued_date\n"
+            "A,2026-01-01 04:59:59+00\n"
+            "B,2026-01-01T05:00:00\n"
+            "C,2025-07-01T04:00:00Z\n"
+            "D,2025-07-01T00:00:00-04:00\n"
+            "E,2025-01-01\n"
+        )
+        permits, _ = load_permits(self.src)
+        self.assertEqual(
+            [p["issued"] for p in permits],
+            ["2025-12-31T23:59:59", "2026-01-01T00:00:00",
+             "2025-07-01T00:00:00", "2025-07-01T00:00:00", "2025-01-01T00:00:00"],
+        )
+        self.assertEqual((permits[0]["year"], permits[0]["month"], permits[0]["hour"]),
+                         (2025, 12, 23))
+
     def test_permit_ids_and_partial_year(self):
         self.src.write_text(
             "permitnumber,issued_date,declared_valuation,permittypedescr\nX,2026-01-02,75,Building\nX,2026-01-02,75,Building\nY,2026-01-04,50,Certificate of Occupancy\n"
@@ -106,8 +124,8 @@ class PermitsTest(unittest.TestCase):
             (Path(__file__).parent / "outputs/permits_stats.json").read_text()
         )
         for key, size, total in [
-            ("types_2025", 13, 36774),
-            ("neighborhoods_2025", 24, 36774 - 179),
+            ("types_2025", 13, 36780),
+            ("neighborhoods_2025", 24, 36780 - 179),
             ("zba_districts_2025", 28, 783 - 3),
         ]:
             with self.subTest(key=key):
@@ -128,38 +146,38 @@ class PermitsTest(unittest.TestCase):
             (Path(__file__).parent / "outputs/permits_stats.json").read_text()
         )
         self.assertEqual([d[k]["n"] for k in ("zba_2019", "zba_2025")], [1094, 783])
-        self.assertEqual(d["zba_2025"]["tracker_rows"], 923)
+        self.assertEqual(d["zba_2025"]["tracker_rows"], 924)
         self.assertEqual(d["zba_2025"]["missing_parent"], 31)
         self.assertEqual(d["zba_2019"]["missing_parent"], 4)
-        self.assertEqual(d["quality"]["zba_kept"], 16643)
-        self.assertEqual(d["quality"]["zba_appeals"], 11850)
+        self.assertEqual(d["quality"]["zba_kept"], 16651)
+        self.assertEqual(d["quality"]["zba_appeals"], 11855)
         self.assertEqual(d["quality"]["permit_duplicates"], 13)
         self.assertEqual(d["quality"]["repeated_permit_ids"], 10)
         self.assertEqual(d["quality"]["negative_valuations"], 5)
         scenario = d["quality"]["certificate_sensitivity_2025"]
         self.assertEqual((scenario["groups"], scenario["certificates"]), (51, 102))
         self.assertEqual(scenario["difference"], 552909478)
-        self.assertEqual(scenario["scenario_total"], 11914365988.46)
+        self.assertEqual(scenario["scenario_total"], 11914695580.80)
         flagged = {r["id"]: r for r in d["quality"]["review_values"]}
-        self.assertEqual(flagged["PL1407060"]["year_excluding"], 14531939203.86)
-        self.assertEqual(flagged["PL1407060"]["year_total"], 16631939203.86)
-        self.assertEqual(d["y2025"]["n"], 36774)
+        self.assertEqual(flagged["PL1407060"]["year_excluding"], 14531970703.86)
+        self.assertEqual(flagged["PL1407060"]["year_total"], 16631970703.86)
+        self.assertEqual(d["y2025"]["n"], 36780)
         areas = {row["label"]: row["value"] for row in d["neighborhoods_2025"]}
         self.assertEqual(areas["Dorchester"], 5740)
-        self.assertAlmostEqual(d["y2025"]["valuation"], 12467275466.46)
-        self.assertAlmostEqual(d["y2025"]["without_certificates"], 5673082649.15)
+        self.assertAlmostEqual(d["y2025"]["valuation"], 12467605058.80)
+        self.assertAlmostEqual(d["y2025"]["without_certificates"], 5673425949.15)
         self.assertEqual(d["vs_2019"]["without_certificates_pct"], -24.2)
 
-        self.assertEqual(d["quality"]["permit_raw"], 672509)
-        self.assertEqual(d["quality"]["permit_kept"], 672496)
-        self.assertEqual(d["quality"]["permit_max"], "2026-12-15")
-        self.assertEqual(d["quality"]["zba_max"], "2026-12-10")
-        self.assertEqual(d["y2026_ytd"]["n"], 35230)
-        self.assertEqual(d["zba_2026_ytd"]["n"], 567)
+        self.assertEqual(d["quality"]["permit_raw"], 672631)
+        self.assertEqual(d["quality"]["permit_kept"], 672618)
+        self.assertEqual(d["quality"]["permit_max"], "2026-12-16")
+        self.assertEqual(d["quality"]["zba_max"], "2026-12-15")
+        self.assertEqual(d["y2026_ytd"]["n"], 35347)
+        self.assertEqual(d["zba_2026_ytd"]["n"], 572)
         self.assertEqual(d["zba_2019"]["tracker_rows"], 1620)
         self.assertEqual(d["y2019"]["n"], 45284)
         self.assertEqual(d["y2019"]["valuation"], 11090712205.67)
-        self.assertEqual(d["y2025"]["certificates"], 6794192817.31)
+        self.assertEqual(d["y2025"]["certificates"], 6794179109.65)
         self.assertEqual(d["vs_2019"]["permits_pct"], -18.8)
         self.assertEqual(d["vs_2019"]["valuation_pct"], 12.4)
         self.assertEqual(sum(r["value"] for r in d["occupancy_2025"]), d["y2025"]["n"])
@@ -220,12 +238,12 @@ class PermitsTest(unittest.TestCase):
         page = (here.parent / "docs/building-permits/index.html").read_text()
         summary = (here / "boston-building-permits-summary.md").read_text()
         for exact, short in [
-            ("12,467,275,466.46", "$12.47B"),
-            ("53,405,833.94", "$53.41M"),
+            ("12,467,605,058.80", "$12.47B"),
+            ("53,411,006.70", "$53.41M"),
             ("87,800,000.00", "$87.80M"),
             ("552,909,478.00", "$552.91M"),
-            ("14,531,939,203.86", "$14.53B"),
-            ("13,513,200,435.28", "$13.51B"),
+            ("14,531,970,703.86", "$14.53B"),
+            ("13,594,225,072.64", "$13.59B"),
         ]:
             self.assertIn(f'title="${exact}">{short}</data>', page)
             self.assertIn(short, summary)

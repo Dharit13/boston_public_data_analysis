@@ -233,6 +233,7 @@ def load_citations(path: Path) -> tuple[list[dict], list[dict], dict]:
 
 # The frozen retrieval date is pinned to the exact bytes verified in the release.
 WORKZONE_SNAPSHOT = {
+    "e02c40000219cda568298bd4c2a0441ff4480ebe9c591aa4ce6c21c8d1368d94": ("2026-12-16", "2026-12-16"),
     "10affaf38833ddb484587b24ea0ad05889142af34519371b0d9b6211c8d12913": ("2026-09-01", None),
     "b896a60c4bd4c7be6cb45e545094605f07ca2f75ee9ec098ae2ae477f2f25be2": ("2026-12-16", "2026-12-15"),
 }

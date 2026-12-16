@@ -75,7 +75,7 @@ def main():
              for key, label in measures))
     b.paragraph("Selected offenses use the custom rule under Report trends. Victims and shots-fired IDs come from "
                 "separate files. These measures cannot be added together or used to infer the number of unreported incidents.")
-    b.paragraph(f"The last recorded RMS date, {partial['through']}, has only {partial['last_day_reports']} reports. "
+    b.paragraph(f"The last recorded RMS date, {partial['through']}, has {partial['last_day_reports']:,} reports. "
                 "December is partial and excluded from these comparisons. Boston Police publishes shooting and "
                 "shots-fired records with a seven-day delay. The last observed event can precede the reporting cutoff.", warn=True)
 
@@ -183,8 +183,12 @@ def main():
             [("RMS reports", partial["through"], partial["n"]), ("Shooting victims", partial["victims_through"], partial["victims"]),
              ("Shots-fired rows", partial["shots_through"], partial["shots_rows"]),
              ("Crime firearm recoveries", data["guns"]["span"]["max"], guns["2026"]["crime"])])
-    b.paragraph(f"The final recovery file row is dated {data['guns']['last_row']}. The last two rows have no reported counts. "
-                "The table uses the last date with data in each file. All four series exclude 2026 from annual comparisons.")
+    recovery = data["guns"]
+    coverage = f"The last reported recovery counts are dated {recovery['span']['max']}. "
+    if recovery["last_row"] > recovery["span"]["max"]:
+        coverage += f"Later rows through {recovery['last_row']} have blank counts. "
+    b.paragraph(coverage + "The table uses the last date with data in each file. "
+                "All four series exclude 2026 from annual comparisons.")
     b.heading("How reports were counted")
     b.paragraph(f"The RMS extracts contained {q['raw']:,} rows and {q['unique_incidents']:,} distinct report IDs, including partial 2015 and 2026. "
                 f"Of these, {q['multi_offense_incidents']:,} IDs had more than one offense row. "

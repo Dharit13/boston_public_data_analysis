@@ -6,11 +6,11 @@ Code Enforcement tickets by first observed status, 2008 through partial 2026. Th
 
 ## Summary
 
-### Tickets and assessed fines through 2026-12-15
+### Tickets and assessed fines through 2026-12-16
 
-- **62,789** Tickets first observed in 2026
-- **$4.19M** Assessed on those tickets
-- **118,982** Open across all years at the snapshot
+- **63,043** Tickets first observed in 2026
+- **$4.21M** Assessed on those tickets
+- **119,044** Open across all years at the snapshot
 - **726** Work-zone report rows
 
 Comparing Jan–Nov in both years, the number of tickets changed by +4.0% and assessed fines by +7.1%. The comparison leaves out the partial final month. The records do not show how much the City collected.
@@ -35,8 +35,8 @@ The file records status timestamps. The first timestamp observed for a ticket is
 | --- | --- | --- |
 | Code Enforcement tickets | 63,226 | First observed in 2025 |
 | 311 requests | 276,093 | Opened in the legacy system in 2025 |
-| Work-zone permit strings | 649 | Distinct nonblank values in the 2026-12-15 report |
-| Work-zone rows | 726 | All entries in the 2026-12-15 report |
+| Work-zone permit strings | 649 | Distinct nonblank values in the 2026-12-16 report |
+| Work-zone rows | 726 | All entries in the 2026-12-16 report |
 | Streetlight inventory records | 74,065 | December 2016 inventory |
 
 A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.
@@ -45,7 +45,7 @@ A request, citation and work-zone entry can refer to related activity. They cann
 
 ### Annual counts
 
-Counting each ticket identifier once reduced 73,219 raw 2025 status rows to a first-observed group of 63,226 tickets after exclusions and year assignment. Partial 2026 contains 62,789 tickets through 2026-12-15 and is excluded from the annual chart.
+Counting each ticket identifier once reduced 73,219 raw 2025 status rows to a first-observed group of 63,226 tickets after exclusions and year assignment. Partial 2026 contains 63,043 tickets through 2026-12-16 and is excluded from the annual chart.
 
 | Year | Tickets |
 | --- | --- |
@@ -200,7 +200,7 @@ Dorchester had the largest mapped total with 12,524 tickets. The area ranking co
 
 ### Open cases include older tickets
 
-118,982 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025. The chart excludes 5 open tickets without a mapped ZIP code.
+119,044 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025. The chart excludes 6 open tickets without a mapped ZIP code.
 
 ## Time
 
@@ -216,7 +216,7 @@ The peak month in 2025 was Aug (6,475 tickets).
 
 ## Work zones and assets
 
-### Work-zone report updated 2026-12-15
+### Work-zone report updated 2026-12-16
 
 The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows have no permit and 26 contain apparent placeholders such as SINKHOLE or EXCA-. The number of distinct jobs cannot be established from these strings.
 
@@ -283,14 +283,14 @@ To measure the effect of possible ticket reuse, we kept the same void exclusions
 
 | Check | Count |
 | --- | --- |
-| Source rows | 938,064 |
+| Source rows | 938,360 |
 | Rows using case number as fallback | 72 |
 | Repeated keys dropped | 387 |
-| Distinct identifiers before exclusions | 825,677 |
-| Void identifiers excluded | 290 |
-| Retained identifiers | 825,387 |
+| Distinct identifiers before exclusions | 825,932 |
+| Void identifiers excluded | 291 |
+| Retained identifiers | 825,641 |
 | Before 2012 and omitted from annual series | 98,711 |
-| Multiple codes before exclusions | 104,198 |
+| Multiple codes before exclusions | 104,234 |
 | Both open and closed status rows | 40 |
 
 ### Related 311 services
@@ -306,6 +306,6 @@ The 311 counts are legacy requests opened in 2025. Keep them separate from citat
 | Lights and signs | 17,336 |
 | Snow, including unshoveled sidewalks | 7,297 |
 
-The City updated the citations and work-zone files on 2026-12-15. We retrieved the Public Works and 311 files on 2026-12-16. The earliest recorded status dates for retained tickets span 2008-06-14 to 2026-12-15. The last day may be incomplete.
+The City updated the citation file on December 16, 2026. The work-zone report was updated on 2026-12-16 and retrieved on 2026-12-16. The earliest recorded status dates for retained tickets span 2008-06-14 to 2026-12-16. The last day may be incomplete.
 
 [Public Works violations](https://data.boston.gov/dataset/public-works-violations) · [Active work zones](https://data.boston.gov/dataset/public-works-active-work-zones) · [Streetlight inventory](https://data.boston.gov/dataset/streetlight-locations) · [Snow routes](https://data.boston.gov/dataset/snow-emergency-routes) · [311 briefing](https://dharit13.github.io/boston_public_data_analysis/311/)

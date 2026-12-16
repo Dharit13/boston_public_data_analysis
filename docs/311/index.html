@@ -17,7 +17,7 @@
 <h2>How 311 requests moved to the new system in 2026</h2>
 <div class="stats">
 <div class="stat"><div class="stat-val">191,730</div><div class="stat-label">Legacy cases through 2026-11-10</div></div>
-<div class="stat"><div class="stat-val">105,517</div><div class="stat-label">New-system cases through 2026-12-15</div></div>
+<div class="stat"><div class="stat-val">106,161</div><div class="stat-label">New-system cases through 2026-12-16</div></div>
 </div>
 <p>Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. The two systems overlap and use different service definitions and identifiers. Keep the counts separate. A drop in legacy records alone cannot establish a drop in citywide demand.</p>
 <h2>87.8% of eligible legacy requests opened in 2025 met their deadline</h2>
@@ -34,7 +34,7 @@
 <section id="overview" class="tab-panel">
 <h2>Monthly openings during the 2026 transition</h2>
 <h3>2026 openings in months fully covered by both files</h3><div class="chart-box"><canvas id="cTransition" role="img" aria-label="2026 openings in months fully covered by both files"></canvas></div>
-<p>The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-15. The chart covers Jan–Oct, the complete months shared by both files. The table includes the partial months. A dash means the month is outside the recorded date range.</p>
+<p>The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-16. The chart covers Jan–Oct, the complete months shared by both files. The table includes the partial months. A dash means the month is outside the recorded date range.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Month in 2026</th><th>Legacy cases</th><th>New-system cases</th></tr></thead><tbody>
 <tr><td>Jan</td><td>28,927</td><td>1,074</td></tr>
 <tr><td>Feb</td><td>30,589</td><td>899</td></tr>
@@ -45,9 +45,9 @@
 <tr><td>Jul</td><td>10,728</td><td>13,311</td></tr>
 <tr><td>Aug</td><td>12,254</td><td>15,402</td></tr>
 <tr><td>Sep</td><td>11,820</td><td>15,561</td></tr>
-<tr><td>Oct</td><td>5,772</td><td>17,518</td></tr>
-<tr><td>Nov</td><td>368</td><td>19,525</td></tr>
-<tr><td>Dec</td><td>—</td><td>9,273</td></tr>
+<tr><td>Oct</td><td>5,772</td><td>17,517</td></tr>
+<tr><td>Nov</td><td>368</td><td>19,521</td></tr>
+<tr><td>Dec</td><td>—</td><td>9,922</td></tr>
 </tbody></table></div>
 <h2>The legacy series peaked in 2023</h2>
 <p>The legacy series reached 307,791 requests in 2023. From 2024 to 2025 the count fell by 30,663. January through September accounted for 21,884 of that difference, or 71.4%.</p>
@@ -255,8 +255,8 @@
 <tr><td>Sign Shop WO</td><td>1</td></tr>
 <tr><td>Walk-In Service Inquiry</td><td>1</td></tr>
 </tbody></table></div>
-<h3>New-system requests by group through 2026-12-15</h3><div class="chart-box"><canvas id="cNew" data-limit="10" role="img" aria-label="New-system requests by group through 2026-12-15"></canvas></div>
-<p>The new system recorded 105,517 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.</p>
+<h3>New-system requests by group through 2026-12-16</h3><div class="chart-box"><canvas id="cNew" data-limit="10" role="img" aria-label="New-system requests by group through 2026-12-16"></canvas></div>
+<p>The new system recorded 106,161 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.</p>
 </section>
 <section id="department" class="tab-panel">
 <h2>How the deadline calculation works</h2>
@@ -337,14 +337,13 @@
 </section>
 <section id="notes" class="tab-panel">
 <h2>Source coverage</h2>
-<p>The files were retrieved December 16, 2026. The City last updated the 2016–2025 legacy files on September 18, 2026 and both current files on December 15. The opening dates span 2016-01-01 to 2026-12-15 in Boston. The 2026 counts are partial.</p>
+<p>The files were retrieved December 16, 2026. The City last updated the 2016–2025 legacy files on September 18, 2026 and both current files on December 16. The opening dates span 2016-01-01 to 2026-12-16 in Boston. Each 2026 file covers part of the year. The last day may also be incomplete.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Files</th><th>Raw rows</th><th>Rows with ID and date</th></tr></thead><tbody>
 <tr><td>Legacy annual files</td><td>2,838,481</td><td>2,838,481</td></tr>
-<tr><td>New system</td><td>109,646</td><td>109,646</td></tr>
+<tr><td>New system</td><td>110,290</td><td>110,290</td></tr>
 </tbody></table></div>
 <p>The analysis checks IDs within each system and assigns groups by service name. Unmapped labels go to Other. It keeps offset-free legacy times as supplied and converts explicit time zones to Boston time.</p>
-<p>The December new-system export omits the time zone. We assume UTC before converting to Boston time. The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained the same UTC clock value to the second.</p>
-<p>If the new-system timestamps already represented Boston time, 2,197 cases in the 2026 comparison would change calendar date, including 62 that would change month. The annual totals would stay the same.</p>
+<p>All 110,290 opening timestamps in the December 16 new-system CSV include the UTC offset +00. The analysis converts them to Boston time before assigning the opening date, month and year. Some DataStore exports omit the offset. The analysis assumes UTC for those new-system timestamps only.</p>
 <p><a href="https://data.boston.gov/dataset/311-service-requests">City 311 data</a> · <a href="https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf">New-system data dictionary</a> · <a href="https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub">City transition guide</a></p>
 <details><summary>Service groups and labels</summary><dl>
 <dt><strong>Parking / vehicles</strong></dt><dd>Parking Enforcement, Abandoned Vehicles, Parking on Front/Back Yards (Illegal Parking), Parking Meter Repairs, Municipal Parking Lot Complaints, Valet Parking Problems, Private Parking Lot Complaints, Abandoned Vehicles - Private Tow, Illegal Yard Parking, Illegal Parking, Abandoned Bicycle, Abandoned Bicycles, Bicycle Racks / Bicycle Parking, Municipal Lots</dd>

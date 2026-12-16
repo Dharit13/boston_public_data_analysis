@@ -1,12 +1,12 @@
 {
   "quality": {
-    "citation_raw": 938064,
+    "citation_raw": 938360,
     "citation_exact_dup": 387,
-    "citation_tickets": 825387,
+    "citation_tickets": 825641,
     "multiple_case_ids": 155,
     "multiple_years": 17,
     "pre2012": 98711,
-    "void_tickets": 290,
+    "void_tickets": 291,
     "extra_cases_by_year": {
       "2010": 1,
       "2013": 1,
@@ -24,7 +24,7 @@
       "2026": 41
     },
     "citation_min": "2008-06-14",
-    "citation_max": "2026-12-15",
+    "citation_max": "2026-12-16",
     "workzone_raw": 726,
     "workzone_identifiers": 649,
     "workzone_blank_rows": 7,
@@ -32,8 +32,8 @@
     "workzone_multiple_categories": 30,
     "workzone_multiple_neighborhoods": 9,
     "workzone_as_of": "2026-12-16",
-    "workzone_source_modified": "2026-12-15",
-    "workzone_sha256": "b896a60c4bd4c7be6cb45e545094605f07ca2f75ee9ec098ae2ae477f2f25be2",
+    "workzone_source_modified": "2026-12-16",
+    "workzone_sha256": "e02c40000219cda568298bd4c2a0441ff4480ebe9c591aa4ce6c21c8d1368d94",
     "streetlight_raw": 74065,
     "streetlight_n": 74065,
     "streetlight_distinct_coordinates": 74049,
@@ -43,7 +43,7 @@
   },
   "date_span": {
     "min": "2008-06-14",
-    "max": "2026-12-15"
+    "max": "2026-12-16"
   },
   "years": [
     2012,
@@ -674,11 +674,11 @@
     "fines": 4050220.0
   },
   "y2026_ytd": {
-    "n": 62789,
-    "per_day": 179.9,
+    "n": 63043,
+    "per_day": 180.1,
     "peak_hour": 7,
     "quiet_hour": 20,
-    "fines": 4194115.0
+    "fines": 4214640.0
   },
   "matched_months": {
     "through_month": 11,
@@ -10238,31 +10238,31 @@
     ]
   },
   "open_caseload": {
-    "n": 118982,
+    "n": 119044,
     "neighborhoods": [
       {
         "label": "Dorchester",
-        "value": 26960
+        "value": 26979
       },
       {
         "label": "Brighton",
-        "value": 8131
+        "value": 8138
       },
       {
         "label": "Allston",
-        "value": 7778
+        "value": 7780
       },
       {
         "label": "South Boston",
-        "value": 7622
+        "value": 7634
       },
       {
         "label": "Back Bay / Bay Village",
-        "value": 7272
+        "value": 7276
       },
       {
         "label": "Mission Hill / Roxbury",
-        "value": 6818
+        "value": 6814
       },
       {
         "label": "Mattapan",
@@ -10270,15 +10270,15 @@
       },
       {
         "label": "East Boston",
-        "value": 6235
+        "value": 6248
       },
       {
         "label": "Roxbury",
-        "value": 6033
+        "value": 6029
       },
       {
         "label": "West End / Beacon Hill",
-        "value": 4994
+        "value": 4992
       },
       {
         "label": "South End",
@@ -10286,11 +10286,11 @@
       },
       {
         "label": "Fenway / Longwood",
-        "value": 4384
+        "value": 4373
       },
       {
         "label": "North End",
-        "value": 4127
+        "value": 4132
       },
       {
         "label": "Hyde Park",
@@ -10298,35 +10298,35 @@
       },
       {
         "label": "Fenway / Kenmore",
-        "value": 3031
+        "value": 3034
       },
       {
         "label": "Jamaica Plain",
-        "value": 2874
+        "value": 2873
       },
       {
         "label": "Roslindale",
-        "value": 2260
+        "value": 2267
       },
       {
         "label": "Chinatown / Leather District",
-        "value": 1731
+        "value": 1735
       },
       {
         "label": "Downtown / North End",
-        "value": 981
+        "value": 980
       },
       {
         "label": "West Roxbury",
-        "value": 911
+        "value": 910
       },
       {
         "label": "Charlestown",
-        "value": 798
+        "value": 803
       },
       {
         "label": "Beacon Hill / Downtown",
-        "value": 645
+        "value": 648
       },
       {
         "label": "Seaport / Fort Point",
@@ -10334,7 +10334,7 @@
       },
       {
         "label": "Financial District / Waterfront",
-        "value": 88
+        "value": 89
       }
     ]
   },
@@ -10346,7 +10346,7 @@
     "multiple_categories": 30,
     "multiple_neighborhoods": 9,
     "as_of": "2026-12-16",
-    "source_modified": "2026-12-15",
+    "source_modified": "2026-12-16",
     "categories": [
       {
         "label": "MAINTENANCE",

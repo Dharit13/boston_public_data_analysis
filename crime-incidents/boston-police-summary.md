@@ -13,7 +13,7 @@ Annual trends and partial 2026 records · City files retrieved December 16, 2026
 
 The public police file contains 81,225 reports in 2025, a change of −6.8% from 2019. The separate shooting file recorded 190 victims in 2019 and 120 in 2025 (−36.8%). One shooting can injure several people. These two measures describe different events.
 
-From January through November, the report count rose from 74,987 in 2025 to 77,622 in 2026 (+3.5%). Sick or medical reports accounted for 1,841 of the 2,635 additional reports (69.9%). The change in total reports cannot establish a change in crime. The separate shooting file recorded 114 victims in those months in 2025 and 107 in 2026.
+From January through November, the report count rose from 74,987 in 2025 to 77,624 in 2026 (+3.5%). Sick or medical reports accounted for 1,841 of the 2,637 additional reports (69.8%). The change in total reports cannot establish a change in crime. The separate shooting file recorded 114 victims in those months in 2025 and 107 in 2026.
 
 On 8 dates in 2024, report counts fell below half the median for nearby matching weekdays. February 5 had 60 reports, March 8–13 had 89 combined and March 14 had 87. These low counts could reflect reporting gaps. The analysis keeps the published counts and makes no adjustment for possible omissions.
 
@@ -27,7 +27,7 @@ The first half of 2026 had 41,440 published report IDs, +6.4% from the first hal
 
 | Measure | Jan–Jun 2025 | Jan–Jun 2026 | Jan–Nov 2025 | Jan–Nov 2026 | Jan–Nov change |
 | --- | --- | --- | --- | --- | --- |
-| RMS report IDs | 38,962 | 41,440 | 74,987 | 77,622 | +3.5% |
+| RMS report IDs | 38,962 | 41,440 | 74,987 | 77,624 | +3.5% |
 | Selected offenses | 1,006 | 1,069 | 2,089 | 2,064 | −1.2% |
 | Sick or medical descriptions | 4,671 | 6,016 | 8,921 | 10,762 | +20.6% |
 | Shoplifting descriptions | 2,039 | 2,237 | 3,992 | 3,960 | −0.8% |
@@ -38,7 +38,7 @@ The first half of 2026 had 41,440 published report IDs, +6.4% from the first hal
 
 Selected offenses use the custom rule under Report trends. Victims and shots-fired IDs come from separate files. These measures cannot be added together or used to infer the number of unreported incidents.
 
-The last recorded RMS date, 2026-12-13, has only 12 reports. December is partial and excluded from these comparisons. Boston Police publishes shooting and shots-fired records with a seven-day delay. The last observed event can precede the reporting cutoff.
+The last recorded RMS date, 2026-12-14, has 9 reports. December is partial and excluded from these comparisons. Boston Police publishes shooting and shots-fired records with a seven-day delay. The last observed event can precede the reporting cutoff.
 
 ## Report trends
 
@@ -554,16 +554,16 @@ The recovery file has 237–259 dated rows per year in 2016–2020 and 365 per y
 
 | Measure | Last recorded date | Count |
 | --- | --- | --- |
-| RMS reports | 2026-12-13 | 80,298 |
+| RMS reports | 2026-12-14 | 80,477 |
 | Shooting victims | 2026-11-30 | 107 |
 | Shots-fired rows | 2026-12-05 | 391 |
 | Crime firearm recoveries | 2026-12-13 | 521 |
 
-The final recovery file row is dated 2026-12-15. The last two rows have no reported counts. The table uses the last date with data in each file. All four series exclude 2026 from annual comparisons.
+The last reported recovery counts are dated 2026-12-13. Later rows through 2026-12-16 have blank counts. The table uses the last date with data in each file. All four series exclude 2026 from annual comparisons.
 
 ### How reports were counted
 
-The RMS extracts contained 975,640 rows and 933,567 distinct report IDs, including partial 2015 and 2026. Of these, 31,269 IDs had more than one offense row. The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.
+The RMS extracts contained 975,819 rows and 933,746 distinct report IDs, including partial 2015 and 2026. Of these, 31,269 IDs had more than one offense row. The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.
 
 From 2016 to 2025, Other includes 170 bicycle injury reports with no motor vehicle involved (code 3004, written as 03004 in older files). Codes 3810 and 3811 describe motor vehicle incidents involving a bicycle, with and without injury respectively.
 

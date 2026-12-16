@@ -14,11 +14,11 @@
 <p class="subtitle">Code Enforcement tickets by first observed status, 2008 through partial 2026. The annual series covers 2012–2025. The streetlight inventory dates to December 2016.</p>
 <div class="tabs"><button class="tab-btn active" data-tab="summary" aria-controls="summary">Summary</button> <button class="tab-btn" data-tab="overview" aria-controls="overview">Tickets and fines</button> <button class="tab-btn" data-tab="place" aria-controls="place">Place and status</button> <button class="tab-btn" data-tab="clock" aria-controls="clock">Time</button> <button class="tab-btn" data-tab="construction" aria-controls="construction">Work zones and assets</button> <button class="tab-btn" data-tab="quality" aria-controls="quality">Methods and 311</button></div>
 <section id="summary" class="tab-panel active">
-<h2>Tickets and assessed fines through 2026-12-15</h2>
+<h2>Tickets and assessed fines through 2026-12-16</h2>
 <div class="stats">
-<div class="stat"><div class="stat-val">62,789</div><div class="stat-label">Tickets first observed in 2026</div></div>
-<div class="stat"><div class="stat-val"><data value="4194115.00" title="$4,194,115.00">$4.19M</data></div><div class="stat-label">Assessed on those tickets</div></div>
-<div class="stat"><div class="stat-val">118,982</div><div class="stat-label">Open across all years at the snapshot</div></div>
+<div class="stat"><div class="stat-val">63,043</div><div class="stat-label">Tickets first observed in 2026</div></div>
+<div class="stat"><div class="stat-val"><data value="4214640.00" title="$4,214,640.00">$4.21M</data></div><div class="stat-label">Assessed on those tickets</div></div>
+<div class="stat"><div class="stat-val">119,044</div><div class="stat-label">Open across all years at the snapshot</div></div>
 <div class="stat"><div class="stat-val">726</div><div class="stat-label">Work-zone report rows</div></div>
 </div>
 <p>Comparing Jan–Nov in both years, the number of tickets changed by +4.0% and assessed fines by +7.1%. The comparison leaves out the partial final month. The records do not show how much the City collected.</p>
@@ -39,15 +39,15 @@
 <div style="overflow-x:auto"><table><thead><tr><th>Measure</th><th>Count</th><th>Period or scope</th></tr></thead><tbody>
 <tr><td>Code Enforcement tickets</td><td>63,226</td><td>First observed in 2025</td></tr>
 <tr><td>311 requests</td><td>276,093</td><td>Opened in the legacy system in 2025</td></tr>
-<tr><td>Work-zone permit strings</td><td>649</td><td>Distinct nonblank values in the 2026-12-15 report</td></tr>
-<tr><td>Work-zone rows</td><td>726</td><td>All entries in the 2026-12-15 report</td></tr>
+<tr><td>Work-zone permit strings</td><td>649</td><td>Distinct nonblank values in the 2026-12-16 report</td></tr>
+<tr><td>Work-zone rows</td><td>726</td><td>All entries in the 2026-12-16 report</td></tr>
 <tr><td>Streetlight inventory records</td><td>74,065</td><td>December 2016 inventory</td></tr>
 </tbody></table></div>
 <p>A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.</p>
 </section>
 <section id="overview" class="tab-panel">
 <h2>Annual counts</h2>
-<p>Counting each ticket identifier once reduced 73,219 raw 2025 status rows to a first-observed group of 63,226 tickets after exclusions and year assignment. Partial 2026 contains 62,789 tickets through 2026-12-15 and is excluded from the annual chart.</p>
+<p>Counting each ticket identifier once reduced 73,219 raw 2025 status rows to a first-observed group of 63,226 tickets after exclusions and year assignment. Partial 2026 contains 63,043 tickets through 2026-12-16 and is excluded from the annual chart.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Tickets</th></tr></thead><tbody>
 <tr><td>2012</td><td>26,153</td></tr>
 <tr><td>2013</td><td>29,236</td></tr>
@@ -174,7 +174,7 @@
 <tr><td>Seaport / Fort Point</td><td>59</td></tr>
 </tbody></table></div>
 <h2>Open cases include older tickets</h2>
-<p>118,982 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025. The chart excludes 5 open tickets without a mapped ZIP code.</p>
+<p>119,044 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025. The chart excludes 6 open tickets without a mapped ZIP code.</p>
 <h3>Open tickets by ZIP-based area at the snapshot</h3><div class="chart-box"><canvas id="cOpen" data-limit="10" role="img" aria-label="Open tickets by ZIP-based area at the snapshot"></canvas></div>
 </section>
 <section id="clock" class="tab-panel">
@@ -188,7 +188,7 @@
 <h3>Month of first status, 2025</h3><div class="chart-box"><canvas id="cMonth" role="img" aria-label="Month of first status, 2025"></canvas></div>
 </section>
 <section id="construction" class="tab-panel">
-<h2>Work-zone report updated 2026-12-15</h2>
+<h2>Work-zone report updated 2026-12-16</h2>
 <p class="callout warn">The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows have no permit and 26 contain apparent placeholders such as SINKHOLE or EXCA-. The number of distinct jobs cannot be established from these strings.</p>
 <p>30 strings have more than one category and 9 span multiple neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. Rows can repeat a location. The breakdowns use the City’s neighborhood labels and cover every entry, including rows without a usable permit.</p>
 <h3>Work-zone entries by project category</h3><div class="chart-box"><canvas id="cWzCat" data-limit="10" role="img" aria-label="Work-zone entries by project category"></canvas></div>
@@ -231,14 +231,14 @@
 <p>Before exclusions, 155 identifiers link to multiple case numbers. Among retained tickets, 17 identifiers span multiple years. The analysis keeps each such identifier together, which can undercount distinct citations if numbers were reused. For a repeated code it uses the first observed amount.</p>
 <p>To measure the effect of possible ticket reuse, we kept the same void exclusions and counted each distinct case number within a ticket in the year of that case’s first status. This adds 170 records across all years, including 14 in 2025 and 41 in partial 2026. The published totals count each ticket identifier once.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Check</th><th>Count</th></tr></thead><tbody>
-<tr><td>Source rows</td><td>938,064</td></tr>
+<tr><td>Source rows</td><td>938,360</td></tr>
 <tr><td>Rows using case number as fallback</td><td>72</td></tr>
 <tr><td>Repeated keys dropped</td><td>387</td></tr>
-<tr><td>Distinct identifiers before exclusions</td><td>825,677</td></tr>
-<tr><td>Void identifiers excluded</td><td>290</td></tr>
-<tr><td>Retained identifiers</td><td>825,387</td></tr>
+<tr><td>Distinct identifiers before exclusions</td><td>825,932</td></tr>
+<tr><td>Void identifiers excluded</td><td>291</td></tr>
+<tr><td>Retained identifiers</td><td>825,641</td></tr>
 <tr><td>Before 2012 and omitted from annual series</td><td>98,711</td></tr>
-<tr><td>Multiple codes before exclusions</td><td>104,198</td></tr>
+<tr><td>Multiple codes before exclusions</td><td>104,234</td></tr>
 <tr><td>Both open and closed status rows</td><td>40</td></tr>
 </tbody></table></div>
 <h2>Related 311 services</h2>
@@ -251,7 +251,7 @@
 <tr><td>Lights and signs</td><td>17,336</td></tr>
 <tr><td>Snow, including unshoveled sidewalks</td><td>7,297</td></tr>
 </tbody></table></div>
-<p>The City updated the citations and work-zone files on 2026-12-15. We retrieved the Public Works and 311 files on 2026-12-16. The earliest recorded status dates for retained tickets span 2008-06-14 to 2026-12-15. The last day may be incomplete.</p>
+<p>The City updated the citation file on December 16, 2026. The work-zone report was updated on 2026-12-16 and retrieved on 2026-12-16. The earliest recorded status dates for retained tickets span 2008-06-14 to 2026-12-16. The last day may be incomplete.</p>
 <p><a href="https://data.boston.gov/dataset/public-works-violations">Public Works violations</a> · <a href="https://data.boston.gov/dataset/public-works-active-work-zones">Active work zones</a> · <a href="https://data.boston.gov/dataset/streetlight-locations">Streetlight inventory</a> · <a href="https://data.boston.gov/dataset/snow-emergency-routes">Snow routes</a> · <a href="https://dharit13.github.io/boston_public_data_analysis/311/">311 briefing</a></p>
 </section>
 </main>

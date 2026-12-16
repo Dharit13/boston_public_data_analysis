@@ -83,23 +83,24 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(data["workzones"]["rows"], 726)
         self.assertEqual(data["workzones"]["identifiers"], 649)
         self.assertEqual(data["workzones"]["as_of"], "2026-12-16")
-        self.assertEqual(data["workzones"]["source_modified"], "2026-12-15")
+        self.assertEqual(data["workzones"]["source_modified"], "2026-12-16")
         self.assertEqual(data["workzones"]["placeholder_rows"], 26)
         self.assertEqual(data["workzones"]["blank_rows"], 7)
         self.assertEqual(data["streetlights"]["n"], 74065)
         self.assertEqual(data["snow_routes"]["n"], 736)
-        self.assertEqual(data["quality"]["citation_tickets"], 825387)
-        self.assertEqual(data["quality"]["citation_raw"], 938064)
+        self.assertEqual(data["quality"]["citation_tickets"], 825641)
+        self.assertEqual(data["quality"]["citation_raw"], 938360)
         self.assertEqual(data["quality"]["multiple_case_ids"], 155)
         self.assertEqual(data["quality"]["multiple_years"], 17)
         extra = data["quality"]["extra_cases_by_year"]
         self.assertEqual((sum(extra.values()), extra["2025"], extra["2026"]), (170, 14, 41))
         self.assertEqual(data["neighborhoods_2025"][0], {"label": "Dorchester", "value": 12524})
-        self.assertEqual(data["open_caseload"]["neighborhoods"][0], {"label": "Dorchester", "value": 26960})
+        self.assertEqual(data["open_caseload"]["neighborhoods"][0], {"label": "Dorchester", "value": 26979})
         self.assertEqual(data["y2025"]["n"], 63226)
-        self.assertEqual(data["quality"]["citation_max"], "2026-12-15")
-        self.assertEqual(data["y2026_ytd"]["n"], 62789)
-        self.assertEqual(data["y2026_ytd"]["fines"], 4194115)
+        self.assertEqual(data["quality"]["citation_max"], "2026-12-16")
+        self.assertEqual(data["open_caseload"]["n"], 119044)
+        self.assertEqual(data["y2026_ytd"]["n"], 63043)
+        self.assertEqual(data["y2026_ytd"]["fines"], 4214640)
         matched = data["matched_months"]
         self.assertEqual(matched["through_month"], 11)
         for year, n, fines in [("y2025", 57835, 3722125), ("y2026", 60143, 3986700)]:
@@ -135,8 +136,8 @@ class SnapshotTests(unittest.TestCase):
         for rows, size, total, last in [
             (data["streets_2025"], 2219, 63226, ("Zeigler", 1)),
             (data["neighborhoods_2025"], 24, 63226 - 9, ("Seaport / Fort Point", 59)),
-            (data["open_caseload"]["neighborhoods"], 24, 118982 - 5,
-             ("Financial District / Waterfront", 88)),
+            (data["open_caseload"]["neighborhoods"], 24, 119044 - 6,
+             ("Financial District / Waterfront", 89)),
         ]:
             with self.subTest(last=last):
                 self.assertEqual(len(rows), size)
@@ -182,7 +183,10 @@ class SnapshotTests(unittest.TestCase):
         page = (docs / "index.html").read_text()
         data = json.loads((root / "outputs/pw_stats.json").read_text())
         charts = json.loads((docs / "data.js").read_text().split(" = ", 1)[1].strip().rstrip(";"))
-        for name, rows in [("cFamily", data["families_2025"]), ("cFines", data["fines_2025"]["by_family"])]:
+        for name, rows in [("cFamily", data["families_2025"]), ("cFines", data["fines_2025"]["by_family"]),
+                           ("cOpen", data["open_caseload"]["neighborhoods"]),
+                           ("cWzCat", data["workzones"]["categories"]),
+                           ("cWzNb", data["workzones"]["neighborhoods"])]:
             self.assertEqual(charts[name]["labels"], [r["label"] for r in rows])
             self.assertEqual(charts[name]["series"][0]["data"], [r["value"] for r in rows])
         expected = data["stacked_families"]["series"][:5]

@@ -9,7 +9,7 @@ Cases opened from 2016 through partial 2026. The City moved services to a new sy
 ### How 311 requests moved to the new system in 2026
 
 - **191,730** Legacy cases through 2026-11-10
-- **105,517** New-system cases through 2026-12-15
+- **106,161** New-system cases through 2026-12-16
 
 Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. The two systems overlap and use different service definitions and identifiers. Keep the counts separate. A drop in legacy records alone cannot establish a drop in citywide demand.
 
@@ -28,7 +28,7 @@ The legacy file recorded +8.8% compared with 2019 and −10.0% compared with 202
 
 ### Monthly openings during the 2026 transition
 
-The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-15. The chart covers Jan–Oct, the complete months shared by both files. The table includes the partial months. A dash means the month is outside the recorded date range.
+The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-16. The chart covers Jan–Oct, the complete months shared by both files. The table includes the partial months. A dash means the month is outside the recorded date range.
 
 | Month in 2026 | Legacy cases | New-system cases |
 | --- | --- | --- |
@@ -41,9 +41,9 @@ The last legacy case opened on 2026-11-10 and the last new-system case on 2026-1
 | Jul | 10,728 | 13,311 |
 | Aug | 12,254 | 15,402 |
 | Sep | 11,820 | 15,561 |
-| Oct | 5,772 | 17,518 |
-| Nov | 368 | 19,525 |
-| Dec | — | 9,273 |
+| Oct | 5,772 | 17,517 |
+| Nov | 368 | 19,521 |
+| Dec | — | 9,922 |
 
 ### The legacy series peaked in 2023
 
@@ -269,7 +269,7 @@ The 161 service labels cover all 276,093 legacy requests opened in 2025.
 
 </details>
 
-The new system recorded 105,517 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.
+The new system recorded 106,161 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.
 
 ## Timeliness
 
@@ -380,18 +380,16 @@ The 73,504 distinct location labels cover 274,394 requests. The ranking uses the
 
 ### Source coverage
 
-The files were retrieved December 16, 2026. The City last updated the 2016–2025 legacy files on September 18, 2026 and both current files on December 15. The opening dates span 2016-01-01 to 2026-12-15 in Boston. The 2026 counts are partial.
+The files were retrieved December 16, 2026. The City last updated the 2016–2025 legacy files on September 18, 2026 and both current files on December 16. The opening dates span 2016-01-01 to 2026-12-16 in Boston. Each 2026 file covers part of the year. The last day may also be incomplete.
 
 | Files | Raw rows | Rows with ID and date |
 | --- | --- | --- |
 | Legacy annual files | 2,838,481 | 2,838,481 |
-| New system | 109,646 | 109,646 |
+| New system | 110,290 | 110,290 |
 
 The analysis checks IDs within each system and assigns groups by service name. Unmapped labels go to Other. It keeps offset-free legacy times as supplied and converts explicit time zones to Boston time.
 
-The December new-system export omits the time zone. We assume UTC before converting to Boston time. The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained the same UTC clock value to the second.
-
-If the new-system timestamps already represented Boston time, 2,197 cases in the 2026 comparison would change calendar date, including 62 that would change month. The annual totals would stay the same.
+All 110,290 opening timestamps in the December 16 new-system CSV include the UTC offset +00. The analysis converts them to Boston time before assigning the opening date, month and year. Some DataStore exports omit the offset. The analysis assumes UTC for those new-system timestamps only.
 
 [City 311 data](https://data.boston.gov/dataset/311-service-requests) · [New-system data dictionary](https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf) · [City transition guide](https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub)
 

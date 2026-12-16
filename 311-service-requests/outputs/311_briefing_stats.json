@@ -2,15 +2,15 @@
   "quality": {
     "legacy_raw": 2838481,
     "legacy_kept": 2838481,
-    "new_raw": 109646,
-    "new_kept": 109646,
+    "new_raw": 110290,
+    "new_kept": 110290,
     "note": "Coverage changed by service during migration. Report legacy and new-system volumes separately. Convert offset-aware timestamps to Boston time. Treat offset-free new-system timestamps as UTC and preserve legacy wall times.",
-    "new_all": 109646,
+    "new_all": 110290,
     "new_2025": 4129
   },
   "date_span": {
     "min": "2016-01-01",
-    "max": "2026-12-15"
+    "max": "2026-12-16"
   },
   "transition": {
     "comparable_jan_sep": [
@@ -40,8 +40,8 @@
     "first_new_day": "2025-08-01",
     "new_before_october_2025": 957,
     "new_2026_clock": {
-      "changed_dates": 2197,
-      "changed_months": 62,
+      "changed_dates": 0,
+      "changed_months": 0,
       "changed_years": 0
     },
     "legacy_jan_sep_2024": 240291,
@@ -124,7 +124,7 @@
       "year": 2026,
       "incidents": 191730,
       "legacy": 191730,
-      "new": 105517
+      "new": 106161
     }
   ],
   "stacked": {
@@ -295634,10 +295634,10 @@
     }
   ],
   "new_system_2026": {
-    "n": 105517,
-    "per_day": 302.3,
+    "n": 106161,
+    "per_day": 303.3,
     "first_day": "2026-01-01",
-    "last_day": "2026-12-15",
+    "last_day": "2026-12-16",
     "monthly": [
       1074,
       899,
@@ -295648,44 +295648,44 @@
       13311,
       15402,
       15561,
-      17518,
-      19525,
-      9273
+      17517,
+      19521,
+      9922
     ],
     "peak_hour": 4,
     "quiet_hour": 23,
     "families": [
       {
         "label": "Sanitation / streets",
-        "value": 43797
+        "value": 43977
       },
       {
         "label": "Parking / vehicles",
-        "value": 13389
+        "value": 13619
       },
       {
         "label": "Animals",
-        "value": 12140
+        "value": 12204
       },
       {
         "label": "Parks / trees",
-        "value": 11934
+        "value": 11944
       },
       {
         "label": "Lights / signs",
-        "value": 9850
+        "value": 9924
       },
       {
         "label": "Other",
-        "value": 6559
+        "value": 6588
       },
       {
         "label": "Road defects",
-        "value": 6378
+        "value": 6412
       },
       {
         "label": "Housing / ISD",
-        "value": 1465
+        "value": 1488
       },
       {
         "label": "Fire / CO",

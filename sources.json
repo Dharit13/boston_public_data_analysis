@@ -101,45 +101,45 @@
       "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2026.csv": {
-      "download_type": "datastore dump",
+      "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:30:20.951569",
+      "last_modified": "2026-12-16T16:42:47.327657",
       "raw_rows": 191730,
       "resource_id": "1a0b420d-99f1-4887-9851-990b2a5a6e17",
-      "sha256": "e8d6e359ca96737b96a8dd9d870a3bf683b1fa13e8f6bab0f739c840978f5349",
-      "size": 107959504,
+      "sha256": "6a927ba5a79c202cc8f6b1f6f3a4c98f5eb1c621017d58491e06ede65bff2212",
+      "size": 107894233,
       "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-new-system.csv": {
-      "download_type": "datastore dump",
+      "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:27:16.518823",
-      "raw_rows": 109646,
+      "last_modified": "2026-12-16T16:43:09.527853",
+      "raw_rows": 110290,
       "resource_id": "254adca6-64ab-4c5c-9fc0-a6da622be185",
-      "sha256": "7dfe88c7476f3ae36a0505643fc22e628b036d033b5cae327024f6dc9561d488",
-      "size": 37181255,
+      "sha256": "386444f4f08d42fd856a21ce6972c0633631f677a594aae29443ee0e8866cd5e",
+      "size": 39260483,
       "source": "https://data.boston.gov/dataset/311-service-requests"
     }
   },
   "building-permits": {
     "building-permits.csv": {
-      "download_type": "datastore dump",
+      "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:28:50.642335",
-      "raw_rows": 672509,
+      "last_modified": "2026-12-16T16:43:38.882975",
+      "raw_rows": 672631,
       "resource_id": "6ddcd912-32a0-43df-9908-63574f8c7e77",
-      "sha256": "8804214992d6aac2918618ba8c61203b02d2e0fc7b80bf462c2c5798ff882f34",
-      "size": 242248784,
+      "sha256": "ef3ad5411218ea325bc251f3b3f3b0b1cb813fc8fce81f540b0731f0a04b192a",
+      "size": 242323458,
       "source": "https://data.boston.gov/dataset/approved-building-permits"
     },
     "zba-tracker.csv": {
-      "download_type": "datastore dump",
+      "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:28:01.938527",
-      "raw_rows": 16645,
+      "last_modified": "2026-12-16T16:43:09.081884",
+      "raw_rows": 16653,
       "resource_id": "0f0fa8c2-87ba-45d6-a876-0d177dd02512",
-      "sha256": "fc06ac7fcb7ad19c67b9c7ab10abe335b00f68eedb99925af3c7e44daf1499dc",
-      "size": 6457014,
+      "sha256": "3ae775bf9cb8b309a634b980e4cd65224f905e913b14d8cd3b6f4615e6e93f0c",
+      "size": 6372017,
       "source": "https://data.boston.gov/dataset/zoning-board-of-appeal-tracker"
     }
   },
@@ -147,11 +147,11 @@
     "tmp2o7bnkk5.csv": {
       "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:30:02.264019",
-      "raw_rows": 3784,
+      "last_modified": "2026-12-16T16:43:01.918265",
+      "raw_rows": 3785,
       "resource_id": "a3d2260f-8a41-4e95-9134-d14711b0f954",
-      "sha256": "d432a4dc12773627328d350ccf02ad6c04c3cf85e48e55f3f8487dfa6f73cfc2",
-      "size": 64500,
+      "sha256": "4b9cb3c0028acbda1ffeb61d8ebf47130d4989911315650b34e19c2338ce449b",
+      "size": 64514,
       "source": "https://data.boston.gov/dataset/boston-police-department-firearm-recovery-counts"
     },
     "tmp3apxsafn.csv": {
@@ -217,7 +217,7 @@
     "tmpk63d1583.csv": {
       "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:30:45.535502",
+      "last_modified": "2026-12-16T16:43:05.272360",
       "raw_rows": 9646,
       "resource_id": "c1e4e6ac-8a84-4b48-8a23-7b2645a32ede",
       "sha256": "9121a15d6cea4faa3c774fc565716f1f809b7dde7ce1403235eb40298ede2a7f",
@@ -237,7 +237,7 @@
     "tmptxprphg5.csv": {
       "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:30:44.497936",
+      "last_modified": "2026-12-16T16:43:05.909055",
       "raw_rows": 2271,
       "resource_id": "73c7e069-701f-4910-986d-b950f46c91a1",
       "sha256": "2df86584eeb40a934ec50deb05ed2f07b15f8c115687a600ddcf44b525d43881",
@@ -247,11 +247,11 @@
     "tmpxjuw4lyi.csv": {
       "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:30:51.040822",
-      "raw_rows": 318736,
+      "last_modified": "2026-12-16T16:43:26.932100",
+      "raw_rows": 318915,
       "resource_id": "b973d8cb-eeb2-4e7e-99da-c92938efc9c0",
-      "sha256": "062f2df871a12adf446ea3932ba039ffb70751ef0a29d67afc368c8d348870b7",
-      "size": 58033315,
+      "sha256": "864cb859d568f9e553435d43184774cccf577549837661117fc97640e7e3aec0",
+      "size": 58053335,
       "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmpzr3l5bxw.csv": {
@@ -431,45 +431,45 @@
   },
   "food-safety": {
     "active-food-licenses.csv": {
-      "download_type": "datastore dump",
+      "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:27:15.238829",
-      "raw_rows": 3368,
+      "last_modified": "2026-12-16T16:45:04.306072",
+      "raw_rows": 3371,
       "resource_id": "f1e13724-284d-478c-b8bc-ef042aa5b70b",
-      "sha256": "57939929e534c5c112e7dfc6379db6743495abd626677c025db188a1cacaf903",
-      "size": 555277,
+      "sha256": "acea8236bc6cf8f626d1b47ca13cde10e63adbd7723e4990dbdfb1955740c8f2",
+      "size": 540020,
       "source": "https://data.boston.gov/dataset/active-food-establishment-licenses"
     },
     "food-establishment-inspections.csv": {
-      "download_type": "datastore dump",
+      "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:29:20.383911",
-      "raw_rows": 912218,
+      "last_modified": "2026-12-16T16:44:03.581619",
+      "raw_rows": 912460,
       "resource_id": "4582bec6-2b4f-4f9e-bc55-cbaa73117f4c",
-      "sha256": "72717629bf2fbe2f0de1949d52e753861533ea46f80b0b5bd606513f9c766aef",
-      "size": 395827425,
+      "sha256": "eaee1eec5ec601d4265631f4082619d26b7fb140ed32a354e7cb6301a1562ada",
+      "size": 389662784,
       "source": "https://data.boston.gov/dataset/food-establishment-inspections"
     }
   },
   "public-works": {
     "pw-active-work-zones.csv": {
-      "download_type": "datastore dump",
+      "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:28:30.745951",
+      "last_modified": "2026-12-16T16:43:59.174024",
       "raw_rows": 726,
       "resource_id": "36fcf981-e414-4891-93ea-f5905cec46fc",
-      "sha256": "b896a60c4bd4c7be6cb45e545094605f07ca2f75ee9ec098ae2ae477f2f25be2",
-      "size": 163382,
+      "sha256": "e02c40000219cda568298bd4c2a0441ff4480ebe9c591aa4ce6c21c8d1368d94",
+      "size": 160581,
       "source": "https://data.boston.gov/dataset/public-works-active-work-zones"
     },
     "pw-code-enforcement-violations.csv": {
-      "download_type": "datastore dump",
+      "download_type": "resource download",
       "downloaded": "2026-12-16",
-      "last_modified": "2026-12-15T17:30:23.035881",
-      "raw_rows": 938064,
+      "last_modified": "2026-12-16T16:43:36.082445",
+      "raw_rows": 938360,
       "resource_id": "90ed3816-5e70-443c-803d-9a71f44470be",
-      "sha256": "fd08a14da0c874de88e1f05ce54ce230de947cd172e2653ee1e1c32a3b90f0f9",
-      "size": 197648609,
+      "sha256": "13f11206b887359c8d2f70d00f23a0dfe3a3a1170c9128df64e1da2028471352",
+      "size": 191254445,
       "source": "https://data.boston.gov/dataset/public-works-violations"
     },
     "pw-snow-emergency-routes.csv": {

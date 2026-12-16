@@ -201,10 +201,10 @@ def main():
     categories("status_2025", "Status of 2025 permits at extraction")
     b.tab("timing", "Issue times")
     b.paragraph(
-        "These issue fields have no time zone offset. The charts use the clock as recorded and cannot identify construction hours or staff workloads."
+        "The City records issue times in UTC. We convert them to Boston time before grouping permits by year, month, weekday and hour. Issue times cannot establish construction hours or staff workloads."
     )
     for key, labels, title in [
-        ("hour", HOURS, "recorded hour"),
+        ("hour", HOURS, "hour in Boston"),
         ("weekday", DAYS, "weekday"),
         ("month", MONTHS, "month"),
     ]:
