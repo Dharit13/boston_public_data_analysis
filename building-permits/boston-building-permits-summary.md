@@ -61,7 +61,7 @@ The largest flagged entry, Plumbing Permit PL1407060, accounts for $2.10B (12.6%
 
 ## Types and occupancy
 
-### Most frequent permit types in 2025
+### Permits issued by type in 2025
 
 | Category | Permits |
 | --- | --- |
@@ -76,12 +76,13 @@ The largest flagged entry, Plumbing Permit PL1407060, accounts for $2.10B (12.6%
 | Electrical Temporary Service | 410 |
 | Amendment to a Long Form | 393 |
 
-<details><summary>Show remaining 2 of 12 rows</summary>
+<details><summary>Show remaining 3 of 13 rows</summary>
 
 | Category | Permits |
 | --- | --- |
 | Erect/New Construction | 210 |
 | Use of Premises | 48 |
+| Foundation Permit | 23 |
 
 </details>
 
@@ -117,9 +118,9 @@ The 2025 permits report $53.41M in total fees. Occupancy categories group the Ci
 
 ## Location and status
 
-ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The table shows the most frequent mapped areas. Status is a snapshot of the 2025 issue cohort and can change over time.
+ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The area ranking covers 36,595 permits and excludes 179 without a mapped ZIP code. Status is a snapshot of the 2025 issue cohort and can change over time.
 
-### Leading ZIP areas for 2025 permit issues
+### Permits issued by ZIP-based area in 2025
 
 | Category | Permits |
 | --- | --- |
@@ -134,12 +135,24 @@ ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122,
 | Brighton | 1,622 |
 | South End | 1,468 |
 
-<details><summary>Show remaining 2 of 12 rows</summary>
+<details><summary>Show remaining 14 of 24 rows</summary>
 
 | Category | Permits |
 | --- | --- |
 | Fenway / Longwood | 1,460 |
 | Financial District / Waterfront | 1,320 |
+| Mattapan | 1,217 |
+| Charlestown | 1,171 |
+| Roxbury | 1,157 |
+| Seaport / Fort Point | 1,108 |
+| Fenway / Kenmore | 980 |
+| West End / Beacon Hill | 947 |
+| Allston | 917 |
+| Beacon Hill / Downtown | 746 |
+| Downtown / North End | 532 |
+| Chinatown / Leather District | 503 |
+| Mission Hill / Roxbury | 377 |
+| North End | 314 |
 
 </details>
 
@@ -240,7 +253,9 @@ One appeal can reference several applications. From 2019 to 2025, distinct appea
 | Withdrawn | 366 |
 | Void | 8 |
 
-### Leading zoning districts in 2025
+The 28 named districts account for 780 appeals in 2025. The ranking excludes 3 appeals without a district.
+
+### Appeals by zoning district in 2025
 
 | Category | Appeals |
 | --- | --- |
@@ -252,6 +267,33 @@ One appeal can reference several applications. From 2019 to 2025, distinct appea
 | West Roxbury Neighborhood | 53 |
 | Allston/Brighton Neighborhood | 51 |
 | Roslindale Neighborhood | 51 |
+| South End Neighborhood | 43 |
+| Boston Proper | 34 |
+
+<details><summary>Show remaining 18 of 28 rows</summary>
+
+| Category | Appeals |
+| --- | --- |
+| East Boston Neighborhood | 33 |
+| Greater Mattapan Neighborhood | 30 |
+| Charlestown Neighborhood | 26 |
+| North End Neighborhood | 22 |
+| Mission Hill Neighborhood | 15 |
+| Government Center/Markets | 10 |
+| Fenway Neighborhood | 9 |
+| South Boston | 7 |
+| Chinatown | 6 |
+| Bay Village Neighborhood | 4 |
+| Bulfinch Triangle | 4 |
+| Audbon Circle Neighborhood | 3 |
+| Huntington Avenue/Prudential Center | 3 |
+| Midtown Cultural | 3 |
+| Newmarket Industrial Commercial Neighborhood District | 3 |
+| Leather District | 2 |
+| Harborpark: Charlestown Waterfront | 1 |
+| Harborpark: Fort Point Waterfront | 1 |
+
+</details>
 
 ## Coverage and sources
 

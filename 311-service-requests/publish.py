@@ -6,7 +6,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, DAYS, HOURS, MONTHS, RANK_LIMIT, change, pct  # noqa: E402
+from briefing import Briefing, DAYS, HOURS, MONTHS, RANK_LIMIT, change, pct, ratio  # noqa: E402
 
 page = Briefing(HERE, "311", "Boston 311 service requests",
                 "Cases opened from 2016 through partial 2026. The City moved services to a new system in stages. "
@@ -104,9 +104,10 @@ page.chart("cMix", "Share of all legacy requests by year (%)", years, {
     "Sanitation / streets": shares, "Parking / vehicles": park_shares,
     "All other services": [round(100 - a - b, 4) for a, b in zip(shares, park_shares)]}, kind="bar", stacked=True, percent_stack=True)
 page.table(["Legacy service group", "2019", "2025", "Share of 2025"], [
-    (r["label"], series[r["label"]][years.index(2019)], r["value"], pct(r["value"], n))
-    for r in d["families_2025"]])
-page.heading("Most common legacy services in 2025")
+    (r["label"], series[r["label"]][years.index(2019)], r["value"], ratio(r["value"], n))
+    for r in d["families_2025"]], ranked=True)
+page.heading("Legacy services by 2025 request count")
+page.paragraph(f"The {len(d['top_types_2025']):,} service labels cover all {n:,} legacy requests opened in 2025.")
 page.table(["Service", "Requests"], [(r["label"], r["value"]) for r in d["top_types_2025"]], ranked=True)
 new = new_ytd["families"]
 page.chart("cNew", f"New-system requests by group through {new_ytd['last_day']}", [r["label"] for r in new],
@@ -134,11 +135,12 @@ page.paragraph(f"The timestamp comparison disagreed with the published on-time f
 districts = d["district_profile_2025"]
 worst = max((r for r in districts if r["code"] and r["eligible"]), key=lambda r: r["overdue"] / r["eligible"])
 page.heading("How deadlines varied across police districts")
-page.paragraph(f"{worst['district']} had the highest late share among eligible closures "
+page.paragraph("The table starts with districts ranked by all cases. "
+               f"{worst['district']} had the highest late share among districts with eligible closures "
                f"({pct(worst['overdue'], worst['eligible'])}). Differences in case mix, unresolved cases and target "
                "coverage limit comparisons between districts.")
 page.table(["District", "All cases", "Closed with target", "Closed late", "Late share", "Open overdue"], [
-    (r["district"], r["incidents"], r["eligible"], r["overdue"], pct(r["overdue"], r["eligible"]),
+    (r["district"], r["incidents"], r["eligible"], r["overdue"], ratio(r["overdue"], r["eligible"]),
      r["open_overdue"]) for r in districts], ranked=True)
 
 page.tab("city", "Time and place")
@@ -164,10 +166,17 @@ page.paragraph(
     "The counts do not adjust for population or reporting rates."
 )
 page.table(["Neighborhood", "2025 requests"], ranked, ranked=True)
-page.heading("Most frequent location labels")
-page.paragraph("A repeated address can be a shared intake location. Multiple cases can refer to one condition.")
+page.heading("Location labels by 2025 request count")
+locations = d["repeat_streets_2025"]
+located = sum(r["value"] for r in locations)
+page.paragraph(
+    f"The {len(locations):,} distinct location labels cover {located:,} requests. "
+    "The ranking uses the recorded street or address and the neighborhood when available. "
+    f"It excludes {n - located:,} requests with no street or address. "
+    "A repeated address can be a shared intake location. Multiple cases can refer to one condition."
+)
 page.table(["Recorded location and neighborhood", "2025 requests"],
-           [(r["label"], r["value"]) for r in d["repeat_streets_2025"]], ranked=True)
+           [(r["label"], r["value"]) for r in locations], ranked=True)
 
 page.tab("notes", "Sources")
 page.heading("Source coverage")

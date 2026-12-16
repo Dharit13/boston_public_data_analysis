@@ -176,8 +176,13 @@ DISTRICT_NAME = {
 }
 
 
-def _top(counter: Counter, n: int | None = 12) -> list[dict]:
-    return [{"label": k, "value": v} for k, v in counter.most_common(n) if k]
+def _ranking(counter: Counter) -> list[dict]:
+    """Keep all named groups. The site controls the number visible at a time."""
+    return [
+        {"label": k, "value": v}
+        for k, v in sorted(counter.items(), key=lambda x: (-x[1], x[0]))
+        if k
+    ]
 
 
 def _district_label(code: str) -> str:
@@ -275,7 +280,7 @@ def briefing_from_rows(rows, quality: dict) -> dict:
             "monthly": [months[key][i] for i in range(1, max(months[key], default=0) + 1)],
             "peak_hour": max(range(24), key=lambda h: hours[key][h]) if n else None,
             "quiet_hour": min(range(24), key=lambda h: hours[key][h]) if n else None,
-            "families": _top(families[key]),
+            "families": _ranking(families[key]),
         }
 
     district_rows = defaultdict(list)
@@ -288,7 +293,7 @@ def briefing_from_rows(rows, quality: dict) -> dict:
     districts = [
         {"district": _district_label(code) or "Unknown", "code": code, "incidents": len(group),
          "sanitation": sum(r["family"] == "Sanitation / streets" for r in group), **_sla(group)}
-        for code, group in sorted(district_rows.items(), key=lambda x: -len(x[1]))
+        for code, group in sorted(district_rows.items(), key=lambda x: (-len(x[1]), x[0]))
     ]
     def clock(field, bins):
         counts = Counter(r[field] for r in y2025)
@@ -325,10 +330,10 @@ def briefing_from_rows(rows, quality: dict) -> dict:
         "y2025": year_slice("legacy", 2025), "y2026_ytd": year_slice("legacy", 2026),
         "hour_2025": clock("hour", range(24)), "weekday_2025": clock("weekday", range(7)),
         "month_2025": clock("month", range(1, 13)),
-        "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025 if r["neighborhood"]), n=None),
-        "families_2025": _top(f25), "top_types_2025": _top(types, 15),
+        "neighborhoods_2025": _ranking(Counter(r["neighborhood"] for r in y2025)),
+        "families_2025": _ranking(f25), "top_types_2025": _ranking(types),
         "on_time_2025": _sla(y2025), "district_profile_2025": districts,
-        "repeat_streets_2025": _top(streets),
+        "repeat_streets_2025": _ranking(streets),
         "new_system_2026": year_slice("new", 2026),
         "overlap_311": {
             "caption": "The 311 counts are legacy requests opened in 2025. Keep them separate from citations.",

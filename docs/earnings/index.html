@@ -40,13 +40,13 @@
 <section id="pay" class="tab-panel">
 <h3>Annual payroll by component</h3><div class="chart-box"><canvas id="mix" data-currency="USD" role="img" aria-label="Annual payroll by component"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>2025 component</th><th>Amount</th><th>Share of gross</th></tr></thead><tbody>
-<tr><td>Regular</td><td><data value="2026348856.63" title="$2,026,348,856.63">$2.03B</data></td><td>82.5%</td></tr>
-<tr><td>Retroactive</td><td><data value="32929545.81" title="$32,929,545.81">$32.93M</data></td><td>1.3%</td></tr>
-<tr><td>Other</td><td><data value="66278737.40" title="$66,278,737.40">$66.28M</data></td><td>2.7%</td></tr>
-<tr><td>Overtime</td><td><data value="183319196.79" title="$183,319,196.79">$183.32M</data></td><td>7.5%</td></tr>
-<tr><td>Injury</td><td><data value="32960894.02" title="$32,960,894.02">$32.96M</data></td><td>1.3%</td></tr>
-<tr><td>Detail</td><td><data value="78994551.73" title="$78,994,551.73">$78.99M</data></td><td>3.2%</td></tr>
-<tr><td>Quinn</td><td><data value="34712946.38" title="$34,712,946.38">$34.71M</data></td><td>1.4%</td></tr>
+<tr><td>Regular</td><td><data value="2026348856.63" title="$2,026,348,856.63">$2.03B</data></td><td data-sort-value="82.52124071825372">82.5%</td></tr>
+<tr><td>Retroactive</td><td><data value="32929545.81" title="$32,929,545.81">$32.93M</data></td><td data-sort-value="1.3410262342729236">1.3%</td></tr>
+<tr><td>Other</td><td><data value="66278737.40" title="$66,278,737.40">$66.28M</data></td><td data-sort-value="2.6991421667557454">2.7%</td></tr>
+<tr><td>Overtime</td><td><data value="183319196.79" title="$183,319,196.79">$183.32M</data></td><td data-sort-value="7.465509957521965">7.5%</td></tr>
+<tr><td>Injury</td><td><data value="32960894.02" title="$32,960,894.02">$32.96M</data></td><td data-sort-value="1.3423028620238817">1.3%</td></tr>
+<tr><td>Detail</td><td><data value="78994551.73" title="$78,994,551.73">$78.99M</data></td><td data-sort-value="3.2169823065822465">3.2%</td></tr>
+<tr><td>Quinn</td><td><data value="34712946.38" title="$34,712,946.38">$34.71M</data></td><td data-sort-value="1.4136536238028763">1.4%</td></tr>
 </tbody></table></div>
 <p class="callout warn">The City’s reported gross payroll is $3,490.09 higher than the seven components combined in 2025. We use the reported gross for payroll totals. See Data checks for the annual differences.</p>
 <h3>Median gross per payroll row in nominal dollars</h3><div class="chart-box"><canvas id="median" data-currency="USD" role="img" aria-label="Median gross per payroll row in nominal dollars"></canvas></div>
@@ -55,190 +55,188 @@
 <section id="departments" class="tab-panel">
 <p>We grouped 144 school and education units together. The 75 groups outside the ten largest total <data value="300278339.25" title="$300,278,339.25">$300.28M</data>, or 12.23% of gross pay.</p>
 <h3>Department groups by gross pay in 2025</h3><div class="chart-box"><canvas id="largest" data-currency="USD" data-limit="10" role="img" aria-label="Department groups by gross pay in 2025"></canvas></div>
-<label for="department">Find a department</label><input type="search" id="department" class="search-group" autocomplete="off">
 <div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Department</th><th>Rows</th><th>Gross pay</th><th>Share</th><th>Median</th></tr></thead><tbody>
-<tr><td>Education</td><td>12,806</td><td><data value="1094399696.77" title="$1,094,399,696.77">$1.09B</data></td><td>44.6%</td><td>$92,484.19</td></tr>
-<tr><td>Boston Police Department</td><td>3,094</td><td><data value="534478396.68" title="$534,478,396.68">$534.48M</data></td><td>21.8%</td><td>$178,751.45</td></tr>
-<tr><td>Boston Fire Department</td><td>1,805</td><td><data value="316676060.00" title="$316,676,060.00">$316.68M</data></td><td>12.9%</td><td>$174,515.75</td></tr>
-<tr><td>Boston Public Library</td><td>556</td><td><data value="39241988.27" title="$39,241,988.27">$39.24M</data></td><td>1.6%</td><td>$71,643.08</td></tr>
-<tr><td>Facilities Management</td><td>609</td><td><data value="37639160.11" title="$37,639,160.11">$37.64M</data></td><td>1.5%</td><td>$63,518.84</td></tr>
-<tr><td>Public Works Department</td><td>401</td><td><data value="33248518.84" title="$33,248,518.84">$33.25M</data></td><td>1.4%</td><td>$75,242.74</td></tr>
-<tr><td>Traffic Division</td><td>411</td><td><data value="27810665.65" title="$27,810,665.65">$27.81M</data></td><td>1.1%</td><td>$67,604.42</td></tr>
-<tr><td>Transportation</td><td>761</td><td><data value="25915538.33" title="$25,915,538.33">$25.92M</data></td><td>1.1%</td><td>$33,696.22</td></tr>
-<tr><td>Boston Cntr - Youth &amp; Families</td><td>460</td><td><data value="22945399.27" title="$22,945,399.27">$22.95M</data></td><td>0.9%</td><td>$51,208.13</td></tr>
-<tr><td>Parks Department</td><td>396</td><td><data value="22914455.68" title="$22,914,455.68">$22.91M</data></td><td>0.9%</td><td>$55,299.96</td></tr>
-<tr><td>Inspectional Services Dept</td><td>244</td><td><data value="22372059.05" title="$22,372,059.05">$22.37M</data></td><td>0.9%</td><td>$90,844.23</td></tr>
-<tr><td>Planning</td><td>219</td><td><data value="20515866.43" title="$20,515,866.43">$20.52M</data></td><td>0.8%</td><td>$89,492.35</td></tr>
-<tr><td>Dpt of Innovation &amp; Technology</td><td>201</td><td><data value="20152757.11" title="$20,152,757.11">$20.15M</data></td><td>0.8%</td><td>$106,788.69</td></tr>
-<tr><td>Food &amp; Nutrition Services</td><td>668</td><td><data value="19186316.82" title="$19,186,316.82">$19.19M</data></td><td>0.8%</td><td>$21,349.46</td></tr>
-<tr><td>Property Management</td><td>197</td><td><data value="15834224.40" title="$15,834,224.40">$15.83M</data></td><td>0.6%</td><td>$74,102.60</td></tr>
-<tr><td>Office of Housing</td><td>163</td><td><data value="14892813.70" title="$14,892,813.70">$14.89M</data></td><td>0.6%</td><td>$96,447.67</td></tr>
-<tr><td>Office of Human Resources BPS</td><td>106</td><td><data value="11131767.81" title="$11,131,767.81">$11.13M</data></td><td>0.5%</td><td>$105,061.71</td></tr>
-<tr><td>Public Facilities Department</td><td>89</td><td><data value="10624224.64" title="$10,624,224.64">$10.62M</data></td><td>0.4%</td><td>$126,715.17</td></tr>
-<tr><td>Law Department</td><td>77</td><td><data value="7829210.31" title="$7,829,210.31">$7.83M</data></td><td>0.3%</td><td>$101,164.27</td></tr>
-<tr><td>Boston City Council</td><td>141</td><td><data value="7778587.27" title="$7,778,587.27">$7.78M</data></td><td>0.3%</td><td>$53,420.00</td></tr>
-<tr><td>ASD Human Resources</td><td>93</td><td><data value="7774996.97" title="$7,774,996.97">$7.77M</data></td><td>0.3%</td><td>$91,182.71</td></tr>
-<tr><td>Planning &amp; Engineering</td><td>71</td><td><data value="7762449.64" title="$7,762,449.64">$7.76M</data></td><td>0.3%</td><td>$118,489.91</td></tr>
-<tr><td>Age Strong</td><td>103</td><td><data value="7020961.35" title="$7,020,961.35">$7.02M</data></td><td>0.3%</td><td>$69,862.45</td></tr>
-<tr><td>Assessing Department</td><td>88</td><td><data value="6207692.84" title="$6,207,692.84">$6.21M</data></td><td>0.3%</td><td>$65,030.75</td></tr>
-<tr><td>Mayor&#x27;s Office</td><td>81</td><td><data value="6161152.45" title="$6,161,152.45">$6.16M</data></td><td>0.3%</td><td>$83,363.84</td></tr>
-<tr><td>Safety Services</td><td>90</td><td><data value="5787798.54" title="$5,787,798.54">$5.79M</data></td><td>0.2%</td><td>$66,291.59</td></tr>
-<tr><td>Office ofWorkforce Development</td><td>78</td><td><data value="5571889.07" title="$5,571,889.07">$5.57M</data></td><td>0.2%</td><td>$73,884.61</td></tr>
-<tr><td>Neighborhood Services</td><td>76</td><td><data value="5238564.31" title="$5,238,564.31">$5.24M</data></td><td>0.2%</td><td>$69,223.60</td></tr>
-<tr><td>Boston Retirement System</td><td>61</td><td><data value="5198054.55" title="$5,198,054.55">$5.20M</data></td><td>0.2%</td><td>$90,244.50</td></tr>
-<tr><td>Business Services</td><td>94</td><td><data value="5039640.05" title="$5,039,640.05">$5.04M</data></td><td>0.2%</td><td>$50,418.94</td></tr>
-<tr><td>Office of Streets</td><td>45</td><td><data value="4282277.91" title="$4,282,277.91">$4.28M</data></td><td>0.2%</td><td>$102,132.13</td></tr>
-<tr><td>Human Services</td><td>52</td><td><data value="4234544.22" title="$4,234,544.22">$4.23M</data></td><td>0.2%</td><td>$83,984.00</td></tr>
-<tr><td>Environment Department</td><td>56</td><td><data value="4214782.35" title="$4,214,782.35">$4.21M</data></td><td>0.2%</td><td>$74,274.83</td></tr>
-<tr><td>Off of Eco Opp &amp; Incl</td><td>42</td><td><data value="3996350.90" title="$3,996,350.90">$4.00M</data></td><td>0.2%</td><td>$98,319.73</td></tr>
-<tr><td>Auditing Department</td><td>43</td><td><data value="3943856.96" title="$3,943,856.96">$3.94M</data></td><td>0.2%</td><td>$93,296.16</td></tr>
-<tr><td>Procurement</td><td>36</td><td><data value="3675061.55" title="$3,675,061.55">$3.68M</data></td><td>0.1%</td><td>$99,497.86</td></tr>
-<tr><td>Treasury-Treasury Division</td><td>33</td><td><data value="3618784.65" title="$3,618,784.65">$3.62M</data></td><td>0.1%</td><td>$107,545.83</td></tr>
-<tr><td>Transportation-Parking Clerk</td><td>53</td><td><data value="2924799.10" title="$2,924,799.10">$2.92M</data></td><td>0.1%</td><td>$52,580.20</td></tr>
-<tr><td>Chief of Staff</td><td>18</td><td><data value="2824938.53" title="$2,824,938.53">$2.82M</data></td><td>0.1%</td><td>$161,570.22</td></tr>
-<tr><td>Election Division</td><td>47</td><td><data value="2822750.91" title="$2,822,750.91">$2.82M</data></td><td>0.1%</td><td>$61,512.11</td></tr>
-<tr><td>ASD Office of Budget Mangmnt</td><td>29</td><td><data value="2524628.18" title="$2,524,628.18">$2.52M</data></td><td>0.1%</td><td>$92,284.07</td></tr>
-<tr><td>Treasury-Collecting Division</td><td>33</td><td><data value="2403044.83" title="$2,403,044.83">$2.40M</data></td><td>0.1%</td><td>$66,218.62</td></tr>
-<tr><td>Office of Arts &amp; Culture</td><td>51</td><td><data value="2398437.35" title="$2,398,437.35">$2.40M</data></td><td>0.1%</td><td>$21,560.96</td></tr>
-<tr><td>Finance</td><td>25</td><td><data value="2305702.29" title="$2,305,702.29">$2.31M</data></td><td>0.1%</td><td>$94,031.91</td></tr>
-<tr><td>Emergency Preparedness</td><td>27</td><td><data value="2261890.86" title="$2,261,890.86">$2.26M</data></td><td>0.1%</td><td>$89,056.62</td></tr>
-<tr><td>Cemetery Division</td><td>33</td><td><data value="2110447.93" title="$2,110,447.93">$2.11M</data></td><td>0.1%</td><td>$54,940.67</td></tr>
-<tr><td>Registry Division</td><td>33</td><td><data value="1954349.18" title="$1,954,349.18">$1.95M</data></td><td>0.1%</td><td>$55,365.85</td></tr>
-<tr><td>Workers Compensation Service</td><td>48</td><td><data value="1932418.29" title="$1,932,418.29">$1.93M</data></td><td>0.1%</td><td>$37,041.12</td></tr>
-<tr><td>Consumer Affairs &amp; Licensing</td><td>27</td><td><data value="1843776.25" title="$1,843,776.25">$1.84M</data></td><td>0.1%</td><td>$74,285.93</td></tr>
-<tr><td>Capital Planning</td><td>17</td><td><data value="1727708.17" title="$1,727,708.17">$1.73M</data></td><td>0.1%</td><td>$109,540.56</td></tr>
-<tr><td>Labor Compliance &amp; Worker Prot</td><td>15</td><td><data value="1585875.31" title="$1,585,875.31">$1.59M</data></td><td>0.1%</td><td>$103,037.40</td></tr>
-<tr><td>City Clerk</td><td>17</td><td><data value="1527130.09" title="$1,527,130.09">$1.53M</data></td><td>0.1%</td><td>$95,207.41</td></tr>
-<tr><td>Off of Historic Pres</td><td>16</td><td><data value="1522227.86" title="$1,522,227.86">$1.52M</data></td><td>0.1%</td><td>$91,043.00</td></tr>
-<tr><td>Immigrant Advancement</td><td>17</td><td><data value="1298570.30" title="$1,298,570.30">$1.30M</data></td><td>0.1%</td><td>$82,563.15</td></tr>
-<tr><td>Office of Finance</td><td>12</td><td><data value="1288850.38" title="$1,288,850.38">$1.29M</data></td><td>0.1%</td><td>$115,206.92</td></tr>
-<tr><td>Data Info and Sys Improvement</td><td>11</td><td><data value="1287651.27" title="$1,287,651.27">$1.29M</data></td><td>0.1%</td><td>$112,610.81</td></tr>
-<tr><td>Labor Relations</td><td>15</td><td><data value="1282564.93" title="$1,282,564.93">$1.28M</data></td><td>0.1%</td><td>$89,618.82</td></tr>
-<tr><td>ASD Office Of Labor Relation</td><td>13</td><td><data value="1197840.06" title="$1,197,840.06">$1.20M</data></td><td>0.0%</td><td>$114,907.87</td></tr>
-<tr><td>Office of Tourism</td><td>14</td><td><data value="1196184.09" title="$1,196,184.09">$1.20M</data></td><td>0.0%</td><td>$92,559.57</td></tr>
-<tr><td>Communications</td><td>11</td><td><data value="1184611.56" title="$1,184,611.56">$1.18M</data></td><td>0.0%</td><td>$95,628.64</td></tr>
-<tr><td>Youth Employment &amp; Opportunity</td><td>16</td><td><data value="1176424.88" title="$1,176,424.88">$1.18M</data></td><td>0.0%</td><td>$73,527.98</td></tr>
-<tr><td>Veterans&#x27; Services</td><td>15</td><td><data value="1172653.94" title="$1,172,653.94">$1.17M</data></td><td>0.0%</td><td>$75,268.04</td></tr>
-<tr><td>Operations</td><td>8</td><td><data value="1162189.25" title="$1,162,189.25">$1.16M</data></td><td>0.0%</td><td>$119,097.90</td></tr>
-<tr><td>Supplier Diversity</td><td>14</td><td><data value="1126876.04" title="$1,126,876.04">$1.13M</data></td><td>0.0%</td><td>$85,427.33</td></tr>
-<tr><td>Offc of Language and Communica</td><td>15</td><td><data value="1121667.01" title="$1,121,667.01">$1.12M</data></td><td>0.0%</td><td>$88,602.43</td></tr>
-<tr><td>Enrollment Services</td><td>9</td><td><data value="1119520.86" title="$1,119,520.86">$1.12M</data></td><td>0.0%</td><td>$131,369.60</td></tr>
-<tr><td>Black Male Ad</td><td>14</td><td>$993,661.61</td><td>0.0%</td><td>$89,685.30</td></tr>
-<tr><td>Budget</td><td>31</td><td>$953,755.91</td><td>0.0%</td><td>$10,883.32</td></tr>
-<tr><td>Equity</td><td>20</td><td>$951,782.93</td><td>0.0%</td><td>$35,736.43</td></tr>
-<tr><td>OPAT</td><td>23</td><td>$878,705.10</td><td>0.0%</td><td>$11,585.69</td></tr>
-<tr><td>Office of People Operations</td><td>8</td><td>$857,839.36</td><td>0.0%</td><td>$107,521.57</td></tr>
-<tr><td>Comm. for Persons with Disabil</td><td>9</td><td>$773,166.43</td><td>0.0%</td><td>$83,339.59</td></tr>
-<tr><td>Fair Housing &amp; Equity</td><td>13</td><td>$735,638.80</td><td>0.0%</td><td>$75,808.19</td></tr>
-<tr><td>ASD Intergvernmtl Relations</td><td>7</td><td>$704,496.17</td><td>0.0%</td><td>$96,788.18</td></tr>
-<tr><td>Office of Food Justice</td><td>10</td><td>$584,955.95</td><td>0.0%</td><td>$67,556.17</td></tr>
-<tr><td>LGBTQ+ Advancement</td><td>6</td><td>$491,324.60</td><td>0.0%</td><td>$86,453.48</td></tr>
-<tr><td>Finance Commission</td><td>4</td><td>$447,053.32</td><td>0.0%</td><td>$114,661.98</td></tr>
-<tr><td>Off of Part Budgeting</td><td>3</td><td>$376,211.33</td><td>0.0%</td><td>$126,499.17</td></tr>
-<tr><td>Institutional Advancemt</td><td>3</td><td>$340,166.60</td><td>0.0%</td><td>$105,529.03</td></tr>
-<tr><td>Women&#x27;s Advancement</td><td>5</td><td>$286,177.80</td><td>0.0%</td><td>$62,303.28</td></tr>
-<tr><td>Legal Advisor</td><td>2</td><td>$205,864.26</td><td>0.0%</td><td>$102,932.13</td></tr>
-<tr><td>Election Dept-Listing Board</td><td>23</td><td>$172,023.40</td><td>0.0%</td><td>$4,995.00</td></tr>
-<tr><td>Boston School Committee</td><td>9</td><td>$167,939.71</td><td>0.0%</td><td>$7,499.96</td></tr>
-<tr><td>Strategy</td><td>1</td><td>$20,550.42</td><td>0.0%</td><td>$20,550.42</td></tr>
-<tr><td>Human Rights Commission</td><td>1</td><td>$4,610.00</td><td>0.0%</td><td>$4,610.00</td></tr>
+<tr><td>Education</td><td>12,806</td><td><data value="1094399696.77" title="$1,094,399,696.77">$1.09B</data></td><td data-sort-value="44.56844660466644">44.6%</td><td>$92,484.19</td></tr>
+<tr><td>Boston Police Department</td><td>3,094</td><td><data value="534478396.68" title="$534,478,396.68">$534.48M</data></td><td data-sort-value="21.76615358546332">21.8%</td><td>$178,751.45</td></tr>
+<tr><td>Boston Fire Department</td><td>1,805</td><td><data value="316676060.00" title="$316,676,060.00">$316.68M</data></td><td data-sort-value="12.89634866743965">12.9%</td><td>$174,515.75</td></tr>
+<tr><td>Boston Public Library</td><td>556</td><td><data value="39241988.27" title="$39,241,988.27">$39.24M</data></td><td data-sort-value="1.5980947948307078">1.6%</td><td>$71,643.08</td></tr>
+<tr><td>Facilities Management</td><td>609</td><td><data value="37639160.11" title="$37,639,160.11">$37.64M</data></td><td data-sort-value="1.5328210548285401">1.5%</td><td>$63,518.84</td></tr>
+<tr><td>Public Works Department</td><td>401</td><td><data value="33248518.84" title="$33,248,518.84">$33.25M</data></td><td data-sort-value="1.354016124984554">1.4%</td><td>$75,242.74</td></tr>
+<tr><td>Traffic Division</td><td>411</td><td><data value="27810665.65" title="$27,810,665.65">$27.81M</data></td><td data-sort-value="1.1325644284445977">1.1%</td><td>$67,604.42</td></tr>
+<tr><td>Transportation</td><td>761</td><td><data value="25915538.33" title="$25,915,538.33">$25.92M</data></td><td data-sort-value="1.0553870671754495">1.1%</td><td>$33,696.22</td></tr>
+<tr><td>Boston Cntr - Youth &amp; Families</td><td>460</td><td><data value="22945399.27" title="$22,945,399.27">$22.95M</data></td><td data-sort-value="0.9344308164612607">0.9%</td><td>$51,208.13</td></tr>
+<tr><td>Parks Department</td><td>396</td><td><data value="22914455.68" title="$22,914,455.68">$22.91M</data></td><td data-sort-value="0.9331706664970914">0.9%</td><td>$55,299.96</td></tr>
+<tr><td>Inspectional Services Dept</td><td>244</td><td><data value="22372059.05" title="$22,372,059.05">$22.37M</data></td><td data-sort-value="0.9110820499577664">0.9%</td><td>$90,844.23</td></tr>
+<tr><td>Planning</td><td>219</td><td><data value="20515866.43" title="$20,515,866.43">$20.52M</data></td><td data-sort-value="0.8354902694441138">0.8%</td><td>$89,492.35</td></tr>
+<tr><td>Dpt of Innovation &amp; Technology</td><td>201</td><td><data value="20152757.11" title="$20,152,757.11">$20.15M</data></td><td data-sort-value="0.8207029678870686">0.8%</td><td>$106,788.69</td></tr>
+<tr><td>Food &amp; Nutrition Services</td><td>668</td><td><data value="19186316.82" title="$19,186,316.82">$19.19M</data></td><td data-sort-value="0.781345553417211">0.8%</td><td>$21,349.46</td></tr>
+<tr><td>Property Management</td><td>197</td><td><data value="15834224.40" title="$15,834,224.40">$15.83M</data></td><td data-sort-value="0.6448345945092293">0.6%</td><td>$74,102.60</td></tr>
+<tr><td>Office of Housing</td><td>163</td><td><data value="14892813.70" title="$14,892,813.70">$14.89M</data></td><td data-sort-value="0.6064964876549934">0.6%</td><td>$96,447.67</td></tr>
+<tr><td>Office of Human Resources BPS</td><td>106</td><td><data value="11131767.81" title="$11,131,767.81">$11.13M</data></td><td data-sort-value="0.45333126527701867">0.5%</td><td>$105,061.71</td></tr>
+<tr><td>Public Facilities Department</td><td>89</td><td><data value="10624224.64" title="$10,624,224.64">$10.62M</data></td><td data-sort-value="0.4326620246527113">0.4%</td><td>$126,715.17</td></tr>
+<tr><td>Law Department</td><td>77</td><td><data value="7829210.31" title="$7,829,210.31">$7.83M</data></td><td data-sort-value="0.3188375715817396">0.3%</td><td>$101,164.27</td></tr>
+<tr><td>Boston City Council</td><td>141</td><td><data value="7778587.27" title="$7,778,587.27">$7.78M</data></td><td data-sort-value="0.31677599365745396">0.3%</td><td>$53,420.00</td></tr>
+<tr><td>ASD Human Resources</td><td>93</td><td><data value="7774996.97" title="$7,774,996.97">$7.77M</data></td><td data-sort-value="0.31662978190838553">0.3%</td><td>$91,182.71</td></tr>
+<tr><td>Planning &amp; Engineering</td><td>71</td><td><data value="7762449.64" title="$7,762,449.64">$7.76M</data></td><td data-sort-value="0.31611880314186486">0.3%</td><td>$118,489.91</td></tr>
+<tr><td>Age Strong</td><td>103</td><td><data value="7020961.35" title="$7,020,961.35">$7.02M</data></td><td data-sort-value="0.28592235721960724">0.3%</td><td>$69,862.45</td></tr>
+<tr><td>Assessing Department</td><td>88</td><td><data value="6207692.84" title="$6,207,692.84">$6.21M</data></td><td data-sort-value="0.25280272618337063">0.3%</td><td>$65,030.75</td></tr>
+<tr><td>Mayor&#x27;s Office</td><td>81</td><td><data value="6161152.45" title="$6,161,152.45">$6.16M</data></td><td data-sort-value="0.25090741052054905">0.3%</td><td>$83,363.84</td></tr>
+<tr><td>Safety Services</td><td>90</td><td><data value="5787798.54" title="$5,787,798.54">$5.79M</data></td><td data-sort-value="0.23570290721925158">0.2%</td><td>$66,291.59</td></tr>
+<tr><td>Office ofWorkforce Development</td><td>78</td><td><data value="5571889.07" title="$5,571,889.07">$5.57M</data></td><td data-sort-value="0.22691018759995954">0.2%</td><td>$73,884.61</td></tr>
+<tr><td>Neighborhood Services</td><td>76</td><td><data value="5238564.31" title="$5,238,564.31">$5.24M</data></td><td data-sort-value="0.21333583554931623">0.2%</td><td>$69,223.60</td></tr>
+<tr><td>Boston Retirement System</td><td>61</td><td><data value="5198054.55" title="$5,198,054.55">$5.20M</data></td><td data-sort-value="0.21168611188724246">0.2%</td><td>$90,244.50</td></tr>
+<tr><td>Business Services</td><td>94</td><td><data value="5039640.05" title="$5,039,640.05">$5.04M</data></td><td data-sort-value="0.20523482338132218">0.2%</td><td>$50,418.94</td></tr>
+<tr><td>Office of Streets</td><td>45</td><td><data value="4282277.91" title="$4,282,277.91">$4.28M</data></td><td data-sort-value="0.1743919291475167">0.2%</td><td>$102,132.13</td></tr>
+<tr><td>Human Services</td><td>52</td><td><data value="4234544.22" title="$4,234,544.22">$4.23M</data></td><td data-sort-value="0.17244801741189805">0.2%</td><td>$83,984.00</td></tr>
+<tr><td>Environment Department</td><td>56</td><td><data value="4214782.35" title="$4,214,782.35">$4.21M</data></td><td data-sort-value="0.17164323297116507">0.2%</td><td>$74,274.83</td></tr>
+<tr><td>Off of Eco Opp &amp; Incl</td><td>42</td><td><data value="3996350.90" title="$3,996,350.90">$4.00M</data></td><td data-sort-value="0.16274780797713678">0.2%</td><td>$98,319.73</td></tr>
+<tr><td>Auditing Department</td><td>43</td><td><data value="3943856.96" title="$3,943,856.96">$3.94M</data></td><td data-sort-value="0.16061003932747106">0.2%</td><td>$93,296.16</td></tr>
+<tr><td>Procurement</td><td>36</td><td><data value="3675061.55" title="$3,675,061.55">$3.68M</data></td><td data-sort-value="0.14966358720991157">0.1%</td><td>$99,497.86</td></tr>
+<tr><td>Treasury-Treasury Division</td><td>33</td><td><data value="3618784.65" title="$3,618,784.65">$3.62M</data></td><td data-sort-value="0.14737176090538248">0.1%</td><td>$107,545.83</td></tr>
+<tr><td>Transportation-Parking Clerk</td><td>53</td><td><data value="2924799.10" title="$2,924,799.10">$2.92M</data></td><td data-sort-value="0.11910982148702269">0.1%</td><td>$52,580.20</td></tr>
+<tr><td>Chief of Staff</td><td>18</td><td><data value="2824938.53" title="$2,824,938.53">$2.82M</data></td><td data-sort-value="0.11504308929119689">0.1%</td><td>$161,570.22</td></tr>
+<tr><td>Election Division</td><td>47</td><td><data value="2822750.91" title="$2,822,750.91">$2.82M</data></td><td data-sort-value="0.11495400042773223">0.1%</td><td>$61,512.11</td></tr>
+<tr><td>ASD Office of Budget Mangmnt</td><td>29</td><td><data value="2524628.18" title="$2,524,628.18">$2.52M</data></td><td data-sort-value="0.10281321949288996">0.1%</td><td>$92,284.07</td></tr>
+<tr><td>Treasury-Collecting Division</td><td>33</td><td><data value="2403044.83" title="$2,403,044.83">$2.40M</data></td><td data-sort-value="0.09786184655438822">0.1%</td><td>$66,218.62</td></tr>
+<tr><td>Office of Arts &amp; Culture</td><td>51</td><td><data value="2398437.35" title="$2,398,437.35">$2.40M</data></td><td data-sort-value="0.09767421106164445">0.1%</td><td>$21,560.96</td></tr>
+<tr><td>Finance</td><td>25</td><td><data value="2305702.29" title="$2,305,702.29">$2.31M</data></td><td data-sort-value="0.09389765887308958">0.1%</td><td>$94,031.91</td></tr>
+<tr><td>Emergency Preparedness</td><td>27</td><td><data value="2261890.86" title="$2,261,890.86">$2.26M</data></td><td data-sort-value="0.09211347765996243">0.1%</td><td>$89,056.62</td></tr>
+<tr><td>Cemetery Division</td><td>33</td><td><data value="2110447.93" title="$2,110,447.93">$2.11M</data></td><td data-sort-value="0.08594610009280862">0.1%</td><td>$54,940.67</td></tr>
+<tr><td>Registry Division</td><td>33</td><td><data value="1954349.18" title="$1,954,349.18">$1.95M</data></td><td data-sort-value="0.07958911842974417">0.1%</td><td>$55,365.85</td></tr>
+<tr><td>Workers Compensation Service</td><td>48</td><td><data value="1932418.29" title="$1,932,418.29">$1.93M</data></td><td data-sort-value="0.07869600259387308">0.1%</td><td>$37,041.12</td></tr>
+<tr><td>Consumer Affairs &amp; Licensing</td><td>27</td><td><data value="1843776.25" title="$1,843,776.25">$1.84M</data></td><td data-sort-value="0.07508613497573632">0.1%</td><td>$74,285.93</td></tr>
+<tr><td>Capital Planning</td><td>17</td><td><data value="1727708.17" title="$1,727,708.17">$1.73M</data></td><td data-sort-value="0.0703593664639635">0.1%</td><td>$109,540.56</td></tr>
+<tr><td>Labor Compliance &amp; Worker Prot</td><td>15</td><td><data value="1585875.31" title="$1,585,875.31">$1.59M</data></td><td data-sort-value="0.06458335038286109">0.1%</td><td>$103,037.40</td></tr>
+<tr><td>City Clerk</td><td>17</td><td><data value="1527130.09" title="$1,527,130.09">$1.53M</data></td><td data-sort-value="0.06219100395899359">0.1%</td><td>$95,207.41</td></tr>
+<tr><td>Off of Historic Pres</td><td>16</td><td><data value="1522227.86" title="$1,522,227.86">$1.52M</data></td><td data-sort-value="0.061991365036720834">0.1%</td><td>$91,043.00</td></tr>
+<tr><td>Immigrant Advancement</td><td>17</td><td><data value="1298570.30" title="$1,298,570.30">$1.30M</data></td><td data-sort-value="0.052883111397753604">0.1%</td><td>$82,563.15</td></tr>
+<tr><td>Office of Finance</td><td>12</td><td><data value="1288850.38" title="$1,288,850.38">$1.29M</data></td><td data-sort-value="0.05248727636892439">0.1%</td><td>$115,206.92</td></tr>
+<tr><td>Data Info and Sys Improvement</td><td>11</td><td><data value="1287651.27" title="$1,287,651.27">$1.29M</data></td><td data-sort-value="0.05243844368908553">0.1%</td><td>$112,610.81</td></tr>
+<tr><td>Labor Relations</td><td>15</td><td><data value="1282564.93" title="$1,282,564.93">$1.28M</data></td><td data-sort-value="0.05223130705210342">0.1%</td><td>$89,618.82</td></tr>
+<tr><td>ASD Office Of Labor Relation</td><td>13</td><td><data value="1197840.06" title="$1,197,840.06">$1.20M</data></td><td data-sort-value="0.04878096267077098">0.0%</td><td>$114,907.87</td></tr>
+<tr><td>Office of Tourism</td><td>14</td><td><data value="1196184.09" title="$1,196,184.09">$1.20M</data></td><td data-sort-value="0.04871352477697244">0.0%</td><td>$92,559.57</td></tr>
+<tr><td>Communications</td><td>11</td><td><data value="1184611.56" title="$1,184,611.56">$1.18M</data></td><td data-sort-value="0.048242243866617525">0.0%</td><td>$95,628.64</td></tr>
+<tr><td>Youth Employment &amp; Opportunity</td><td>16</td><td><data value="1176424.88" title="$1,176,424.88">$1.18M</data></td><td data-sort-value="0.04790884866235499">0.0%</td><td>$73,527.98</td></tr>
+<tr><td>Veterans&#x27; Services</td><td>15</td><td><data value="1172653.94" title="$1,172,653.94">$1.17M</data></td><td data-sort-value="0.04775528051121659">0.0%</td><td>$75,268.04</td></tr>
+<tr><td>Operations</td><td>8</td><td><data value="1162189.25" title="$1,162,189.25">$1.16M</data></td><td data-sort-value="0.04732911539176717">0.0%</td><td>$119,097.90</td></tr>
+<tr><td>Supplier Diversity</td><td>14</td><td><data value="1126876.04" title="$1,126,876.04">$1.13M</data></td><td data-sort-value="0.04589101657013059">0.0%</td><td>$85,427.33</td></tr>
+<tr><td>Offc of Language and Communica</td><td>15</td><td><data value="1121667.01" title="$1,121,667.01">$1.12M</data></td><td data-sort-value="0.045678883492880754">0.0%</td><td>$88,602.43</td></tr>
+<tr><td>Enrollment Services</td><td>9</td><td><data value="1119520.86" title="$1,119,520.86">$1.12M</data></td><td data-sort-value="0.0455914834579914">0.0%</td><td>$131,369.60</td></tr>
+<tr><td>Black Male Ad</td><td>14</td><td>$993,661.61</td><td data-sort-value="0.04046597832500959">0.0%</td><td>$89,685.30</td></tr>
+<tr><td>Budget</td><td>31</td><td>$953,755.91</td><td data-sort-value="0.038840854464941836">0.0%</td><td>$10,883.32</td></tr>
+<tr><td>Equity</td><td>20</td><td>$951,782.93</td><td data-sort-value="0.038760506623068715">0.0%</td><td>$35,736.43</td></tr>
+<tr><td>OPAT</td><td>23</td><td>$878,705.10</td><td data-sort-value="0.03578447750504861">0.0%</td><td>$11,585.69</td></tr>
+<tr><td>Office of People Operations</td><td>8</td><td>$857,839.36</td><td data-sort-value="0.034934738948101354">0.0%</td><td>$107,521.57</td></tr>
+<tr><td>Comm. for Persons with Disabil</td><td>9</td><td>$773,166.43</td><td data-sort-value="0.03148650977670864">0.0%</td><td>$83,339.59</td></tr>
+<tr><td>Fair Housing &amp; Equity</td><td>13</td><td>$735,638.80</td><td data-sort-value="0.029958230685631564">0.0%</td><td>$75,808.19</td></tr>
+<tr><td>ASD Intergvernmtl Relations</td><td>7</td><td>$704,496.17</td><td data-sort-value="0.028689974995886446">0.0%</td><td>$96,788.18</td></tr>
+<tr><td>Office of Food Justice</td><td>10</td><td>$584,955.95</td><td data-sort-value="0.023821806695123696">0.0%</td><td>$67,556.17</td></tr>
+<tr><td>LGBTQ+ Advancement</td><td>6</td><td>$491,324.60</td><td data-sort-value="0.0200087538997748">0.0%</td><td>$86,453.48</td></tr>
+<tr><td>Finance Commission</td><td>4</td><td>$447,053.32</td><td data-sort-value="0.018205845707618285">0.0%</td><td>$114,661.98</td></tr>
+<tr><td>Off of Part Budgeting</td><td>3</td><td>$376,211.33</td><td data-sort-value="0.015320869169337266">0.0%</td><td>$126,499.17</td></tr>
+<tr><td>Institutional Advancemt</td><td>3</td><td>$340,166.60</td><td data-sort-value="0.013852979851452858">0.0%</td><td>$105,529.03</td></tr>
+<tr><td>Women&#x27;s Advancement</td><td>5</td><td>$286,177.80</td><td data-sort-value="0.011654334368315719">0.0%</td><td>$62,303.28</td></tr>
+<tr><td>Legal Advisor</td><td>2</td><td>$205,864.26</td><td data-sort-value="0.00838363744681063">0.0%</td><td>$102,932.13</td></tr>
+<tr><td>Election Dept-Listing Board</td><td>23</td><td>$172,023.40</td><td data-sort-value="0.007005498759073981">0.0%</td><td>$4,995.00</td></tr>
+<tr><td>Boston School Committee</td><td>9</td><td>$167,939.71</td><td data-sort-value="0.006839194144542221">0.0%</td><td>$7,499.96</td></tr>
+<tr><td>Strategy</td><td>1</td><td>$20,550.42</td><td data-sort-value="0.0008368974326077098">0.0%</td><td>$20,550.42</td></tr>
+<tr><td>Human Rights Commission</td><td>1</td><td>$4,610.00</td><td data-sort-value="0.00018773811748477856">0.0%</td><td>$4,610.00</td></tr>
 </tbody></table></div>
 </section>
 <section id="overtime" class="tab-panel">
 <p>The City recorded <data value="183319196.79" title="$183,319,196.79">$183.32M</data> in overtime. Police accounted for 55.5%. In 93 rows, positive overtime exceeded regular pay. The pay records alone do not establish hours worked or why overtime was needed.</p>
 <h3>Annual overtime pay</h3><div class="chart-box"><canvas id="overtimeTrend" data-currency="USD" role="img" aria-label="Annual overtime pay"></canvas></div>
 <h3>Police Department payroll rows</h3><div class="chart-box"><canvas id="policeRows" role="img" aria-label="Police Department payroll rows"></canvas></div>
-<label for="otGroup">Filter overtime by department</label><input type="search" id="otGroup" class="search-group" autocomplete="off">
 <div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Department</th><th>Overtime</th><th>Regular</th><th>Share of city overtime</th></tr></thead><tbody>
-<tr><td>Boston Police Department</td><td><data value="101655214.50" title="$101,655,214.50">$101.66M</data></td><td><data value="307674421.08" title="$307,674,421.08">$307.67M</data></td><td>55.5%</td></tr>
-<tr><td>Boston Fire Department</td><td><data value="49885789.98" title="$49,885,789.98">$49.89M</data></td><td><data value="229634827.64" title="$229,634,827.64">$229.63M</data></td><td>27.2%</td></tr>
-<tr><td>Public Works Department</td><td><data value="8930813.88" title="$8,930,813.88">$8.93M</data></td><td><data value="23477748.47" title="$23,477,748.47">$23.48M</data></td><td>4.9%</td></tr>
-<tr><td>Traffic Division</td><td><data value="3402508.53" title="$3,402,508.53">$3.40M</data></td><td><data value="23728797.50" title="$23,728,797.50">$23.73M</data></td><td>1.9%</td></tr>
-<tr><td>Property Management</td><td><data value="3051443.89" title="$3,051,443.89">$3.05M</data></td><td><data value="11919342.30" title="$11,919,342.30">$11.92M</data></td><td>1.7%</td></tr>
-<tr><td>Inspectional Services Dept</td><td><data value="2796038.68" title="$2,796,038.68">$2.80M</data></td><td><data value="18719569.48" title="$18,719,569.48">$18.72M</data></td><td>1.5%</td></tr>
-<tr><td>Parks Department</td><td><data value="2675160.46" title="$2,675,160.46">$2.68M</data></td><td><data value="19528148.38" title="$19,528,148.38">$19.53M</data></td><td>1.5%</td></tr>
-<tr><td>Transportation</td><td><data value="2153451.23" title="$2,153,451.23">$2.15M</data></td><td><data value="23549689.52" title="$23,549,689.52">$23.55M</data></td><td>1.2%</td></tr>
-<tr><td>Facilities Management</td><td><data value="1995249.22" title="$1,995,249.22">$2.00M</data></td><td><data value="33824478.58" title="$33,824,478.58">$33.82M</data></td><td>1.1%</td></tr>
-<tr><td>Planning &amp; Engineering</td><td>$946,527.91</td><td><data value="6573822.05" title="$6,573,822.05">$6.57M</data></td><td>0.5%</td></tr>
-<tr><td>Boston Public Library</td><td>$893,950.81</td><td><data value="36884820.41" title="$36,884,820.41">$36.88M</data></td><td>0.5%</td></tr>
-<tr><td>Boston Retirement System</td><td>$589,215.39</td><td><data value="4520442.16" title="$4,520,442.16">$4.52M</data></td><td>0.3%</td></tr>
-<tr><td>Public Facilities Department</td><td>$563,354.83</td><td><data value="9632215.47" title="$9,632,215.47">$9.63M</data></td><td>0.3%</td></tr>
-<tr><td>Boston Cntr - Youth &amp; Families</td><td>$532,570.79</td><td><data value="21724971.20" title="$21,724,971.20">$21.72M</data></td><td>0.3%</td></tr>
-<tr><td>Dpt of Innovation &amp; Technology</td><td>$477,744.54</td><td><data value="18960685.74" title="$18,960,685.74">$18.96M</data></td><td>0.3%</td></tr>
-<tr><td>Election Division</td><td>$476,105.67</td><td><data value="2286256.67" title="$2,286,256.67">$2.29M</data></td><td>0.3%</td></tr>
-<tr><td>Cemetery Division</td><td>$407,112.23</td><td><data value="1674191.92" title="$1,674,191.92">$1.67M</data></td><td>0.2%</td></tr>
-<tr><td>Education</td><td>$379,985.21</td><td><data value="1030779492.99" title="$1,030,779,492.99">$1.03B</data></td><td>0.2%</td></tr>
-<tr><td>Office of Streets</td><td>$336,237.40</td><td><data value="3836922.96" title="$3,836,922.96">$3.84M</data></td><td>0.2%</td></tr>
-<tr><td>Safety Services</td><td>$305,343.32</td><td><data value="5268258.89" title="$5,268,258.89">$5.27M</data></td><td>0.2%</td></tr>
-<tr><td>Neighborhood Services</td><td>$170,334.37</td><td><data value="5024406.61" title="$5,024,406.61">$5.02M</data></td><td>0.1%</td></tr>
-<tr><td>Transportation-Parking Clerk</td><td>$98,796.53</td><td><data value="2665219.33" title="$2,665,219.33">$2.67M</data></td><td>0.1%</td></tr>
-<tr><td>Procurement</td><td>$76,162.78</td><td><data value="3479132.29" title="$3,479,132.29">$3.48M</data></td><td>0.0%</td></tr>
-<tr><td>Age Strong</td><td>$60,432.11</td><td><data value="6842431.68" title="$6,842,431.68">$6.84M</data></td><td>0.0%</td></tr>
-<tr><td>Food &amp; Nutrition Services</td><td>$59,344.30</td><td><data value="17565014.13" title="$17,565,014.13">$17.57M</data></td><td>0.0%</td></tr>
-<tr><td>Auditing Department</td><td>$56,904.80</td><td><data value="3713537.43" title="$3,713,537.43">$3.71M</data></td><td>0.0%</td></tr>
-<tr><td>Office of Tourism</td><td>$49,049.80</td><td><data value="1128623.49" title="$1,128,623.49">$1.13M</data></td><td>0.0%</td></tr>
-<tr><td>Office of Human Resources BPS</td><td>$48,331.25</td><td><data value="10452519.33" title="$10,452,519.33">$10.45M</data></td><td>0.0%</td></tr>
-<tr><td>ASD Office of Budget Mangmnt</td><td>$39,479.56</td><td><data value="2361985.92" title="$2,361,985.92">$2.36M</data></td><td>0.0%</td></tr>
-<tr><td>Treasury-Collecting Division</td><td>$33,880.32</td><td><data value="2247094.73" title="$2,247,094.73">$2.25M</data></td><td>0.0%</td></tr>
-<tr><td>Emergency Preparedness</td><td>$26,977.69</td><td><data value="2180746.61" title="$2,180,746.61">$2.18M</data></td><td>0.0%</td></tr>
-<tr><td>City Clerk</td><td>$21,789.26</td><td><data value="1445865.99" title="$1,445,865.99">$1.45M</data></td><td>0.0%</td></tr>
-<tr><td>Business Services</td><td>$20,219.56</td><td><data value="2389400.10" title="$2,389,400.10">$2.39M</data></td><td>0.0%</td></tr>
-<tr><td>Assessing Department</td><td>$15,788.56</td><td><data value="6014280.90" title="$6,014,280.90">$6.01M</data></td><td>0.0%</td></tr>
-<tr><td>Election Dept-Listing Board</td><td>$14,690.70</td><td>$157,332.70</td><td>0.0%</td></tr>
-<tr><td>OPAT</td><td>$12,574.35</td><td>$847,598.66</td><td>0.0%</td></tr>
-<tr><td>Veterans&#x27; Services</td><td>$11,927.31</td><td><data value="1130486.95" title="$1,130,486.95">$1.13M</data></td><td>0.0%</td></tr>
-<tr><td>Planning</td><td>$10,839.60</td><td><data value="20133588.79" title="$20,133,588.79">$20.13M</data></td><td>0.0%</td></tr>
-<tr><td>Youth Employment &amp; Opportunity</td><td>$10,110.27</td><td><data value="1161785.26" title="$1,161,785.26">$1.16M</data></td><td>0.0%</td></tr>
-<tr><td>Off of Historic Pres</td><td>$8,632.46</td><td><data value="1502416.01" title="$1,502,416.01">$1.50M</data></td><td>0.0%</td></tr>
-<tr><td>Environment Department</td><td>$6,296.96</td><td><data value="4156195.57" title="$4,156,195.57">$4.16M</data></td><td>0.0%</td></tr>
-<tr><td>ASD Human Resources</td><td>$5,945.17</td><td><data value="7639100.61" title="$7,639,100.61">$7.64M</data></td><td>0.0%</td></tr>
-<tr><td>Treasury-Treasury Division</td><td>$5,939.35</td><td><data value="3525279.16" title="$3,525,279.16">$3.53M</data></td><td>0.0%</td></tr>
-<tr><td>Office ofWorkforce Development</td><td>$463.91</td><td><data value="5542603.27" title="$5,542,603.27">$5.54M</data></td><td>0.0%</td></tr>
-<tr><td>Capital Planning</td><td>$262.50</td><td><data value="1715386.82" title="$1,715,386.82">$1.72M</data></td><td>0.0%</td></tr>
-<tr><td>Budget</td><td>$107.04</td><td>$927,194.82</td><td>0.0%</td></tr>
-<tr><td>Boston City Council</td><td>$86.95</td><td><data value="7760784.79" title="$7,760,784.79">$7.76M</data></td><td>0.0%</td></tr>
-<tr><td>Off of Eco Opp &amp; Incl</td><td>$10.86</td><td><data value="3898054.08" title="$3,898,054.08">$3.90M</data></td><td>0.0%</td></tr>
-<tr><td>Office of Housing</td><td>$0.00</td><td><data value="14377988.76" title="$14,377,988.76">$14.38M</data></td><td>0.0%</td></tr>
-<tr><td>Law Department</td><td>$0.00</td><td><data value="7653856.51" title="$7,653,856.51">$7.65M</data></td><td>0.0%</td></tr>
-<tr><td>Mayor&#x27;s Office</td><td>$0.00</td><td><data value="6000990.15" title="$6,000,990.15">$6.00M</data></td><td>0.0%</td></tr>
-<tr><td>Human Services</td><td>$0.00</td><td><data value="4166899.03" title="$4,166,899.03">$4.17M</data></td><td>0.0%</td></tr>
-<tr><td>Chief of Staff</td><td>$0.00</td><td><data value="2754446.17" title="$2,754,446.17">$2.75M</data></td><td>0.0%</td></tr>
-<tr><td>Office of Arts &amp; Culture</td><td>$0.00</td><td><data value="2381594.71" title="$2,381,594.71">$2.38M</data></td><td>0.0%</td></tr>
-<tr><td>Finance</td><td>$0.00</td><td><data value="2257725.49" title="$2,257,725.49">$2.26M</data></td><td>0.0%</td></tr>
-<tr><td>Registry Division</td><td>$0.00</td><td><data value="1933329.17" title="$1,933,329.17">$1.93M</data></td><td>0.0%</td></tr>
-<tr><td>Workers Compensation Service</td><td>$0.00</td><td>$0.00</td><td>0.0%</td></tr>
-<tr><td>Consumer Affairs &amp; Licensing</td><td>$0.00</td><td><data value="1800825.73" title="$1,800,825.73">$1.80M</data></td><td>0.0%</td></tr>
-<tr><td>Labor Compliance &amp; Worker Prot</td><td>$0.00</td><td><data value="1564438.31" title="$1,564,438.31">$1.56M</data></td><td>0.0%</td></tr>
-<tr><td>Immigrant Advancement</td><td>$0.00</td><td><data value="1291145.93" title="$1,291,145.93">$1.29M</data></td><td>0.0%</td></tr>
-<tr><td>Office of Finance</td><td>$0.00</td><td><data value="1277500.43" title="$1,277,500.43">$1.28M</data></td><td>0.0%</td></tr>
-<tr><td>Data Info and Sys Improvement</td><td>$0.00</td><td><data value="1248969.11" title="$1,248,969.11">$1.25M</data></td><td>0.0%</td></tr>
-<tr><td>Labor Relations</td><td>$0.00</td><td><data value="1234458.86" title="$1,234,458.86">$1.23M</data></td><td>0.0%</td></tr>
-<tr><td>ASD Office Of Labor Relation</td><td>$0.00</td><td><data value="1191383.37" title="$1,191,383.37">$1.19M</data></td><td>0.0%</td></tr>
-<tr><td>Communications</td><td>$0.00</td><td><data value="1180502.08" title="$1,180,502.08">$1.18M</data></td><td>0.0%</td></tr>
-<tr><td>Operations</td><td>$0.00</td><td><data value="1146456.00" title="$1,146,456.00">$1.15M</data></td><td>0.0%</td></tr>
-<tr><td>Supplier Diversity</td><td>$0.00</td><td><data value="1076447.74" title="$1,076,447.74">$1.08M</data></td><td>0.0%</td></tr>
-<tr><td>Offc of Language and Communica</td><td>$0.00</td><td><data value="1119923.75" title="$1,119,923.75">$1.12M</data></td><td>0.0%</td></tr>
-<tr><td>Enrollment Services</td><td>$0.00</td><td><data value="1105733.22" title="$1,105,733.22">$1.11M</data></td><td>0.0%</td></tr>
-<tr><td>Black Male Ad</td><td>$0.00</td><td>$959,375.05</td><td>0.0%</td></tr>
-<tr><td>Equity</td><td>$0.00</td><td>$939,835.75</td><td>0.0%</td></tr>
-<tr><td>Office of People Operations</td><td>$0.00</td><td>$836,192.79</td><td>0.0%</td></tr>
-<tr><td>Comm. for Persons with Disabil</td><td>$0.00</td><td>$770,605.34</td><td>0.0%</td></tr>
-<tr><td>Fair Housing &amp; Equity</td><td>$0.00</td><td>$715,975.95</td><td>0.0%</td></tr>
-<tr><td>ASD Intergvernmtl Relations</td><td>$0.00</td><td>$676,119.35</td><td>0.0%</td></tr>
-<tr><td>Office of Food Justice</td><td>$0.00</td><td>$583,315.89</td><td>0.0%</td></tr>
-<tr><td>LGBTQ+ Advancement</td><td>$0.00</td><td>$485,351.34</td><td>0.0%</td></tr>
-<tr><td>Finance Commission</td><td>$0.00</td><td>$439,246.07</td><td>0.0%</td></tr>
-<tr><td>Off of Part Budgeting</td><td>$0.00</td><td>$371,847.70</td><td>0.0%</td></tr>
-<tr><td>Institutional Advancemt</td><td>$0.00</td><td>$337,752.93</td><td>0.0%</td></tr>
-<tr><td>Women&#x27;s Advancement</td><td>$0.00</td><td>$284,417.46</td><td>0.0%</td></tr>
-<tr><td>Legal Advisor</td><td>$0.00</td><td>$205,864.26</td><td>0.0%</td></tr>
-<tr><td>Boston School Committee</td><td>$0.00</td><td>$165,667.38</td><td>0.0%</td></tr>
-<tr><td>Strategy</td><td>$0.00</td><td>$895.41</td><td>0.0%</td></tr>
-<tr><td>Human Rights Commission</td><td>$0.00</td><td>$4,610.00</td><td>0.0%</td></tr>
+<tr><td>Boston Police Department</td><td><data value="101655214.50" title="$101,655,214.50">$101.66M</data></td><td><data value="307674421.08" title="$307,674,421.08">$307.67M</data></td><td data-sort-value="55.45257467849939">55.5%</td></tr>
+<tr><td>Boston Fire Department</td><td><data value="49885789.98" title="$49,885,789.98">$49.89M</data></td><td><data value="229634827.64" title="$229,634,827.64">$229.63M</data></td><td data-sort-value="27.21252921326418">27.2%</td></tr>
+<tr><td>Public Works Department</td><td><data value="8930813.88" title="$8,930,813.88">$8.93M</data></td><td><data value="23477748.47" title="$23,477,748.47">$23.48M</data></td><td data-sort-value="4.8717286767466215">4.9%</td></tr>
+<tr><td>Traffic Division</td><td><data value="3402508.53" title="$3,402,508.53">$3.40M</data></td><td><data value="23728797.50" title="$23,728,797.50">$23.73M</data></td><td data-sort-value="1.85605686124499">1.9%</td></tr>
+<tr><td>Property Management</td><td><data value="3051443.89" title="$3,051,443.89">$3.05M</data></td><td><data value="11919342.30" title="$11,919,342.30">$11.92M</data></td><td data-sort-value="1.6645522909941395">1.7%</td></tr>
+<tr><td>Inspectional Services Dept</td><td><data value="2796038.68" title="$2,796,038.68">$2.80M</data></td><td><data value="18719569.48" title="$18,719,569.48">$18.72M</data></td><td data-sort-value="1.5252296153157283">1.5%</td></tr>
+<tr><td>Parks Department</td><td><data value="2675160.46" title="$2,675,160.46">$2.68M</data></td><td><data value="19528148.38" title="$19,528,148.38">$19.53M</data></td><td data-sort-value="1.4592909563445835">1.5%</td></tr>
+<tr><td>Transportation</td><td><data value="2153451.23" title="$2,153,451.23">$2.15M</data></td><td><data value="23549689.52" title="$23,549,689.52">$23.55M</data></td><td data-sort-value="1.1747003411033219">1.2%</td></tr>
+<tr><td>Facilities Management</td><td><data value="1995249.22" title="$1,995,249.22">$2.00M</data></td><td><data value="33824478.58" title="$33,824,478.58">$33.82M</data></td><td data-sort-value="1.0884016812956276">1.1%</td></tr>
+<tr><td>Planning &amp; Engineering</td><td>$946,527.91</td><td><data value="6573822.05" title="$6,573,822.05">$6.57M</data></td><td data-sort-value="0.516327764126246">0.5%</td></tr>
+<tr><td>Boston Public Library</td><td>$893,950.81</td><td><data value="36884820.41" title="$36,884,820.41">$36.88M</data></td><td data-sort-value="0.48764713442643925">0.5%</td></tr>
+<tr><td>Boston Retirement System</td><td>$589,215.39</td><td><data value="4520442.16" title="$4,520,442.16">$4.52M</data></td><td data-sort-value="0.32141499652923505">0.3%</td></tr>
+<tr><td>Public Facilities Department</td><td>$563,354.83</td><td><data value="9632215.47" title="$9,632,215.47">$9.63M</data></td><td data-sort-value="0.30730814877251894">0.3%</td></tr>
+<tr><td>Boston Cntr - Youth &amp; Families</td><td>$532,570.79</td><td><data value="21724971.20" title="$21,724,971.20">$21.72M</data></td><td data-sort-value="0.290515559377059">0.3%</td></tr>
+<tr><td>Dpt of Innovation &amp; Technology</td><td>$477,744.54</td><td><data value="18960685.74" title="$18,960,685.74">$18.96M</data></td><td data-sort-value="0.2606080259817399">0.3%</td></tr>
+<tr><td>Election Division</td><td>$476,105.67</td><td><data value="2286256.67" title="$2,286,256.67">$2.29M</data></td><td data-sort-value="0.25971402795605714">0.3%</td></tr>
+<tr><td>Cemetery Division</td><td>$407,112.23</td><td><data value="1674191.92" title="$1,674,191.92">$1.67M</data></td><td data-sort-value="0.2220783404731827">0.2%</td></tr>
+<tr><td>Education</td><td>$379,985.21</td><td><data value="1030779492.99" title="$1,030,779,492.99">$1.03B</data></td><td data-sort-value="0.20728064308250782">0.2%</td></tr>
+<tr><td>Office of Streets</td><td>$336,237.40</td><td><data value="3836922.96" title="$3,836,922.96">$3.84M</data></td><td data-sort-value="0.18341636112729337">0.2%</td></tr>
+<tr><td>Safety Services</td><td>$305,343.32</td><td><data value="5268258.89" title="$5,268,258.89">$5.27M</data></td><td data-sort-value="0.1665637452851072">0.2%</td></tr>
+<tr><td>Neighborhood Services</td><td>$170,334.37</td><td><data value="5024406.61" title="$5,024,406.61">$5.02M</data></td><td data-sort-value="0.09291682103272869">0.1%</td></tr>
+<tr><td>Transportation-Parking Clerk</td><td>$98,796.53</td><td><data value="2665219.33" title="$2,665,219.33">$2.67M</data></td><td data-sort-value="0.05389317198087861">0.1%</td></tr>
+<tr><td>Procurement</td><td>$76,162.78</td><td><data value="3479132.29" title="$3,479,132.29">$3.48M</data></td><td data-sort-value="0.041546538133290935">0.0%</td></tr>
+<tr><td>Age Strong</td><td>$60,432.11</td><td><data value="6842431.68" title="$6,842,431.68">$6.84M</data></td><td data-sort-value="0.03296551100931758">0.0%</td></tr>
+<tr><td>Food &amp; Nutrition Services</td><td>$59,344.30</td><td><data value="17565014.13" title="$17,565,014.13">$17.57M</data></td><td data-sort-value="0.032372114344348474">0.0%</td></tr>
+<tr><td>Auditing Department</td><td>$56,904.80</td><td><data value="3713537.43" title="$3,713,537.43">$3.71M</data></td><td data-sort-value="0.031041375369534753">0.0%</td></tr>
+<tr><td>Office of Tourism</td><td>$49,049.80</td><td><data value="1128623.49" title="$1,128,623.49">$1.13M</data></td><td data-sort-value="0.026756499514990047">0.0%</td></tr>
+<tr><td>Office of Human Resources BPS</td><td>$48,331.25</td><td><data value="10452519.33" title="$10,452,519.33">$10.45M</data></td><td data-sort-value="0.02636453292743014">0.0%</td></tr>
+<tr><td>ASD Office of Budget Mangmnt</td><td>$39,479.56</td><td><data value="2361985.92" title="$2,361,985.92">$2.36M</data></td><td data-sort-value="0.02153596605882227">0.0%</td></tr>
+<tr><td>Treasury-Collecting Division</td><td>$33,880.32</td><td><data value="2247094.73" title="$2,247,094.73">$2.25M</data></td><td data-sort-value="0.018481599632367667">0.0%</td></tr>
+<tr><td>Emergency Preparedness</td><td>$26,977.69</td><td><data value="2180746.61" title="$2,180,746.61">$2.18M</data></td><td data-sort-value="0.014716238382226876">0.0%</td></tr>
+<tr><td>City Clerk</td><td>$21,789.26</td><td><data value="1445865.99" title="$1,445,865.99">$1.45M</data></td><td data-sort-value="0.011885967417237013">0.0%</td></tr>
+<tr><td>Business Services</td><td>$20,219.56</td><td><data value="2389400.10" title="$2,389,400.10">$2.39M</data></td><td data-sort-value="0.01102970139191826">0.0%</td></tr>
+<tr><td>Assessing Department</td><td>$15,788.56</td><td><data value="6014280.90" title="$6,014,280.90">$6.01M</data></td><td data-sort-value="0.008612605922600934">0.0%</td></tr>
+<tr><td>Election Dept-Listing Board</td><td>$14,690.70</td><td>$157,332.70</td><td data-sort-value="0.008013727016723092">0.0%</td></tr>
+<tr><td>OPAT</td><td>$12,574.35</td><td>$847,598.66</td><td data-sort-value="0.006859265270731279">0.0%</td></tr>
+<tr><td>Veterans&#x27; Services</td><td>$11,927.31</td><td><data value="1130486.95" title="$1,130,486.95">$1.13M</data></td><td data-sort-value="0.0065063071455976566">0.0%</td></tr>
+<tr><td>Planning</td><td>$10,839.60</td><td><data value="20133588.79" title="$20,133,588.79">$20.13M</data></td><td data-sort-value="0.005912965030289341">0.0%</td></tr>
+<tr><td>Youth Employment &amp; Opportunity</td><td>$10,110.27</td><td><data value="1161785.26" title="$1,161,785.26">$1.16M</data></td><td data-sort-value="0.005515117989296968">0.0%</td></tr>
+<tr><td>Off of Historic Pres</td><td>$8,632.46</td><td><data value="1502416.01" title="$1,502,416.01">$1.50M</data></td><td data-sort-value="0.00470897764727218">0.0%</td></tr>
+<tr><td>Environment Department</td><td>$6,296.96</td><td><data value="4156195.57" title="$4,156,195.57">$4.16M</data></td><td data-sort-value="0.0034349703196733064">0.0%</td></tr>
+<tr><td>ASD Human Resources</td><td>$5,945.17</td><td><data value="7639100.61" title="$7,639,100.61">$7.64M</data></td><td data-sort-value="0.0032430700680029967">0.0%</td></tr>
+<tr><td>Treasury-Treasury Division</td><td>$5,939.35</td><td><data value="3525279.16" title="$3,525,279.16">$3.53M</data></td><td data-sort-value="0.0032398952777453966">0.0%</td></tr>
+<tr><td>Office ofWorkforce Development</td><td>$463.91</td><td><data value="5542603.27" title="$5,542,603.27">$5.54M</data></td><td data-sort-value="0.0002530613313407809">0.0%</td></tr>
+<tr><td>Capital Planning</td><td>$262.50</td><td><data value="1715386.82" title="$1,715,386.82">$1.72M</data></td><td data-sort-value="0.00014319285955671353">0.0%</td></tr>
+<tr><td>Budget</td><td>$107.04</td><td>$927,194.82</td><td data-sort-value="5.838995690266902e-05">0.0%</td></tr>
+<tr><td>Boston City Council</td><td>$86.95</td><td><data value="7760784.79" title="$7,760,784.79">$7.76M</data></td><td data-sort-value="4.7430930051261874e-05">0.0%</td></tr>
+<tr><td>Off of Eco Opp &amp; Incl</td><td>$10.86</td><td><data value="3898054.08" title="$3,898,054.08">$3.90M</data></td><td data-sort-value="5.924093161089177e-06">0.0%</td></tr>
+<tr><td>Office of Housing</td><td>$0.00</td><td><data value="14377988.76" title="$14,377,988.76">$14.38M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Law Department</td><td>$0.00</td><td><data value="7653856.51" title="$7,653,856.51">$7.65M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Mayor&#x27;s Office</td><td>$0.00</td><td><data value="6000990.15" title="$6,000,990.15">$6.00M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Human Services</td><td>$0.00</td><td><data value="4166899.03" title="$4,166,899.03">$4.17M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Chief of Staff</td><td>$0.00</td><td><data value="2754446.17" title="$2,754,446.17">$2.75M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Office of Arts &amp; Culture</td><td>$0.00</td><td><data value="2381594.71" title="$2,381,594.71">$2.38M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Finance</td><td>$0.00</td><td><data value="2257725.49" title="$2,257,725.49">$2.26M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Registry Division</td><td>$0.00</td><td><data value="1933329.17" title="$1,933,329.17">$1.93M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Workers Compensation Service</td><td>$0.00</td><td>$0.00</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Consumer Affairs &amp; Licensing</td><td>$0.00</td><td><data value="1800825.73" title="$1,800,825.73">$1.80M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Labor Compliance &amp; Worker Prot</td><td>$0.00</td><td><data value="1564438.31" title="$1,564,438.31">$1.56M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Immigrant Advancement</td><td>$0.00</td><td><data value="1291145.93" title="$1,291,145.93">$1.29M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Office of Finance</td><td>$0.00</td><td><data value="1277500.43" title="$1,277,500.43">$1.28M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Data Info and Sys Improvement</td><td>$0.00</td><td><data value="1248969.11" title="$1,248,969.11">$1.25M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Labor Relations</td><td>$0.00</td><td><data value="1234458.86" title="$1,234,458.86">$1.23M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>ASD Office Of Labor Relation</td><td>$0.00</td><td><data value="1191383.37" title="$1,191,383.37">$1.19M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Communications</td><td>$0.00</td><td><data value="1180502.08" title="$1,180,502.08">$1.18M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Operations</td><td>$0.00</td><td><data value="1146456.00" title="$1,146,456.00">$1.15M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Supplier Diversity</td><td>$0.00</td><td><data value="1076447.74" title="$1,076,447.74">$1.08M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Offc of Language and Communica</td><td>$0.00</td><td><data value="1119923.75" title="$1,119,923.75">$1.12M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Enrollment Services</td><td>$0.00</td><td><data value="1105733.22" title="$1,105,733.22">$1.11M</data></td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Black Male Ad</td><td>$0.00</td><td>$959,375.05</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Equity</td><td>$0.00</td><td>$939,835.75</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Office of People Operations</td><td>$0.00</td><td>$836,192.79</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Comm. for Persons with Disabil</td><td>$0.00</td><td>$770,605.34</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Fair Housing &amp; Equity</td><td>$0.00</td><td>$715,975.95</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>ASD Intergvernmtl Relations</td><td>$0.00</td><td>$676,119.35</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Office of Food Justice</td><td>$0.00</td><td>$583,315.89</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>LGBTQ+ Advancement</td><td>$0.00</td><td>$485,351.34</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Finance Commission</td><td>$0.00</td><td>$439,246.07</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Off of Part Budgeting</td><td>$0.00</td><td>$371,847.70</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Institutional Advancemt</td><td>$0.00</td><td>$337,752.93</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Women&#x27;s Advancement</td><td>$0.00</td><td>$284,417.46</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Legal Advisor</td><td>$0.00</td><td>$205,864.26</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Boston School Committee</td><td>$0.00</td><td>$165,667.38</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Strategy</td><td>$0.00</td><td>$895.41</td><td data-sort-value="0.0">0.0%</td></tr>
+<tr><td>Human Rights Commission</td><td>$0.00</td><td>$4,610.00</td><td data-sort-value="0.0">0.0%</td></tr>
 </tbody></table></div>
 </section>
 <section id="earners" class="tab-panel">
-<p>20 of the 20 largest gross payments in 2025 were in the Police Department. Select any reporting unit, the Education group or the citywide list. Amounts include the cents reported by the City. Gross includes pay components beyond those shown.</p>
+<p>20 of the 20 largest gross payments in 2025 were in the Police Department. The interactive ranking covers all 25,397 payroll rows. Filter by reporting unit or the Education group. Gross includes pay components beyond those shown.</p>
 <label for="unit">Reporting unit</label><select id="unit"></select>
 <div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Name</th><th>Unit</th><th>Title</th><th>Gross</th><th>Regular</th><th>Overtime</th><th>Detail</th><th>Quinn</th></tr></thead><tbody>
 </tbody></table></div>
@@ -264,97 +262,96 @@
 <p>10,246 keys from 2015 appeared in 2025. Of those, 9,739 appeared in all eleven reports and accounted for 51.91% of 2025 gross pay.</p>
 <h2>Groups by number of distinct name keys in 2025</h2>
 <p>Group counts include transfers between departments. The added share uses current keys and the absent share uses prior keys. A dash indicates a zero denominator.</p>
-<label for="changeGroup">Find a group</label><input type="search" id="changeGroup" class="search-group" autocomplete="off">
 <div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Group</th><th>2024 keys</th><th>2025 keys</th><th>Added</th><th>Added share</th><th>Absent</th><th>Absent share</th></tr></thead><tbody>
-<tr><td>Education</td><td>12,673</td><td>12,789</td><td>1,471</td><td>11.50%</td><td>1,355</td><td>10.69%</td></tr>
-<tr><td>Boston Police Department</td><td>3,481</td><td>3,087</td><td>275</td><td>8.91%</td><td>669</td><td>19.22%</td></tr>
-<tr><td>Boston Fire Department</td><td>1,915</td><td>1,801</td><td>86</td><td>4.78%</td><td>200</td><td>10.44%</td></tr>
-<tr><td>Transportation</td><td>784</td><td>760</td><td>85</td><td>11.18%</td><td>109</td><td>13.90%</td></tr>
-<tr><td>Food &amp; Nutrition Services</td><td>654</td><td>667</td><td>130</td><td>19.49%</td><td>117</td><td>17.89%</td></tr>
-<tr><td>Facilities Management</td><td>631</td><td>609</td><td>38</td><td>6.24%</td><td>60</td><td>9.51%</td></tr>
-<tr><td>Boston Public Library</td><td>533</td><td>556</td><td>60</td><td>10.79%</td><td>37</td><td>6.94%</td></tr>
-<tr><td>Boston Cntr - Youth &amp; Families</td><td>414</td><td>460</td><td>128</td><td>27.83%</td><td>82</td><td>19.81%</td></tr>
-<tr><td>Traffic Division</td><td>365</td><td>410</td><td>102</td><td>24.88%</td><td>57</td><td>15.62%</td></tr>
-<tr><td>Public Works Department</td><td>405</td><td>401</td><td>63</td><td>15.71%</td><td>67</td><td>16.54%</td></tr>
-<tr><td>Parks Department</td><td>389</td><td>396</td><td>73</td><td>18.43%</td><td>66</td><td>16.97%</td></tr>
-<tr><td>Inspectional Services Dept</td><td>235</td><td>244</td><td>26</td><td>10.66%</td><td>17</td><td>7.23%</td></tr>
-<tr><td>Planning</td><td>187</td><td>219</td><td>45</td><td>20.55%</td><td>13</td><td>6.95%</td></tr>
-<tr><td>Dpt of Innovation &amp; Technology</td><td>177</td><td>201</td><td>46</td><td>22.89%</td><td>22</td><td>12.43%</td></tr>
-<tr><td>Property Management</td><td>190</td><td>197</td><td>33</td><td>16.75%</td><td>26</td><td>13.68%</td></tr>
-<tr><td>Office of Housing</td><td>170</td><td>163</td><td>17</td><td>10.43%</td><td>24</td><td>14.12%</td></tr>
-<tr><td>Boston City Council</td><td>156</td><td>141</td><td>47</td><td>33.33%</td><td>62</td><td>39.74%</td></tr>
-<tr><td>Office of Human Resources BPS</td><td>114</td><td>106</td><td>29</td><td>27.36%</td><td>37</td><td>32.46%</td></tr>
-<tr><td>Age Strong</td><td>97</td><td>103</td><td>16</td><td>15.53%</td><td>10</td><td>10.31%</td></tr>
-<tr><td>Business Services</td><td>92</td><td>94</td><td>26</td><td>27.66%</td><td>24</td><td>26.09%</td></tr>
-<tr><td>ASD Human Resources</td><td>92</td><td>93</td><td>29</td><td>31.18%</td><td>28</td><td>30.43%</td></tr>
-<tr><td>Safety Services</td><td>87</td><td>90</td><td>15</td><td>16.67%</td><td>12</td><td>13.79%</td></tr>
-<tr><td>Public Facilities Department</td><td>88</td><td>89</td><td>8</td><td>8.99%</td><td>7</td><td>7.95%</td></tr>
-<tr><td>Assessing Department</td><td>84</td><td>88</td><td>15</td><td>17.05%</td><td>11</td><td>13.10%</td></tr>
-<tr><td>Mayor&#x27;s Office</td><td>61</td><td>81</td><td>30</td><td>37.04%</td><td>10</td><td>16.39%</td></tr>
-<tr><td>Office ofWorkforce Development</td><td>65</td><td>78</td><td>21</td><td>26.92%</td><td>8</td><td>12.31%</td></tr>
-<tr><td>Law Department</td><td>79</td><td>77</td><td>12</td><td>15.58%</td><td>14</td><td>17.72%</td></tr>
-<tr><td>Neighborhood Services</td><td>70</td><td>76</td><td>15</td><td>19.74%</td><td>9</td><td>12.86%</td></tr>
-<tr><td>Planning &amp; Engineering</td><td>65</td><td>71</td><td>12</td><td>16.90%</td><td>6</td><td>9.23%</td></tr>
-<tr><td>Boston Retirement System</td><td>54</td><td>61</td><td>8</td><td>13.11%</td><td>1</td><td>1.85%</td></tr>
-<tr><td>Environment Department</td><td>47</td><td>56</td><td>23</td><td>41.07%</td><td>14</td><td>29.79%</td></tr>
-<tr><td>Transportation-Parking Clerk</td><td>50</td><td>53</td><td>10</td><td>18.87%</td><td>7</td><td>14.00%</td></tr>
-<tr><td>Human Services</td><td>49</td><td>52</td><td>12</td><td>23.08%</td><td>9</td><td>18.37%</td></tr>
-<tr><td>Office of Arts &amp; Culture</td><td>31</td><td>51</td><td>21</td><td>41.18%</td><td>1</td><td>3.23%</td></tr>
-<tr><td>Workers Compensation Service</td><td>49</td><td>48</td><td>13</td><td>27.08%</td><td>14</td><td>28.57%</td></tr>
-<tr><td>Election Division</td><td>38</td><td>47</td><td>13</td><td>27.66%</td><td>4</td><td>10.53%</td></tr>
-<tr><td>Office of Streets</td><td>42</td><td>45</td><td>10</td><td>22.22%</td><td>7</td><td>16.67%</td></tr>
-<tr><td>Auditing Department</td><td>41</td><td>43</td><td>6</td><td>13.95%</td><td>4</td><td>9.76%</td></tr>
-<tr><td>Off of Eco Opp &amp; Incl</td><td>40</td><td>42</td><td>6</td><td>14.29%</td><td>4</td><td>10.00%</td></tr>
-<tr><td>Procurement</td><td>39</td><td>36</td><td>1</td><td>2.78%</td><td>4</td><td>10.26%</td></tr>
-<tr><td>Cemetery Division</td><td>28</td><td>33</td><td>7</td><td>21.21%</td><td>2</td><td>7.14%</td></tr>
-<tr><td>Registry Division</td><td>24</td><td>33</td><td>13</td><td>39.39%</td><td>4</td><td>16.67%</td></tr>
-<tr><td>Treasury-Collecting Division</td><td>28</td><td>33</td><td>8</td><td>24.24%</td><td>3</td><td>10.71%</td></tr>
-<tr><td>Treasury-Treasury Division</td><td>37</td><td>33</td><td>5</td><td>15.15%</td><td>9</td><td>24.32%</td></tr>
-<tr><td>Budget</td><td>27</td><td>31</td><td>10</td><td>32.26%</td><td>6</td><td>22.22%</td></tr>
-<tr><td>ASD Office of Budget Mangmnt</td><td>29</td><td>29</td><td>6</td><td>20.69%</td><td>6</td><td>20.69%</td></tr>
-<tr><td>Consumer Affairs &amp; Licensing</td><td>26</td><td>27</td><td>3</td><td>11.11%</td><td>2</td><td>7.69%</td></tr>
-<tr><td>Emergency Preparedness</td><td>25</td><td>27</td><td>7</td><td>25.93%</td><td>5</td><td>20.00%</td></tr>
-<tr><td>Finance</td><td>31</td><td>25</td><td>5</td><td>20.00%</td><td>11</td><td>35.48%</td></tr>
-<tr><td>Election Dept-Listing Board</td><td>27</td><td>23</td><td>19</td><td>82.61%</td><td>23</td><td>85.19%</td></tr>
-<tr><td>OPAT</td><td>23</td><td>23</td><td>12</td><td>52.17%</td><td>12</td><td>52.17%</td></tr>
-<tr><td>Equity</td><td>16</td><td>20</td><td>12</td><td>60.00%</td><td>8</td><td>50.00%</td></tr>
-<tr><td>Chief of Staff</td><td>16</td><td>18</td><td>6</td><td>33.33%</td><td>4</td><td>25.00%</td></tr>
-<tr><td>Capital Planning</td><td>14</td><td>17</td><td>4</td><td>23.53%</td><td>1</td><td>7.14%</td></tr>
-<tr><td>City Clerk</td><td>15</td><td>17</td><td>2</td><td>11.76%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Immigrant Advancement</td><td>17</td><td>17</td><td>2</td><td>11.76%</td><td>2</td><td>11.76%</td></tr>
-<tr><td>Off of Historic Pres</td><td>17</td><td>16</td><td>2</td><td>12.50%</td><td>3</td><td>17.65%</td></tr>
-<tr><td>Youth Employment &amp; Opportunity</td><td>16</td><td>16</td><td>1</td><td>6.25%</td><td>1</td><td>6.25%</td></tr>
-<tr><td>Labor Compliance &amp; Worker Prot</td><td>15</td><td>15</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Labor Relations</td><td>20</td><td>15</td><td>3</td><td>20.00%</td><td>8</td><td>40.00%</td></tr>
-<tr><td>Offc of Language and Communica</td><td>16</td><td>15</td><td>6</td><td>40.00%</td><td>7</td><td>43.75%</td></tr>
-<tr><td>Veterans&#x27; Services</td><td>17</td><td>15</td><td>3</td><td>20.00%</td><td>5</td><td>29.41%</td></tr>
-<tr><td>Black Male Ad</td><td>12</td><td>14</td><td>3</td><td>21.43%</td><td>1</td><td>8.33%</td></tr>
-<tr><td>Office of Tourism</td><td>13</td><td>14</td><td>1</td><td>7.14%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Supplier Diversity</td><td>12</td><td>14</td><td>4</td><td>28.57%</td><td>2</td><td>16.67%</td></tr>
-<tr><td>ASD Office Of Labor Relation</td><td>13</td><td>13</td><td>5</td><td>38.46%</td><td>5</td><td>38.46%</td></tr>
-<tr><td>Fair Housing &amp; Equity</td><td>13</td><td>13</td><td>1</td><td>7.69%</td><td>1</td><td>7.69%</td></tr>
-<tr><td>Office of Finance</td><td>13</td><td>12</td><td>2</td><td>16.67%</td><td>3</td><td>23.08%</td></tr>
-<tr><td>Communications</td><td>14</td><td>11</td><td>2</td><td>18.18%</td><td>5</td><td>35.71%</td></tr>
-<tr><td>Data Info and Sys Improvement</td><td>1</td><td>11</td><td>10</td><td>90.91%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Office of Food Justice</td><td>11</td><td>10</td><td>2</td><td>20.00%</td><td>3</td><td>27.27%</td></tr>
-<tr><td>Boston School Committee</td><td>10</td><td>9</td><td>2</td><td>22.22%</td><td>3</td><td>30.00%</td></tr>
-<tr><td>Comm. for Persons with Disabil</td><td>9</td><td>9</td><td>1</td><td>11.11%</td><td>1</td><td>11.11%</td></tr>
-<tr><td>Enrollment Services</td><td>10</td><td>9</td><td>0</td><td>0.00%</td><td>1</td><td>10.00%</td></tr>
-<tr><td>Office of People Operations</td><td>8</td><td>8</td><td>3</td><td>37.50%</td><td>3</td><td>37.50%</td></tr>
-<tr><td>Operations</td><td>9</td><td>8</td><td>1</td><td>12.50%</td><td>2</td><td>22.22%</td></tr>
-<tr><td>ASD Intergvernmtl Relations</td><td>9</td><td>7</td><td>0</td><td>0.00%</td><td>2</td><td>22.22%</td></tr>
-<tr><td>LGBTQ+ Advancement</td><td>5</td><td>6</td><td>1</td><td>16.67%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Women&#x27;s Advancement</td><td>4</td><td>5</td><td>3</td><td>60.00%</td><td>2</td><td>50.00%</td></tr>
-<tr><td>Finance Commission</td><td>3</td><td>4</td><td>1</td><td>25.00%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Institutional Advancemt</td><td>3</td><td>3</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Off of Part Budgeting</td><td>3</td><td>3</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Legal Advisor</td><td>2</td><td>2</td><td>2</td><td>100.00%</td><td>2</td><td>100.00%</td></tr>
-<tr><td>Human Rights Commission</td><td>0</td><td>1</td><td>1</td><td>100.00%</td><td>0</td><td>—</td></tr>
-<tr><td>Strategy</td><td>1</td><td>1</td><td>1</td><td>100.00%</td><td>1</td><td>100.00%</td></tr>
+<tr><td>Education</td><td>12,673</td><td>12,789</td><td>1,471</td><td data-sort-value="11.502072093205099">11.50%</td><td>1,355</td><td data-sort-value="10.692022409847707">10.69%</td></tr>
+<tr><td>Boston Police Department</td><td>3,481</td><td>3,087</td><td>275</td><td data-sort-value="8.908325234855846">8.91%</td><td>669</td><td data-sort-value="19.21861534041942">19.22%</td></tr>
+<tr><td>Boston Fire Department</td><td>1,915</td><td>1,801</td><td>86</td><td data-sort-value="4.775124930594115">4.78%</td><td>200</td><td data-sort-value="10.443864229765014">10.44%</td></tr>
+<tr><td>Transportation</td><td>784</td><td>760</td><td>85</td><td data-sort-value="11.18421052631579">11.18%</td><td>109</td><td data-sort-value="13.903061224489797">13.90%</td></tr>
+<tr><td>Food &amp; Nutrition Services</td><td>654</td><td>667</td><td>130</td><td data-sort-value="19.490254872563717">19.49%</td><td>117</td><td data-sort-value="17.889908256880734">17.89%</td></tr>
+<tr><td>Facilities Management</td><td>631</td><td>609</td><td>38</td><td data-sort-value="6.239737274220033">6.24%</td><td>60</td><td data-sort-value="9.508716323296355">9.51%</td></tr>
+<tr><td>Boston Public Library</td><td>533</td><td>556</td><td>60</td><td data-sort-value="10.79136690647482">10.79%</td><td>37</td><td data-sort-value="6.941838649155723">6.94%</td></tr>
+<tr><td>Boston Cntr - Youth &amp; Families</td><td>414</td><td>460</td><td>128</td><td data-sort-value="27.82608695652174">27.83%</td><td>82</td><td data-sort-value="19.806763285024154">19.81%</td></tr>
+<tr><td>Traffic Division</td><td>365</td><td>410</td><td>102</td><td data-sort-value="24.878048780487806">24.88%</td><td>57</td><td data-sort-value="15.616438356164384">15.62%</td></tr>
+<tr><td>Public Works Department</td><td>405</td><td>401</td><td>63</td><td data-sort-value="15.71072319201995">15.71%</td><td>67</td><td data-sort-value="16.54320987654321">16.54%</td></tr>
+<tr><td>Parks Department</td><td>389</td><td>396</td><td>73</td><td data-sort-value="18.434343434343436">18.43%</td><td>66</td><td data-sort-value="16.966580976863753">16.97%</td></tr>
+<tr><td>Inspectional Services Dept</td><td>235</td><td>244</td><td>26</td><td data-sort-value="10.655737704918034">10.66%</td><td>17</td><td data-sort-value="7.23404255319149">7.23%</td></tr>
+<tr><td>Planning</td><td>187</td><td>219</td><td>45</td><td data-sort-value="20.54794520547945">20.55%</td><td>13</td><td data-sort-value="6.951871657754011">6.95%</td></tr>
+<tr><td>Dpt of Innovation &amp; Technology</td><td>177</td><td>201</td><td>46</td><td data-sort-value="22.885572139303484">22.89%</td><td>22</td><td data-sort-value="12.429378531073446">12.43%</td></tr>
+<tr><td>Property Management</td><td>190</td><td>197</td><td>33</td><td data-sort-value="16.751269035532996">16.75%</td><td>26</td><td data-sort-value="13.68421052631579">13.68%</td></tr>
+<tr><td>Office of Housing</td><td>170</td><td>163</td><td>17</td><td data-sort-value="10.429447852760736">10.43%</td><td>24</td><td data-sort-value="14.117647058823529">14.12%</td></tr>
+<tr><td>Boston City Council</td><td>156</td><td>141</td><td>47</td><td data-sort-value="33.333333333333336">33.33%</td><td>62</td><td data-sort-value="39.743589743589745">39.74%</td></tr>
+<tr><td>Office of Human Resources BPS</td><td>114</td><td>106</td><td>29</td><td data-sort-value="27.358490566037737">27.36%</td><td>37</td><td data-sort-value="32.45614035087719">32.46%</td></tr>
+<tr><td>Age Strong</td><td>97</td><td>103</td><td>16</td><td data-sort-value="15.533980582524272">15.53%</td><td>10</td><td data-sort-value="10.309278350515465">10.31%</td></tr>
+<tr><td>Business Services</td><td>92</td><td>94</td><td>26</td><td data-sort-value="27.659574468085108">27.66%</td><td>24</td><td data-sort-value="26.08695652173913">26.09%</td></tr>
+<tr><td>ASD Human Resources</td><td>92</td><td>93</td><td>29</td><td data-sort-value="31.182795698924732">31.18%</td><td>28</td><td data-sort-value="30.434782608695652">30.43%</td></tr>
+<tr><td>Safety Services</td><td>87</td><td>90</td><td>15</td><td data-sort-value="16.666666666666668">16.67%</td><td>12</td><td data-sort-value="13.793103448275861">13.79%</td></tr>
+<tr><td>Public Facilities Department</td><td>88</td><td>89</td><td>8</td><td data-sort-value="8.98876404494382">8.99%</td><td>7</td><td data-sort-value="7.954545454545454">7.95%</td></tr>
+<tr><td>Assessing Department</td><td>84</td><td>88</td><td>15</td><td data-sort-value="17.045454545454547">17.05%</td><td>11</td><td data-sort-value="13.095238095238095">13.10%</td></tr>
+<tr><td>Mayor&#x27;s Office</td><td>61</td><td>81</td><td>30</td><td data-sort-value="37.03703703703704">37.04%</td><td>10</td><td data-sort-value="16.39344262295082">16.39%</td></tr>
+<tr><td>Office ofWorkforce Development</td><td>65</td><td>78</td><td>21</td><td data-sort-value="26.923076923076923">26.92%</td><td>8</td><td data-sort-value="12.307692307692308">12.31%</td></tr>
+<tr><td>Law Department</td><td>79</td><td>77</td><td>12</td><td data-sort-value="15.584415584415584">15.58%</td><td>14</td><td data-sort-value="17.72151898734177">17.72%</td></tr>
+<tr><td>Neighborhood Services</td><td>70</td><td>76</td><td>15</td><td data-sort-value="19.736842105263158">19.74%</td><td>9</td><td data-sort-value="12.857142857142858">12.86%</td></tr>
+<tr><td>Planning &amp; Engineering</td><td>65</td><td>71</td><td>12</td><td data-sort-value="16.901408450704224">16.90%</td><td>6</td><td data-sort-value="9.23076923076923">9.23%</td></tr>
+<tr><td>Boston Retirement System</td><td>54</td><td>61</td><td>8</td><td data-sort-value="13.114754098360656">13.11%</td><td>1</td><td data-sort-value="1.8518518518518519">1.85%</td></tr>
+<tr><td>Environment Department</td><td>47</td><td>56</td><td>23</td><td data-sort-value="41.07142857142857">41.07%</td><td>14</td><td data-sort-value="29.78723404255319">29.79%</td></tr>
+<tr><td>Transportation-Parking Clerk</td><td>50</td><td>53</td><td>10</td><td data-sort-value="18.867924528301888">18.87%</td><td>7</td><td data-sort-value="14.0">14.00%</td></tr>
+<tr><td>Human Services</td><td>49</td><td>52</td><td>12</td><td data-sort-value="23.076923076923077">23.08%</td><td>9</td><td data-sort-value="18.367346938775512">18.37%</td></tr>
+<tr><td>Office of Arts &amp; Culture</td><td>31</td><td>51</td><td>21</td><td data-sort-value="41.1764705882353">41.18%</td><td>1</td><td data-sort-value="3.225806451612903">3.23%</td></tr>
+<tr><td>Workers Compensation Service</td><td>49</td><td>48</td><td>13</td><td data-sort-value="27.083333333333332">27.08%</td><td>14</td><td data-sort-value="28.571428571428573">28.57%</td></tr>
+<tr><td>Election Division</td><td>38</td><td>47</td><td>13</td><td data-sort-value="27.659574468085108">27.66%</td><td>4</td><td data-sort-value="10.526315789473685">10.53%</td></tr>
+<tr><td>Office of Streets</td><td>42</td><td>45</td><td>10</td><td data-sort-value="22.22222222222222">22.22%</td><td>7</td><td data-sort-value="16.666666666666668">16.67%</td></tr>
+<tr><td>Auditing Department</td><td>41</td><td>43</td><td>6</td><td data-sort-value="13.953488372093023">13.95%</td><td>4</td><td data-sort-value="9.75609756097561">9.76%</td></tr>
+<tr><td>Off of Eco Opp &amp; Incl</td><td>40</td><td>42</td><td>6</td><td data-sort-value="14.285714285714286">14.29%</td><td>4</td><td data-sort-value="10.0">10.00%</td></tr>
+<tr><td>Procurement</td><td>39</td><td>36</td><td>1</td><td data-sort-value="2.7777777777777777">2.78%</td><td>4</td><td data-sort-value="10.256410256410257">10.26%</td></tr>
+<tr><td>Cemetery Division</td><td>28</td><td>33</td><td>7</td><td data-sort-value="21.21212121212121">21.21%</td><td>2</td><td data-sort-value="7.142857142857143">7.14%</td></tr>
+<tr><td>Registry Division</td><td>24</td><td>33</td><td>13</td><td data-sort-value="39.39393939393939">39.39%</td><td>4</td><td data-sort-value="16.666666666666668">16.67%</td></tr>
+<tr><td>Treasury-Collecting Division</td><td>28</td><td>33</td><td>8</td><td data-sort-value="24.242424242424242">24.24%</td><td>3</td><td data-sort-value="10.714285714285714">10.71%</td></tr>
+<tr><td>Treasury-Treasury Division</td><td>37</td><td>33</td><td>5</td><td data-sort-value="15.151515151515152">15.15%</td><td>9</td><td data-sort-value="24.324324324324323">24.32%</td></tr>
+<tr><td>Budget</td><td>27</td><td>31</td><td>10</td><td data-sort-value="32.25806451612903">32.26%</td><td>6</td><td data-sort-value="22.22222222222222">22.22%</td></tr>
+<tr><td>ASD Office of Budget Mangmnt</td><td>29</td><td>29</td><td>6</td><td data-sort-value="20.689655172413794">20.69%</td><td>6</td><td data-sort-value="20.689655172413794">20.69%</td></tr>
+<tr><td>Consumer Affairs &amp; Licensing</td><td>26</td><td>27</td><td>3</td><td data-sort-value="11.11111111111111">11.11%</td><td>2</td><td data-sort-value="7.6923076923076925">7.69%</td></tr>
+<tr><td>Emergency Preparedness</td><td>25</td><td>27</td><td>7</td><td data-sort-value="25.925925925925927">25.93%</td><td>5</td><td data-sort-value="20.0">20.00%</td></tr>
+<tr><td>Finance</td><td>31</td><td>25</td><td>5</td><td data-sort-value="20.0">20.00%</td><td>11</td><td data-sort-value="35.483870967741936">35.48%</td></tr>
+<tr><td>Election Dept-Listing Board</td><td>27</td><td>23</td><td>19</td><td data-sort-value="82.6086956521739">82.61%</td><td>23</td><td data-sort-value="85.18518518518519">85.19%</td></tr>
+<tr><td>OPAT</td><td>23</td><td>23</td><td>12</td><td data-sort-value="52.17391304347826">52.17%</td><td>12</td><td data-sort-value="52.17391304347826">52.17%</td></tr>
+<tr><td>Equity</td><td>16</td><td>20</td><td>12</td><td data-sort-value="60.0">60.00%</td><td>8</td><td data-sort-value="50.0">50.00%</td></tr>
+<tr><td>Chief of Staff</td><td>16</td><td>18</td><td>6</td><td data-sort-value="33.333333333333336">33.33%</td><td>4</td><td data-sort-value="25.0">25.00%</td></tr>
+<tr><td>Capital Planning</td><td>14</td><td>17</td><td>4</td><td data-sort-value="23.529411764705884">23.53%</td><td>1</td><td data-sort-value="7.142857142857143">7.14%</td></tr>
+<tr><td>City Clerk</td><td>15</td><td>17</td><td>2</td><td data-sort-value="11.764705882352942">11.76%</td><td>0</td><td data-sort-value="0.0">0.00%</td></tr>
+<tr><td>Immigrant Advancement</td><td>17</td><td>17</td><td>2</td><td data-sort-value="11.764705882352942">11.76%</td><td>2</td><td data-sort-value="11.764705882352942">11.76%</td></tr>
+<tr><td>Off of Historic Pres</td><td>17</td><td>16</td><td>2</td><td data-sort-value="12.5">12.50%</td><td>3</td><td data-sort-value="17.647058823529413">17.65%</td></tr>
+<tr><td>Youth Employment &amp; Opportunity</td><td>16</td><td>16</td><td>1</td><td data-sort-value="6.25">6.25%</td><td>1</td><td data-sort-value="6.25">6.25%</td></tr>
+<tr><td>Labor Compliance &amp; Worker Prot</td><td>15</td><td>15</td><td>0</td><td data-sort-value="0.0">0.00%</td><td>0</td><td data-sort-value="0.0">0.00%</td></tr>
+<tr><td>Labor Relations</td><td>20</td><td>15</td><td>3</td><td data-sort-value="20.0">20.00%</td><td>8</td><td data-sort-value="40.0">40.00%</td></tr>
+<tr><td>Offc of Language and Communica</td><td>16</td><td>15</td><td>6</td><td data-sort-value="40.0">40.00%</td><td>7</td><td data-sort-value="43.75">43.75%</td></tr>
+<tr><td>Veterans&#x27; Services</td><td>17</td><td>15</td><td>3</td><td data-sort-value="20.0">20.00%</td><td>5</td><td data-sort-value="29.41176470588235">29.41%</td></tr>
+<tr><td>Black Male Ad</td><td>12</td><td>14</td><td>3</td><td data-sort-value="21.428571428571427">21.43%</td><td>1</td><td data-sort-value="8.333333333333334">8.33%</td></tr>
+<tr><td>Office of Tourism</td><td>13</td><td>14</td><td>1</td><td data-sort-value="7.142857142857143">7.14%</td><td>0</td><td data-sort-value="0.0">0.00%</td></tr>
+<tr><td>Supplier Diversity</td><td>12</td><td>14</td><td>4</td><td data-sort-value="28.571428571428573">28.57%</td><td>2</td><td data-sort-value="16.666666666666668">16.67%</td></tr>
+<tr><td>ASD Office Of Labor Relation</td><td>13</td><td>13</td><td>5</td><td data-sort-value="38.46153846153846">38.46%</td><td>5</td><td data-sort-value="38.46153846153846">38.46%</td></tr>
+<tr><td>Fair Housing &amp; Equity</td><td>13</td><td>13</td><td>1</td><td data-sort-value="7.6923076923076925">7.69%</td><td>1</td><td data-sort-value="7.6923076923076925">7.69%</td></tr>
+<tr><td>Office of Finance</td><td>13</td><td>12</td><td>2</td><td data-sort-value="16.666666666666668">16.67%</td><td>3</td><td data-sort-value="23.076923076923077">23.08%</td></tr>
+<tr><td>Communications</td><td>14</td><td>11</td><td>2</td><td data-sort-value="18.181818181818183">18.18%</td><td>5</td><td data-sort-value="35.714285714285715">35.71%</td></tr>
+<tr><td>Data Info and Sys Improvement</td><td>1</td><td>11</td><td>10</td><td data-sort-value="90.9090909090909">90.91%</td><td>0</td><td data-sort-value="0.0">0.00%</td></tr>
+<tr><td>Office of Food Justice</td><td>11</td><td>10</td><td>2</td><td data-sort-value="20.0">20.00%</td><td>3</td><td data-sort-value="27.272727272727273">27.27%</td></tr>
+<tr><td>Boston School Committee</td><td>10</td><td>9</td><td>2</td><td data-sort-value="22.22222222222222">22.22%</td><td>3</td><td data-sort-value="30.0">30.00%</td></tr>
+<tr><td>Comm. for Persons with Disabil</td><td>9</td><td>9</td><td>1</td><td data-sort-value="11.11111111111111">11.11%</td><td>1</td><td data-sort-value="11.11111111111111">11.11%</td></tr>
+<tr><td>Enrollment Services</td><td>10</td><td>9</td><td>0</td><td data-sort-value="0.0">0.00%</td><td>1</td><td data-sort-value="10.0">10.00%</td></tr>
+<tr><td>Office of People Operations</td><td>8</td><td>8</td><td>3</td><td data-sort-value="37.5">37.50%</td><td>3</td><td data-sort-value="37.5">37.50%</td></tr>
+<tr><td>Operations</td><td>9</td><td>8</td><td>1</td><td data-sort-value="12.5">12.50%</td><td>2</td><td data-sort-value="22.22222222222222">22.22%</td></tr>
+<tr><td>ASD Intergvernmtl Relations</td><td>9</td><td>7</td><td>0</td><td data-sort-value="0.0">0.00%</td><td>2</td><td data-sort-value="22.22222222222222">22.22%</td></tr>
+<tr><td>LGBTQ+ Advancement</td><td>5</td><td>6</td><td>1</td><td data-sort-value="16.666666666666668">16.67%</td><td>0</td><td data-sort-value="0.0">0.00%</td></tr>
+<tr><td>Women&#x27;s Advancement</td><td>4</td><td>5</td><td>3</td><td data-sort-value="60.0">60.00%</td><td>2</td><td data-sort-value="50.0">50.00%</td></tr>
+<tr><td>Finance Commission</td><td>3</td><td>4</td><td>1</td><td data-sort-value="25.0">25.00%</td><td>0</td><td data-sort-value="0.0">0.00%</td></tr>
+<tr><td>Institutional Advancemt</td><td>3</td><td>3</td><td>0</td><td data-sort-value="0.0">0.00%</td><td>0</td><td data-sort-value="0.0">0.00%</td></tr>
+<tr><td>Off of Part Budgeting</td><td>3</td><td>3</td><td>0</td><td data-sort-value="0.0">0.00%</td><td>0</td><td data-sort-value="0.0">0.00%</td></tr>
+<tr><td>Legal Advisor</td><td>2</td><td>2</td><td>2</td><td data-sort-value="100.0">100.00%</td><td>2</td><td data-sort-value="100.0">100.00%</td></tr>
+<tr><td>Human Rights Commission</td><td>0</td><td>1</td><td>1</td><td data-sort-value="100.0">100.00%</td><td>0</td><td>—</td></tr>
+<tr><td>Strategy</td><td>1</td><td>1</td><td>1</td><td data-sort-value="100.0">100.00%</td><td>1</td><td data-sort-value="100.0">100.00%</td></tr>
 </tbody></table></div>
 </section>
 <section id="areas" class="tab-panel">
-<h2>Most common education titles in 2025</h2>
+<h2>Education titles by payroll row count in 2025</h2>
 <div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Title</th><th>Rows</th><th>Median pay</th><th>Gross</th></tr></thead><tbody>
 <tr><td>Teacher</td><td>5,368</td><td>$122,847.90</td><td><data value="592005676.23" title="$592,005,676.23">$592.01M</data></td></tr>
 <tr><td>Paraprofessional</td><td>1,541</td><td>$54,695.64</td><td><data value="76074551.72" title="$76,074,551.72">$76.07M</data></td></tr>
@@ -366,6 +363,229 @@
 <tr><td>Instructional Coach</td><td>198</td><td>$142,165.22</td><td><data value="25793613.78" title="$25,793,613.78">$25.79M</data></td></tr>
 <tr><td>Speech &amp; Language Pathologist</td><td>187</td><td>$123,192.39</td><td><data value="19670673.28" title="$19,670,673.28">$19.67M</data></td></tr>
 <tr><td>Nurse</td><td>184</td><td>$119,955.22</td><td><data value="19647248.95" title="$19,647,248.95">$19.65M</data></td></tr>
+<tr><td>ABA Specialist (BTU)</td><td>177</td><td>$60,111.29</td><td><data value="8840643.37" title="$8,840,643.37">$8.84M</data></td></tr>
+<tr><td>Community Field Coordinator</td><td>176</td><td>$84,345.10</td><td><data value="13819906.83" title="$13,819,906.83">$13.82M</data></td></tr>
+<tr><td>Surround Care Paraprofessional</td><td>169</td><td>$55,434.65</td><td><data value="8657011.55" title="$8,657,011.55">$8.66M</data></td></tr>
+<tr><td>SpEd Support Svcs Coordinator</td><td>155</td><td>$139,935.98</td><td><data value="20325249.71" title="$20,325,249.71">$20.33M</data></td></tr>
+<tr><td>Per Diem Substitute Teacher</td><td>136</td><td>$5,724.50</td><td><data value="1159572.54" title="$1,159,572.54">$1.16M</data></td></tr>
+<tr><td>Specialist (BTU)</td><td>132</td><td>$126,957.23</td><td><data value="14994745.13" title="$14,994,745.13">$14.99M</data></td></tr>
+<tr><td>Family Liaison BTU</td><td>127</td><td>$94,354.10</td><td><data value="10769140.96" title="$10,769,140.96">$10.77M</data></td></tr>
+<tr><td>Sub Teacher - Retiree</td><td>120</td><td>$15,088.12</td><td><data value="2204238.03" title="$2,204,238.03">$2.20M</data></td></tr>
+<tr><td>School Psychologist(1)</td><td>113</td><td>$131,405.07</td><td><data value="13931046.79" title="$13,931,046.79">$13.93M</data></td></tr>
+<tr><td>Substitute Nurse</td><td>111</td><td>$3,281.70</td><td>$899,493.38</td></tr>
+<tr><td>Occupational Therapist</td><td>88</td><td>$120,013.22</td><td><data value="9279490.09" title="$9,279,490.09">$9.28M</data></td></tr>
+<tr><td>Intern 3</td><td>84</td><td>$6,223.77</td><td>$671,113.89</td></tr>
+<tr><td>Cluster Substitute</td><td>77</td><td>$48,102.34</td><td><data value="3198243.54" title="$3,198,243.54">$3.20M</data></td></tr>
+<tr><td>Sen Clerk School Sec 766-15B</td><td>77</td><td>$44,058.14</td><td><data value="3235413.28" title="$3,235,413.28">$3.24M</data></td></tr>
+<tr><td>Manager NonAcad C</td><td>76</td><td>$105,087.65</td><td><data value="7164020.07" title="$7,164,020.07">$7.16M</data></td></tr>
+<tr><td>Librarian</td><td>75</td><td>$115,732.04</td><td><data value="8166431.72" title="$8,166,431.72">$8.17M</data></td></tr>
+<tr><td>Coach (NonTPP)</td><td>68</td><td>$6,581.65</td><td>$552,725.17</td></tr>
+<tr><td>Principal Elementary</td><td>68</td><td>$167,968.28</td><td><data value="11072698.16" title="$11,072,698.16">$11.07M</data></td></tr>
+<tr><td>Student Dev Counselor (1)</td><td>68</td><td>$142,871.98</td><td><data value="9417849.11" title="$9,417,849.11">$9.42M</data></td></tr>
+<tr><td>Prin Clerk/School Sec 23E</td><td>63</td><td>$72,079.92</td><td><data value="4347703.13" title="$4,347,703.13">$4.35M</data></td></tr>
+<tr><td>Program Director (Basas 9A)</td><td>62</td><td>$140,992.08</td><td><data value="7588258.05" title="$7,588,258.05">$7.59M</data></td></tr>
+<tr><td>Sum Sch - BTU Prof</td><td>54</td><td>$6,064.00</td><td>$371,538.88</td></tr>
+<tr><td>Asst Headmaster</td><td>47</td><td>$146,482.19</td><td><data value="6097527.75" title="$6,097,527.75">$6.10M</data></td></tr>
+<tr><td>School Counselor</td><td>46</td><td>$126,131.81</td><td><data value="5493855.41" title="$5,493,855.41">$5.49M</data></td></tr>
+<tr><td>Director (NonAcad) D</td><td>45</td><td>$129,412.17</td><td><data value="5173552.04" title="$5,173,552.04">$5.17M</data></td></tr>
+<tr><td>Prin Clerk/School Sec 23</td><td>43</td><td>$67,719.66</td><td><data value="2707768.04" title="$2,707,768.04">$2.71M</data></td></tr>
+<tr><td>Per Diem Substitute Teacher HE</td><td>41</td><td>$27,935.88</td><td>$956,566.23</td></tr>
+<tr><td>Head of School</td><td>39</td><td>$169,765.41</td><td><data value="6367804.73" title="$6,367,804.73">$6.37M</data></td></tr>
+<tr><td>Sub Lunch Monitor</td><td>37</td><td>$2,250.00</td><td>$125,204.48</td></tr>
+<tr><td>Employment Agreement</td><td>33</td><td>$15,000.00</td><td>$828,684.09</td></tr>
+<tr><td>Summer BTU Para</td><td>33</td><td>$5,530.50</td><td>$180,352.10</td></tr>
+<tr><td>Security Para</td><td>32</td><td>$61,551.20</td><td><data value="1855713.63" title="$1,855,713.63">$1.86M</data></td></tr>
+<tr><td>Clinical Coordinator</td><td>29</td><td>$133,532.99</td><td><data value="3451469.46" title="$3,451,469.46">$3.45M</data></td></tr>
+<tr><td>Coord-Manager B</td><td>29</td><td>$80,365.14</td><td><data value="1872548.99" title="$1,872,548.99">$1.87M</data></td></tr>
+<tr><td>Program Director (Basas 10B)</td><td>28</td><td>$127,801.54</td><td><data value="3399046.34" title="$3,399,046.34">$3.40M</data></td></tr>
+<tr><td>Physical Therapist</td><td>26</td><td>$130,191.49</td><td><data value="2834373.38" title="$2,834,373.38">$2.83M</data></td></tr>
+<tr><td>Program Director (Basas 9)</td><td>26</td><td>$139,195.81</td><td><data value="3425613.63" title="$3,425,613.63">$3.43M</data></td></tr>
+<tr><td>AGUPerDiem Clerical Substitute</td><td>24</td><td>$5,154.76</td><td>$208,509.47</td></tr>
+<tr><td>Asst Principal Elementary</td><td>24</td><td>$144,891.91</td><td><data value="2999055.32" title="$2,999,055.32">$3.00M</data></td></tr>
+<tr><td>Coord Climate &amp; Culture 3A BAS</td><td>24</td><td>$96,281.84</td><td><data value="2150682.02" title="$2,150,682.02">$2.15M</data></td></tr>
+<tr><td>Hot Line Worker</td><td>23</td><td>$10,000.00</td><td>$224,662.50</td></tr>
+<tr><td>SPED Coverage Paraprofessional</td><td>23</td><td>$54,746.94</td><td><data value="1206267.27" title="$1,206,267.27">$1.21M</data></td></tr>
+<tr><td>Director Of Instruction</td><td>22</td><td>$136,126.22</td><td><data value="2666278.74" title="$2,666,278.74">$2.67M</data></td></tr>
+<tr><td>Principal Middle</td><td>22</td><td>$171,127.07</td><td><data value="3573152.05" title="$3,573,152.05">$3.57M</data></td></tr>
+<tr><td>Coord-Manager (B)</td><td>21</td><td>$71,334.94</td><td><data value="1255387.96" title="$1,255,387.96">$1.26M</data></td></tr>
+<tr><td>Staff Asst (B)</td><td>20</td><td>$73,515.16</td><td><data value="1455853.50" title="$1,455,853.50">$1.46M</data></td></tr>
+<tr><td>Asst Director (Basas 11B)</td><td>19</td><td>$147,168.04</td><td><data value="2483008.59" title="$2,483,008.59">$2.48M</data></td></tr>
+<tr><td>Before/After School Support</td><td>19</td><td>$10,481.25</td><td>$255,532.93</td></tr>
+<tr><td>Rotc Instructor</td><td>18</td><td>$109,597.10</td><td><data value="1658570.97" title="$1,658,570.97">$1.66M</data></td></tr>
+<tr><td>Analyst (C)</td><td>16</td><td>$100,276.81</td><td><data value="1424686.03" title="$1,424,686.03">$1.42M</data></td></tr>
+<tr><td>Director (D) (non-ac)</td><td>16</td><td>$114,801.11</td><td><data value="1636675.43" title="$1,636,675.43">$1.64M</data></td></tr>
+<tr><td>Manager (C) (non-ac)</td><td>16</td><td>$90,558.25</td><td><data value="1396255.41" title="$1,396,255.41">$1.40M</data></td></tr>
+<tr><td>Mgr Climate &amp; Culture 4A BAS</td><td>16</td><td>$114,367.72</td><td><data value="1797706.15" title="$1,797,706.15">$1.80M</data></td></tr>
+<tr><td>Cluster Paraprofessional</td><td>15</td><td>$39,748.76</td><td>$633,708.81</td></tr>
+<tr><td>Head Staff Assistant 28</td><td>15</td><td>$82,902.22</td><td><data value="1080472.01" title="$1,080,472.01">$1.08M</data></td></tr>
+<tr><td>Registrar</td><td>15</td><td>$138,728.90</td><td><data value="1992444.02" title="$1,992,444.02">$1.99M</data></td></tr>
+<tr><td>Technician (B)</td><td>15</td><td>$80,774.98</td><td><data value="1207585.78" title="$1,207,585.78">$1.21M</data></td></tr>
+<tr><td>Director C Non Acad</td><td>14</td><td>$119,975.43</td><td><data value="1597126.89" title="$1,597,126.89">$1.60M</data></td></tr>
+<tr><td>Cluster Substitute ES</td><td>13</td><td>$34,431.34</td><td>$400,383.20</td></tr>
+<tr><td>Manager (D) (non-ac)</td><td>13</td><td>$111,737.14</td><td><data value="1339517.78" title="$1,339,517.78">$1.34M</data></td></tr>
+<tr><td>Site Supervisor</td><td>13</td><td>$10,168.00</td><td>$131,104.00</td></tr>
+<tr><td>Technician B</td><td>13</td><td>$80,365.14</td><td>$955,313.25</td></tr>
+<tr><td>HUB Coordinator</td><td>12</td><td>$100,277.48</td><td><data value="1069801.35" title="$1,069,801.35">$1.07M</data></td></tr>
+<tr><td>Student Registration Spec (B)</td><td>12</td><td>$80,887.30</td><td>$976,370.28</td></tr>
+<tr><td>Asst Principal Middle</td><td>11</td><td>$141,959.42</td><td><data value="1490222.32" title="$1,490,222.32">$1.49M</data></td></tr>
+<tr><td>Coord-Manager (C)</td><td>11</td><td>$109,684.23</td><td><data value="1183357.64" title="$1,183,357.64">$1.18M</data></td></tr>
+<tr><td>Director (BASAS 11B)</td><td>11</td><td>$141,623.58</td><td><data value="1415233.09" title="$1,415,233.09">$1.42M</data></td></tr>
+<tr><td>Project Manager (C)</td><td>11</td><td>$100,276.81</td><td><data value="1036885.29" title="$1,036,885.29">$1.04M</data></td></tr>
+<tr><td>Pupil Adjustment Counselor(1)</td><td>11</td><td>$131,149.23</td><td><data value="1373591.33" title="$1,373,591.33">$1.37M</data></td></tr>
+<tr><td>Supervisor Of Attendance</td><td>11</td><td>$135,349.48</td><td><data value="1404477.20" title="$1,404,477.20">$1.40M</data></td></tr>
+<tr><td>Coord-Manager C</td><td>10</td><td>$83,344.00</td><td>$740,841.80</td></tr>
+<tr><td>Sen Computer Repair Technician</td><td>10</td><td>$69,260.49</td><td>$705,104.78</td></tr>
+<tr><td>Adult Ed-Tchr/Asst</td><td>9</td><td>$6,336.96</td><td>$124,610.26</td></tr>
+<tr><td>Asst Director C</td><td>9</td><td>$107,714.54</td><td>$966,441.25</td></tr>
+<tr><td>Operational Leader</td><td>9</td><td>$166,268.13</td><td><data value="1488419.12" title="$1,488,419.12">$1.49M</data></td></tr>
+<tr><td>Prin Clerk/School Sec 19</td><td>9</td><td>$47,166.35</td><td>$439,611.03</td></tr>
+<tr><td>Tutor Home &amp; Hospital</td><td>9</td><td>$3,424.03</td><td>$73,444.80</td></tr>
+<tr><td>Board Member (Stipend)</td><td>8</td><td>$6,250.00</td><td>$57,083.33</td></tr>
+<tr><td>Comm Connections Fac</td><td>8</td><td>$145,498.44</td><td><data value="1104392.31" title="$1,104,392.31">$1.10M</data></td></tr>
+<tr><td>Health Para</td><td>8</td><td>$65,866.07</td><td>$486,316.14</td></tr>
+<tr><td>Library Paraprofessional</td><td>8</td><td>$56,468.50</td><td>$365,425.05</td></tr>
+<tr><td>Senior Director (BASAS 12B)</td><td>8</td><td>$156,434.11</td><td><data value="1139951.72" title="$1,139,951.72">$1.14M</data></td></tr>
+<tr><td>Sign Language Interpreter</td><td>8</td><td>$68,609.04</td><td>$557,491.13</td></tr>
+<tr><td>Sub Nurse-Retiree</td><td>8</td><td>$10,541.22</td><td>$136,221.60</td></tr>
+<tr><td>Substitute Nurse HE</td><td>8</td><td>$43,361.71</td><td>$345,691.40</td></tr>
+<tr><td>Asst Program Director (7)</td><td>7</td><td>$142,339.73</td><td>$900,092.46</td></tr>
+<tr><td>Asst Superintendent</td><td>7</td><td>$177,877.78</td><td><data value="1109678.37" title="$1,109,678.37">$1.11M</data></td></tr>
+<tr><td>Deputy Chief (Non-Acad)(E)</td><td>7</td><td>$184,827.37</td><td><data value="1252615.56" title="$1,252,615.56">$1.25M</data></td></tr>
+<tr><td>Director (C)</td><td>7</td><td>$108,542.90</td><td>$754,574.52</td></tr>
+<tr><td>Elementary Superintendent(F)</td><td>7</td><td>$205,922.71</td><td><data value="1331323.14" title="$1,331,323.14">$1.33M</data></td></tr>
+<tr><td>Manager (C)</td><td>7</td><td>$106,177.53</td><td>$730,797.47</td></tr>
+<tr><td>NACC Specialist (BTU)</td><td>7</td><td>$148,577.43</td><td><data value="1049296.65" title="$1,049,296.65">$1.05M</data></td></tr>
+<tr><td>Technician (C)</td><td>7</td><td>$97,337.33</td><td>$698,895.54</td></tr>
+<tr><td>Customer Service Rep(A)</td><td>6</td><td>$58,542.57</td><td>$350,458.96</td></tr>
+<tr><td>Director (D)</td><td>6</td><td>$116,886.69</td><td>$607,783.71</td></tr>
+<tr><td>Executive Director E (NonAcad)</td><td>6</td><td>$149,195.24</td><td>$736,793.16</td></tr>
+<tr><td>Lifeguard</td><td>6</td><td>$12,821.83</td><td>$77,087.17</td></tr>
+<tr><td>New Teacher Developer</td><td>6</td><td>$141,462.55</td><td>$827,302.87</td></tr>
+<tr><td>Program Director Basas 10</td><td>6</td><td>$148,456.24</td><td>$786,560.32</td></tr>
+<tr><td>Specialist (C)</td><td>6</td><td>$95,413.02</td><td>$485,904.10</td></tr>
+<tr><td>Sr Clerk - School Secretary 19</td><td>6</td><td>$63,723.50</td><td>$376,502.96</td></tr>
+<tr><td>Asst Director (D) (non ac)</td><td>5</td><td>$129,919.51</td><td>$634,068.04</td></tr>
+<tr><td>Director D (ACAD)</td><td>5</td><td>$152,627.38</td><td>$750,570.40</td></tr>
+<tr><td>Head Staff Asst 28 (HMCB)</td><td>5</td><td>$24,950.29</td><td>$231,082.25</td></tr>
+<tr><td>Manager (D)</td><td>5</td><td>$97,924.38</td><td>$410,737.97</td></tr>
+<tr><td>Program Director (BASAS 11B)</td><td>5</td><td>$156,015.90</td><td>$781,059.63</td></tr>
+<tr><td>Program Director Basas 11</td><td>5</td><td>$129,743.92</td><td>$580,142.78</td></tr>
+<tr><td>Small Learning Comm Leader</td><td>5</td><td>$157,069.34</td><td>$754,310.02</td></tr>
+<tr><td>Asst Director (Basas 10B)</td><td>4</td><td>$142,756.97</td><td>$573,455.87</td></tr>
+<tr><td>Coordinator (C)</td><td>4</td><td>$102,483.04</td><td>$414,622.50</td></tr>
+<tr><td>Coordinator C</td><td>4</td><td>$102,390.06</td><td>$425,492.24</td></tr>
+<tr><td>Director</td><td>4</td><td>$133,935.80</td><td>$524,511.73</td></tr>
+<tr><td>Director (Basas 10B) (non-ac)</td><td>4</td><td>$117,958.94</td><td>$456,057.73</td></tr>
+<tr><td>Manager (NonAcad) (D)</td><td>4</td><td>$130,108.51</td><td>$462,884.64</td></tr>
+<tr><td>Prin Clerk/School Sec 28</td><td>4</td><td>$80,717.04</td><td>$327,478.59</td></tr>
+<tr><td>Secondary Superintendent (F)</td><td>4</td><td>$206,856.23</td><td>$820,558.04</td></tr>
+<tr><td>Service Representative</td><td>4</td><td>$104,604.20</td><td>$429,872.64</td></tr>
+<tr><td>SpEd Support Svcs Supervisor</td><td>4</td><td>$148,026.16</td><td>$573,868.92</td></tr>
+<tr><td>Staff Assistant B</td><td>4</td><td>$75,874.48</td><td>$309,684.00</td></tr>
+<tr><td>Student Services Coordinator</td><td>4</td><td>$131,351.64</td><td>$555,767.17</td></tr>
+<tr><td>Surround Care Cluster Para</td><td>4</td><td>$51,999.59</td><td>$189,457.97</td></tr>
+<tr><td>AGUPerDiemClerical Sub Retiree</td><td>3</td><td>$12,150.66</td><td>$58,693.40</td></tr>
+<tr><td>Admin Asst (B)</td><td>3</td><td>$77,474.16</td><td>$202,895.12</td></tr>
+<tr><td>Admin Asst (C)</td><td>3</td><td>$99,838.20</td><td>$295,305.04</td></tr>
+<tr><td>Coord</td><td>3</td><td>$78,357.02</td><td>$239,377.74</td></tr>
+<tr><td>Coordinator (BTU)</td><td>3</td><td>$143,027.78</td><td>$433,241.35</td></tr>
+<tr><td>Coordinator 9</td><td>3</td><td>$147,144.81</td><td>$441,847.96</td></tr>
+<tr><td>Director (E)</td><td>3</td><td>$151,784.98</td><td>$450,101.53</td></tr>
+<tr><td>Guidance Advisor(1)</td><td>3</td><td>$41,297.03</td><td>$160,298.06</td></tr>
+<tr><td>Prin Clerk/School Sec 26</td><td>3</td><td>$68,520.45</td><td>$201,964.79</td></tr>
+<tr><td>Principal Fellow</td><td>3</td><td>$153,594.64</td><td>$431,483.65</td></tr>
+<tr><td>Sen Analyst(C)</td><td>3</td><td>$122,253.87</td><td>$300,479.62</td></tr>
+<tr><td>Sen Clerk-School Secretary 15</td><td>3</td><td>$19,245.32</td><td>$62,879.98</td></tr>
+<tr><td>Special Assistant</td><td>3</td><td>$95,391.96</td><td>$328,604.15</td></tr>
+<tr><td>Special Assistant (C)</td><td>3</td><td>$116,347.31</td><td>$347,375.49</td></tr>
+<tr><td>Swimming Instructor</td><td>3</td><td>$129,001.46</td><td>$366,893.50</td></tr>
+<tr><td>Audiologist</td><td>2</td><td>$132,733.12</td><td>$265,466.23</td></tr>
+<tr><td>BPS Bi-Weekly 26 Leave</td><td>2</td><td>$6,319.70</td><td>$12,639.39</td></tr>
+<tr><td>BPS Weekly Custodian Leave</td><td>2</td><td>$112,305.25</td><td>$224,610.49</td></tr>
+<tr><td>Chief Academic Officer(F)</td><td>2</td><td>$161,009.34</td><td>$322,018.68</td></tr>
+<tr><td>Chief Engagement Officer(F)</td><td>2</td><td>$200,609.03</td><td>$401,218.06</td></tr>
+<tr><td>Chief Information Officer</td><td>2</td><td>$69,171.26</td><td>$138,342.52</td></tr>
+<tr><td>Chief Officer (Acad) (F)</td><td>2</td><td>$199,589.13</td><td>$399,178.25</td></tr>
+<tr><td>Deputy Chief</td><td>2</td><td>$128,952.30</td><td>$257,904.59</td></tr>
+<tr><td>Director (Basas 10B)</td><td>2</td><td>$147,501.55</td><td>$295,003.09</td></tr>
+<tr><td>Director (E) (non-ac)</td><td>2</td><td>$179,082.96</td><td>$358,165.91</td></tr>
+<tr><td>Executive Director ACAD (E)</td><td>2</td><td>$160,231.05</td><td>$320,462.10</td></tr>
+<tr><td>Head Staff Assistant 31</td><td>2</td><td>$46,649.37</td><td>$93,298.73</td></tr>
+<tr><td>Hot Line Worker HE</td><td>2</td><td>$21,951.68</td><td>$43,903.35</td></tr>
+<tr><td>Job Placement Specialist</td><td>2</td><td>$89,304.02</td><td>$178,608.04</td></tr>
+<tr><td>Jr Coordinator (B)</td><td>2</td><td>$85,216.94</td><td>$170,433.88</td></tr>
+<tr><td>Manager</td><td>2</td><td>$94,556.51</td><td>$189,113.01</td></tr>
+<tr><td>Part Time Service Specialist</td><td>2</td><td>$37,593.75</td><td>$75,187.50</td></tr>
+<tr><td>Prin Clerk Typist 27</td><td>2</td><td>$80,821.50</td><td>$161,642.99</td></tr>
+<tr><td>Prog Director 9A BAS NonAcad</td><td>2</td><td>$99,809.36</td><td>$199,618.72</td></tr>
+<tr><td>Program Director (C)</td><td>2</td><td>$70,490.22</td><td>$140,980.43</td></tr>
+<tr><td>Sen Coordinator (C) (non-ac)</td><td>2</td><td>$99,533.20</td><td>$199,066.39</td></tr>
+<tr><td>Sen Specialist C</td><td>2</td><td>$49,055.77</td><td>$98,111.53</td></tr>
+<tr><td>Sen Technician (C)</td><td>2</td><td>$70,253.28</td><td>$140,506.56</td></tr>
+<tr><td>Spec Asst</td><td>2</td><td>$92,913.82</td><td>$185,827.63</td></tr>
+<tr><td>Spec Asst/Community Liaison</td><td>2</td><td>$99,000.88</td><td>$198,001.75</td></tr>
+<tr><td>Sum Sch- ABA Specialist (BTU)</td><td>2</td><td>$5,685.00</td><td>$11,370.00</td></tr>
+<tr><td>Admin Sec 28</td><td>1</td><td>$79,711.30</td><td>$79,711.30</td></tr>
+<tr><td>Assistant Director</td><td>1</td><td>$139,354.02</td><td>$139,354.02</td></tr>
+<tr><td>Asst Director (C)</td><td>1</td><td>$123,877.41</td><td>$123,877.41</td></tr>
+<tr><td>Asst Director Basas 9</td><td>1</td><td>$135,116.12</td><td>$135,116.12</td></tr>
+<tr><td>Business Agent</td><td>1</td><td>$163,581.27</td><td>$163,581.27</td></tr>
+<tr><td>C O T A Para</td><td>1</td><td>$70,425.50</td><td>$70,425.50</td></tr>
+<tr><td>Chief of Equity</td><td>1</td><td>$181,358.30</td><td>$181,358.30</td></tr>
+<tr><td>Chief of Schools</td><td>1</td><td>$237,214.13</td><td>$237,214.13</td></tr>
+<tr><td>Chief of Student Support</td><td>1</td><td>$208,981.90</td><td>$208,981.90</td></tr>
+<tr><td>Citywide Hub SchCoordinatorBTU</td><td>1</td><td>$121,732.63</td><td>$121,732.63</td></tr>
+<tr><td>Coach (TPP)</td><td>1</td><td>$16,611.94</td><td>$16,611.94</td></tr>
+<tr><td>Coordinator 4</td><td>1</td><td>$14,101.12</td><td>$14,101.12</td></tr>
+<tr><td>Coordinator 7</td><td>1</td><td>$130,000.00</td><td>$130,000.00</td></tr>
+<tr><td>Deputy Chief (ACAD)</td><td>1</td><td>$183,212.35</td><td>$183,212.35</td></tr>
+<tr><td>Deputy Director</td><td>1</td><td>$109,295.63</td><td>$109,295.63</td></tr>
+<tr><td>Deputy Director (D)</td><td>1</td><td>$115,570.36</td><td>$115,570.36</td></tr>
+<tr><td>Deputy Superintendent-(non-ac)</td><td>1</td><td>$232,459.49</td><td>$232,459.49</td></tr>
+<tr><td>Developer(C)</td><td>1</td><td>$10,682.16</td><td>$10,682.16</td></tr>
+<tr><td>Director (Basas 12B Acad)</td><td>1</td><td>$45,713.50</td><td>$45,713.50</td></tr>
+<tr><td>Director (non-ac)</td><td>1</td><td>$143,320.96</td><td>$143,320.96</td></tr>
+<tr><td>Director E ACAD</td><td>1</td><td>$160,906.01</td><td>$160,906.01</td></tr>
+<tr><td>Director E Non Acad</td><td>1</td><td>$168,801.82</td><td>$168,801.82</td></tr>
+<tr><td>Director of Admin and Finance</td><td>1</td><td>$123,491.77</td><td>$123,491.77</td></tr>
+<tr><td>Fam &amp; Comm Outreach Coord</td><td>1</td><td>$37,865.59</td><td>$37,865.59</td></tr>
+<tr><td>HERN Service Coordinator</td><td>1</td><td>$127,044.01</td><td>$127,044.01</td></tr>
+<tr><td>Head Admin Clerk-31</td><td>1</td><td>$86,233.94</td><td>$86,233.94</td></tr>
+<tr><td>Head Staff Assistant 27</td><td>1</td><td>$79,018.81</td><td>$79,018.81</td></tr>
+<tr><td>Human Resources Generalist</td><td>1</td><td>$101,223.05</td><td>$101,223.05</td></tr>
+<tr><td>Intern I</td><td>1</td><td>$19,840.00</td><td>$19,840.00</td></tr>
+<tr><td>Jr Coordinator (C)</td><td>1</td><td>$99,119.90</td><td>$99,119.90</td></tr>
+<tr><td>Jr Specialist (BTU)</td><td>1</td><td>$137,465.11</td><td>$137,465.11</td></tr>
+<tr><td>Jr Technician (A)</td><td>1</td><td>$52,853.27</td><td>$52,853.27</td></tr>
+<tr><td>Jr. Coordinator B</td><td>1</td><td>$79,228.42</td><td>$79,228.42</td></tr>
+<tr><td>Lead Sign Language Interpreter</td><td>1</td><td>$96,378.55</td><td>$96,378.55</td></tr>
+<tr><td>Manager 12</td><td>1</td><td>$146,459.28</td><td>$146,459.28</td></tr>
+<tr><td>Nurse Specialist</td><td>1</td><td>$152,217.27</td><td>$152,217.27</td></tr>
+<tr><td>Planner(C)</td><td>1</td><td>$123,283.65</td><td>$123,283.65</td></tr>
+<tr><td>Prin Clerk Typist 19</td><td>1</td><td>$77,268.84</td><td>$77,268.84</td></tr>
+<tr><td>Prin Clerk Typist 23</td><td>1</td><td>$66,475.13</td><td>$66,475.13</td></tr>
+<tr><td>Prin Clerk Typist 31</td><td>1</td><td>$85,974.41</td><td>$85,974.41</td></tr>
+<tr><td>Prin Clerk/School Sec 21E</td><td>1</td><td>$61,817.87</td><td>$61,817.87</td></tr>
+<tr><td>Prog Director (D) (non-ac)</td><td>1</td><td>$149,986.59</td><td>$149,986.59</td></tr>
+<tr><td>Program Director C</td><td>1</td><td>$121,652.84</td><td>$121,652.84</td></tr>
+<tr><td>SEIMS Support Asst 23</td><td>1</td><td>$83,143.33</td><td>$83,143.33</td></tr>
+<tr><td>Secretary</td><td>1</td><td>$67,721.90</td><td>$67,721.90</td></tr>
+<tr><td>Sen Computer Operations Tech</td><td>1</td><td>$86,313.75</td><td>$86,313.75</td></tr>
+<tr><td>Sen Manager</td><td>1</td><td>$107,819.64</td><td>$107,819.64</td></tr>
+<tr><td>Sen Prog Dir 12 (non-ac)</td><td>1</td><td>$133,470.77</td><td>$133,470.77</td></tr>
+<tr><td>Sen Prog Director (Basas 11B)</td><td>1</td><td>$150,385.30</td><td>$150,385.30</td></tr>
+<tr><td>Sen Program Coord C Non Acad</td><td>1</td><td>$124,887.93</td><td>$124,887.93</td></tr>
+<tr><td>Senior Deputy Superintendent</td><td>1</td><td>$210,736.81</td><td>$210,736.81</td></tr>
+<tr><td>Senior Director</td><td>1</td><td>$130,234.81</td><td>$130,234.81</td></tr>
+<tr><td>Senior Director (BASAS 12)</td><td>1</td><td>$160,142.54</td><td>$160,142.54</td></tr>
+<tr><td>Senior Project Manager (C)</td><td>1</td><td>$72,118.67</td><td>$72,118.67</td></tr>
+<tr><td>Special Projects Manager</td><td>1</td><td>$85,269.03</td><td>$85,269.03</td></tr>
+<tr><td>Specialist (BTU) non ac</td><td>1</td><td>$148,700.66</td><td>$148,700.66</td></tr>
+<tr><td>Specialist B (Non-Acad)</td><td>1</td><td>$100,214.27</td><td>$100,214.27</td></tr>
+<tr><td>Summer 1-1 Para(BTU)</td><td>1</td><td>$6,263.00</td><td>$6,263.00</td></tr>
+<tr><td>Summer Program Coord</td><td>1</td><td>$16,929.00</td><td>$16,929.00</td></tr>
+<tr><td>Superintendent</td><td>1</td><td>$377,789.47</td><td>$377,789.47</td></tr>
+<tr><td>User Support Technician</td><td>1</td><td>$89,481.95</td><td>$89,481.95</td></tr>
 </tbody></table></div>
 <h2>Selected postal areas in 2025</h2>
 <p>These are groupings of reported postal codes. They cover only the listed ZIPs and do not establish residency. 21 rows lack a usable postal code.</p>
@@ -386,17 +606,17 @@
 <section id="checks" class="tab-panel">
 <p>Across the eleven reports, we retained 257,455 payroll rows. The two repeated headers in 2018 were excluded. Parentheses represent negative amounts. We sum integer cents, preserve reported gross pay and flag rows where gross and the seven components differ by more than $1. The net difference is reported gross minus the component sum across all rows, including smaller differences. A negative value means the components exceed gross. The source does not explain the discrepancies.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Repeated headers</th><th>Rows differing by over $1</th><th>Net difference</th><th>Overtime above regular</th><th>At least $200,000</th></tr></thead><tbody>
-<tr><td>2015</td><td>0</td><td>0</td><td>$0.00</td><td>31</td><td>1.35%</td></tr>
-<tr><td>2016</td><td>0</td><td>0</td><td>$0.00</td><td>24</td><td>2.35%</td></tr>
-<tr><td>2017</td><td>0</td><td>0</td><td>$0.00</td><td>42</td><td>2.18%</td></tr>
-<tr><td>2018</td><td>2</td><td>0</td><td>$0.00</td><td>44</td><td>2.59%</td></tr>
-<tr><td>2019</td><td>0</td><td>0</td><td>$0.00</td><td>50</td><td>3.21%</td></tr>
-<tr><td>2020</td><td>0</td><td>0</td><td>$0.00</td><td>49</td><td>3.35%</td></tr>
-<tr><td>2021</td><td>0</td><td>0</td><td>$0.00</td><td>65</td><td>3.30%</td></tr>
-<tr><td>2022</td><td>0</td><td>0</td><td>$0.00</td><td>68</td><td>3.32%</td></tr>
-<tr><td>2023</td><td>0</td><td>0</td><td>$0.00</td><td>88</td><td>3.32%</td></tr>
-<tr><td>2024</td><td>0</td><td>1</td><td>−$394.64</td><td>76</td><td>9.14%</td></tr>
-<tr><td>2025</td><td>0</td><td>1</td><td>$3,490.09</td><td>93</td><td>7.56%</td></tr>
+<tr><td>2015</td><td>0</td><td>0</td><td>$0.00</td><td>31</td><td data-sort-value="1.3469089580860196">1.35%</td></tr>
+<tr><td>2016</td><td>0</td><td>0</td><td>$0.00</td><td>24</td><td data-sort-value="2.349632586410233">2.35%</td></tr>
+<tr><td>2017</td><td>0</td><td>0</td><td>$0.00</td><td>42</td><td data-sort-value="2.175769835918184">2.18%</td></tr>
+<tr><td>2018</td><td>2</td><td>0</td><td>$0.00</td><td>44</td><td data-sort-value="2.5886539846629666">2.59%</td></tr>
+<tr><td>2019</td><td>0</td><td>0</td><td>$0.00</td><td>50</td><td data-sort-value="3.2086479066575153">3.21%</td></tr>
+<tr><td>2020</td><td>0</td><td>0</td><td>$0.00</td><td>49</td><td data-sort-value="3.35346326287858">3.35%</td></tr>
+<tr><td>2021</td><td>0</td><td>0</td><td>$0.00</td><td>65</td><td data-sort-value="3.2999201632218575">3.30%</td></tr>
+<tr><td>2022</td><td>0</td><td>0</td><td>$0.00</td><td>68</td><td data-sort-value="3.3227029822444405">3.32%</td></tr>
+<tr><td>2023</td><td>0</td><td>0</td><td>$0.00</td><td>88</td><td data-sort-value="3.3240353324035334">3.32%</td></tr>
+<tr><td>2024</td><td>0</td><td>1</td><td>−$394.64</td><td>76</td><td data-sort-value="9.142185663924794">9.14%</td></tr>
+<tr><td>2025</td><td>0</td><td>1</td><td>$3,490.09</td><td>93</td><td data-sort-value="7.5599480253573255">7.56%</td></tr>
 </tbody></table></div>
 <p>The inflation adjustment multiplies annual gross by the 2024 national annual average CPI-U and divides by each year’s CPI-U. Medians describe payroll rows and can include part-year pay.</p>
 <p><a href="https://data.boston.gov/dataset/employee-earnings-report">City earnings reports</a> · <a href="https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexannualandsemiannual_table.htm">BLS annual CPI-U</a></p>

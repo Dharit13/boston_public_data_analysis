@@ -109,13 +109,49 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(data["fines_2025"]["total"], 4050220)
         self.assertEqual(sum(x["value"] for x in data["fines_2025"]["by_family"]), 4050220)
 
+    def test_tied_tickets_and_codes_keep_every_label_in_stable_order(self):
+        tickets, charges, _ = load_citations(FIX / "pw_citations_sample.csv")
+        base = next(t for t in tickets if t["ticket"] == "T1")
+        charge = next(c for c in charges if c["ticket"] == "T1")
+        labels = [f"{i:02d}" for i in range(16)]
+        data = briefing_from_rows(
+            [dict(base, ticket=k, street=k, neighborhood=k) for k in reversed(labels)],
+            [dict(charge, ticket=k, code=k) for k in reversed(labels)], [], [], {},
+        )
+        expected = [{"label": label, "value": 1} for label in labels]
+        self.assertEqual(data["streets_2025"], expected)
+        self.assertEqual(data["neighborhoods_2025"], expected)
+        self.assertEqual(data["open_caseload"]["neighborhoods"], expected)
+        self.assertEqual([r["code"] for r in data["top_codes_2025"]], labels)
+
+    def test_complete_ticket_rankings_reconcile_to_distinct_source_counts(self):
+        data = json.loads((Path(__file__).parent / "outputs/pw_stats.json").read_text())
+        codes = data["top_codes_2025"]
+        self.assertEqual(len(codes), 44)
+        self.assertEqual(sum(r["n"] for r in codes), 73084)
+        self.assertEqual((codes[12]["code"], codes[12]["n"]), ("27c", 225))
+        self.assertEqual({r["code"] for r in codes},
+                         {code for family in data["family_codes_2025"].values() for code in family})
+        for rows, size, total, last in [
+            (data["streets_2025"], 2219, 63226, ("Zeigler", 1)),
+            (data["neighborhoods_2025"], 24, 63226 - 9, ("Seaport / Fort Point", 59)),
+            (data["open_caseload"]["neighborhoods"], 24, 118982 - 5,
+             ("Financial District / Waterfront", 88)),
+        ]:
+            with self.subTest(last=last):
+                self.assertEqual(len(rows), size)
+                self.assertEqual(len({r["label"] for r in rows}), size)
+                self.assertEqual(sum(r["value"] for r in rows), total)
+                self.assertEqual(rows[-1], {"label": last[0], "value": last[1]})
+                self.assertEqual(rows, sorted(rows, key=lambda r: (-r["value"], r["label"])))
+
     def test_all_code_families_match_their_2025_counts_and_fines(self):
         root = Path(__file__).resolve().parent
         data = json.loads((root / "outputs/pw_stats.json").read_text())
         counts = {r["label"]: r["value"] for r in data["families_2025"]}
         fines = {r["label"]: r["value"] for r in data["fines_2025"]["by_family"]}
-        # Independent counts of distinct ticket IDs by source code, including groups
-        # too small to make the top twelve. Fines use each ticket and code once.
+        # Independent counts of distinct ticket IDs by source code.
+        # Fines use each ticket and code once.
         expected = {
             "Trash storage and overflow": (50433, 2359425),
             "Dumpster permits": (215, 64500),

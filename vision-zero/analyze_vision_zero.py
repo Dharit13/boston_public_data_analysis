@@ -104,12 +104,13 @@ def load_fatalities(path: Path) -> tuple[list[dict], dict]:
     return rows, dict(quality)
 
 
-def _top(counter: Counter, n: int = 12) -> list[dict]:
+def _ranking(counter: Counter) -> list[dict]:
+    """Keep all named groups. The site controls the number visible at a time."""
     return [
         {"label": k, "value": v}
         for k, v in sorted(counter.items(), key=lambda x: (-x[1], x[0]))
         if k
-    ][:n]
+    ]
 
 
 def _days_in_year(year: int) -> int:
@@ -144,7 +145,7 @@ def _year_slice(rows: list[dict], year: int) -> dict:
         "per_day": _per_day(rows, year),
         "peak_hour": peak,
         "quiet_hour": quiet,
-        "modes": _top(_count_by(rows, lambda r: r["mode"]), 8),
+        "modes": _ranking(_count_by(rows, lambda r: r["mode"])),
     }
 
 
@@ -214,19 +215,17 @@ def briefing_from_rows(
         "month_2025": [
             _count_by(y2025, lambda r: r["month"]).get(m, 0) for m in range(1, 13)
         ],
-        "modes_2025": _top(_count_by(y2025, lambda r: r["mode"]), 8),
-        "fatal_modes_2025": _top(
+        "modes_2025": _ranking(_count_by(y2025, lambda r: r["mode"])),
+        "fatal_modes_2025": _ranking(
             _count_by(
                 [r for r in fatal_incidents if r["year"] == 2025], lambda r: r["mode"]
-            ),
-            8,
+            )
         ),
-        "fatal_modes": _top(
+        "fatal_modes": _ranking(
             _count_by(
                 [r for r in fatal_incidents if r["year"] in COMPLETE_YEARS],
                 lambda r: r["mode"],
-            ),
-            8,
+            )
         ),
         "i93_labels_2025": dict(
             Counter(
@@ -235,8 +234,8 @@ def briefing_from_rows(
                 if r["street"] == "Interstate 93"
             )
         ),
-        "streets_2025": _top(_count_by(y2025, lambda r: r["street"]), 12),
-        "location_2025": _top(_count_by(y2025, lambda r: r["location_type"]), 8),
+        "streets_2025": _ranking(_count_by(y2025, lambda r: r["street"])),
+        "location_2025": _ranking(_count_by(y2025, lambda r: r["location_type"])),
         "vs_2019": {
             "crashes_pct": round(100.0 * (n25 - n19) / n19, 1) if n19 else 0.0,
             "fatal_incidents_2019": fatal_years[2019],

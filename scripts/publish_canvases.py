@@ -102,6 +102,7 @@ def render(slug, docs):
     data = ",\n  ".join(map(compact, charts))
     return (
         f"// Generated from docs/{slug} by scripts/publish_canvases.py.\n"
+        'import { useState } from "react";\n'
         f"const page = {compact(header)};\n"
         f"const charts: Chart[] = [\n  {data}\n];\n" + COMPONENT
     )
@@ -127,7 +128,18 @@ function amount(n: number, exact = false) {
 }
 
 function Plot({ chart }: { chart: Chart }) {
-  const { labels, series, title, stacked } = chart;
+  const { title, stacked, previewRows } = chart;
+  const [expanded, setExpanded] = useState(false);
+  const [query, setQuery] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const term = query.trim().toLowerCase();
+  const matches = chart.labels.map((_, i) => i).filter(i =>
+    !term || String(chart.labels[i]).toLowerCase().includes(term));
+  const size = expanded ? 25 : previewRows ?? matches.length;
+  const start = (pageNumber - 1) * size;
+  const indices = matches.slice(start, start + size);
+  const labels = indices.map(i => chart.labels[i]);
+  const series = chart.series.map(s => ({ ...s, data: indices.map(i => s.data[i]) }));
   const format = (n: number, exact = false) => chart.currency
     ? amount(n, exact) : n.toLocaleString("en-US", { maximumFractionDigits: 8 });
   const max = Math.max(1, ...labels.map((_, i) => stacked
@@ -135,19 +147,37 @@ function Plot({ chart }: { chart: Chart }) {
     : Math.max(...series.map(s => s.data[i]))));
   const x = (i: number) => 91 + 396 * i / Math.max(1, labels.length - 1);
   const y = (v: number) => 168 - 148 * v / max;
-  const bars = chart.kind === "line" ? [] : labels.map((label, i) => <div key={i} style={{ display: "grid", gridTemplateColumns: "30% 1fr auto", alignItems: "center", gap: 9, marginBottom: 7 }}>
+  // Each bar must have the same track width, including on narrow screens.
+  const valueWidth = series.length === 1 ? Math.max(0, ...series[0].data.map(n => format(n).length)) : 0;
+  const bars = chart.kind === "line" ? [] : labels.map((label, i) => <div key={i} style={{ display: "grid", gridTemplateColumns: "30% 1fr " + valueWidth + "ch", alignItems: "center", gap: 9, marginBottom: 7 }}>
     <span style={{ overflowWrap: "anywhere" }}>{label}</span>
     <div style={{ background: "#25374a", display: stacked ? "flex" : "block" }}>
       {series.map((s, k) => <div key={k} title={[s.label, format(s.data[i])].join(" · ")}
         style={{ height: 12, width: (100*s.data[i]/max)+"%", background: s.color }} />)}
     </div>
-    <span>{series.length === 1 ? format(series[0].data[i]) : ""}</span>
+    <span style={{ textAlign: "right" }}>{series.length === 1 ? format(series[0].data[i]) : ""}</span>
   </div>);
-  const limit = chart.previewRows ?? bars.length;
   return <div style={{ padding: "10px 0" }}>
     <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
       {series.map((s, k) => <span key={k}><span style={{ color: s.color }} aria-hidden="true">■ </span>{s.label}</span>)}
     </div>
+    {previewRows && <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", marginBottom: 14 }}>
+      <button type="button" aria-expanded={expanded} onClick={() => {
+        setExpanded(!expanded); setQuery(""); setPageNumber(1);
+      }}>{expanded ? "Show first " + previewRows : "Show all " + chart.labels.length.toLocaleString("en-US")}</button>
+      {expanded && <>
+        <input type="search" aria-label={"Search " + title} placeholder="Search categories"
+          style={{ maxWidth: "100%" }} value={query} onChange={event => {
+            setQuery(event.target.value); setPageNumber(1);
+          }} />
+        <span role="status">{matches.length ? (start+1) + "–" + (start + labels.length) + " of " + matches.length.toLocaleString("en-US") : "No matching entries"}</span>
+        {matches.length > size && <>
+          <button type="button" disabled={!start} onClick={() => setPageNumber(pageNumber-1)}>Previous</button>
+          <span>Page {pageNumber} of {Math.ceil(matches.length / size)}</span>
+          <button type="button" disabled={start+size >= matches.length} onClick={() => setPageNumber(pageNumber+1)}>Next</button>
+        </>}
+      </>}
+    </div>}
     {chart.kind === "line" ? <div style={{ overflowX: "auto" }}>
       <svg viewBox="0 0 520 204" role="img" aria-label={title} style={{ width: "100%", maxWidth: 760 }}>
         {[0, max / 2, max].map(v => <g key={v}>
@@ -164,14 +194,8 @@ function Plot({ chart }: { chart: Chart }) {
         </g>)}
       </svg>
     </div> : <div role="img" aria-label={title}>
-      {bars.slice(0, limit)}
+      {bars}
     </div>}
-    {bars.length > limit && <details style={{ marginTop: 14 }}>
-      <summary style={{ cursor: "pointer", color: "#a8d8ff" }}>
-        Remaining {bars.length - limit} of {bars.length} categories
-      </summary>
-      {bars.slice(limit)}
-    </details>}
     <details style={{ marginTop: 14 }}>
       <summary style={{ cursor: "pointer", color: "#a8d8ff" }}>View exact values</summary>
       <div style={{ overflowX: "auto" }}>

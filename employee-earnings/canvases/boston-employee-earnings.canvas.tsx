@@ -1,4 +1,5 @@
 // Generated from docs/earnings by scripts/publish_canvases.py.
+import { useState } from "react";
 const page = {"title":"Boston employee earnings","subtitle":"Calendar years 2015–2025 · City payroll files verified December 16, 2026","link":"https://dharit13.github.io/boston_public_data_analysis/earnings/"};
 const charts: Chart[] = [
   {"title":"Annual payroll","kind":"line","labels":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"series":[{"label":"Nominal","data":[1551892383.46,1580210286.37,1590905618.1,1720567517.37,1796738085.86,1819949527.38,1866643384.22,1930625175.57,2142748110.21,2419534337.47,2455548218.85],"color":"#75b5ff"},{"label":"2024 dollars","data":[2053909929.98,2065333863.27,2035939916.92,2149374983.4,2204582598.62,2205849624.99,2160923705.77,2069385046.21,2205947161.3,2419534337.47,2392592680.14],"color":"#f89e7e"}],"stacked":false,"currency":true},
@@ -32,7 +33,18 @@ function amount(n: number, exact = false) {
 }
 
 function Plot({ chart }: { chart: Chart }) {
-  const { labels, series, title, stacked } = chart;
+  const { title, stacked, previewRows } = chart;
+  const [expanded, setExpanded] = useState(false);
+  const [query, setQuery] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const term = query.trim().toLowerCase();
+  const matches = chart.labels.map((_, i) => i).filter(i =>
+    !term || String(chart.labels[i]).toLowerCase().includes(term));
+  const size = expanded ? 25 : previewRows ?? matches.length;
+  const start = (pageNumber - 1) * size;
+  const indices = matches.slice(start, start + size);
+  const labels = indices.map(i => chart.labels[i]);
+  const series = chart.series.map(s => ({ ...s, data: indices.map(i => s.data[i]) }));
   const format = (n: number, exact = false) => chart.currency
     ? amount(n, exact) : n.toLocaleString("en-US", { maximumFractionDigits: 8 });
   const max = Math.max(1, ...labels.map((_, i) => stacked
@@ -40,19 +52,37 @@ function Plot({ chart }: { chart: Chart }) {
     : Math.max(...series.map(s => s.data[i]))));
   const x = (i: number) => 91 + 396 * i / Math.max(1, labels.length - 1);
   const y = (v: number) => 168 - 148 * v / max;
-  const bars = chart.kind === "line" ? [] : labels.map((label, i) => <div key={i} style={{ display: "grid", gridTemplateColumns: "30% 1fr auto", alignItems: "center", gap: 9, marginBottom: 7 }}>
+  // Each bar must have the same track width, including on narrow screens.
+  const valueWidth = series.length === 1 ? Math.max(0, ...series[0].data.map(n => format(n).length)) : 0;
+  const bars = chart.kind === "line" ? [] : labels.map((label, i) => <div key={i} style={{ display: "grid", gridTemplateColumns: "30% 1fr " + valueWidth + "ch", alignItems: "center", gap: 9, marginBottom: 7 }}>
     <span style={{ overflowWrap: "anywhere" }}>{label}</span>
     <div style={{ background: "#25374a", display: stacked ? "flex" : "block" }}>
       {series.map((s, k) => <div key={k} title={[s.label, format(s.data[i])].join(" · ")}
         style={{ height: 12, width: (100*s.data[i]/max)+"%", background: s.color }} />)}
     </div>
-    <span>{series.length === 1 ? format(series[0].data[i]) : ""}</span>
+    <span style={{ textAlign: "right" }}>{series.length === 1 ? format(series[0].data[i]) : ""}</span>
   </div>);
-  const limit = chart.previewRows ?? bars.length;
   return <div style={{ padding: "10px 0" }}>
     <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
       {series.map((s, k) => <span key={k}><span style={{ color: s.color }} aria-hidden="true">■ </span>{s.label}</span>)}
     </div>
+    {previewRows && <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", marginBottom: 14 }}>
+      <button type="button" aria-expanded={expanded} onClick={() => {
+        setExpanded(!expanded); setQuery(""); setPageNumber(1);
+      }}>{expanded ? "Show first " + previewRows : "Show all " + chart.labels.length.toLocaleString("en-US")}</button>
+      {expanded && <>
+        <input type="search" aria-label={"Search " + title} placeholder="Search categories"
+          style={{ maxWidth: "100%" }} value={query} onChange={event => {
+            setQuery(event.target.value); setPageNumber(1);
+          }} />
+        <span role="status">{matches.length ? (start+1) + "–" + (start + labels.length) + " of " + matches.length.toLocaleString("en-US") : "No matching entries"}</span>
+        {matches.length > size && <>
+          <button type="button" disabled={!start} onClick={() => setPageNumber(pageNumber-1)}>Previous</button>
+          <span>Page {pageNumber} of {Math.ceil(matches.length / size)}</span>
+          <button type="button" disabled={start+size >= matches.length} onClick={() => setPageNumber(pageNumber+1)}>Next</button>
+        </>}
+      </>}
+    </div>}
     {chart.kind === "line" ? <div style={{ overflowX: "auto" }}>
       <svg viewBox="0 0 520 204" role="img" aria-label={title} style={{ width: "100%", maxWidth: 760 }}>
         {[0, max / 2, max].map(v => <g key={v}>
@@ -69,14 +99,8 @@ function Plot({ chart }: { chart: Chart }) {
         </g>)}
       </svg>
     </div> : <div role="img" aria-label={title}>
-      {bars.slice(0, limit)}
+      {bars}
     </div>}
-    {bars.length > limit && <details style={{ marginTop: 14 }}>
-      <summary style={{ cursor: "pointer", color: "#a8d8ff" }}>
-        Remaining {bars.length - limit} of {bars.length} categories
-      </summary>
-      {bars.slice(limit)}
-    </details>}
     <details style={{ marginTop: 14 }}>
       <summary style={{ cursor: "pointer", color: "#a8d8ff" }}>View exact values</summary>
       <div style={{ overflowX: "auto" }}>

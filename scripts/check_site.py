@@ -9,10 +9,15 @@ from collections import Counter
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
+import re
 from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
+
+from ranking_checks import expectations
+
+CHECK_PAGES = Path(__file__).with_name("check_rankings.js").read_text()
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 PAGES = [
@@ -46,7 +51,7 @@ def require(condition, message):
 
 def check_sort(panel, label):
     """Exercise the first populated table with a comparable numeric column."""
-    tables = panel.locator("table[data-sortable='1']")
+    tables = panel.locator("table[data-sortable='1']:not([data-limit])")
     for table in tables.all():
         col = table.evaluate(r"""table => {
             const cells = [...table.tBodies[0].rows];
@@ -131,9 +136,9 @@ def check_charts(panel, label):
     )
 
 
-def check_rankings(page, panel, label):
+def check_rankings(page, panel, label, expected):
     """Compare previews with the first ten full entries, including every series."""
-    toggles = panel.locator(".ranking-footer button:visible").all()
+    toggles = panel.locator(".ranking-toggle:visible").all()
     if not toggles:
         return 0
 
@@ -156,7 +161,13 @@ def check_rankings(page, panel, label):
             len(preview) == 10 and button.get_attribute("aria-expanded") == "false",
             f"{where} should start with ten entries",
         )
+        key = button.get_attribute("aria-controls")
+        column, ranking = expected.pop(key)
+        require(
+            button.inner_text() == f"Show all {len(ranking):,}", f"{where} wrong count"
+        )
         button.press("Enter")
+        button.evaluate(CHECK_PAGES, [column, ranking], timeout=60000)
         full = entries(button)
         require(
             len(full) > 10
@@ -184,10 +195,12 @@ def check_rankings(page, panel, label):
         }""")
     for button in toggles:
         full = entries(button)
+        count = button.evaluate(
+            "b => b.closest('.ranking-footer').querySelector('[role=status]').textContent.split(' of ').pop()"
+        )
         button.press("Space")
         require(
-            entries(button) == full[:10]
-            and button.inner_text() == f"Show all {len(full)}",
+            entries(button) == full[:10] and button.inner_text() == f"Show all {count}",
             f"{label} collapse did not restore the preview",
         )
     return len(toggles)
@@ -338,66 +351,101 @@ def check_filters(page, slug, key):
         }""")
         require(seen == 56, "Food filter options differ from the audited snapshot")
     elif slug == "earnings" and key == "earners":
-        toggle = page.locator("#earners .ranking-footer button")
-        short_unit = page.evaluate("""() => Object.keys(earningsLookup)
-            .find(name => earningsLookup[name].length < 10)""")
-        page.select_option("#unit", short_unit)
-        require(
-            not toggle.is_visible(), "Short payroll lookup still has an expand button"
-        )
-        page.select_option("#unit", "Citywide")
-        require(toggle.inner_text() == "Show all 20", "Payroll count did not refresh")
+        toggle = page.locator("#earners .ranking-toggle")
         seen = page.evaluate("""() => {
-          const unit=document.getElementById('unit');
-          for (const option of unit.options) {
-            unit.value=option.value;
-            unit.dispatchEvent(new Event('change'));
-            const rows=document.querySelector('#earners tbody').rows;
-            const expected=window.earningsLookup[unit.value];
-            if (rows.length!==expected.length ||
+          const select = document.getElementById('unit');
+          const { payments, educationUnits } = earningsLookup;
+          const education = new Set(educationUnits);
+          const toggle = document.querySelector("#earners .ranking-toggle");
+          for (const option of select.options) {
+            select.value = option.value;
+            select.dispatchEvent(new Event('change'));
+            const expected = payments.filter(p => select.value === 'Citywide' ||
+              (select.value === 'Education' ? education.has(p.u) : p.u === select.value));
+            const rows = document.querySelector('#earners tbody').rows;
+            if (rows.length !== Math.min(10, expected.length) ||
+                Boolean(toggle.offsetWidth) !== (expected.length > 10) ||
+                toggle.textContent !== "Show all " + expected.length.toLocaleString('en-US') ||
                 [...rows].some((r,i)=>r.cells[0].textContent!==expected[i].n ||
                                 r.cells[3].textContent!==dollars(expected[i].tot))) {
-              throw Error('Incorrect payroll display for ' + unit.value);
+              throw Error('Incorrect payroll display for ' + select.value);
             }
           }
-          return unit.options.length;
+          return select.options.length;
         }""")
-        require(
-            page.evaluate("dollars(window.earningsLookup.Citywide[0].tot)")
-            == "$498,144.66",
-            "Payroll cents lost",
-        )
         require(seen == 230, "Earnings unit count differs from the audited snapshot")
+        page.select_option("#unit", "Citywide")
+        require(
+            toggle.inner_text() == "Show all 25,397"
+            and page.locator("#earners tbody td").nth(3).inner_text() == "$498,144.66",
+            "Incorrect citywide count or gross",
+        )
+        toggle.click()
+        page.locator("#earners input[type=search]").fill("nonexistent xyz")
+        page.select_option("#unit", "Education")
+        require(toggle.inner_text() == "Show all 12,806", "Unit did not clear search")
         page.locator("#earners th").nth(3).click()
         page.select_option("#unit", "Citywide")
-        page.wait_for_function("""() => [...document.querySelectorAll('#earners tbody tr')].every(
-          (r,i,rows) => !i || parseSortValue(rows[i-1].cells[3].textContent,true).n <=
-          parseSortValue(r.cells[3].textContent,true).n)""")
         visible = page.locator("#earners tbody tr:visible")
         require(
             visible.count() == 10
             and visible.first.locator("td").nth(3).inner_text()
-            == page.evaluate("dollars(earningsLookup.Citywide.at(-1).tot)"),
+            == page.evaluate("dollars(earningsLookup.payments.at(-1).tot)"),
             "Payroll sort must include rows outside the preview",
         )
-    elif slug == "earnings" and key in {"departments", "changes", "overtime"}:
-        panel = page.locator(".tab-panel.active")
-        search = panel.locator("input.search-group")
-        table = panel.locator("table[data-limit]").first
-        rows = table.locator("tbody tr:visible")
-        last = table.locator("tbody tr").last.locator("td").first.inner_text()
-        for term, expected in [
-            ("boston police", "Boston Police Department"),
-            (last, last),
-        ]:
-            search.fill(term)
+
+
+def check_ranking_sorts(panel, slug, key):
+    """The previously incorrect orders can move a row across the preview cutoff."""
+    if slug == "public-works" and key == "overview":
+        for table_id, col in [("ranking-4", 0), ("ranking-3", 3)]:
+            table = panel.locator("#" + table_id)
+            button = panel.locator(f'.ranking-toggle[aria-controls="{table_id}"]')
+            table.locator("th").nth(col).click()
+            button.click()
+            values = table.locator(f"tbody td:nth-child({col + 1})").all_text_contents()
+            if table_id == "ranking-4":
+                button.locator("..").get_by_role("button", name="Next").click()
+                values += table.locator("tbody td:first-child").all_text_contents()
+
+            def natural(text):
+                return [int(s) if s.isdigit() else s for s in re.split(r"(\d+)", text)]
+
             require(
-                rows.count() == 1
-                and rows.first.locator("td").first.inner_text() == expected,
-                f"{key} search failed for {term}",
+                values == sorted(values, key=natural), f"Incorrect code order {values}"
             )
-        search.fill("")
-        require(rows.count() == 10, f"{key} search did not restore the preview")
+            button.click()
+    elif slug == "food-safety" and key == "city":
+        head = panel.locator("#zipRows").locator("..").locator("th").last
+        head.click()
+        head.click()
+        require(
+            panel.locator("#zipRows tr").nth(9).locator("td").first.inner_text()
+            == "02121",
+            "Rounded 45.3% changed tenth place",
+        )
+    elif slug == "earnings" and key == "departments":
+        panel.locator("th").first.click()
+        head = panel.locator("th").filter(has_text="Share")
+        head.click()
+        head.click()
+        require(
+            panel.locator("tbody tr").nth(9).locator("td").first.inner_text()
+            == "Parks Department",
+            "Rounded department share changed tenth place",
+        )
+    elif slug == "311" and key == "department":
+        panel.locator("th").filter(has_text="Late share").click()
+        panel.locator(".ranking-toggle:visible").click()
+        codes = [
+            t.split()[0]
+            for t in panel.locator(
+                "table[data-limit] tbody td:first-child"
+            ).all_text_contents()
+        ]
+        require(
+            codes.index("A7") < codes.index("A1"), "Rounded late shares changed order"
+        )
 
 
 def check_viewport(browser, base, width, height):
@@ -451,6 +499,7 @@ def check_viewport(browser, base, width, height):
             len(tabs) == page.locator(".tab-panel").count() > 0,
             f"{label} panels and tabs differ",
         )
+        rankings = expectations(slug).copy()
         sorted_once = False
         visited = set()
         charts = []
@@ -466,7 +515,8 @@ def check_viewport(browser, base, width, height):
                 f"{where} not activated",
             )
             check_amounts(page, slug, key)
-            counts["rankings"] += check_rankings(page, active, where)
+            counts["rankings"] += check_rankings(page, active, where, rankings)
+            check_ranking_sorts(active, slug, key)
             check_filters(page, slug, key)
             check_layout(page, where)
             charts.extend(check_charts(active, where))
@@ -475,6 +525,7 @@ def check_viewport(browser, base, width, height):
             require(not errors, f"{where} {errors}")
             visited.add(key)
         require(len(visited) == len(tabs), f"{label} duplicate tab targets")
+        require(not rankings, f"Missing {slug} rankings {list(rankings)}")
         require(sorted_once, f"{label} no sortable numeric table found")
         require(
             len(charts) == len(set(charts)) == page.locator("canvas").count() > 0,
@@ -483,7 +534,7 @@ def check_viewport(browser, base, width, height):
         counts["tabs"] += len(tabs)
         counts["charts"] += len(charts)
         counts["sorts"] += 2
-    require(counts["rankings"] == 38, f"Unexpected ranking count {counts['rankings']}")
+    require(counts["rankings"] == 44, f"Unexpected ranking count {counts['rankings']}")
     for link in notes:
         response = page.goto(link, wait_until="load", timeout=30000)
         require(response.ok and not errors, f"Could not open {link} {errors}")

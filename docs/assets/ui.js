@@ -85,38 +85,99 @@ function wrapTick(ctx, label, width) {
   return lines;
 }
 
-// Keep the disclosure outside the scrolling table or resizable canvas box.
-function rankingControl(container, target, label, render) {
+// Keep all entries in source or user-selected order. Filter before paging so
+// searches and column sorts include entries outside the current page.
+function rankingControl(container, target, label, searchText, render) {
   const limit = Number(target.dataset.limit);
-  const footer = document.createElement("div");
-  footer.className = "ranking-footer";
-  const status = document.createElement("span");
-  status.setAttribute("aria-live", "polite");
-  const button = document.createElement("button");
-  button.type = "button";
-  button.setAttribute("aria-controls", target.id);
-  footer.append(status, button);
-  container.after(footer);
+  const pageSize = 25;
+  const controls = document.createElement("div");
+  controls.className = "ranking-footer";
+  controls.innerHTML = [
+    '<span role="status" aria-live="polite"></span>',
+    '<input type="search" placeholder="Search all entries">',
+    '<div class="ranking-pages">',
+    '<button type="button">Previous</button>',
+    '<label>Page <input type="number" inputmode="numeric" min="1"> of <span></span></label>',
+    '<button type="button">Next</button></div>',
+    '<button type="button" class="ranking-toggle"></button>',
+  ].join("");
+  const [status, search, pages, toggle] = controls.children;
+  const [prev, pageLabel, next] = pages.children;
+  const page = pageLabel.querySelector("input");
+  search.setAttribute("aria-label", "Search " + label);
+  controls.querySelectorAll("input,button").forEach(el => el.setAttribute("aria-controls", target.id));
+  container.after(controls);
 
-  let total = 0;
+  let entries = [];
+  let matches = [];
+  let index = 0;
   let expanded = false;
-  function update(count) {
-    if (count !== total) expanded = false;
-    total = count;
-    const visible = expanded ? total : Math.min(limit, total);
-    footer.hidden = total <= limit;
-    status.textContent = "Showing " + visible + " of " + total;
-    button.textContent = expanded ? "Show first " + limit : "Show all " + total;
-    button.setAttribute("aria-expanded", String(expanded));
-    button.setAttribute("aria-label", button.textContent + " · " + label);
-    render(visible);
+  let texts;
+  const normalize = s => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+
+  function show(requested) {
+    const total = entries.length;
+    const count = matches.length;
+    const last = Math.max(1, Math.ceil(count / pageSize));
+    index = Math.max(1, Math.min(Math.floor(requested) || 1, last));
+    const first = (index - 1) * pageSize;
+    const rows = matches.slice(first, first + (expanded ? pageSize : limit));
+    controls.hidden = total <= limit;
+    search.hidden = !expanded;
+    pages.hidden = !expanded || last <= 1;
+    prev.disabled = index <= 1;
+    next.disabled = index >= last;
+    page.value = index;
+    page.max = last;
+    pageLabel.querySelector("span").textContent = num(last);
+    toggle.textContent = expanded ? "Show first " + limit : "Show all " + num(total);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.setAttribute("aria-label", toggle.textContent + " · " + label);
+    status.textContent = !count ? "No matching entries" :
+      "Showing " + (expanded ? num(first + 1) + "–" : "") + num(first + rows.length) +
+      " of " + num(count) + (count < total ? " matches" : "");
+    render(rows, status.textContent);
   }
-  button.addEventListener("click", () => {
-    expanded = !expanded;
-    update(total);
-    if (!expanded) button.scrollIntoView({ block: "end" });
+
+  function filter() {
+    const term = normalize(search.value);
+    if (term) {
+      texts ??= entries.map(row => normalize(searchText(row)));
+      matches = entries.filter((_, i) => texts[i].includes(term));
+    } else {
+      matches = entries;
+    }
+    show(1);
+  }
+
+  search.addEventListener("input", filter);
+  prev.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
+  page.addEventListener("change", () => show(Number(page.value)));
+  page.addEventListener("keydown", event => {
+    if (event.key === "Enter") show(Number(page.value));
   });
-  return update;
+  function collapse() {
+    expanded = false;
+    search.value = "";
+    container.after(controls);
+  }
+  toggle.addEventListener("click", () => {
+    if (expanded) collapse();
+    else {
+      expanded = true;
+      container.before(controls);
+    }
+    filter();
+    toggle.focus({ preventScroll: true });
+    controls.scrollIntoView({ block: expanded ? "start" : "nearest" });
+  });
+  return (rows, reset = false) => {
+    if (reset) collapse();
+    entries = rows;
+    texts = null;
+    filter();
+  };
 }
 
 // Keep small categories readable without inflating bars that are under one pixel.
@@ -151,6 +212,7 @@ function barChart(id, labels, series, opts) {
   const limit = Number(ctx.dataset.limit) || labels.length;
   const ticks = {};
   let setHeight;
+  let visible = labels.slice(0, limit).map((_, i) => i);
   if (horizontal) {
     const drawing = ctx.getContext("2d");
     drawing.save();
@@ -159,9 +221,9 @@ function barChart(id, labels, series, opts) {
     const lines = labels.map(label => wrapTick(drawing, label, width));
     drawing.restore();
     ticks.autoSkip = false;
-    ticks.callback = value => lines[value];
+    ticks.callback = value => lines[visible[value]];
     setHeight = count => {
-      const rowHeight = 16 * Math.max(...lines.slice(0, count).map(label => label.length)) + 8;
+      const rowHeight = 16 * Math.max(1, ...visible.map(i => lines[i].length)) + 8;
       ctx.parentElement.style.minHeight = (56 + count * rowHeight) + "px";
     };
     setHeight(Math.min(limit, labels.length));
@@ -172,10 +234,10 @@ function barChart(id, labels, series, opts) {
     type: "bar",
     plugins: opts?.showValues ? [barValues(opts.currency)] : [],
     data: {
-      labels,
+      labels: labels.slice(0, limit),
       datasets: series.map((s) => ({
         label: s.label,
-        data: s.data,
+        data: s.data.slice(0, limit),
         backgroundColor: s.color || "#599ce7",
         stack: opts && opts.stacked ? "s" : undefined,
       })),
@@ -195,18 +257,19 @@ function barChart(id, labels, series, opts) {
   });
   if (!horizontal || labels.length <= limit) return;
   const title = ctx.getAttribute("aria-label");
-  const update = rankingControl(ctx.parentElement, ctx, title, count => {
-    // Always start from the full source arrays so repeated toggles lose nothing.
-    chart.data.labels = labels.slice(0, count);
-    chart.data.datasets.forEach((dataset, i) => {
-      dataset.data = series[i].data.slice(0, count);
+  const update = rankingControl(ctx.parentElement, ctx, title, i => String(labels[i]), (indices, status) => {
+    visible = indices;
+    chart.data.labels = indices.map(i => labels[i]);
+    chart.data.datasets.forEach((dataset, k) => {
+      dataset.data = indices.map(i => series[k].data[i]);
     });
-    ctx.setAttribute("aria-label", title + " · " + count + " of " + labels.length);
-    setHeight(count);
+    ctx.setAttribute("aria-label", title + " · " + status);
+    ctx.parentElement.hidden = !indices.length;
+    setHeight(indices.length);
     chart.resize();
     chart.update("none");
   });
-  update(labels.length);
+  update(labels.map((_, i) => i));
 }
 
 function pieChart(id, slices) {
@@ -254,77 +317,91 @@ function bindTabs() {
   window.addEventListener("hashchange", openLinkedTab);
 }
 
-function parseSortValue(text, numericHint) {
-  const raw = (text || "").replace(/\u2212/g, "-").replace(/\s+/g, " ").trim();
-  if (!raw || raw === "—" || raw === "-") return { empty: true, n: 0, s: "" };
-  const compact = raw.replace(/,/g, "");
-  let mult = 1;
-  if (/\$?-?\d/.test(compact)) {
-    if (/\d(\.\d+)?\s*[bB]\b/.test(compact) || /\$[\d.]+[bB]\b/.test(compact)) mult = 1e9;
-    else if (/\d(\.\d+)?\s*[mM]\b/.test(compact) || /\$[\d.]+[mM]\b/.test(compact)) mult = 1e6;
-    else if (/\d(\.\d+)?\s*[kK]\b/.test(compact) || /\$[\d.]+[kK]\b/.test(compact)) mult = 1e3;
-  }
-  const m = compact.replace(/[$+%()]/g, "").match(/-?\d+(?:\.\d+)?/);
-  const looksNum = numericHint || /^[-$0-9#]/.test(raw) || /%$/.test(raw);
-  if (m && looksNum) return { empty: false, n: parseFloat(m[0]) * mult, s: raw.toLowerCase() };
-  return { empty: false, n: null, s: raw.toLowerCase() };
+const naturalOrder = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+
+function sortKey(row, col) {
+  if (Array.isArray(row)) return row[col];
+  const cell = row.cells[col];
+  if (cell.dataset.sortValue) return Number(cell.dataset.sortValue);
+  const amount = cell.querySelector("data[value]");
+  return amount ? Number(amount.value) : cell.textContent.trim();
 }
 
-function applyTableSort(table) {
+function orderedRows(table, source) {
   const col = Number(table.dataset.sortCol);
+  if (Number.isNaN(col)) return source;
   const dir = table.dataset.sortDir === "desc" ? -1 : 1;
-  const tbody = table.tBodies[0];
-  if (!tbody || Number.isNaN(col)) return;
-
-  table.querySelectorAll("thead th").forEach((th, i) => {
-    th.classList.toggle("sort-asc", i === col && dir === 1);
-    th.classList.toggle("sort-desc", i === col && dir === -1);
-    th.setAttribute("aria-sort", i === col ? (dir === 1 ? "ascending" : "descending") : "none");
+  const keyed = source.map(row => {
+    const key = sortKey(row, col);
+    const empty = key == null || key === "" || key === "—" || key === "-";
+    // Treat a whole column as identifiers if any value is a code such as 21b.
+    // Compact dollar cells already carry their exact amounts in data[value].
+    const text = String(key).replace(/−/g, "-");
+    const number = typeof key === "number" ? key :
+      /^[+-]?\$?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?%?$/.test(text)
+        ? Number(text.replace(/[$,%]/g, "")) : NaN;
+    return { row, key, empty, number };
   });
-  const th = table.querySelectorAll("thead th")[col];
-  const numericHint = !!(th && th.classList.contains("num"));
-  const rows = Array.from(tbody.rows).map((tr, idx) => {
-    const cell = tr.cells[col];
-    // Distinct amounts can have the same rounded label (e.g. $2.21B).
-    const text = cell?.querySelector("data[value]")?.value ?? cell?.textContent ?? "";
-    const key = parseSortValue(text, numericHint || cell?.classList.contains("num"));
-    return { tr, idx, key };
+  const numeric = keyed.every(item => item.empty || Number.isFinite(item.number));
+  // Stable ties always follow the original ranking, independent of prior sorts.
+  keyed.sort((a, b) => {
+    if (a.empty || b.empty) return Number(a.empty) - Number(b.empty);
+    return dir * (numeric ? a.number - b.number : naturalOrder.compare(a.key, b.key));
   });
-  const anyNum = rows.some((r) => r.key.n != null && !r.key.empty);
-  rows.sort((a, b) => {
-    if (a.key.empty && b.key.empty) return a.idx - b.idx;
-    if (a.key.empty) return 1;
-    if (b.key.empty) return -1;
-    if (anyNum && a.key.n != null && b.key.n != null) {
-      if (a.key.n !== b.key.n) return (a.key.n - b.key.n) * dir;
-    } else {
-      const c = a.key.s.localeCompare(b.key.s, "en", { numeric: true, sensitivity: "base" });
-      if (c) return c * dir;
-    }
-    return a.idx - b.idx;
-  });
-  // A MutationObserver runs after the current stack. Do not enqueue mutations
-  // when rows are already ordered, including after the observer's own sort.
-  if (rows.some((row, index) => row.idx !== index)) {
-    tbody.replaceChildren(...rows.map(row => row.tr));
-  }
+  return keyed.map(item => item.row);
 }
 
-function bindTableRanking(table, viewport) {
-  const tbody = table.tBodies[0];
+// Large rankings arrive as compact arrays before DOMContentLoaded. Payroll
+// also replaces the full set whenever the reporting unit changes.
+const rankingSources = new WeakMap();
+function replaceRankingRows(table, rows) {
+  const state = rankingSources.get(table) || {};
+  state.rows = rows;
+  rankingSources.set(table, state);
+  state.refresh?.(true);
+}
+
+function displayRow(row) {
+  if (!Array.isArray(row)) return row;
+  const tr = document.createElement("tr");
+  for (const value of row) {
+    const td = tr.insertCell();
+    // Numeric fields in the payroll lookup are raw dollars. Label/count lists
+    // arrive preformatted so identifiers and leading zeroes remain intact.
+    td.textContent = typeof value === "number" ? dollars(value) : value ?? "—";
+  }
+  return tr;
+}
+
+function bindRows(table, viewport) {
+  const body = table.tBodies[0];
+  if (!table.dataset.limit) {
+    let source = Array.from(body.rows);
+    const sort = () => {
+      const rows = Array.from(body.rows);
+      const sorted = orderedRows(table, source);
+      if (sorted.some((row, i) => rows[i] !== row)) body.replaceChildren(...sorted);
+    };
+    // The food filters replace the rows. Keep their new source order for ties,
+    // ignoring the observer callback from our own sort.
+    new MutationObserver(() => {
+      if (source.length === body.rows.length && source.every(row => row.parentNode === body)) return;
+      source = Array.from(body.rows);
+      sort();
+    }).observe(body, { childList: true });
+    return sort;
+  }
   const label = Array.from(table.tHead.rows[0].cells, cell => cell.textContent).join(", ");
-  const update = rankingControl(viewport, table, label, count => {
-    // The earnings search owns row.hidden. Count only matches in the current sort order.
-    let matches = 0;
-    for (const row of tbody.rows) {
-      row.classList.toggle("beyond-limit", !row.hidden && ++matches > count);
-    }
+  const text = row => Array.isArray(row) ? row.join(" ") :
+    Array.from(row.cells, cell => cell.textContent).join(" ");
+  const update = rankingControl(viewport, table, label, text, rows => {
+    body.replaceChildren(...rows.map(displayRow));
   });
-  const refresh = () => update(tbody.querySelectorAll("tr:not([hidden])").length);
-  refresh();
-  new MutationObserver(refresh).observe(tbody, {
-    childList: true, subtree: true, attributeFilter: ["hidden"],
-  });
+  const state = rankingSources.get(table) || { rows: Array.from(body.rows) };
+  rankingSources.set(table, state);
+  state.refresh = reset => update(orderedRows(table, state.rows), reset);
+  state.refresh();
+  return state.refresh;
 }
 
 function bindSortableTables() {
@@ -368,10 +445,8 @@ function bindSortableTables() {
     viewport.append(table);
     if (!table.tHead || !table.tBodies.length) return;
     table.dataset.sortable = "1";
-    if (table.dataset.limit) {
-      if (!table.id) table.id = "ranking-" + index;
-      bindTableRanking(table, viewport);
-    }
+    if (table.dataset.limit && !table.id) table.id = "ranking-" + index;
+    const refresh = bindRows(table, viewport);
     table.querySelectorAll("thead th").forEach(th => th.tabIndex = 0);
     table.addEventListener("keydown", (event) => {
       if (event.target.matches("thead th") && ["Enter", " "].includes(event.key)) {
@@ -387,14 +462,15 @@ function bindSortableTables() {
       const same = table.dataset.sortCol === String(col);
       table.dataset.sortCol = String(col);
       table.dataset.sortDir = same && table.dataset.sortDir === "asc" ? "desc" : "asc";
-      applyTableSort(table);
+      table.querySelectorAll("thead th").forEach((header, i) => {
+        const active = i === col;
+        const ascending = table.dataset.sortDir === "asc";
+        header.classList.toggle("sort-asc", active && ascending);
+        header.classList.toggle("sort-desc", active && !ascending);
+        header.setAttribute("aria-sort", active ? (ascending ? "ascending" : "descending") : "none");
+      });
+      refresh();
     });
-    const tbody = table.tBodies[0];
-    if (tbody) {
-      new MutationObserver(() => {
-        if (table.dataset.sortCol != null) applyTableSort(table);
-      }).observe(tbody, { childList: true });
-    }
   });
 }
 

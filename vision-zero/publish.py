@@ -127,11 +127,15 @@ def main():
         b.paragraph(
             f"Interstate 93 combines {sum(aliases.values()):,} dispatch records in 2025, including {counts}. Ramps and intersections retain their own labels."
         )
+    located = sum(r["value"] for r in d["streets_2025"])
     b.paragraph(
-        "Street names come from the primary field when available, then the reported cross streets. Longer or busier roads can have more dispatches. A risk comparison would need traffic volumes."
+        "Street names come from the primary field when available, then the reported cross streets. "
+        f"The {len(d['streets_2025']):,} street and intersection labels cover {located:,} dispatches. "
+        f"Another {y['n'] - located:,} have neither a street nor a cross street. "
+        "Longer or busier roads can have more dispatches. A risk comparison would need traffic volumes."
     )
     categories("location_2025", "2025 dispatches by location type", "Dispatches")
-    categories("streets_2025", "Most frequent street labels in 2025", "Dispatches")
+    categories("streets_2025", "2025 dispatches by street or intersection", "Dispatches")
 
     b.tab("sources", "Coverage and sources")
     q = d["quality"]

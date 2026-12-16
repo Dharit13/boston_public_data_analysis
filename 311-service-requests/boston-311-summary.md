@@ -94,7 +94,9 @@ The same service list applies across years. Unshoveled sidewalks count as snow r
 | Snow | 8,602 | 7,297 | 2.6% |
 | Fire / CO | 96 | 30 | 0.0% |
 
-### Most common legacy services in 2025
+### Legacy services by 2025 request count
+
+The 161 service labels cover all 276,093 legacy requests opened in 2025.
 
 | Service | Requests |
 | --- | --- |
@@ -109,7 +111,7 @@ The same service list applies across years. Unshoveled sidewalks count as snow r
 | Pick up Dead Animal | 8,699 |
 | Sidewalk Repair (Make Safe) | 6,707 |
 
-<details><summary>Show remaining 5 of 15 rows</summary>
+<details><summary>Show remaining 151 of 161 rows</summary>
 
 | Service | Requests |
 | --- | --- |
@@ -118,6 +120,152 @@ The same service list applies across years. Unshoveled sidewalks count as snow r
 | Rodent Activity | 5,225 |
 | Tree Maintenance Requests | 4,713 |
 | Abandoned Vehicles | 4,706 |
+| Traffic Signal Inspection | 4,681 |
+| Recycling Cart Return | 4,511 |
+| Request for Recycling Cart | 4,360 |
+| Illegal Dumping | 3,567 |
+| Ground Maintenance | 3,296 |
+| Equipment Repair | 3,075 |
+| Street Light Outages | 2,917 |
+| Graffiti Removal | 2,897 |
+| Sticker Request | 2,428 |
+| Unsatisfactory Living Conditions | 2,409 |
+| Empty Litter Basket | 2,340 |
+| New Tree Requests | 1,965 |
+| Pest Infestation - Residential | 1,900 |
+| Animal Generic Request | 1,513 |
+| Contractor Complaints | 1,465 |
+| Encampments | 1,446 |
+| Loud Parties/Music/People | 1,103 |
+| Heat - Excessive  Insufficient | 1,042 |
+| General Comments For a Program or Policy | 1,028 |
+| New Sign  Crosswalk or Pavement Marking | 1,028 |
+| PWD Graffiti | 1,009 |
+| Abandoned Bicycle | 913 |
+| Work w/out Permit | 866 |
+| Roadway Repair | 864 |
+| Public Works General Request | 825 |
+| Requests for Traffic Signal Studies or Reviews | 797 |
+| Catchbasin | 753 |
+| Request for Snow Plowing | 718 |
+| Contractors Complaint | 706 |
+| Tree Emergencies | 700 |
+| Working Beyond Hours | 661 |
+| Building Inspection Request | 613 |
+| Maintenance Complaint - Residential | 601 |
+| Transportation General Request | 581 |
+| Unsanitary Conditions - Establishment | 557 |
+| Electrical | 512 |
+| Parks Lighting/Electrical Issues | 507 |
+| Traffic Signal Repair | 445 |
+| Mice Infestation - Residential | 421 |
+| Missing Sign | 391 |
+| BWSC General Request | 380 |
+| Sidewalk Cover / Manhole | 332 |
+| Unsafe Dangerous Conditions | 318 |
+| Fire Hydrant | 313 |
+| Street Light Knock Downs | 292 |
+| Park Improvement Requests | 260 |
+| Protection of Adjoining Property | 257 |
+| Major System Failure | 234 |
+| Space Savers | 228 |
+| Roadway Flooding | 220 |
+| Short Term Rental | 215 |
+| Unsanitary Conditions - Food | 211 |
+| General Comments For An Employee | 206 |
+| General Lighting Request | 202 |
+| Utility Casting Repair | 192 |
+| Student Move-in Issues | 188 |
+| Chronic Dampness/Mold | 187 |
+| Construction Debris | 186 |
+| General Traffic Engineering Request | 177 |
+| Food Alert - Confirmed | 175 |
+| Illegal Vending | 174 |
+| Illegal Auto Body Shop | 171 |
+| Work Hours-Loud Noise Complaints | 161 |
+| Parks General Request | 155 |
+| Illegal Posting of Signs | 153 |
+| Unsatisfactory Utilities - Electrical  Plumbing | 138 |
+| Parking on Front/Back Yards (Illegal Parking) | 130 |
+| Cross Metering - Sub-Metering | 129 |
+| Overflowing or Un-kept Dumpster | 125 |
+| Food Alert - Unconfirmed | 121 |
+| Illegal Occupancy | 116 |
+| Maintenance - Homeowner | 108 |
+| BWSC Pothole | 106 |
+| Abandoned Building | 102 |
+| Exceeding Terms of Permit | 102 |
+| Automotive Noise Disturbance | 99 |
+| Egress | 98 |
+| Request for Litter Basket Installation | 95 |
+| No Utilities Residential - Water | 88 |
+| Pavement Marking Inspection | 85 |
+| Parking Meter Repairs | 80 |
+| Squalid Living Conditions | 71 |
+| Litter Basket Maintenance | 69 |
+| Plumbing | 69 |
+| Bed Bugs | 58 |
+| Illegal Rooming House | 55 |
+| Trash on Vacant Lot | 55 |
+| Bicycle Issues | 54 |
+| Request for Snow Plowing (Emergency Responder) | 52 |
+| No-Tow Complaint Confirmation | 51 |
+| Tree in Park | 47 |
+| No Utilities Residential - Electricity | 41 |
+| Zoning | 40 |
+| Sidewalk Repair | 38 |
+| Cemetery Maintenance Request | 33 |
+| Misc. Snow Complaint | 33 |
+| Municipal Parking Lot Complaints | 33 |
+| Undefined Noise Disturbance | 33 |
+| Pole Compliance | 29 |
+| Rooftop & Mechanical Disturbances | 28 |
+| Unsanitary Conditions - Employees | 27 |
+| Animal Noise Disturbances | 26 |
+| Pigeon Infestation | 25 |
+| Fire in Food Establishment | 24 |
+| Notification | 22 |
+| Dumpster & Loading Noise Disturbances | 21 |
+| Poor Ventilation | 21 |
+| Sewage/Septic Back-Up | 21 |
+| Valet Parking Problems | 20 |
+| Overcrowding | 19 |
+| Install New Lighting | 18 |
+| City/State Snow Issues | 16 |
+| Planting | 15 |
+| Scanning Overcharge | 15 |
+| Mechanical | 14 |
+| No Utilities Residential - Gas | 14 |
+| Private Parking Lot Complaints | 14 |
+| Mosquitoes (West Nile) | 13 |
+| Knockdown Replacement | 12 |
+| Rental Unit Delivery Conditions | 12 |
+| Lead | 11 |
+| Upgrade Existing Lighting | 11 |
+| Billing Complaint | 9 |
+| Bridge Maintenance | 8 |
+| Item Price Missing | 8 |
+| Carbon Monoxide | 6 |
+| No Utilities - Food Establishment - Sewer | 6 |
+| No Utilities - Food Establishment - Water | 6 |
+| Occupying W/Out A Valid CO/CI | 6 |
+| Unit Pricing Wrong/Missing | 6 |
+| No Utilities - Food Establishment - Flood | 5 |
+| Utility Call-In | 5 |
+| Aircraft Noise Disturbance | 4 |
+| Requests for Directional or Roadway Changes | 4 |
+| News Boxes | 3 |
+| Rat Bite | 3 |
+| Short Measure - Gas | 3 |
+| No Price on Gas/Wrong Price | 2 |
+| Product Short Measure | 2 |
+| StreetLight Pole WO | 2 |
+| Boston Public Health Commission (BPHC) | 1 |
+| Illegal Use | 1 |
+| No Utilities - Food Establishment - Electricity | 1 |
+| Oil Truck - No Receipt | 1 |
+| Sign Shop WO | 1 |
+| Walk-In Service Inquiry | 1 |
 
 </details>
 
@@ -142,7 +290,7 @@ The timestamp comparison disagreed with the published on-time flag for 0 of 187,
 
 ### How deadlines varied across police districts
 
-E18 Hyde Park had the highest late share among eligible closures (20.9%). Differences in case mix, unresolved cases and target coverage limit comparisons between districts.
+The table starts with districts ranked by all cases. E18 Hyde Park had the highest late share among districts with eligible closures (20.9%). Differences in case mix, unresolved cases and target coverage limit comparisons between districts.
 
 | District | All cases | Closed with target | Closed late | Late share | Open overdue |
 | --- | --- | --- | --- | --- | --- |
@@ -209,9 +357,9 @@ Of the 22 neighborhood labels at intake, the 12 outside the top 10 account for 6
 
 </details>
 
-### Most frequent location labels
+### Location labels by 2025 request count
 
-A repeated address can be a shared intake location. Multiple cases can refer to one condition.
+The 73,504 distinct location labels cover 274,394 requests. The ranking uses the recorded street or address and the neighborhood when available. It excludes 1,699 requests with no street or address. A repeated address can be a shared intake location. Multiple cases can refer to one condition.
 
 | Recorded location and neighborhood | 2025 requests |
 | --- | --- |
@@ -226,14 +374,7 @@ A repeated address can be a shared intake location. Multiple cases can refer to 
 | 544P Massachusetts Ave (Roxbury) | 147 |
 | Intersection Public Alley No. 414 & Public Alley No. 415 (Back Bay) | 143 |
 
-<details><summary>Show remaining 2 of 12 rows</summary>
-
-| Recorded location and neighborhood | 2025 requests |
-| --- | --- |
-| 307 Foster St (Allston / Brighton) | 141 |
-| 446-456 W Broadway (South Boston / South Boston Waterfront) | 138 |
-
-</details>
+[Search all 73,504 entries in the interactive ranking](https://dharit13.github.io/boston_public_data_analysis/311/#tab=city).
 
 ## Sources
 

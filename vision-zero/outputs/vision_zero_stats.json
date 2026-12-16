@@ -379,6 +379,6066 @@
     {
       "label": "Commonwealth Ave",
       "value": 25
+    },
+    {
+      "label": "James J Storrow Memorial Dr",
+      "value": 25
+    },
+    {
+      "label": "Warren St",
+      "value": 25
+    },
+    {
+      "label": "American Legion Hwy",
+      "value": 24
+    },
+    {
+      "label": "Huntington Ave",
+      "value": 24
+    },
+    {
+      "label": "Cambridge St",
+      "value": 23
+    },
+    {
+      "label": "Gallivan Blvd",
+      "value": 21
+    },
+    {
+      "label": "Norfolk St",
+      "value": 21
+    },
+    {
+      "label": "Albany St",
+      "value": 20
+    },
+    {
+      "label": "Morton St",
+      "value": 20
+    },
+    {
+      "label": "Dudley St",
+      "value": 18
+    },
+    {
+      "label": "Boylston St",
+      "value": 17
+    },
+    {
+      "label": "William J Day Blvd",
+      "value": 17
+    },
+    {
+      "label": "Columbus Ave",
+      "value": 16
+    },
+    {
+      "label": "Massachusetts Tpke",
+      "value": 16
+    },
+    {
+      "label": "Bennington St",
+      "value": 15
+    },
+    {
+      "label": "Harvard St",
+      "value": 15
+    },
+    {
+      "label": "Geneva Ave",
+      "value": 14
+    },
+    {
+      "label": "Adams St",
+      "value": 12
+    },
+    {
+      "label": "Vfw Pkwy",
+      "value": 12
+    },
+    {
+      "label": "William T Morrissey Blvd & Freeport St",
+      "value": 12
+    },
+    {
+      "label": "Arborway",
+      "value": 11
+    },
+    {
+      "label": "Massport Haul Rd",
+      "value": 11
+    },
+    {
+      "label": "Beacon St",
+      "value": 10
+    },
+    {
+      "label": "Walk Hill St",
+      "value": 10
+    },
+    {
+      "label": "Boston St",
+      "value": 9
+    },
+    {
+      "label": "Bowdoin St",
+      "value": 9
+    },
+    {
+      "label": "Harrison Ave",
+      "value": 9
+    },
+    {
+      "label": "Canterbury St",
+      "value": 8
+    },
+    {
+      "label": "Hancock St",
+      "value": 8
+    },
+    {
+      "label": "Summer St",
+      "value": 8
+    },
+    {
+      "label": "Broadway",
+      "value": 7
+    },
+    {
+      "label": "Centre St & Walter St",
+      "value": 7
+    },
+    {
+      "label": "Chelsea St",
+      "value": 7
+    },
+    {
+      "label": "Humboldt Ave",
+      "value": 7
+    },
+    {
+      "label": "Jamaicaway",
+      "value": 7
+    },
+    {
+      "label": "Old Colony Ave",
+      "value": 7
+    },
+    {
+      "label": "Seaport Blvd",
+      "value": 7
+    },
+    {
+      "label": "Seaver St",
+      "value": 7
+    },
+    {
+      "label": "Soldiers Field Rd",
+      "value": 7
+    },
+    {
+      "label": "Talbot Ave",
+      "value": 7
+    },
+    {
+      "label": "Terminal Rd",
+      "value": 7
+    },
+    {
+      "label": "Adams St & Gallivan Blvd",
+      "value": 6
+    },
+    {
+      "label": "Belgrade Ave",
+      "value": 6
+    },
+    {
+      "label": "Blue Hill Ave & Mclellan St",
+      "value": 6
+    },
+    {
+      "label": "Boylston St & Massachusetts Ave",
+      "value": 6
+    },
+    {
+      "label": "Charles St",
+      "value": 6
+    },
+    {
+      "label": "Columbia Rd & Quincy St",
+      "value": 6
+    },
+    {
+      "label": "David G Mugar Way",
+      "value": 6
+    },
+    {
+      "label": "Dorchester Ave & Gallivan Blvd",
+      "value": 6
+    },
+    {
+      "label": "I90",
+      "value": 6
+    },
+    {
+      "label": "Leverett Cir",
+      "value": 6
+    },
+    {
+      "label": "Massachusetts Ave & Melnea Cass Blvd",
+      "value": 6
+    },
+    {
+      "label": "Neponset Ave",
+      "value": 6
+    },
+    {
+      "label": "Quincy St",
+      "value": 6
+    },
+    {
+      "label": "Truman Pkwy & Dana Ave",
+      "value": 6
+    },
+    {
+      "label": "William F Mcclellan Hwy",
+      "value": 6
+    },
+    {
+      "label": "Atlantic Ave",
+      "value": 5
+    },
+    {
+      "label": "Brookline Ave",
+      "value": 5
+    },
+    {
+      "label": "Commonwealth Ave & Massachusetts Ave",
+      "value": 5
+    },
+    {
+      "label": "Cummins Hwy",
+      "value": 5
+    },
+    {
+      "label": "Freeport St",
+      "value": 5
+    },
+    {
+      "label": "Jewish War Veterans Dr",
+      "value": 5
+    },
+    {
+      "label": "Lincoln St",
+      "value": 5
+    },
+    {
+      "label": "Rutherford Ave",
+      "value": 5
+    },
+    {
+      "label": "Saratoga St",
+      "value": 5
+    },
+    {
+      "label": "South St",
+      "value": 5
+    },
+    {
+      "label": "Southampton St",
+      "value": 5
+    },
+    {
+      "label": "Truman Pkwy & Neponset Valley Pkwy",
+      "value": 5
+    },
+    {
+      "label": "Walk Hill St & American Legion Hwy",
+      "value": 5
+    },
+    {
+      "label": "Addison St & William F Mcclellan Hwy",
+      "value": 4
+    },
+    {
+      "label": "Allstate Rd",
+      "value": 4
+    },
+    {
+      "label": "Allston St & Commonwealth Ave",
+      "value": 4
+    },
+    {
+      "label": "American Legion Hwy & Walk Hill St",
+      "value": 4
+    },
+    {
+      "label": "Arborway & South St",
+      "value": 4
+    },
+    {
+      "label": "Babson St",
+      "value": 4
+    },
+    {
+      "label": "Berkeley St",
+      "value": 4
+    },
+    {
+      "label": "Blackstone St",
+      "value": 4
+    },
+    {
+      "label": "Border St",
+      "value": 4
+    },
+    {
+      "label": "Brighton Ave",
+      "value": 4
+    },
+    {
+      "label": "Charlesgate & Commonwealth Ave",
+      "value": 4
+    },
+    {
+      "label": "Chestnut Hill Ave",
+      "value": 4
+    },
+    {
+      "label": "Columbia Rd & Washington St",
+      "value": 4
+    },
+    {
+      "label": "Columbus Ave & Dimock St",
+      "value": 4
+    },
+    {
+      "label": "Congress St",
+      "value": 4
+    },
+    {
+      "label": "Congress St & Purchase St",
+      "value": 4
+    },
+    {
+      "label": "Enneking Pkwy",
+      "value": 4
+    },
+    {
+      "label": "Granite Ave",
+      "value": 4
+    },
+    {
+      "label": "Harborside Dr",
+      "value": 4
+    },
+    {
+      "label": "Harvard Ave",
+      "value": 4
+    },
+    {
+      "label": "Humboldt Ave & Seaver St",
+      "value": 4
+    },
+    {
+      "label": "Main St",
+      "value": 4
+    },
+    {
+      "label": "Massachusetts Ave & Harrison Ave",
+      "value": 4
+    },
+    {
+      "label": "Melnea Cass Blvd & Washington St",
+      "value": 4
+    },
+    {
+      "label": "Meridian St",
+      "value": 4
+    },
+    {
+      "label": "Mount Vernon St",
+      "value": 4
+    },
+    {
+      "label": "Neponset Valley Pkwy & Truman Pkwy",
+      "value": 4
+    },
+    {
+      "label": "Newmarket Sq",
+      "value": 4
+    },
+    {
+      "label": "Parker St",
+      "value": 4
+    },
+    {
+      "label": "Perkins St & Jamaicaway",
+      "value": 4
+    },
+    {
+      "label": "Poplar St",
+      "value": 4
+    },
+    {
+      "label": "Ramp - To I-93 North",
+      "value": 4
+    },
+    {
+      "label": "Sudbury St",
+      "value": 4
+    },
+    {
+      "label": "Truman Pkwy",
+      "value": 4
+    },
+    {
+      "label": "Vfw Pkwy & West Roxbury Pkwy",
+      "value": 4
+    },
+    {
+      "label": "W Fourth St & Frontage Rd",
+      "value": 4
+    },
+    {
+      "label": "Whitfield St",
+      "value": 4
+    },
+    {
+      "label": "Albany St & Massachusetts Ave",
+      "value": 3
+    },
+    {
+      "label": "Albany St & Melnea Cass Blvd",
+      "value": 3
+    },
+    {
+      "label": "Alford St",
+      "value": 3
+    },
+    {
+      "label": "Allandale St",
+      "value": 3
+    },
+    {
+      "label": "American Legion Hwy & Franklin Hill Ave",
+      "value": 3
+    },
+    {
+      "label": "Amory St",
+      "value": 3
+    },
+    {
+      "label": "Arlington St",
+      "value": 3
+    },
+    {
+      "label": "Atlantic Ave & Seaport Blvd",
+      "value": 3
+    },
+    {
+      "label": "Atlantic Ave & Summer St",
+      "value": 3
+    },
+    {
+      "label": "Beacon St & Massachusetts Ave",
+      "value": 3
+    },
+    {
+      "label": "Beech St",
+      "value": 3
+    },
+    {
+      "label": "Berkeley St & Stuart St",
+      "value": 3
+    },
+    {
+      "label": "Blue Hill Ave & Columbia Rd",
+      "value": 3
+    },
+    {
+      "label": "Blue Hill Ave & Woodrow Ave",
+      "value": 3
+    },
+    {
+      "label": "Bowdoin St & Geneva Ave",
+      "value": 3
+    },
+    {
+      "label": "Boylston St & Kilmarnock St",
+      "value": 3
+    },
+    {
+      "label": "Cambridge St & Linden St",
+      "value": 3
+    },
+    {
+      "label": "Canterbury St & Hyde Park Ave",
+      "value": 3
+    },
+    {
+      "label": "Cedar St & Columbus Ave",
+      "value": 3
+    },
+    {
+      "label": "Center Plz",
+      "value": 3
+    },
+    {
+      "label": "Centre St & Columbus Ave",
+      "value": 3
+    },
+    {
+      "label": "Charlesgate E & Commonwealth Ave",
+      "value": 3
+    },
+    {
+      "label": "Columbia Rd & Geneva Ave",
+      "value": 3
+    },
+    {
+      "label": "Commercial St",
+      "value": 3
+    },
+    {
+      "label": "Commonwealth Ave & Fairfield St",
+      "value": 3
+    },
+    {
+      "label": "Congress St & B St",
+      "value": 3
+    },
+    {
+      "label": "Cornell St & Washington St",
+      "value": 3
+    },
+    {
+      "label": "Dartmouth St",
+      "value": 3
+    },
+    {
+      "label": "Fairmount Ave",
+      "value": 3
+    },
+    {
+      "label": "Faneuil St",
+      "value": 3
+    },
+    {
+      "label": "Francis Parkman Dr & Perkins St",
+      "value": 3
+    },
+    {
+      "label": "Freeport St & William T Morrissey Blvd",
+      "value": 3
+    },
+    {
+      "label": "Frontage Rd",
+      "value": 3
+    },
+    {
+      "label": "Frontage Rd & Massachusetts Avenue Connector",
+      "value": 3
+    },
+    {
+      "label": "Frontage Rd & Massport Haul Rd",
+      "value": 3
+    },
+    {
+      "label": "Georgetowne Dr",
+      "value": 3
+    },
+    {
+      "label": "Gibson St",
+      "value": 3
+    },
+    {
+      "label": "Guest St",
+      "value": 3
+    },
+    {
+      "label": "Hanover St",
+      "value": 3
+    },
+    {
+      "label": "Harvard St & Morton St",
+      "value": 3
+    },
+    {
+      "label": "Heath St",
+      "value": 3
+    },
+    {
+      "label": "Itasca St & Almont St",
+      "value": 3
+    },
+    {
+      "label": "Kneeland St",
+      "value": 3
+    },
+    {
+      "label": "Leverett Circle Connector",
+      "value": 3
+    },
+    {
+      "label": "Longwood Ave",
+      "value": 3
+    },
+    {
+      "label": "Marginal Rd & Washington St",
+      "value": 3
+    },
+    {
+      "label": "Martin Luther King Jr Blvd",
+      "value": 3
+    },
+    {
+      "label": "Massachusetts Ave & Albany St",
+      "value": 3
+    },
+    {
+      "label": "Massachusetts Ave & Columbia Rd",
+      "value": 3
+    },
+    {
+      "label": "Massachusetts Ave & Washington St",
+      "value": 3
+    },
+    {
+      "label": "Melnea Cass Blvd",
+      "value": 3
+    },
+    {
+      "label": "Melnea Cass Blvd & Hampden St",
+      "value": 3
+    },
+    {
+      "label": "Melnea Cass Blvd & Harrison Ave",
+      "value": 3
+    },
+    {
+      "label": "Melnea Cass Blvd & Massachusetts Ave",
+      "value": 3
+    },
+    {
+      "label": "Metropolitan Ave",
+      "value": 3
+    },
+    {
+      "label": "Morton St & Harvard St",
+      "value": 3
+    },
+    {
+      "label": "Morton St & Norfolk St",
+      "value": 3
+    },
+    {
+      "label": "Nashua St",
+      "value": 3
+    },
+    {
+      "label": "Neponset Valley Pkwy",
+      "value": 3
+    },
+    {
+      "label": "New Chardon St & John F. Fitzgerald Surface Rd",
+      "value": 3
+    },
+    {
+      "label": "New Rutherford Ave",
+      "value": 3
+    },
+    {
+      "label": "Newbury St",
+      "value": 3
+    },
+    {
+      "label": "Northern Ave & Fan Pier Blvd",
+      "value": 3
+    },
+    {
+      "label": "Oliver St & Purchase St",
+      "value": 3
+    },
+    {
+      "label": "Park Dr",
+      "value": 3
+    },
+    {
+      "label": "Parsons St",
+      "value": 3
+    },
+    {
+      "label": "Pleasant St",
+      "value": 3
+    },
+    {
+      "label": "Quincy St & Blue Hill Ave",
+      "value": 3
+    },
+    {
+      "label": "School St",
+      "value": 3
+    },
+    {
+      "label": "Seaver St & Humboldt Ave",
+      "value": 3
+    },
+    {
+      "label": "Soldiers Field Rd & N Beacon St",
+      "value": 3
+    },
+    {
+      "label": "Spring St",
+      "value": 3
+    },
+    {
+      "label": "Sumner St",
+      "value": 3
+    },
+    {
+      "label": "Tomahawk Dr",
+      "value": 3
+    },
+    {
+      "label": "Transportation Way",
+      "value": 3
+    },
+    {
+      "label": "Walnut Ave",
+      "value": 3
+    },
+    {
+      "label": "Walworth St",
+      "value": 3
+    },
+    {
+      "label": "Washington St & Columbia Rd",
+      "value": 3
+    },
+    {
+      "label": "Washington St & Metropolitan Ave",
+      "value": 3
+    },
+    {
+      "label": "Washington St & Talbot Ave",
+      "value": 3
+    },
+    {
+      "label": "Western Ave",
+      "value": 3
+    },
+    {
+      "label": "Wood Ave",
+      "value": 3
+    },
+    {
+      "label": "A St",
+      "value": 2
+    },
+    {
+      "label": "Adams St & Dorchester Ave",
+      "value": 2
+    },
+    {
+      "label": "Adams St & Minot St",
+      "value": 2
+    },
+    {
+      "label": "Addison St",
+      "value": 2
+    },
+    {
+      "label": "Albany St & E Berkeley St",
+      "value": 2
+    },
+    {
+      "label": "Albany St & Herald St",
+      "value": 2
+    },
+    {
+      "label": "Albany St & Traveler St",
+      "value": 2
+    },
+    {
+      "label": "Alford St & Dexter St",
+      "value": 2
+    },
+    {
+      "label": "American Legion Hwy & Blue Hill Ave",
+      "value": 2
+    },
+    {
+      "label": "American Legion Hwy & Kingbird Rd",
+      "value": 2
+    },
+    {
+      "label": "Arborway & Centre St",
+      "value": 2
+    },
+    {
+      "label": "Arborway & Forest Hills St",
+      "value": 2
+    },
+    {
+      "label": "Ashmont St",
+      "value": 2
+    },
+    {
+      "label": "Ashmont St & Dorchester Ave",
+      "value": 2
+    },
+    {
+      "label": "Atlantic Ave & Essex St",
+      "value": 2
+    },
+    {
+      "label": "Austin St",
+      "value": 2
+    },
+    {
+      "label": "Babcock St & Commonwealth Ave",
+      "value": 2
+    },
+    {
+      "label": "Back St & Berkeley St",
+      "value": 2
+    },
+    {
+      "label": "Baker St",
+      "value": 2
+    },
+    {
+      "label": "Bay State Rd",
+      "value": 2
+    },
+    {
+      "label": "Beach St",
+      "value": 2
+    },
+    {
+      "label": "Bennington St & Saratoga St",
+      "value": 2
+    },
+    {
+      "label": "Bennington St & William F Mcclellan Hwy",
+      "value": 2
+    },
+    {
+      "label": "Berkeley St & Newbury St",
+      "value": 2
+    },
+    {
+      "label": "Berkeley St & Saint James Ave",
+      "value": 2
+    },
+    {
+      "label": "Black Falcon Ave",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Devon St",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Ellington St",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Fairway St",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Morton St",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Quincy St",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Seaver St",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Stanwood St",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Talbot Ave",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Walk Hill St",
+      "value": 2
+    },
+    {
+      "label": "Blue Hill Ave & Woodhaven St",
+      "value": 2
+    },
+    {
+      "label": "Bowdoin St & Holiday St",
+      "value": 2
+    },
+    {
+      "label": "Boylston St & Charlesgate E",
+      "value": 2
+    },
+    {
+      "label": "Boylston St & Park Dr",
+      "value": 2
+    },
+    {
+      "label": "Brainerd Rd",
+      "value": 2
+    },
+    {
+      "label": "Bremen St & Porter St",
+      "value": 2
+    },
+    {
+      "label": "Brighton Ave & Harvard Ave",
+      "value": 2
+    },
+    {
+      "label": "Broadway & Frontage Rd",
+      "value": 2
+    },
+    {
+      "label": "Byron St & Bennington St",
+      "value": 2
+    },
+    {
+      "label": "Callender St",
+      "value": 2
+    },
+    {
+      "label": "Cambridge St & N Harvard St",
+      "value": 2
+    },
+    {
+      "label": "Cambridge St & Soldiers Field Rd",
+      "value": 2
+    },
+    {
+      "label": "Cambridge St & Spice St",
+      "value": 2
+    },
+    {
+      "label": "Cambridge St & Wilton St",
+      "value": 2
+    },
+    {
+      "label": "Canterbury St & Walk Hill St",
+      "value": 2
+    },
+    {
+      "label": "Causeway St",
+      "value": 2
+    },
+    {
+      "label": "Centre St & Arborway",
+      "value": 2
+    },
+    {
+      "label": "Centre St & Lagrange St",
+      "value": 2
+    },
+    {
+      "label": "Centre St & Lamartine St",
+      "value": 2
+    },
+    {
+      "label": "Ceylon St & Quincy St",
+      "value": 2
+    },
+    {
+      "label": "Clarendon St",
+      "value": 2
+    },
+    {
+      "label": "Clarkson St & Quincy St",
+      "value": 2
+    },
+    {
+      "label": "Cleaves St",
+      "value": 2
+    },
+    {
+      "label": "Columbia Rd & Ceylon St",
+      "value": 2
+    },
+    {
+      "label": "Columbia Rd & E Cottage St",
+      "value": 2
+    },
+    {
+      "label": "Columbia Rd & Glendale St",
+      "value": 2
+    },
+    {
+      "label": "Columbia Rd & Hancock St",
+      "value": 2
+    },
+    {
+      "label": "Columbia Rd & Massachusetts Ave",
+      "value": 2
+    },
+    {
+      "label": "Columbia Rd & Pond St",
+      "value": 2
+    },
+    {
+      "label": "Columbus Ave & Amory St",
+      "value": 2
+    },
+    {
+      "label": "Columbus Ave & Centre St",
+      "value": 2
+    },
+    {
+      "label": "Columbus Ave & Dixwell St",
+      "value": 2
+    },
+    {
+      "label": "Columbus Ave & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Commonwealth Ave & Boston University Brg",
+      "value": 2
+    },
+    {
+      "label": "Commonwealth Ave & Charlesgate",
+      "value": 2
+    },
+    {
+      "label": "Commonwealth Ave & Charlesgate E",
+      "value": 2
+    },
+    {
+      "label": "Commonwealth Ave & Exeter St",
+      "value": 2
+    },
+    {
+      "label": "Commonwealth Ave & Hereford St",
+      "value": 2
+    },
+    {
+      "label": "Commonwealth Ave & Lake St",
+      "value": 2
+    },
+    {
+      "label": "Condor St & Meridian St",
+      "value": 2
+    },
+    {
+      "label": "Congress St & Northern Ave",
+      "value": 2
+    },
+    {
+      "label": "Court St",
+      "value": 2
+    },
+    {
+      "label": "Crawford St",
+      "value": 2
+    },
+    {
+      "label": "Cross St & North St",
+      "value": 2
+    },
+    {
+      "label": "Cross St & Sudbury St",
+      "value": 2
+    },
+    {
+      "label": "Cummins Hwy & Hyde Park Ave",
+      "value": 2
+    },
+    {
+      "label": "Dakota St",
+      "value": 2
+    },
+    {
+      "label": "Dale St",
+      "value": 2
+    },
+    {
+      "label": "Dimock St",
+      "value": 2
+    },
+    {
+      "label": "Dorchester Ave & Harbor View St",
+      "value": 2
+    },
+    {
+      "label": "Dorchester St",
+      "value": 2
+    },
+    {
+      "label": "Dudley St & Columbia Rd",
+      "value": 2
+    },
+    {
+      "label": "Dudley St & Harrison Ave",
+      "value": 2
+    },
+    {
+      "label": "Eighth St",
+      "value": 2
+    },
+    {
+      "label": "Elm Hill Ave",
+      "value": 2
+    },
+    {
+      "label": "Elm Hill Ave & Seaver St",
+      "value": 2
+    },
+    {
+      "label": "Englewood Ave & Chestnut Hill Ave",
+      "value": 2
+    },
+    {
+      "label": "Enneking Pkwy & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Fairmount Ave & Truman Pkwy",
+      "value": 2
+    },
+    {
+      "label": "Fenway",
+      "value": 2
+    },
+    {
+      "label": "Fessenden St",
+      "value": 2
+    },
+    {
+      "label": "First St",
+      "value": 2
+    },
+    {
+      "label": "Fisher Ave",
+      "value": 2
+    },
+    {
+      "label": "Fourth St",
+      "value": 2
+    },
+    {
+      "label": "Frontage Rd & Broadway",
+      "value": 2
+    },
+    {
+      "label": "Frontage Rd & W Fourth St",
+      "value": 2
+    },
+    {
+      "label": "Gallivan Blvd & Neponset Ave",
+      "value": 2
+    },
+    {
+      "label": "Gardena St & Market St",
+      "value": 2
+    },
+    {
+      "label": "Geneva Ave & Columbia Rd",
+      "value": 2
+    },
+    {
+      "label": "George St",
+      "value": 2
+    },
+    {
+      "label": "Glen Rd",
+      "value": 2
+    },
+    {
+      "label": "Glenway St",
+      "value": 2
+    },
+    {
+      "label": "Granite Ave & Gallivan Blvd",
+      "value": 2
+    },
+    {
+      "label": "Hamilton St",
+      "value": 2
+    },
+    {
+      "label": "Hampden St & Melnea Cass Blvd",
+      "value": 2
+    },
+    {
+      "label": "Harold St",
+      "value": 2
+    },
+    {
+      "label": "Harold St & Seaver St",
+      "value": 2
+    },
+    {
+      "label": "Harrison Ave & Eustis St",
+      "value": 2
+    },
+    {
+      "label": "Harrison Ave & Northampton St",
+      "value": 2
+    },
+    {
+      "label": "Harvard St & Blue Hill Ave",
+      "value": 2
+    },
+    {
+      "label": "Harvard St & Wales St",
+      "value": 2
+    },
+    {
+      "label": "Heath St & Columbus Ave",
+      "value": 2
+    },
+    {
+      "label": "Herald St & Shawmut Ave",
+      "value": 2
+    },
+    {
+      "label": "Herald St & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Highland St",
+      "value": 2
+    },
+    {
+      "label": "Huntington Ave & Belvidere St",
+      "value": 2
+    },
+    {
+      "label": "Huntington Ave & Opera Pl",
+      "value": 2
+    },
+    {
+      "label": "Huntington Ave & Ruggles St",
+      "value": 2
+    },
+    {
+      "label": "Irma St",
+      "value": 2
+    },
+    {
+      "label": "Jamaicaway & Bynner St",
+      "value": 2
+    },
+    {
+      "label": "John F. Fitzgerald Surface Rd & Clinton St",
+      "value": 2
+    },
+    {
+      "label": "Kelton St",
+      "value": 2
+    },
+    {
+      "label": "Kilmarnock St",
+      "value": 2
+    },
+    {
+      "label": "Kilmarnock St & Peterborough St",
+      "value": 2
+    },
+    {
+      "label": "Kneeland St & Harrison Ave",
+      "value": 2
+    },
+    {
+      "label": "Lagrange St & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Lake Shore Rd",
+      "value": 2
+    },
+    {
+      "label": "Lamartine St",
+      "value": 2
+    },
+    {
+      "label": "Leverett Connector",
+      "value": 2
+    },
+    {
+      "label": "Lincoln St & Kneeland St",
+      "value": 2
+    },
+    {
+      "label": "Linden St",
+      "value": 2
+    },
+    {
+      "label": "Malcolm X Blvd & Roxbury St",
+      "value": 2
+    },
+    {
+      "label": "Maple St & Seaver St",
+      "value": 2
+    },
+    {
+      "label": "Marginal Rd & Shawmut Ave",
+      "value": 2
+    },
+    {
+      "label": "Market St & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Massachusetts Ave & Massachusetts Avenue Connector",
+      "value": 2
+    },
+    {
+      "label": "Massachusetts Ave & Saint Botolph St",
+      "value": 2
+    },
+    {
+      "label": "Massachusetts Ave & Tremont St",
+      "value": 2
+    },
+    {
+      "label": "Massachusetts Avenue Connector & Southampton St",
+      "value": 2
+    },
+    {
+      "label": "May St",
+      "value": 2
+    },
+    {
+      "label": "Medford St",
+      "value": 2
+    },
+    {
+      "label": "Meridian St & Gove St",
+      "value": 2
+    },
+    {
+      "label": "Montebello Rd & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Morton St & Canterbury St",
+      "value": 2
+    },
+    {
+      "label": "Morton St & Courtland Rd",
+      "value": 2
+    },
+    {
+      "label": "Myrtle St",
+      "value": 2
+    },
+    {
+      "label": "New Chardon St & N Washington St",
+      "value": 2
+    },
+    {
+      "label": "Norfolk Ave & Shirley St",
+      "value": 2
+    },
+    {
+      "label": "Norfolk St & Woolson St",
+      "value": 2
+    },
+    {
+      "label": "Northampton St & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Northern Ave",
+      "value": 2
+    },
+    {
+      "label": "Oak St & Hyde Park Ave",
+      "value": 2
+    },
+    {
+      "label": "Paris St",
+      "value": 2
+    },
+    {
+      "label": "Park St",
+      "value": 2
+    },
+    {
+      "label": "Park St & Adams St",
+      "value": 2
+    },
+    {
+      "label": "Parker St & Tremont St",
+      "value": 2
+    },
+    {
+      "label": "Peacevale Rd",
+      "value": 2
+    },
+    {
+      "label": "Porter St",
+      "value": 2
+    },
+    {
+      "label": "Purchase St",
+      "value": 2
+    },
+    {
+      "label": "Quincy St & Columbia Rd",
+      "value": 2
+    },
+    {
+      "label": "Quincy St & Howard Ave",
+      "value": 2
+    },
+    {
+      "label": "Ring Rd & Huntington Ave",
+      "value": 2
+    },
+    {
+      "label": "Roland St",
+      "value": 2
+    },
+    {
+      "label": "Rowes Whrf",
+      "value": 2
+    },
+    {
+      "label": "Ruthven St",
+      "value": 2
+    },
+    {
+      "label": "Saint James Ave & Arlington St",
+      "value": 2
+    },
+    {
+      "label": "Savin Hill Ave",
+      "value": 2
+    },
+    {
+      "label": "Seaver St & Blue Hill Ave",
+      "value": 2
+    },
+    {
+      "label": "Seventh St",
+      "value": 2
+    },
+    {
+      "label": "Shawmut Ave",
+      "value": 2
+    },
+    {
+      "label": "Soldiers Field Rd & N Harvard St",
+      "value": 2
+    },
+    {
+      "label": "Soldiers Field Rd & Western Ave",
+      "value": 2
+    },
+    {
+      "label": "Southampton St & Theodore A Glynn Way",
+      "value": 2
+    },
+    {
+      "label": "Spice St",
+      "value": 2
+    },
+    {
+      "label": "Staniford St",
+      "value": 2
+    },
+    {
+      "label": "Stimson St & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Stoughton St",
+      "value": 2
+    },
+    {
+      "label": "Stuart St",
+      "value": 2
+    },
+    {
+      "label": "Stuart St & Berkeley St",
+      "value": 2
+    },
+    {
+      "label": "Sunderland St & Warren St",
+      "value": 2
+    },
+    {
+      "label": "Sutton St",
+      "value": 2
+    },
+    {
+      "label": "Talbot Ave & Dorchester Ave",
+      "value": 2
+    },
+    {
+      "label": "Thorndike St & Washington St",
+      "value": 2
+    },
+    {
+      "label": "Tremont St & Massachusetts Ave",
+      "value": 2
+    },
+    {
+      "label": "Tremont St & Saint Alphonsus St",
+      "value": 2
+    },
+    {
+      "label": "Tremont St & Stuart St",
+      "value": 2
+    },
+    {
+      "label": "Truman Pkwy & Fairmount Ave",
+      "value": 2
+    },
+    {
+      "label": "Truman Pkwy & Williams Ave",
+      "value": 2
+    },
+    {
+      "label": "Turtle Pond Pkwy & Enneking Pkwy",
+      "value": 2
+    },
+    {
+      "label": "Us Hwy 1",
+      "value": 2
+    },
+    {
+      "label": "Victory Rd",
+      "value": 2
+    },
+    {
+      "label": "Waldemar Ave",
+      "value": 2
+    },
+    {
+      "label": "Walnut Ave & Seaver St",
+      "value": 2
+    },
+    {
+      "label": "Warren St & Commonwealth Ave",
+      "value": 2
+    },
+    {
+      "label": "Washington St & Archdale Rd",
+      "value": 2
+    },
+    {
+      "label": "Washington St & Foster St",
+      "value": 2
+    },
+    {
+      "label": "Washington St & Fuller St",
+      "value": 2
+    },
+    {
+      "label": "Washington St & Northampton St",
+      "value": 2
+    },
+    {
+      "label": "Widett Cir",
+      "value": 2
+    },
+    {
+      "label": "William F Mcclellan Hwy & Neptune Rd",
+      "value": 2
+    },
+    {
+      "label": "Winter St",
+      "value": 2
+    },
+    {
+      "label": "Woodrow Ave",
+      "value": 2
+    },
+    {
+      "label": "Abbot St",
+      "value": 1
+    },
+    {
+      "label": "Academy Rd & Columbus Ave",
+      "value": 1
+    },
+    {
+      "label": "Adams St & Ashmont St",
+      "value": 1
+    },
+    {
+      "label": "Adams St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Adams St & Elmer Rd",
+      "value": 1
+    },
+    {
+      "label": "Adams St & Leedsville St",
+      "value": 1
+    },
+    {
+      "label": "Adams St & Linden St",
+      "value": 1
+    },
+    {
+      "label": "Adams St & Lyon St",
+      "value": 1
+    },
+    {
+      "label": "Aguadilla St & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Albany St & Kneeland St",
+      "value": 1
+    },
+    {
+      "label": "Albany St & Malden St",
+      "value": 1
+    },
+    {
+      "label": "Albany St & Randolph St",
+      "value": 1
+    },
+    {
+      "label": "Albany St & S Station Connector",
+      "value": 1
+    },
+    {
+      "label": "Albert St & Ruggles St",
+      "value": 1
+    },
+    {
+      "label": "Alford St & Sullivan Sq",
+      "value": 1
+    },
+    {
+      "label": "Allandale St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Allston St",
+      "value": 1
+    },
+    {
+      "label": "Allston St & Glenville Ave",
+      "value": 1
+    },
+    {
+      "label": "Almont St",
+      "value": 1
+    },
+    {
+      "label": "Almont St & Itasca St",
+      "value": 1
+    },
+    {
+      "label": "Almont St & Savannah Ave",
+      "value": 1
+    },
+    {
+      "label": "Alwin St & Dedham Pkwy",
+      "value": 1
+    },
+    {
+      "label": "American Legion Hwy & Bridge St",
+      "value": 1
+    },
+    {
+      "label": "American Legion Hwy & Hyde Park Ave",
+      "value": 1
+    },
+    {
+      "label": "American Legion Hwy & Ramp - American Legion Hwy To",
+      "value": 1
+    },
+    {
+      "label": "American Legion Hwy & Wilmot St",
+      "value": 1
+    },
+    {
+      "label": "Ames St & Westview St",
+      "value": 1
+    },
+    {
+      "label": "Amory St & Boylston St",
+      "value": 1
+    },
+    {
+      "label": "Amory St & Bragdon St",
+      "value": 1
+    },
+    {
+      "label": "Amory St & Green St",
+      "value": 1
+    },
+    {
+      "label": "Amory St & Minton St",
+      "value": 1
+    },
+    {
+      "label": "Amory St & Williams St",
+      "value": 1
+    },
+    {
+      "label": "Annunciation Rd",
+      "value": 1
+    },
+    {
+      "label": "Antrim St",
+      "value": 1
+    },
+    {
+      "label": "Antwerp St & Holton St",
+      "value": 1
+    },
+    {
+      "label": "Antwerp St & Lincoln St",
+      "value": 1
+    },
+    {
+      "label": "Arborway & Morton St",
+      "value": 1
+    },
+    {
+      "label": "Arborway & Orchardhill Rd",
+      "value": 1
+    },
+    {
+      "label": "Arborway & Prince St",
+      "value": 1
+    },
+    {
+      "label": "Arborway & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Arcadia Park",
+      "value": 1
+    },
+    {
+      "label": "Arcadia St",
+      "value": 1
+    },
+    {
+      "label": "Arch St",
+      "value": 1
+    },
+    {
+      "label": "Arion St",
+      "value": 1
+    },
+    {
+      "label": "Arlington St & Newbury St",
+      "value": 1
+    },
+    {
+      "label": "Armandine St",
+      "value": 1
+    },
+    {
+      "label": "Ashmont St & Neponset Ave",
+      "value": 1
+    },
+    {
+      "label": "Ashmont St & Ocean St",
+      "value": 1
+    },
+    {
+      "label": "Ashton St",
+      "value": 1
+    },
+    {
+      "label": "Asticou Rd",
+      "value": 1
+    },
+    {
+      "label": "Atlantic Ave & Beach St",
+      "value": 1
+    },
+    {
+      "label": "Atlantic Ave & Cross St",
+      "value": 1
+    },
+    {
+      "label": "Atlantic Ave & Fort Hill Wharf",
+      "value": 1
+    },
+    {
+      "label": "Atlantic Ave & Kneeland St",
+      "value": 1
+    },
+    {
+      "label": "Atlantic Ave & Milk St",
+      "value": 1
+    },
+    {
+      "label": "Atlantic Ave & Northern Ave",
+      "value": 1
+    },
+    {
+      "label": "Atlantic Ave & Oliver St",
+      "value": 1
+    },
+    {
+      "label": "Auckland St & Bay St",
+      "value": 1
+    },
+    {
+      "label": "Austin St & Gordon Ave",
+      "value": 1
+    },
+    {
+      "label": "Austin St & Greenbrook Rd",
+      "value": 1
+    },
+    {
+      "label": "Avenue De Lafayette",
+      "value": 1
+    },
+    {
+      "label": "Avenue Louis Pasteur & Blackfan Cir",
+      "value": 1
+    },
+    {
+      "label": "B St & Seaport Blvd",
+      "value": 1
+    },
+    {
+      "label": "B St & W Seventh St",
+      "value": 1
+    },
+    {
+      "label": "Babe Ruth Park Dr & William J Day Blvd",
+      "value": 1
+    },
+    {
+      "label": "Babson St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Babson St & Mildred Ave",
+      "value": 1
+    },
+    {
+      "label": "Babson St & Norfolk St",
+      "value": 1
+    },
+    {
+      "label": "Back St & Gloucester St",
+      "value": 1
+    },
+    {
+      "label": "Baird St",
+      "value": 1
+    },
+    {
+      "label": "Baker St & Spring St",
+      "value": 1
+    },
+    {
+      "label": "Balsam St & Lucerne St",
+      "value": 1
+    },
+    {
+      "label": "Bancroft St",
+      "value": 1
+    },
+    {
+      "label": "Barbara St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Barnes Ave & Saratoga St",
+      "value": 1
+    },
+    {
+      "label": "Barry St",
+      "value": 1
+    },
+    {
+      "label": "Beach St & Freeport St",
+      "value": 1
+    },
+    {
+      "label": "Beach St & John F. Fitzgerald Surface Rd",
+      "value": 1
+    },
+    {
+      "label": "Beacham St & Maffa Way",
+      "value": 1
+    },
+    {
+      "label": "Beacon St & Berkeley St",
+      "value": 1
+    },
+    {
+      "label": "Beacon St & Blandford Street Steps",
+      "value": 1
+    },
+    {
+      "label": "Beacon St & Clarendon St",
+      "value": 1
+    },
+    {
+      "label": "Beacon St & Hereford St",
+      "value": 1
+    },
+    {
+      "label": "Beacon St & Park St",
+      "value": 1
+    },
+    {
+      "label": "Beaver Pl",
+      "value": 1
+    },
+    {
+      "label": "Beech St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Beechcroft St",
+      "value": 1
+    },
+    {
+      "label": "Belfort St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Belgrade Ave & Walworth St",
+      "value": 1
+    },
+    {
+      "label": "Bellevue St",
+      "value": 1
+    },
+    {
+      "label": "Bellevue St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Bellflower St",
+      "value": 1
+    },
+    {
+      "label": "Belmore Ter & Boylston St",
+      "value": 1
+    },
+    {
+      "label": "Belvidere St",
+      "value": 1
+    },
+    {
+      "label": "Belvidere St & Dalton St",
+      "value": 1
+    },
+    {
+      "label": "Bennett St",
+      "value": 1
+    },
+    {
+      "label": "Bennett St & Leicester St",
+      "value": 1
+    },
+    {
+      "label": "Bennington St & Brooks St",
+      "value": 1
+    },
+    {
+      "label": "Bennington St & Neptune Rd",
+      "value": 1
+    },
+    {
+      "label": "Bennington St & Paris St",
+      "value": 1
+    },
+    {
+      "label": "Bennington St & Swift St",
+      "value": 1
+    },
+    {
+      "label": "Bennington St & Wordsworth St",
+      "value": 1
+    },
+    {
+      "label": "Bentham Rd & Draper St",
+      "value": 1
+    },
+    {
+      "label": "Berkeley St & Back St",
+      "value": 1
+    },
+    {
+      "label": "Berkeley St & Beacon St",
+      "value": 1
+    },
+    {
+      "label": "Beverly St",
+      "value": 1
+    },
+    {
+      "label": "Bexley Rd",
+      "value": 1
+    },
+    {
+      "label": "Bianculli Blvd & University Dr S",
+      "value": 1
+    },
+    {
+      "label": "Bickford St",
+      "value": 1
+    },
+    {
+      "label": "Bigelow St",
+      "value": 1
+    },
+    {
+      "label": "Binney St & Longwood Ave",
+      "value": 1
+    },
+    {
+      "label": "Bird St & Hancock St",
+      "value": 1
+    },
+    {
+      "label": "Bishop Joe L Smith Way",
+      "value": 1
+    },
+    {
+      "label": "Blake St & Ruskindale Rd",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Abbot St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & American Legion Hwy",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Arbutus St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Babson St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Clarkwood St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Dudley St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Geneva Ave",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Glenway St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Goodale Rd",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Intervale St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Johnston Rd",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Regis Rd",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Rexford St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & River St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Wales St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Warren St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Wellington Hill St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Westview St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Winthrop St",
+      "value": 1
+    },
+    {
+      "label": "Blue Hill Ave & Woodville St",
+      "value": 1
+    },
+    {
+      "label": "Boardman St",
+      "value": 1
+    },
+    {
+      "label": "Border St & Eutaw St",
+      "value": 1
+    },
+    {
+      "label": "Border St & Lexington St",
+      "value": 1
+    },
+    {
+      "label": "Boston St & Roseclair St",
+      "value": 1
+    },
+    {
+      "label": "Boston St & Saint Margaret St",
+      "value": 1
+    },
+    {
+      "label": "Boston University Brg & Commonwealth Ave",
+      "value": 1
+    },
+    {
+      "label": "Bowdoin St & Adams St",
+      "value": 1
+    },
+    {
+      "label": "Bowdoin St & Blakeville St",
+      "value": 1
+    },
+    {
+      "label": "Bowdoin St & Bullard St",
+      "value": 1
+    },
+    {
+      "label": "Bowdoin St & Hancock St",
+      "value": 1
+    },
+    {
+      "label": "Bowdoin St & Quincy St",
+      "value": 1
+    },
+    {
+      "label": "Bowdoin St & Winter St",
+      "value": 1
+    },
+    {
+      "label": "Boyden St",
+      "value": 1
+    },
+    {
+      "label": "Boylston St & Clarendon St",
+      "value": 1
+    },
+    {
+      "label": "Boylston St & Fairfield St",
+      "value": 1
+    },
+    {
+      "label": "Boylston St & Ipswich St",
+      "value": 1
+    },
+    {
+      "label": "Bradlee St",
+      "value": 1
+    },
+    {
+      "label": "Bradlee St & Thatcher St",
+      "value": 1
+    },
+    {
+      "label": "Bradston St",
+      "value": 1
+    },
+    {
+      "label": "Bremen St & Marion St",
+      "value": 1
+    },
+    {
+      "label": "Bremen St & Sumner St",
+      "value": 1
+    },
+    {
+      "label": "Brent St",
+      "value": 1
+    },
+    {
+      "label": "Brinsley St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Broad St & Franklin St",
+      "value": 1
+    },
+    {
+      "label": "Brockton St & Cummins Hwy",
+      "value": 1
+    },
+    {
+      "label": "Brook Ave",
+      "value": 1
+    },
+    {
+      "label": "Brookford St",
+      "value": 1
+    },
+    {
+      "label": "Brookledge St",
+      "value": 1
+    },
+    {
+      "label": "Brookley Rd & Stedman St",
+      "value": 1
+    },
+    {
+      "label": "Brookline Ave & Lansdowne St",
+      "value": 1
+    },
+    {
+      "label": "Brookline Ave & Newbury St",
+      "value": 1
+    },
+    {
+      "label": "Brookline Ave & Park Dr",
+      "value": 1
+    },
+    {
+      "label": "Brookline Ave & Riverway",
+      "value": 1
+    },
+    {
+      "label": "Brooks St",
+      "value": 1
+    },
+    {
+      "label": "Brooks St & Newton St",
+      "value": 1
+    },
+    {
+      "label": "Brooks St & Upcrest Rd",
+      "value": 1
+    },
+    {
+      "label": "Brookside Ave & Ophir St",
+      "value": 1
+    },
+    {
+      "label": "Brookway Ter",
+      "value": 1
+    },
+    {
+      "label": "Brown Ave",
+      "value": 1
+    },
+    {
+      "label": "Brown Ave & Ridge St",
+      "value": 1
+    },
+    {
+      "label": "Bullard St",
+      "value": 1
+    },
+    {
+      "label": "Burrell St & Norfolk Ave",
+      "value": 1
+    },
+    {
+      "label": "Business St",
+      "value": 1
+    },
+    {
+      "label": "Buswell St",
+      "value": 1
+    },
+    {
+      "label": "Buswell St & Mountfort St",
+      "value": 1
+    },
+    {
+      "label": "Bynner St & Jamaicaway",
+      "value": 1
+    },
+    {
+      "label": "Byron St & Cowper St",
+      "value": 1
+    },
+    {
+      "label": "Byron St & Saratoga St",
+      "value": 1
+    },
+    {
+      "label": "C St & Baxter St",
+      "value": 1
+    },
+    {
+      "label": "C St & Cypher St",
+      "value": 1
+    },
+    {
+      "label": "C St & W Broadway",
+      "value": 1
+    },
+    {
+      "label": "Calder St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Callender St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Cambridge St & Alford St",
+      "value": 1
+    },
+    {
+      "label": "Cambridge St & Eleanor St",
+      "value": 1
+    },
+    {
+      "label": "Cambridge St & Joy St",
+      "value": 1
+    },
+    {
+      "label": "Cambridge St & New Chardon St",
+      "value": 1
+    },
+    {
+      "label": "Cambridge St & Somerset St",
+      "value": 1
+    },
+    {
+      "label": "Cambridge St & Sorrento St",
+      "value": 1
+    },
+    {
+      "label": "Cambridge St & Sparhawk St",
+      "value": 1
+    },
+    {
+      "label": "Cambridge St & Sudbury St",
+      "value": 1
+    },
+    {
+      "label": "Camelot Ct & Warren St",
+      "value": 1
+    },
+    {
+      "label": "Cameron St",
+      "value": 1
+    },
+    {
+      "label": "Canal St",
+      "value": 1
+    },
+    {
+      "label": "Carolina Ave",
+      "value": 1
+    },
+    {
+      "label": "Castleton St & Jamaicaway",
+      "value": 1
+    },
+    {
+      "label": "Catherine St",
+      "value": 1
+    },
+    {
+      "label": "Cedar St",
+      "value": 1
+    },
+    {
+      "label": "Cedar St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Cemetery Rd & Forest Hills St",
+      "value": 1
+    },
+    {
+      "label": "Central Sq & Saratoga St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Althea St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Arborway Ter",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Corey St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Forbes St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Goldsmith St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Hastings St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & May St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Pond St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Saint Theresa Ave",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Seaborn St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Vfw Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Weld St",
+      "value": 1
+    },
+    {
+      "label": "Centre St & West Roxbury Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Centre St & Westchester Rd",
+      "value": 1
+    },
+    {
+      "label": "Chadwick St",
+      "value": 1
+    },
+    {
+      "label": "Chamblet St",
+      "value": 1
+    },
+    {
+      "label": "Chapel Rd & Tacoma St",
+      "value": 1
+    },
+    {
+      "label": "Charles River Dm & Nashua St",
+      "value": 1
+    },
+    {
+      "label": "Charles St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Charles St S & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Charlesgate E & Marlborough St",
+      "value": 1
+    },
+    {
+      "label": "Chase St & E Cottage St",
+      "value": 1
+    },
+    {
+      "label": "Chaucer St",
+      "value": 1
+    },
+    {
+      "label": "Chauncy St & Avenue De Lafayette",
+      "value": 1
+    },
+    {
+      "label": "Chelsea St & Fifth St",
+      "value": 1
+    },
+    {
+      "label": "Chelsea St & New Rutherford Ave",
+      "value": 1
+    },
+    {
+      "label": "Chelsea St & Prescott St",
+      "value": 1
+    },
+    {
+      "label": "Chestnut Hill Ave & Beacon St",
+      "value": 1
+    },
+    {
+      "label": "Chestnut Hill Ave & Commonwealth Ave",
+      "value": 1
+    },
+    {
+      "label": "Chestnut Hill Drwy",
+      "value": 1
+    },
+    {
+      "label": "Chestnut St & Charles St",
+      "value": 1
+    },
+    {
+      "label": "Child St",
+      "value": 1
+    },
+    {
+      "label": "Choice Way & Ruggles St",
+      "value": 1
+    },
+    {
+      "label": "Christopher St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Church St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Circuit St",
+      "value": 1
+    },
+    {
+      "label": "City Sq",
+      "value": 1
+    },
+    {
+      "label": "Clapp St & Boston St",
+      "value": 1
+    },
+    {
+      "label": "Clapp St & Massachusetts Ave",
+      "value": 1
+    },
+    {
+      "label": "Clarendon St & Columbus Ave",
+      "value": 1
+    },
+    {
+      "label": "Clarendon St & Saint James Ave",
+      "value": 1
+    },
+    {
+      "label": "Claymont Ter & Neponset Ave",
+      "value": 1
+    },
+    {
+      "label": "Clayton St & Freeport St",
+      "value": 1
+    },
+    {
+      "label": "Cleveland St",
+      "value": 1
+    },
+    {
+      "label": "Clifford St",
+      "value": 1
+    },
+    {
+      "label": "Clifton St",
+      "value": 1
+    },
+    {
+      "label": "Clifton St & George St",
+      "value": 1
+    },
+    {
+      "label": "Clifton St & Marshfield St",
+      "value": 1
+    },
+    {
+      "label": "Codfish Way",
+      "value": 1
+    },
+    {
+      "label": "Colborne Rd & Commonwealth Ave",
+      "value": 1
+    },
+    {
+      "label": "Colonel Michael J. Mcdonough Way & General Lawrence J Logan Way",
+      "value": 1
+    },
+    {
+      "label": "Colonial Ave",
+      "value": 1
+    },
+    {
+      "label": "Colonial Ave & Talbot Ave",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Annabel St",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Bird St",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Devon St",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Dudley St",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Intervale St",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Old Colony Ave",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Seaver St",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & Stoughton St",
+      "value": 1
+    },
+    {
+      "label": "Columbia Rd & William J Day Blvd",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Berkeley St",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Bragdon St",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Coventry St",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Massachusetts Ave",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Northampton St",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Park Plz",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Ritchie St",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & W Springfield St",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Walnut Ave",
+      "value": 1
+    },
+    {
+      "label": "Columbus Ave & Yarmouth St",
+      "value": 1
+    },
+    {
+      "label": "Commercial St & Fleet St",
+      "value": 1
+    },
+    {
+      "label": "Commercial St & Hull St",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ave & Allston St",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ave & Essex St",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ave & Harvard Ave",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ave & Kinross Rd",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ave & Melvin Ave",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ave & Strathmore Rd",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ave & Wallingford Rd",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ave & Winslow Rd",
+      "value": 1
+    },
+    {
+      "label": "Commonwealth Ct",
+      "value": 1
+    },
+    {
+      "label": "Concord St",
+      "value": 1
+    },
+    {
+      "label": "Congress St & Farnsworth St",
+      "value": 1
+    },
+    {
+      "label": "Congress St & High St",
+      "value": 1
+    },
+    {
+      "label": "Congress St & Seaport Ln",
+      "value": 1
+    },
+    {
+      "label": "Corey Rd",
+      "value": 1
+    },
+    {
+      "label": "Corey St",
+      "value": 1
+    },
+    {
+      "label": "Corinth St & Belgrade Ave",
+      "value": 1
+    },
+    {
+      "label": "Corinth St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Cornell St",
+      "value": 1
+    },
+    {
+      "label": "Cornell St & Leniston St",
+      "value": 1
+    },
+    {
+      "label": "Cornwall St & Amory St",
+      "value": 1
+    },
+    {
+      "label": "Cortes St & Arlington St",
+      "value": 1
+    },
+    {
+      "label": "Cottage St",
+      "value": 1
+    },
+    {
+      "label": "Courtland Rd",
+      "value": 1
+    },
+    {
+      "label": "Crawford St & Humboldt Ave",
+      "value": 1
+    },
+    {
+      "label": "Crehore Rd",
+      "value": 1
+    },
+    {
+      "label": "Creighton St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Crescent Ave & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Crescent Cirt",
+      "value": 1
+    },
+    {
+      "label": "Crowell St & Norfolk St",
+      "value": 1
+    },
+    {
+      "label": "Crowley-Rogers Way",
+      "value": 1
+    },
+    {
+      "label": "Cummins Hwy & American Legion Hwy",
+      "value": 1
+    },
+    {
+      "label": "Cummins Hwy & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Cummins Hwy & Brown Ave",
+      "value": 1
+    },
+    {
+      "label": "Cummins Hwy & James St",
+      "value": 1
+    },
+    {
+      "label": "Curley St",
+      "value": 1
+    },
+    {
+      "label": "Curtis St & Chaucer St",
+      "value": 1
+    },
+    {
+      "label": "Curtis St & Ramp",
+      "value": 1
+    },
+    {
+      "label": "D St",
+      "value": 1
+    },
+    {
+      "label": "D St & Congress St",
+      "value": 1
+    },
+    {
+      "label": "D St & W Broadway",
+      "value": 1
+    },
+    {
+      "label": "D St & W Seventh St",
+      "value": 1
+    },
+    {
+      "label": "Dacia St",
+      "value": 1
+    },
+    {
+      "label": "Dakota St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Dale St & Regent St",
+      "value": 1
+    },
+    {
+      "label": "Dale St & Walnut Ave",
+      "value": 1
+    },
+    {
+      "label": "Dalton St",
+      "value": 1
+    },
+    {
+      "label": "Dana Ave",
+      "value": 1
+    },
+    {
+      "label": "Dartmouth St & Newbury St",
+      "value": 1
+    },
+    {
+      "label": "Dartmouth St & Stuart St",
+      "value": 1
+    },
+    {
+      "label": "Davison St",
+      "value": 1
+    },
+    {
+      "label": "Davison St & West St",
+      "value": 1
+    },
+    {
+      "label": "Deering Rd",
+      "value": 1
+    },
+    {
+      "label": "Deering Rd & Harvard St",
+      "value": 1
+    },
+    {
+      "label": "Denny St & Springdale St",
+      "value": 1
+    },
+    {
+      "label": "Devon St",
+      "value": 1
+    },
+    {
+      "label": "Devonshire St & Franklin St",
+      "value": 1
+    },
+    {
+      "label": "Doncaster St",
+      "value": 1
+    },
+    {
+      "label": "Donwood Ter",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Belfort St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & D St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Doris St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & East St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Edison Grn",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Elton St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Father Anthony Songin Way",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Freeport St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Gibson St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Greenwich St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Hancock St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Howes St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Leedsville St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Major Michael J Oconnor Way",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Melville Ave",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Mercier Ave",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Park St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Peabody Sq",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Richmond St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & Savin Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Dorchester Ave & W Second St",
+      "value": 1
+    },
+    {
+      "label": "Dorchester St & Old Colony Ave",
+      "value": 1
+    },
+    {
+      "label": "Dorchester St & Tudor St",
+      "value": 1
+    },
+    {
+      "label": "Downer Ave & Pleasant St",
+      "value": 1
+    },
+    {
+      "label": "Drummond St & Glenway St",
+      "value": 1
+    },
+    {
+      "label": "Dubois St & Hampden St",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & Belden St",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & Clifton St",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & Hampden St",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & Mount Pleasant Ave",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & Vine St",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & Virginia St",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & W Cottage St",
+      "value": 1
+    },
+    {
+      "label": "Dudley St & Warren St",
+      "value": 1
+    },
+    {
+      "label": "Dunbar Ave",
+      "value": 1
+    },
+    {
+      "label": "Dunn St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "E Berkeley St & W Fourth St",
+      "value": 1
+    },
+    {
+      "label": "E Broadway & G St",
+      "value": 1
+    },
+    {
+      "label": "E Concord St & Harrison Ave",
+      "value": 1
+    },
+    {
+      "label": "E Cottage St & Robey St",
+      "value": 1
+    },
+    {
+      "label": "E Eighth St & L St",
+      "value": 1
+    },
+    {
+      "label": "E First St & K St",
+      "value": 1
+    },
+    {
+      "label": "E Lenox St & Harrison Ave",
+      "value": 1
+    },
+    {
+      "label": "E St",
+      "value": 1
+    },
+    {
+      "label": "E St & Athens St",
+      "value": 1
+    },
+    {
+      "label": "E St & W Broadway",
+      "value": 1
+    },
+    {
+      "label": "E St & W First St",
+      "value": 1
+    },
+    {
+      "label": "Eagle St",
+      "value": 1
+    },
+    {
+      "label": "Eastburn St",
+      "value": 1
+    },
+    {
+      "label": "Easton Ave & Dana Ave",
+      "value": 1
+    },
+    {
+      "label": "Edgemont St",
+      "value": 1
+    },
+    {
+      "label": "Edson St",
+      "value": 1
+    },
+    {
+      "label": "Eldon St & Bowdoin Ave",
+      "value": 1
+    },
+    {
+      "label": "Ellery St & Southampton St",
+      "value": 1
+    },
+    {
+      "label": "Ellington St",
+      "value": 1
+    },
+    {
+      "label": "Ellison Ave",
+      "value": 1
+    },
+    {
+      "label": "Elm Hill Ave & Warren St",
+      "value": 1
+    },
+    {
+      "label": "Elm St",
+      "value": 1
+    },
+    {
+      "label": "Emery Rd",
+      "value": 1
+    },
+    {
+      "label": "Emmons St",
+      "value": 1
+    },
+    {
+      "label": "Enneking Pkwy & Blue Ledge Dr",
+      "value": 1
+    },
+    {
+      "label": "Erie St & Glenway St",
+      "value": 1
+    },
+    {
+      "label": "Erie St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Ernest Ave & River St",
+      "value": 1
+    },
+    {
+      "label": "Essex St & Atlantic Ave",
+      "value": 1
+    },
+    {
+      "label": "Essex St & John F. Fitzgerald Surface Rd",
+      "value": 1
+    },
+    {
+      "label": "Essex St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Eustis St & Hampden St",
+      "value": 1
+    },
+    {
+      "label": "Evans St & Nelson St",
+      "value": 1
+    },
+    {
+      "label": "Evans Way & Fenway",
+      "value": 1
+    },
+    {
+      "label": "Everdean St",
+      "value": 1
+    },
+    {
+      "label": "Fabyan St",
+      "value": 1
+    },
+    {
+      "label": "Fairlawn Ave",
+      "value": 1
+    },
+    {
+      "label": "Fairmount St",
+      "value": 1
+    },
+    {
+      "label": "Faneuil Hall Sq",
+      "value": 1
+    },
+    {
+      "label": "Faneuil St & Goodenough St",
+      "value": 1
+    },
+    {
+      "label": "Farnham St",
+      "value": 1
+    },
+    {
+      "label": "Farnham St & Hampden St",
+      "value": 1
+    },
+    {
+      "label": "Farnsworth St",
+      "value": 1
+    },
+    {
+      "label": "Farragut Rd & E Broadway",
+      "value": 1
+    },
+    {
+      "label": "Faulkner St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Fawndale Rd",
+      "value": 1
+    },
+    {
+      "label": "Fendale Ave",
+      "value": 1
+    },
+    {
+      "label": "Fenway & Brookline Ave",
+      "value": 1
+    },
+    {
+      "label": "Fenway & Evans Way",
+      "value": 1
+    },
+    {
+      "label": "Fid Kennedy Ave",
+      "value": 1
+    },
+    {
+      "label": "Fifth St",
+      "value": 1
+    },
+    {
+      "label": "Fisher Ave & Parker Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Fleet St & Milton St",
+      "value": 1
+    },
+    {
+      "label": "Fletcher St",
+      "value": 1
+    },
+    {
+      "label": "Florence St",
+      "value": 1
+    },
+    {
+      "label": "Florida St & Lonsdale St",
+      "value": 1
+    },
+    {
+      "label": "Forest Hills Ave & Morton St",
+      "value": 1
+    },
+    {
+      "label": "Forest Hills St",
+      "value": 1
+    },
+    {
+      "label": "Foster St & Rogers Park Ave",
+      "value": 1
+    },
+    {
+      "label": "Fottler Rd & Walk Hill St",
+      "value": 1
+    },
+    {
+      "label": "Francis Parkman Dr",
+      "value": 1
+    },
+    {
+      "label": "Francis St",
+      "value": 1
+    },
+    {
+      "label": "Francis St & Huntington Ave",
+      "value": 1
+    },
+    {
+      "label": "Francis St & Vining St",
+      "value": 1
+    },
+    {
+      "label": "Frankfort St & Prescott St",
+      "value": 1
+    },
+    {
+      "label": "Franklin Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Franklin Hill Ave & American Legion Hwy",
+      "value": 1
+    },
+    {
+      "label": "Franklin Park Rd",
+      "value": 1
+    },
+    {
+      "label": "Franklin Park Rd & Columbia Rd",
+      "value": 1
+    },
+    {
+      "label": "Franklin St & N Harvard St",
+      "value": 1
+    },
+    {
+      "label": "Freeport St & Park St",
+      "value": 1
+    },
+    {
+      "label": "Freeport St & Ramp",
+      "value": 1
+    },
+    {
+      "label": "Freeport Way",
+      "value": 1
+    },
+    {
+      "label": "Fremont St",
+      "value": 1
+    },
+    {
+      "label": "Frontage Rd & Boston St",
+      "value": 1
+    },
+    {
+      "label": "Fruit St",
+      "value": 1
+    },
+    {
+      "label": "Fuller St & Milton Ave",
+      "value": 1
+    },
+    {
+      "label": "G St & Columbia Rd",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Granite Ave",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Granville St",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Hallet St",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Huron Cir",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Milton Ave",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Nevada St",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Oakridge St",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Pleasant Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Stone Ter",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Verdun St",
+      "value": 1
+    },
+    {
+      "label": "Gallivan Blvd & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Gardner St",
+      "value": 1
+    },
+    {
+      "label": "Gardner St & Roxbury St",
+      "value": 1
+    },
+    {
+      "label": "General Jozef Pilsudski Way",
+      "value": 1
+    },
+    {
+      "label": "Geneva Ave & Beechwood St",
+      "value": 1
+    },
+    {
+      "label": "Geneva Ave & Homes Ave",
+      "value": 1
+    },
+    {
+      "label": "Geneva Ave & Leroy St",
+      "value": 1
+    },
+    {
+      "label": "Geneva Ave & Oakley St",
+      "value": 1
+    },
+    {
+      "label": "Geneva Ave & Olney St",
+      "value": 1
+    },
+    {
+      "label": "George R. Visconti Rd & Chelsea St",
+      "value": 1
+    },
+    {
+      "label": "George St & River St",
+      "value": 1
+    },
+    {
+      "label": "Gerard St & Norfolk Ave",
+      "value": 1
+    },
+    {
+      "label": "Gibson St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Gillette Park",
+      "value": 1
+    },
+    {
+      "label": "Glendale St",
+      "value": 1
+    },
+    {
+      "label": "Glendale St & Hancock St",
+      "value": 1
+    },
+    {
+      "label": "Glendower Rd & Kittredge St",
+      "value": 1
+    },
+    {
+      "label": "Glenway St & Old Rd",
+      "value": 1
+    },
+    {
+      "label": "Glenwood Ave",
+      "value": 1
+    },
+    {
+      "label": "Gloucester St",
+      "value": 1
+    },
+    {
+      "label": "Gloucester St & Newbury St",
+      "value": 1
+    },
+    {
+      "label": "Gordon Ave",
+      "value": 1
+    },
+    {
+      "label": "Gordon Ave & Child St",
+      "value": 1
+    },
+    {
+      "label": "Gordon Ave & Smith Field Rd",
+      "value": 1
+    },
+    {
+      "label": "Gove St",
+      "value": 1
+    },
+    {
+      "label": "Gove St & Chelsea St",
+      "value": 1
+    },
+    {
+      "label": "Granfield Ave",
+      "value": 1
+    },
+    {
+      "label": "Green Hill St",
+      "value": 1
+    },
+    {
+      "label": "Green St & Amory St",
+      "value": 1
+    },
+    {
+      "label": "Greenfield Rd",
+      "value": 1
+    },
+    {
+      "label": "Greycliff Rd & Commonwealth Ave",
+      "value": 1
+    },
+    {
+      "label": "Grove St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Guest St & Life St",
+      "value": 1
+    },
+    {
+      "label": "Guild Row & Dudley St",
+      "value": 1
+    },
+    {
+      "label": "Guild Row & Malcolm X Blvd",
+      "value": 1
+    },
+    {
+      "label": "H St",
+      "value": 1
+    },
+    {
+      "label": "Hale St",
+      "value": 1
+    },
+    {
+      "label": "Hallet St",
+      "value": 1
+    },
+    {
+      "label": "Hallet St & Gallivan Blvd",
+      "value": 1
+    },
+    {
+      "label": "Hamilton St & Barry St",
+      "value": 1
+    },
+    {
+      "label": "Hamilton St & Bowdoin St",
+      "value": 1
+    },
+    {
+      "label": "Hamilton St & Columbia Rd",
+      "value": 1
+    },
+    {
+      "label": "Hammond St",
+      "value": 1
+    },
+    {
+      "label": "Hampden St",
+      "value": 1
+    },
+    {
+      "label": "Hancock St & Bird St",
+      "value": 1
+    },
+    {
+      "label": "Hancock St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Hancock St & Howe St",
+      "value": 1
+    },
+    {
+      "label": "Hancock St & Pleasant St",
+      "value": 1
+    },
+    {
+      "label": "Hancock St & Trull St",
+      "value": 1
+    },
+    {
+      "label": "Hanover St & Blackstone St",
+      "value": 1
+    },
+    {
+      "label": "Hanover St & Cross St",
+      "value": 1
+    },
+    {
+      "label": "Hanover St & John F. Fitzgerald Surface Rd",
+      "value": 1
+    },
+    {
+      "label": "Hanover St & Prince St",
+      "value": 1
+    },
+    {
+      "label": "Harlem St",
+      "value": 1
+    },
+    {
+      "label": "Harold St & Holworthy St",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & Beach St",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & E Springfield St",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & Essex St",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & Kneeland St",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & Massachusetts Ave",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & Thayer St",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & Waltham St",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & Worcester Sq",
+      "value": 1
+    },
+    {
+      "label": "Harrison Ave & Zeigler St",
+      "value": 1
+    },
+    {
+      "label": "Harvard Ave & Brighton Ave",
+      "value": 1
+    },
+    {
+      "label": "Harvard Ave & Commonwealth Ave",
+      "value": 1
+    },
+    {
+      "label": "Harvard Ave & Harvard Ter",
+      "value": 1
+    },
+    {
+      "label": "Harvard St & Courtland Rd",
+      "value": 1
+    },
+    {
+      "label": "Harvard St & Esmond St",
+      "value": 1
+    },
+    {
+      "label": "Harvard St & Hazleton St",
+      "value": 1
+    },
+    {
+      "label": "Harvard St & Norwell St",
+      "value": 1
+    },
+    {
+      "label": "Harvard St & W Main St",
+      "value": 1
+    },
+    {
+      "label": "Harvard St & Walk Hill St",
+      "value": 1
+    },
+    {
+      "label": "Havelock St",
+      "value": 1
+    },
+    {
+      "label": "Hawkins St & New Chardon St",
+      "value": 1
+    },
+    {
+      "label": "Hayward Pl & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Hazelwood St & Warren St",
+      "value": 1
+    },
+    {
+      "label": "Hemenway St",
+      "value": 1
+    },
+    {
+      "label": "Herald St",
+      "value": 1
+    },
+    {
+      "label": "Hereford St & Boylston St",
+      "value": 1
+    },
+    {
+      "label": "High St",
+      "value": 1
+    },
+    {
+      "label": "High St & Oliver St",
+      "value": 1
+    },
+    {
+      "label": "High St & Pearl St",
+      "value": 1
+    },
+    {
+      "label": "Highgate St & Cambridge St",
+      "value": 1
+    },
+    {
+      "label": "Hilburn St & Whitford St",
+      "value": 1
+    },
+    {
+      "label": "Hillis Rd & Ellis St",
+      "value": 1
+    },
+    {
+      "label": "Hillock St",
+      "value": 1
+    },
+    {
+      "label": "Holborn St",
+      "value": 1
+    },
+    {
+      "label": "Holborn St & Warren St",
+      "value": 1
+    },
+    {
+      "label": "Holden St",
+      "value": 1
+    },
+    {
+      "label": "Holworthy St",
+      "value": 1
+    },
+    {
+      "label": "Homes Ave",
+      "value": 1
+    },
+    {
+      "label": "Homes Ave & Geneva Ave",
+      "value": 1
+    },
+    {
+      "label": "Homestead St",
+      "value": 1
+    },
+    {
+      "label": "Hood Park Dr & Rutherford Ave",
+      "value": 1
+    },
+    {
+      "label": "Horace St",
+      "value": 1
+    },
+    {
+      "label": "Hotel Dr",
+      "value": 1
+    },
+    {
+      "label": "Howe St",
+      "value": 1
+    },
+    {
+      "label": "Hoyt St",
+      "value": 1
+    },
+    {
+      "label": "Hudson St",
+      "value": 1
+    },
+    {
+      "label": "Humboldt Ave & Deckard St",
+      "value": 1
+    },
+    {
+      "label": "Humboldt Ave & Harrishof St",
+      "value": 1
+    },
+    {
+      "label": "Humboldt Ave & Townsend St",
+      "value": 1
+    },
+    {
+      "label": "Humboldt Ave & Waumbeck St",
+      "value": 1
+    },
+    {
+      "label": "Hunnewell Ave & Matchett St",
+      "value": 1
+    },
+    {
+      "label": "Huntington Ave & Dartmouth St",
+      "value": 1
+    },
+    {
+      "label": "Huntington Ave & Exeter St",
+      "value": 1
+    },
+    {
+      "label": "Huntington Ave & Forsyth Way",
+      "value": 1
+    },
+    {
+      "label": "Huntington Ave & Frawley St",
+      "value": 1
+    },
+    {
+      "label": "Huntington Ave & Longwood Ave",
+      "value": 1
+    },
+    {
+      "label": "Huntington Ave & Massachusetts Ave",
+      "value": 1
+    },
+    {
+      "label": "Huntington Ave & S Huntington Ave",
+      "value": 1
+    },
+    {
+      "label": "Huntington Ave & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Hyde Park Ave & American Legion Hwy",
+      "value": 1
+    },
+    {
+      "label": "Hyde Park Ave & Canterbury St",
+      "value": 1
+    },
+    {
+      "label": "Hyde Park Ave & Greenwood Ave",
+      "value": 1
+    },
+    {
+      "label": "Hyde Park Ave & Neponset Ave",
+      "value": 1
+    },
+    {
+      "label": "Hyde Park Ave & Neponset Valley Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Hyde Park Ave & Tower St",
+      "value": 1
+    },
+    {
+      "label": "Hyde Park Ave & Walk Hill St",
+      "value": 1
+    },
+    {
+      "label": "Hyde Park Ave & West St",
+      "value": 1
+    },
+    {
+      "label": "Imbaro Rd & Norton St",
+      "value": 1
+    },
+    {
+      "label": "India Row",
+      "value": 1
+    },
+    {
+      "label": "Interstate 93 N & Columbia Rd",
+      "value": 1
+    },
+    {
+      "label": "Intervale St",
+      "value": 1
+    },
+    {
+      "label": "Iowa St",
+      "value": 1
+    },
+    {
+      "label": "Ipswich St & Boylston St",
+      "value": 1
+    },
+    {
+      "label": "Isabella St",
+      "value": 1
+    },
+    {
+      "label": "Itasca St & Canaan St",
+      "value": 1
+    },
+    {
+      "label": "Jamaicaway & Pond St",
+      "value": 1
+    },
+    {
+      "label": "Jan Karski Way",
+      "value": 1
+    },
+    {
+      "label": "Jeffries St & Transportation Way",
+      "value": 1
+    },
+    {
+      "label": "Jersey St",
+      "value": 1
+    },
+    {
+      "label": "John Eliot Sq",
+      "value": 1
+    },
+    {
+      "label": "John F. Fitzgerald Surface Rd & Hanover St",
+      "value": 1
+    },
+    {
+      "label": "John F. Fitzgerald Surface Rd & India St",
+      "value": 1
+    },
+    {
+      "label": "John F. Fitzgerald Surface Rd & Kneeland St",
+      "value": 1
+    },
+    {
+      "label": "John F. Fitzgerald Surface Rd & Mercantile St",
+      "value": 1
+    },
+    {
+      "label": "John F. Fitzgerald Surface Rd & State St",
+      "value": 1
+    },
+    {
+      "label": "John F. Fitzgerald Surface Rd & Sudbury St",
+      "value": 1
+    },
+    {
+      "label": "Johnson Ter",
+      "value": 1
+    },
+    {
+      "label": "Johnston Rd",
+      "value": 1
+    },
+    {
+      "label": "Joseph Agri St & Rev Richard A Burke St",
+      "value": 1
+    },
+    {
+      "label": "Joy St & Myrtle St",
+      "value": 1
+    },
+    {
+      "label": "Judson St",
+      "value": 1
+    },
+    {
+      "label": "Julian St",
+      "value": 1
+    },
+    {
+      "label": "Kelley Ct & Western Ave",
+      "value": 1
+    },
+    {
+      "label": "Kemp St & Major Michael J Oconnor Way",
+      "value": 1
+    },
+    {
+      "label": "King St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Kingbird Rd & American Legion Hwy",
+      "value": 1
+    },
+    {
+      "label": "Kittredge St",
+      "value": 1
+    },
+    {
+      "label": "Kneeland St & Albany St",
+      "value": 1
+    },
+    {
+      "label": "Kneeland St & John F. Fitzgerald Surface Rd",
+      "value": 1
+    },
+    {
+      "label": "Kneeland St & Knapp St",
+      "value": 1
+    },
+    {
+      "label": "Kneeland St & Lincoln St",
+      "value": 1
+    },
+    {
+      "label": "L St",
+      "value": 1
+    },
+    {
+      "label": "Lagrange St & Bobolink St",
+      "value": 1
+    },
+    {
+      "label": "Lagrange St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Lagrange St & Westmount Ave",
+      "value": 1
+    },
+    {
+      "label": "Lake St",
+      "value": 1
+    },
+    {
+      "label": "Lamartine St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Lancaster St",
+      "value": 1
+    },
+    {
+      "label": "Legends Way & Portland St",
+      "value": 1
+    },
+    {
+      "label": "Leo M Birmingham Pkwy & Waverly St",
+      "value": 1
+    },
+    {
+      "label": "Lewis Whrf",
+      "value": 1
+    },
+    {
+      "label": "Lexington Ave & Westminster St",
+      "value": 1
+    },
+    {
+      "label": "Lexington St",
+      "value": 1
+    },
+    {
+      "label": "Lexington St & Border St",
+      "value": 1
+    },
+    {
+      "label": "Life St",
+      "value": 1
+    },
+    {
+      "label": "Lincoln St & Cambridge St",
+      "value": 1
+    },
+    {
+      "label": "Lincoln St & Litchfield St",
+      "value": 1
+    },
+    {
+      "label": "Lincoln St & Mansfield St",
+      "value": 1
+    },
+    {
+      "label": "Linden St & Brighton Ave",
+      "value": 1
+    },
+    {
+      "label": "Linden St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Lindsey St & Tonawanda St",
+      "value": 1
+    },
+    {
+      "label": "Litchfield St & Duval St",
+      "value": 1
+    },
+    {
+      "label": "London St",
+      "value": 1
+    },
+    {
+      "label": "London St & Maverick St",
+      "value": 1
+    },
+    {
+      "label": "London St & Meridian St",
+      "value": 1
+    },
+    {
+      "label": "London St & Porter St",
+      "value": 1
+    },
+    {
+      "label": "Longwood Ave & Avenue Louis Pasteur",
+      "value": 1
+    },
+    {
+      "label": "Longwood Ave & Huntington Ave",
+      "value": 1
+    },
+    {
+      "label": "Lonsdale St",
+      "value": 1
+    },
+    {
+      "label": "Lothrop St & Leo M Birmingham Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Louis Prang St",
+      "value": 1
+    },
+    {
+      "label": "Lovell St & Frankfort St",
+      "value": 1
+    },
+    {
+      "label": "Lyall St & Vfw Pkwy",
+      "value": 1
+    },
+    {
+      "label": "M St & E First St",
+      "value": 1
+    },
+    {
+      "label": "Maffa Way & Cambridge St",
+      "value": 1
+    },
+    {
+      "label": "Magazine St",
+      "value": 1
+    },
+    {
+      "label": "Magazine St & Dudley St",
+      "value": 1
+    },
+    {
+      "label": "Magazine St & Norfolk Ave",
+      "value": 1
+    },
+    {
+      "label": "Magnolia St",
+      "value": 1
+    },
+    {
+      "label": "Main St & Austin St",
+      "value": 1
+    },
+    {
+      "label": "Main St & Baldwin St",
+      "value": 1
+    },
+    {
+      "label": "Malcolm X Blvd",
+      "value": 1
+    },
+    {
+      "label": "Malcolm X Blvd & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Malden St & Albany St",
+      "value": 1
+    },
+    {
+      "label": "Mallard Ave & New England Ave",
+      "value": 1
+    },
+    {
+      "label": "Manchester St & Groveland St",
+      "value": 1
+    },
+    {
+      "label": "Maplewood St",
+      "value": 1
+    },
+    {
+      "label": "Marcella St",
+      "value": 1
+    },
+    {
+      "label": "Marginal Rd & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Marginal St",
+      "value": 1
+    },
+    {
+      "label": "Market St",
+      "value": 1
+    },
+    {
+      "label": "Market St & Arlington St",
+      "value": 1
+    },
+    {
+      "label": "Market St & Faneuil St",
+      "value": 1
+    },
+    {
+      "label": "Market St & Guest St",
+      "value": 1
+    },
+    {
+      "label": "Market St & N Beacon St",
+      "value": 1
+    },
+    {
+      "label": "Market St & Sparhawk St",
+      "value": 1
+    },
+    {
+      "label": "Martin Luther King Jr Blvd & Humboldt Ave",
+      "value": 1
+    },
+    {
+      "label": "Maryknoll St & Morton St",
+      "value": 1
+    },
+    {
+      "label": "Massachusetts Ave & Gerard St",
+      "value": 1
+    },
+    {
+      "label": "Massachusetts Ave & Magazine St",
+      "value": 1
+    },
+    {
+      "label": "Massachusetts Ave & Newbury St",
+      "value": 1
+    },
+    {
+      "label": "Massachusetts Ave & Rusfield St",
+      "value": 1
+    },
+    {
+      "label": "Massachusetts Ave & Shawmut Ave",
+      "value": 1
+    },
+    {
+      "label": "Massachusetts Ave & Theodore A Glynn Way",
+      "value": 1
+    },
+    {
+      "label": "Massachusetts Avenue Connector",
+      "value": 1
+    },
+    {
+      "label": "Massachusetts Avenue Connector & Frontage Rd",
+      "value": 1
+    },
+    {
+      "label": "Massasoit St",
+      "value": 1
+    },
+    {
+      "label": "Massport Haul Rd & Richards St",
+      "value": 1
+    },
+    {
+      "label": "Massport Haul Rd & W Service Rd",
+      "value": 1
+    },
+    {
+      "label": "Maverick Sq",
+      "value": 1
+    },
+    {
+      "label": "Maverick St",
+      "value": 1
+    },
+    {
+      "label": "Maverick St & Bremen St",
+      "value": 1
+    },
+    {
+      "label": "Maxwell St",
+      "value": 1
+    },
+    {
+      "label": "May St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Mayhew St",
+      "value": 1
+    },
+    {
+      "label": "Mcbride St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Mclellan St",
+      "value": 1
+    },
+    {
+      "label": "Meadow Rd",
+      "value": 1
+    },
+    {
+      "label": "Meadow Rd & Neponset Valley Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Medfield St & Park Dr",
+      "value": 1
+    },
+    {
+      "label": "Medford St & Belmont St",
+      "value": 1
+    },
+    {
+      "label": "Melnea Cass Blvd & Albany St",
+      "value": 1
+    },
+    {
+      "label": "Melville Ave & Allston St",
+      "value": 1
+    },
+    {
+      "label": "Melville Ave & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Mercedes Vw & Beechland Cir",
+      "value": 1
+    },
+    {
+      "label": "Mercier Ave",
+      "value": 1
+    },
+    {
+      "label": "Meridian St & Lexington St",
+      "value": 1
+    },
+    {
+      "label": "Meridian St & London St",
+      "value": 1
+    },
+    {
+      "label": "Meridian St & Saratoga St",
+      "value": 1
+    },
+    {
+      "label": "Meridian St & W Eagle St",
+      "value": 1
+    },
+    {
+      "label": "Merrimac St & Anthony Rip Valenti Way",
+      "value": 1
+    },
+    {
+      "label": "Merrimac St & Portland St",
+      "value": 1
+    },
+    {
+      "label": "Merrimac St & Staniford St",
+      "value": 1
+    },
+    {
+      "label": "Metropolitan Ave & Poplar St",
+      "value": 1
+    },
+    {
+      "label": "Metropolitan Ave & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Middleton St",
+      "value": 1
+    },
+    {
+      "label": "Milk St & Devonshire St",
+      "value": 1
+    },
+    {
+      "label": "Millet St & Talbot Ave",
+      "value": 1
+    },
+    {
+      "label": "Milton Ave",
+      "value": 1
+    },
+    {
+      "label": "Milton Ave & Norfolk St",
+      "value": 1
+    },
+    {
+      "label": "Minden St & Gay Head St",
+      "value": 1
+    },
+    {
+      "label": "Mission Park Dr",
+      "value": 1
+    },
+    {
+      "label": "Monadnock St",
+      "value": 1
+    },
+    {
+      "label": "Monsignor Dennis F. Ocallagha Way",
+      "value": 1
+    },
+    {
+      "label": "Montview St & Corey St",
+      "value": 1
+    },
+    {
+      "label": "Monument St",
+      "value": 1
+    },
+    {
+      "label": "Moore St",
+      "value": 1
+    },
+    {
+      "label": "Moraine St",
+      "value": 1
+    },
+    {
+      "label": "Moreland St",
+      "value": 1
+    },
+    {
+      "label": "Moreland St & Whiting St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Arborway",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Canterbury Ln",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Cemetery Rd",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Druid St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Forest Hills Ave",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Leston St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Owen St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Selden St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Theodore St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & W Selden St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Wellington Hill St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Wildwood St",
+      "value": 1
+    },
+    {
+      "label": "Morton St & Yale Ter",
+      "value": 1
+    },
+    {
+      "label": "Mount Everett St & Quincy St",
+      "value": 1
+    },
+    {
+      "label": "Mount Vernon St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Myrick St & Franklin St",
+      "value": 1
+    },
+    {
+      "label": "N Beacon St & Everett St",
+      "value": 1
+    },
+    {
+      "label": "N Beacon St & Market St",
+      "value": 1
+    },
+    {
+      "label": "N Beacon St & Nonantum Rd",
+      "value": 1
+    },
+    {
+      "label": "N Harvard St & Hooker St",
+      "value": 1
+    },
+    {
+      "label": "N Harvard St & Soldiers Field Rd",
+      "value": 1
+    },
+    {
+      "label": "N St & E Sixth St",
+      "value": 1
+    },
+    {
+      "label": "N Washington St & Causeway St",
+      "value": 1
+    },
+    {
+      "label": "N Washington St & Chelsea St",
+      "value": 1
+    },
+    {
+      "label": "N Washington St & Cooper St",
+      "value": 1
+    },
+    {
+      "label": "Nazing St",
+      "value": 1
+    },
+    {
+      "label": "Neponset Ave & Gallivan Blvd",
+      "value": 1
+    },
+    {
+      "label": "Neponset Ave & Minot St",
+      "value": 1
+    },
+    {
+      "label": "Neponset Ave & Popes Hill St",
+      "value": 1
+    },
+    {
+      "label": "Neptune Rd",
+      "value": 1
+    },
+    {
+      "label": "Neptune Rd & Bremen St",
+      "value": 1
+    },
+    {
+      "label": "Neptune Rd & William F Mcclellan Hwy",
+      "value": 1
+    },
+    {
+      "label": "Netherlands Rd & Riverway",
+      "value": 1
+    },
+    {
+      "label": "Nevada St & Driscoll Dr",
+      "value": 1
+    },
+    {
+      "label": "New England Ave & Talbot Ave",
+      "value": 1
+    },
+    {
+      "label": "New Heath St & Terrace St",
+      "value": 1
+    },
+    {
+      "label": "New Rutherford Ave & Austin St",
+      "value": 1
+    },
+    {
+      "label": "New Rutherford Ave & Chelsea St",
+      "value": 1
+    },
+    {
+      "label": "New Rutherford Ave & Ramp - Rt 1 Sb To New Rutherfo",
+      "value": 1
+    },
+    {
+      "label": "New Rutherford Ave & Rutherford Ave",
+      "value": 1
+    },
+    {
+      "label": "New Washington St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Newbury St & Exeter St",
+      "value": 1
+    },
+    {
+      "label": "Newbury St & Gloucester St",
+      "value": 1
+    },
+    {
+      "label": "Newland St & Dead End",
+      "value": 1
+    },
+    {
+      "label": "Newmarket Sq & Theodore A Glynn Way",
+      "value": 1
+    },
+    {
+      "label": "Nightingale St",
+      "value": 1
+    },
+    {
+      "label": "Nonquit St & Dudley St",
+      "value": 1
+    },
+    {
+      "label": "Norfolk Ave & Gerard St",
+      "value": 1
+    },
+    {
+      "label": "Norfolk St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Norfolk St & Clarkwood St",
+      "value": 1
+    },
+    {
+      "label": "Norfolk St & Mildred Ave",
+      "value": 1
+    },
+    {
+      "label": "Norfolk St & Nelson St",
+      "value": 1
+    },
+    {
+      "label": "Norfolk St & Wentworth St",
+      "value": 1
+    },
+    {
+      "label": "Normandy St",
+      "value": 1
+    },
+    {
+      "label": "Normandy St & Oldfields Rd",
+      "value": 1
+    },
+    {
+      "label": "Normandy St & Stanwood St",
+      "value": 1
+    },
+    {
+      "label": "Northampton St",
+      "value": 1
+    },
+    {
+      "label": "Northampton St & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Norwell St",
+      "value": 1
+    },
+    {
+      "label": "Norwell St & Harvard St",
+      "value": 1
+    },
+    {
+      "label": "Norwood St",
+      "value": 1
+    },
+    {
+      "label": "Notre Dame St",
+      "value": 1
+    },
+    {
+      "label": "Oak St W & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Ocean View Dr",
+      "value": 1
+    },
+    {
+      "label": "Old Colony Ave & Patterson Way",
+      "value": 1
+    },
+    {
+      "label": "Old Colony Ter",
+      "value": 1
+    },
+    {
+      "label": "Old Colony Ter & Interstate 93 N",
+      "value": 1
+    },
+    {
+      "label": "Old Colony Ter & William T Morrissey Blvd",
+      "value": 1
+    },
+    {
+      "label": "Old Ironsides Way",
+      "value": 1
+    },
+    {
+      "label": "Old Rd & Columbia Rd",
+      "value": 1
+    },
+    {
+      "label": "Old Rd & Glenway St",
+      "value": 1
+    },
+    {
+      "label": "Oldfields Rd",
+      "value": 1
+    },
+    {
+      "label": "Olney St & Geneva Ave",
+      "value": 1
+    },
+    {
+      "label": "Orchardfield St",
+      "value": 1
+    },
+    {
+      "label": "Packard Ave & Saint Gregory St",
+      "value": 1
+    },
+    {
+      "label": "Paine St & Walk Hill St",
+      "value": 1
+    },
+    {
+      "label": "Palace Rd",
+      "value": 1
+    },
+    {
+      "label": "Palace Rd & Longwood Ave",
+      "value": 1
+    },
+    {
+      "label": "Park Dr & Beacon St",
+      "value": 1
+    },
+    {
+      "label": "Park Dr & Buswell St",
+      "value": 1
+    },
+    {
+      "label": "Park Plz",
+      "value": 1
+    },
+    {
+      "label": "Park Plz & Saint James Ave",
+      "value": 1
+    },
+    {
+      "label": "Park St & Clayton St",
+      "value": 1
+    },
+    {
+      "label": "Park St & Waldeck St",
+      "value": 1
+    },
+    {
+      "label": "Park St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Parker Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Parker St & Ruggles St",
+      "value": 1
+    },
+    {
+      "label": "Parkton Rd & Perkins St",
+      "value": 1
+    },
+    {
+      "label": "Parrott St & Summer St",
+      "value": 1
+    },
+    {
+      "label": "Parsons St & Arlington St",
+      "value": 1
+    },
+    {
+      "label": "Parsons St & Riverview Rd",
+      "value": 1
+    },
+    {
+      "label": "Paul Pl & Shawmut Ave",
+      "value": 1
+    },
+    {
+      "label": "Pearl St & Purchase St",
+      "value": 1
+    },
+    {
+      "label": "Perkins St",
+      "value": 1
+    },
+    {
+      "label": "Perkins St & Sargent Xwy",
+      "value": 1
+    },
+    {
+      "label": "Perrin St",
+      "value": 1
+    },
+    {
+      "label": "Peterborough St",
+      "value": 1
+    },
+    {
+      "label": "Pinckney St",
+      "value": 1
+    },
+    {
+      "label": "Pleasant Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Pleasant St & Savin Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Polk St",
+      "value": 1
+    },
+    {
+      "label": "Pond St",
+      "value": 1
+    },
+    {
+      "label": "Pond St & Arborway",
+      "value": 1
+    },
+    {
+      "label": "Pond St & Burroughs St",
+      "value": 1
+    },
+    {
+      "label": "Pond St & Jamaicaway",
+      "value": 1
+    },
+    {
+      "label": "Popes Hill St & Worrell St",
+      "value": 1
+    },
+    {
+      "label": "Poplar St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Porter St & Orleans St",
+      "value": 1
+    },
+    {
+      "label": "Portland St & Anthony Rip Valenti Way",
+      "value": 1
+    },
+    {
+      "label": "Portsmouth St",
+      "value": 1
+    },
+    {
+      "label": "Post Office Sq",
+      "value": 1
+    },
+    {
+      "label": "Prentiss St",
+      "value": 1
+    },
+    {
+      "label": "Prentiss St & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Prospect St & Lowney Way",
+      "value": 1
+    },
+    {
+      "label": "Public Alley No. 420",
+      "value": 1
+    },
+    {
+      "label": "Pumphouse Rd & Summer St",
+      "value": 1
+    },
+    {
+      "label": "Purchase St & High St",
+      "value": 1
+    },
+    {
+      "label": "Purchase St & Summer St",
+      "value": 1
+    },
+    {
+      "label": "Quincy St & Bowdoin St",
+      "value": 1
+    },
+    {
+      "label": "Quincy St & Drayton Ave",
+      "value": 1
+    },
+    {
+      "label": "Quincy St & Magnolia St",
+      "value": 1
+    },
+    {
+      "label": "Quincy St & Stanley St",
+      "value": 1
+    },
+    {
+      "label": "Quint Ave",
+      "value": 1
+    },
+    {
+      "label": "Radcliffe St & Harvard St",
+      "value": 1
+    },
+    {
+      "label": "Rambler Rd & Arborway",
+      "value": 1
+    },
+    {
+      "label": "Ramp - Airport Road To Hotel D",
+      "value": 1
+    },
+    {
+      "label": "Ramp - Columbia Road To Rt 93 & Columbia Rd",
+      "value": 1
+    },
+    {
+      "label": "Ramp - Rt 1A & Rt 90 Wb To Airp",
+      "value": 1
+    },
+    {
+      "label": "Ramp - Sumner Tunnel To I-93 N",
+      "value": 1
+    },
+    {
+      "label": "Ramp - Sumner Tunnel To Storro",
+      "value": 1
+    },
+    {
+      "label": "Randolph St & Albany St",
+      "value": 1
+    },
+    {
+      "label": "Readville St",
+      "value": 1
+    },
+    {
+      "label": "Redfield St & William T Morrissey Blvd",
+      "value": 1
+    },
+    {
+      "label": "Reedsdale St",
+      "value": 1
+    },
+    {
+      "label": "Regent St & Saint James St",
+      "value": 1
+    },
+    {
+      "label": "Ridgewood St",
+      "value": 1
+    },
+    {
+      "label": "Ripley Rd",
+      "value": 1
+    },
+    {
+      "label": "River St & Hyde Park Ave",
+      "value": 1
+    },
+    {
+      "label": "River St & Lincoln St",
+      "value": 1
+    },
+    {
+      "label": "River St & Neponset Valley Pkwy",
+      "value": 1
+    },
+    {
+      "label": "River St & Sturbridge St",
+      "value": 1
+    },
+    {
+      "label": "River St & Turtle Pond Pkwy",
+      "value": 1
+    },
+    {
+      "label": "River St & Walter St",
+      "value": 1
+    },
+    {
+      "label": "Riverway & Autumn St",
+      "value": 1
+    },
+    {
+      "label": "Riverway & Brookline Ave",
+      "value": 1
+    },
+    {
+      "label": "Riverway & Francis St",
+      "value": 1
+    },
+    {
+      "label": "Romsey St",
+      "value": 1
+    },
+    {
+      "label": "Ronald St",
+      "value": 1
+    },
+    {
+      "label": "Roseclair St",
+      "value": 1
+    },
+    {
+      "label": "Roslin St & Montague St",
+      "value": 1
+    },
+    {
+      "label": "Roslin St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Rosseter St",
+      "value": 1
+    },
+    {
+      "label": "Rowell St",
+      "value": 1
+    },
+    {
+      "label": "Roxbury St & Malcolm X Blvd",
+      "value": 1
+    },
+    {
+      "label": "Ruggles St",
+      "value": 1
+    },
+    {
+      "label": "Ruggles St & Parker St",
+      "value": 1
+    },
+    {
+      "label": "Ruggles St & Shawmut Ave",
+      "value": 1
+    },
+    {
+      "label": "Ruthven St & Humboldt Ave",
+      "value": 1
+    },
+    {
+      "label": "S Huntington Ave & Barbara St",
+      "value": 1
+    },
+    {
+      "label": "S Huntington Ave & Heath St",
+      "value": 1
+    },
+    {
+      "label": "Saint Alphonsus St & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Saint Botolph St",
+      "value": 1
+    },
+    {
+      "label": "Saint James Ave",
+      "value": 1
+    },
+    {
+      "label": "Saint Marys St",
+      "value": 1
+    },
+    {
+      "label": "Saint Richard St",
+      "value": 1
+    },
+    {
+      "label": "Saint Stephen St & Massachusetts Ave",
+      "value": 1
+    },
+    {
+      "label": "Salem St",
+      "value": 1
+    },
+    {
+      "label": "Saratoga St & Boardman St",
+      "value": 1
+    },
+    {
+      "label": "Saratoga St & Chelsea St",
+      "value": 1
+    },
+    {
+      "label": "Savin Hill Ave & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Savin Hill Ave & Pleasant St",
+      "value": 1
+    },
+    {
+      "label": "Savin Hill Ave & Ramp - Freeport Street To Rt 9",
+      "value": 1
+    },
+    {
+      "label": "School St & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "School St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Science Park",
+      "value": 1
+    },
+    {
+      "label": "Seaport Blvd & Atlantic Ave",
+      "value": 1
+    },
+    {
+      "label": "Seaport Blvd & B St",
+      "value": 1
+    },
+    {
+      "label": "Seaport Blvd & Fan Pier Blvd",
+      "value": 1
+    },
+    {
+      "label": "Seaport Blvd & Seaport Ln",
+      "value": 1
+    },
+    {
+      "label": "Seaver St & Maple St",
+      "value": 1
+    },
+    {
+      "label": "Selden St",
+      "value": 1
+    },
+    {
+      "label": "Selden St & Nelson St",
+      "value": 1
+    },
+    {
+      "label": "Seymour St & Canterbury St",
+      "value": 1
+    },
+    {
+      "label": "Shaw St",
+      "value": 1
+    },
+    {
+      "label": "Shawmut Ave & Dwight St",
+      "value": 1
+    },
+    {
+      "label": "Shawmut Ave & E Berkeley St",
+      "value": 1
+    },
+    {
+      "label": "Shawmut Ave & Melnea Cass Blvd",
+      "value": 1
+    },
+    {
+      "label": "Shawmut Ave & Paul Pl",
+      "value": 1
+    },
+    {
+      "label": "Shawmut Ave & Vernon St",
+      "value": 1
+    },
+    {
+      "label": "Sixteenth St",
+      "value": 1
+    },
+    {
+      "label": "Sleeper St",
+      "value": 1
+    },
+    {
+      "label": "Sleeper St & Seaport Blvd",
+      "value": 1
+    },
+    {
+      "label": "Smith Field Rd & Enneking Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Smith Field Rd & Turtle Pond Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Smith St",
+      "value": 1
+    },
+    {
+      "label": "Sojourner Truth Ct & Melnea Cass Blvd",
+      "value": 1
+    },
+    {
+      "label": "South St & Arborway",
+      "value": 1
+    },
+    {
+      "label": "South St & Archdale Rd",
+      "value": 1
+    },
+    {
+      "label": "South St & Saint Rose St",
+      "value": 1
+    },
+    {
+      "label": "South St & Tafthill Ter",
+      "value": 1
+    },
+    {
+      "label": "South St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Southampton St & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "Southampton St & Topeka St",
+      "value": 1
+    },
+    {
+      "label": "Spalding St",
+      "value": 1
+    },
+    {
+      "label": "Sparhawk St",
+      "value": 1
+    },
+    {
+      "label": "Spice St & Cambridge St",
+      "value": 1
+    },
+    {
+      "label": "Sprague St",
+      "value": 1
+    },
+    {
+      "label": "Springfield St",
+      "value": 1
+    },
+    {
+      "label": "Staniford St & Merrimac St",
+      "value": 1
+    },
+    {
+      "label": "Stanwood St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "State St",
+      "value": 1
+    },
+    {
+      "label": "Station Connector",
+      "value": 1
+    },
+    {
+      "label": "Stoughton St & Columbia Rd",
+      "value": 1
+    },
+    {
+      "label": "Strathcona Rd",
+      "value": 1
+    },
+    {
+      "label": "Strathmore Rd",
+      "value": 1
+    },
+    {
+      "label": "Strathmore Rd & Commonwealth Ave",
+      "value": 1
+    },
+    {
+      "label": "Stratton St & Westview St",
+      "value": 1
+    },
+    {
+      "label": "Stuart St & Charles St S",
+      "value": 1
+    },
+    {
+      "label": "Sturbridge St & River St",
+      "value": 1
+    },
+    {
+      "label": "Sudbury St & John F. Fitzgerald Surface Rd",
+      "value": 1
+    },
+    {
+      "label": "Sullivan Sq & Main St",
+      "value": 1
+    },
+    {
+      "label": "Summer St & Chauncy St",
+      "value": 1
+    },
+    {
+      "label": "Summer St & E First St",
+      "value": 1
+    },
+    {
+      "label": "Summer St & Pumphouse Rd",
+      "value": 1
+    },
+    {
+      "label": "Summer St & Purchase St",
+      "value": 1
+    },
+    {
+      "label": "Summit Ave",
+      "value": 1
+    },
+    {
+      "label": "Suncrest Rd",
+      "value": 1
+    },
+    {
+      "label": "Swift St & Bennington St",
+      "value": 1
+    },
+    {
+      "label": "Sylvester Rd",
+      "value": 1
+    },
+    {
+      "label": "Talbot Ave & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Talbot Ave & Millet St",
+      "value": 1
+    },
+    {
+      "label": "Talbot Ave & New England Ave",
+      "value": 1
+    },
+    {
+      "label": "Talbot Ave & Norfolk St",
+      "value": 1
+    },
+    {
+      "label": "Talbot Ave & Norwell St",
+      "value": 1
+    },
+    {
+      "label": "Talbot Ave & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Taunton Ave & Wood Ave",
+      "value": 1
+    },
+    {
+      "label": "Telford St",
+      "value": 1
+    },
+    {
+      "label": "Tenean St",
+      "value": 1
+    },
+    {
+      "label": "Tennis Rd",
+      "value": 1
+    },
+    {
+      "label": "Terrace St & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Terry Ring Way",
+      "value": 1
+    },
+    {
+      "label": "Thane St & Athelwold St",
+      "value": 1
+    },
+    {
+      "label": "Thatcher St",
+      "value": 1
+    },
+    {
+      "label": "Theodore A Glynn Way & Newmarket Sq",
+      "value": 1
+    },
+    {
+      "label": "Thirteenth St",
+      "value": 1
+    },
+    {
+      "label": "Thomson Pl & Congress St",
+      "value": 1
+    },
+    {
+      "label": "Tonawanda St",
+      "value": 1
+    },
+    {
+      "label": "Topliff St",
+      "value": 1
+    },
+    {
+      "label": "Topliff St & Longfellow St",
+      "value": 1
+    },
+    {
+      "label": "Townsend St",
+      "value": 1
+    },
+    {
+      "label": "Townsend St & Harold St",
+      "value": 1
+    },
+    {
+      "label": "Townsend St & Walnut Ave",
+      "value": 1
+    },
+    {
+      "label": "Transportation Way & Harborside Dr",
+      "value": 1
+    },
+    {
+      "label": "Traveler St & Albany St",
+      "value": 1
+    },
+    {
+      "label": "Traveler St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Tremlett St & Hooper St",
+      "value": 1
+    },
+    {
+      "label": "Tremont St & Clarendon St",
+      "value": 1
+    },
+    {
+      "label": "Tremont St & Herald St",
+      "value": 1
+    },
+    {
+      "label": "Tremont St & Malcolm X Blvd",
+      "value": 1
+    },
+    {
+      "label": "Tremont St & Melnea Cass Blvd",
+      "value": 1
+    },
+    {
+      "label": "Tremont St & Prentiss St",
+      "value": 1
+    },
+    {
+      "label": "Tremont St & School St",
+      "value": 1
+    },
+    {
+      "label": "Tremont St & Whittier St",
+      "value": 1
+    },
+    {
+      "label": "Tremont St & Winter St",
+      "value": 1
+    },
+    {
+      "label": "Trotter Ct",
+      "value": 1
+    },
+    {
+      "label": "Truman Pkwy & Garfield Ave",
+      "value": 1
+    },
+    {
+      "label": "Turtle Pond Pkwy & Smith Field Rd",
+      "value": 1
+    },
+    {
+      "label": "Turtle Pond Pkwy & Vernon St",
+      "value": 1
+    },
+    {
+      "label": "Ukraine Way & Hyde Park Ave",
+      "value": 1
+    },
+    {
+      "label": "Ukraine Way & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Union Park & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Union Park St & Harrison Ave",
+      "value": 1
+    },
+    {
+      "label": "Union St",
+      "value": 1
+    },
+    {
+      "label": "Valentine St & Martin Luther King Jr Blvd",
+      "value": 1
+    },
+    {
+      "label": "Van Brunt St & Cranmore Rd",
+      "value": 1
+    },
+    {
+      "label": "Vassar St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Vermont St & Mount Vernon St",
+      "value": 1
+    },
+    {
+      "label": "Vfw Pkwy & Corey St",
+      "value": 1
+    },
+    {
+      "label": "Vfw Pkwy & Lagrange St",
+      "value": 1
+    },
+    {
+      "label": "Victory Rd & Freeport St",
+      "value": 1
+    },
+    {
+      "label": "Vining St",
+      "value": 1
+    },
+    {
+      "label": "W Broadway & Dorchester Ave",
+      "value": 1
+    },
+    {
+      "label": "W Broadway & E St",
+      "value": 1
+    },
+    {
+      "label": "W Fourth St & Foundry St",
+      "value": 1
+    },
+    {
+      "label": "W Newton St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "W Seventh St & Dorchester St",
+      "value": 1
+    },
+    {
+      "label": "Wabeno St",
+      "value": 1
+    },
+    {
+      "label": "Wales St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Wales St & Harvard St",
+      "value": 1
+    },
+    {
+      "label": "Walk Hill St & Fottler Rd",
+      "value": 1
+    },
+    {
+      "label": "Walnut Ave & Dale St",
+      "value": 1
+    },
+    {
+      "label": "Walnut Ave & Martin Luther King Jr Blvd",
+      "value": 1
+    },
+    {
+      "label": "Walnut Ave & Rockland St",
+      "value": 1
+    },
+    {
+      "label": "Walnut Ave & School St",
+      "value": 1
+    },
+    {
+      "label": "Walnut Park",
+      "value": 1
+    },
+    {
+      "label": "Walter St & Centre St",
+      "value": 1
+    },
+    {
+      "label": "Walter St & Weld St",
+      "value": 1
+    },
+    {
+      "label": "Waltham St & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Warren St & Blue Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Warren St & Elm Hill Ave",
+      "value": 1
+    },
+    {
+      "label": "Warren St & Martin Luther King Jr Blvd",
+      "value": 1
+    },
+    {
+      "label": "Warren St & Moreland St",
+      "value": 1
+    },
+    {
+      "label": "Warren St & Sunderland St",
+      "value": 1
+    },
+    {
+      "label": "Warren St & Taber St",
+      "value": 1
+    },
+    {
+      "label": "Warren St & Wabon St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Beech St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Bexley Rd",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Bowdoin St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Brahms St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Brookley Rd",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Cedar St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Circuit St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Columbus Ave",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Corey Rd",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Dakota St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & E Berkeley St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & E Concord St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Eastburn St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Enneking Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Eustis St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Faraday St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Gallivan Blvd",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Gaylord St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Melville Ave",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Morton St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Nonantum St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Oak St W",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Richmond St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Rossmore Rd",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Roxbury St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & School St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & South St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Tower St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Valentine St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & W Dedham St",
+      "value": 1
+    },
+    {
+      "label": "Washington St & Wellsmere Rd",
+      "value": 1
+    },
+    {
+      "label": "Waumbeck St",
+      "value": 1
+    },
+    {
+      "label": "Wayland St",
+      "value": 1
+    },
+    {
+      "label": "Weaver Way",
+      "value": 1
+    },
+    {
+      "label": "Weld St & West Roxbury Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Welles Ave & Joseph St",
+      "value": 1
+    },
+    {
+      "label": "Wellesley Park",
+      "value": 1
+    },
+    {
+      "label": "Wellsmere Rd",
+      "value": 1
+    },
+    {
+      "label": "Wentworth St",
+      "value": 1
+    },
+    {
+      "label": "Wentworth Ter",
+      "value": 1
+    },
+    {
+      "label": "West Roxbury Pkwy & Belgrade Ave",
+      "value": 1
+    },
+    {
+      "label": "West Roxbury Pkwy & Church St",
+      "value": 1
+    },
+    {
+      "label": "West Roxbury Pkwy & Nikisch Ave",
+      "value": 1
+    },
+    {
+      "label": "West Side Dr & Summer St",
+      "value": 1
+    },
+    {
+      "label": "West St",
+      "value": 1
+    },
+    {
+      "label": "West St & Hyde Park Ave",
+      "value": 1
+    },
+    {
+      "label": "West St & Tremont St",
+      "value": 1
+    },
+    {
+      "label": "Western Ave & Riverdale St",
+      "value": 1
+    },
+    {
+      "label": "Western Ave & Soldiers Field Rd",
+      "value": 1
+    },
+    {
+      "label": "Westland Ave",
+      "value": 1
+    },
+    {
+      "label": "Westland Ave & Edgerly Rd",
+      "value": 1
+    },
+    {
+      "label": "Westland Ave & Massachusetts Ave",
+      "value": 1
+    },
+    {
+      "label": "Westview St",
+      "value": 1
+    },
+    {
+      "label": "Westview St & Ames St",
+      "value": 1
+    },
+    {
+      "label": "Westview St & Westview Way",
+      "value": 1
+    },
+    {
+      "label": "Westville St",
+      "value": 1
+    },
+    {
+      "label": "Wheatland Ave",
+      "value": 1
+    },
+    {
+      "label": "Wheatland Ave & Spencer St",
+      "value": 1
+    },
+    {
+      "label": "Whitcomb Ave",
+      "value": 1
+    },
+    {
+      "label": "White St",
+      "value": 1
+    },
+    {
+      "label": "Whitten St & Adams St",
+      "value": 1
+    },
+    {
+      "label": "Whittier St & Choice Way",
+      "value": 1
+    },
+    {
+      "label": "Wilcock St",
+      "value": 1
+    },
+    {
+      "label": "William C Kelly Sq",
+      "value": 1
+    },
+    {
+      "label": "William F Mcclellan Hwy & Boardman St",
+      "value": 1
+    },
+    {
+      "label": "William T Morrissey Blvd & Bianculli Blvd",
+      "value": 1
+    },
+    {
+      "label": "William T Morrissey Blvd & Mckone St",
+      "value": 1
+    },
+    {
+      "label": "William T Morrissey Blvd & Walnut St",
+      "value": 1
+    },
+    {
+      "label": "Wilton St & Cambridge St",
+      "value": 1
+    },
+    {
+      "label": "Winslow St & Dudley St",
+      "value": 1
+    },
+    {
+      "label": "Winthrop St",
+      "value": 1
+    },
+    {
+      "label": "Wolcott Ct & Neponset Valley Pkwy",
+      "value": 1
+    },
+    {
+      "label": "Wolcott St",
+      "value": 1
+    },
+    {
+      "label": "Woodcliff St",
+      "value": 1
+    },
+    {
+      "label": "Woodglen Rd & Garfield Ave",
+      "value": 1
+    },
+    {
+      "label": "Woodhaven St",
+      "value": 1
+    },
+    {
+      "label": "Woodrow Ave & Lucerne St",
+      "value": 1
+    },
+    {
+      "label": "Woodrow Ave & Mountain Ave",
+      "value": 1
+    },
+    {
+      "label": "Woodward Park St",
+      "value": 1
+    },
+    {
+      "label": "Worcester Sq & Washington St",
+      "value": 1
+    },
+    {
+      "label": "Worcester St",
+      "value": 1
+    },
+    {
+      "label": "Wormwood St & A St",
+      "value": 1
+    },
+    {
+      "label": "Wrentham St",
+      "value": 1
+    },
+    {
+      "label": "Zeigler St & Harrison Ave",
+      "value": 1
+    },
+    {
+      "label": "Zeigler St & Warren St",
+      "value": 1
     }
   ],
   "location_2025": [

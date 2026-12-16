@@ -168,7 +168,8 @@ def percent(n, d):
     return round(100 * n / d, 2) if d else None
 
 
-def top(rows):
+def ranked_payments(rows):
+    """Keep each source payment once, in gross-pay order, without postal codes."""
     return [
         dict(
             n=re.sub(r",\s*", ", ", r["name"]),
@@ -185,7 +186,7 @@ def top(rows):
                 ]
             },
         )
-        for r in sorted(rows, key=lambda r: (-r["gross"], r["name"], r["unit"]))[:20]
+        for r in sorted(rows, key=lambda r: (-r["gross"], r["name"], r["unit"]))
     ]
 
 
@@ -202,6 +203,7 @@ def analyze(folder):
             continuous = names.copy()
         continuous &= names
         item = describe(rows)
+        above_200k = sum(r["gross"] >= 20000000 for r in rows)
         item.update(
             year=year,
             headers=headers,
@@ -212,7 +214,8 @@ def analyze(folder):
             gross_less_components=total(rows, "gap"),
             zip_missing=sum(not r["zip"] for r in rows),
             above_regular=sum(r["ot"] > 0 and r["ot"] > r["regular"] for r in rows),
-            above_200k=percent(sum(r["gross"] >= 20000000 for r in rows), len(rows)),
+            above_200k_rows=above_200k,
+            above_200k=percent(above_200k, len(rows)),
             cohort=len(first & names),
             cohort_pct=percent(len(first & names), len(first)),
             police=describe([r for r in rows if r["unit"] == POLICE]),
@@ -234,7 +237,6 @@ def analyze(folder):
         prior = names
         ever |= names
     groups = group_by(rows, "group")
-    units = group_by(rows, "unit")
     departments = sorted(
         [dict(d=k, **describe(v)) for k, v in groups.items()],
         key=lambda x: (-x["gross"], x["d"]),
@@ -255,9 +257,10 @@ def analyze(folder):
             )
         )
     education = group_by(groups["Education"], "title")
+    education_units = sorted({r["unit"] for r in groups["Education"]})
     titles = [
         dict(title=k, **describe(v))
-        for k, v in sorted(education.items(), key=lambda x: (-len(x[1]), x[0]))[:10]
+        for k, v in sorted(education.items(), key=lambda x: (-len(x[1]), x[0]))
     ]
     zips = Counter(r["zip"] for r in rows)
     local = [
@@ -270,12 +273,9 @@ def analyze(folder):
         annual=annual,
         departments=departments,
         department_changes=movement,
-        top20={
-            "Citywide": top(rows),
-            "Education": top(groups["Education"]),
-            **{k: top(units[k]) for k in sorted(units)},
-        },
-        education_units=len({r["unit"] for r in groups["Education"]}),
+        payments=ranked_payments(rows),
+        education_unit_names=education_units,
+        education_units=len(education_units),
         titles=titles,
         zips=local,
         continuous=len(continuous),

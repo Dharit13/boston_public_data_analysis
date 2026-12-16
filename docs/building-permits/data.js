@@ -399,7 +399,8 @@ window.PERMITS = {
       "Electrical Temporary Service",
       "Amendment to a Long Form",
       "Erect/New Construction",
-      "Use of Premises"
+      "Use of Premises",
+      "Foundation Permit"
     ],
     "series": [
       {
@@ -416,7 +417,8 @@ window.PERMITS = {
           410,
           393,
           210,
-          48
+          48,
+          23
         ],
         "color": "#75b5ff"
       }
@@ -514,7 +516,19 @@ window.PERMITS = {
       "Brighton",
       "South End",
       "Fenway / Longwood",
-      "Financial District / Waterfront"
+      "Financial District / Waterfront",
+      "Mattapan",
+      "Charlestown",
+      "Roxbury",
+      "Seaport / Fort Point",
+      "Fenway / Kenmore",
+      "West End / Beacon Hill",
+      "Allston",
+      "Beacon Hill / Downtown",
+      "Downtown / North End",
+      "Chinatown / Leather District",
+      "Mission Hill / Roxbury",
+      "North End"
     ],
     "series": [
       {
@@ -531,7 +545,19 @@ window.PERMITS = {
           1622,
           1468,
           1460,
-          1320
+          1320,
+          1217,
+          1171,
+          1157,
+          1108,
+          980,
+          947,
+          917,
+          746,
+          532,
+          503,
+          377,
+          314
         ],
         "color": "#75b5ff"
       }
@@ -805,7 +831,27 @@ window.PERMITS = {
       "Roxbury Neighborhood",
       "West Roxbury Neighborhood",
       "Allston/Brighton Neighborhood",
-      "Roslindale Neighborhood"
+      "Roslindale Neighborhood",
+      "South End Neighborhood",
+      "Boston Proper",
+      "East Boston Neighborhood",
+      "Greater Mattapan Neighborhood",
+      "Charlestown Neighborhood",
+      "North End Neighborhood",
+      "Mission Hill Neighborhood",
+      "Government Center/Markets",
+      "Fenway Neighborhood",
+      "South Boston",
+      "Chinatown",
+      "Bay Village Neighborhood",
+      "Bulfinch Triangle",
+      "Audbon Circle Neighborhood",
+      "Huntington Avenue/Prudential Center",
+      "Midtown Cultural",
+      "Newmarket Industrial Commercial Neighborhood District",
+      "Leather District",
+      "Harborpark: Charlestown Waterfront",
+      "Harborpark: Fort Point Waterfront"
     ],
     "series": [
       {
@@ -818,7 +864,27 @@ window.PERMITS = {
           56,
           53,
           51,
-          51
+          51,
+          43,
+          34,
+          33,
+          30,
+          26,
+          22,
+          15,
+          10,
+          9,
+          7,
+          6,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          2,
+          1,
+          1
         ],
         "color": "#75b5ff"
       }

@@ -77,12 +77,25 @@ def amount_text(text):
     return _format_amounts(text, html=False)
 
 
-def pct(n, total):
-    return f"{100 * n / total:.1f}%" if total else "—"
+class Percentage(str):
+    """Carry the unrounded percentage through table generation."""
+
+    def __new__(cls, value, digits, *, signed=False):
+        label = format(value, f"{'+' if signed else ''}.{digits}f") + "%"
+        result = super().__new__(cls, label.replace("-", "−"))
+        result.sort_value = value
+        return result
+
+
+def ratio(n, total, digits=1):
+    return Percentage(100 * n / total, digits) if total else "—"
+
+
+pct = ratio
 
 
 def change(first, last):
-    return f"{(last / first - 1) * 100:+.1f}%".replace("-", "−") if first else "—"
+    return Percentage((last / first - 1) * 100, 1, signed=True) if first else "—"
 
 
 class Briefing:
@@ -106,6 +119,7 @@ class Briefing:
         return json.loads((self.output / (name + ".json")).read_text(encoding="utf-8"))
 
     def tab(self, key, label):
+        self.current_tab = key
         active = " active" if not self.headers else ""
         self.headers.append(
             f'<button class="tab-btn{active}" data-tab="{key}" aria-controls="{key}">{escape(label)}</button>'
@@ -151,14 +165,18 @@ class Briefing:
         )
 
     def table(self, headers, rows, *, ranked=False):
+        def cell(item, tag):
+            key = (
+                f' data-sort-value="{item.sort_value}"'
+                if isinstance(item, Percentage)
+                else ""
+            )
+            return f"<{tag}{key}>{amount_html(fmt(item))}</{tag}>"
+
         def cells(row, tag):
             if len(row) != len(headers):
                 raise ValueError(f"Expected {len(headers)} columns in {row}")
-            return (
-                "<tr>"
-                + "".join(f"<{tag}>{amount_html(fmt(item))}</{tag}>" for item in row)
-                + "</tr>"
-            )
+            return "<tr>" + "".join(cell(item, tag) for item in row) + "</tr>"
 
         def markdown(row):
             return (
@@ -169,14 +187,39 @@ class Briefing:
 
         lines = [markdown(headers), markdown(["---"] * len(headers))]
         limit = f' data-limit="{RANK_LIMIT}"' if ranked else ""
+        rows = [
+            [
+                str(value) if name.lower() == "year" else value
+                for name, value in zip(headers, row, strict=True)
+            ]
+            for row in rows
+        ]
+        # Keep large label/count lists out of the initial DOM and Markdown.
+        # Only the ten-row preview needs HTML. The client pages the full data.
+        large = (
+            ranked
+            and len(rows) > 500
+            and all(len(row) == 2 and isinstance(row[1], int) for row in rows)
+        )
+        if large:
+            key = f"ranking-data-{len(self.extra_scripts)}"
+            limit += f' id="{key}"'
+            payload = json.dumps(
+                [[fmt(c) for c in row] for row in rows],
+                ensure_ascii=False,
+                allow_nan=False,
+                separators=(",", ":"),
+            )
+            self.extra_scripts[key + ".js"] = (
+                f'replaceRankingRows(document.getElementById("{key}"), {payload});\n'
+            )
+            link = f"https://dharit13.github.io/boston_public_data_analysis/{self.slug}/#tab={self.current_tab}"
+            lines_after = f"\n\n[Search all {len(rows):,} entries in the interactive ranking]({link})."
+            rows = rows[:RANK_LIMIT]
         self.panels.append(
             f'<div style="overflow-x:auto"><table{limit}><thead>{cells(headers, "th")}</thead><tbody>'
         )
         for row in rows:
-            row = [
-                str(value) if name.lower() == "year" else value
-                for name, value in zip(headers, row, strict=True)
-            ]
             self.panels.append(cells(row, "td"))
             lines.append(markdown(row))
         self.panels.append("</tbody></table></div>")
@@ -190,7 +233,7 @@ class Briefing:
                 *lines[:2],
             ]
             lines.extend(["", "</details>"])
-        self.md.append("\n".join(lines))
+        self.md.append("\n".join(lines) + (lines_after if large else ""))
 
     def chart(
         self,

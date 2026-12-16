@@ -906,7 +906,7 @@ def load_licenses(path: Path) -> tuple[list[dict], dict]:
     return rows, dict(quality)
 
 
-def _top(counter: Counter, n: int) -> list[dict]:
+def _top(counter: Counter, n: int | None = None) -> list[dict]:
     return [{"label": k, "value": v} for k, v in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0])) if k][:n]
 
 
@@ -966,8 +966,8 @@ def _severity_block(visits: list[dict]) -> dict:
             "HE_TSOP": ops.get("HE_TSOP", 0),
             "HE_Closure": ops.get("HE_Closure", 0),
         },
-        "top_major": _top(major_desc, 8),
-        "top_minor": _top(minor_desc, 8),
+        "top_major": _top(major_desc),
+        "top_minor": _top(minor_desc),
         "by_category": by_category,
     }
 
@@ -1173,7 +1173,7 @@ def briefing_from_rows(
         "hour_2025": [Counter(r["hour"] for r in y2025).get(h, 0) for h in range(24)],
         "weekday_2025": [Counter(r["weekday"] for r in y2025).get(d, 0) for d in range(7)],
         "month_2025": [Counter(r["month"] for r in y2025).get(m, 0) for m in range(1, 13)],
-        "results_2025": _top(Counter(r["result"] or "Missing" for r in y2025), len(y2025)),
+        "results_2025": _top(Counter(r["result"] or "Missing" for r in y2025)),
         "levels_2025": [
             {"label": star, "value": stars_2025[star]}
             for star in STAR_LEVELS

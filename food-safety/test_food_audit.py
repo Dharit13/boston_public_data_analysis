@@ -1,4 +1,5 @@
 """Regression checks for event grain, local dates, populations and public outputs."""
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -117,6 +118,24 @@ class PublishedBriefingTests(unittest.TestCase):
         self.assertTrue(json.loads(self.data.partition(" = ")[2].strip().rstrip(";")) == self.stats, "Pages data differs from JSON")
         self.assertFalse((HERE / "food_stats.json").exists())
         self.assertIn('src="data.js"', self.html)
+
+    def test_all_failed_check_descriptions_match_source_and_summary(self):
+        # Count distinct (license, result timestamp) pairs per description on
+        # failed 2025 outcomes with a failed ** or *** check. Descriptions overlap.
+        source = self.stats["fail_severity"]["y2025"]["top_major"]
+        rows = [(r["label"], r["value"]) for r in source]
+        self.assertEqual((len(rows), sum(n for _, n in rows)), (134, 8124))
+        self.assertEqual(rows[8:10], [
+            ("Packaged and Unpackaged Food-Separation  Packaging  and Segregation (P)", 272),
+            ("Handwashing Cleanser  Availability (Pf)", 250),
+        ])
+        self.assertEqual(rows[-1], ("uspension of Permit with Notice (P)", 1))
+        self.assertEqual(sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest(),
+                         "211fe076606ba9252701d4f4dc8f5e7e30418a471f25551bcaa31ab31c21ee66")
+        expected = [f"| {label} | {n:,} |" for label, n in rows]
+        self.assertEqual([line for line in self.summary.splitlines() if line in expected], expected)
+        self.assertIn("Show remaining 124 of 134 rows", self.summary)
+        self.assertRegex(self.html, r'<table data-limit="10">\s*<thead><tr><th>Check description</th>')
 
     def test_generated_text_and_canvas_are_current(self):
         from publish_food import canvas, summary, intro

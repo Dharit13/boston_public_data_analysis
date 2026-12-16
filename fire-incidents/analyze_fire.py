@@ -479,8 +479,9 @@ def main() -> None:
         c = Counter(keyfn(r) for r in rows)
         return c
 
-    def top(counter, n=12):
-        return [{"label": k, "value": v} for k, v in counter.most_common(n) if k]
+    def top(counter, n=None):
+        ranked = sorted(counter.items(), key=lambda item: (-item[1], item[0]))
+        return [{"label": k, "value": v} for k, v in ranked if k][:n]
 
     by_year = count_by(boston, lambda r: r["year"])
     by_series_2024 = count_by(y2024, lambda r: r["series"])
@@ -667,11 +668,11 @@ def main() -> None:
             "false_alarms": sum(1 for r in y2012 if r["series"] == "False alarm / false call"),
             "building_fires": sum(1 for r in y2012 if r["incident_type"] == "111"),
         },
-        "mix_2024": top(by_series_2024, 10),
+        "mix_2024": top(by_series_2024),
         "mix_2012": top(by_series_2012, 10),
         "share_2024": shares(by_series_2024, len(y2024)),
         "share_2012": shares(by_series_2012, len(y2012)),
-        "top_types_2024": top(type_2024, 12),
+        "top_types_2024": top(type_2024),
         "top_fire_types_2024": top(fire_types_2024, 10),
         "hour_2024": [by_hour_2024.get(h, 0) for h in range(24)],
         "hour_fire_2024": [by_hour_fire.get(h, 0) for h in range(24)],
@@ -680,7 +681,7 @@ def main() -> None:
         "neighborhoods_2024": top(nb_2024, 15),
         "neighborhoods_fire_2024": top(nb_fire_2024, 12),
         "neighborhoods_building_2024": top(nb_building_2024, 12),
-        "neighborhoods_false_2024": top(nb_false_2024, 12),
+        "neighborhoods_false_2024": top(nb_false_2024),
         "nb_profile": nb_profile,
         "service_types_2024": top(service_types, 8),
         "districts_2024": top(district_2024, 15),

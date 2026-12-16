@@ -1,27 +1,24 @@
-// Source data is loaded as an external script. Insert City text as text nodes.
+// Filter the single citywide ranking so every selection keeps the same tie order.
 const unit = document.getElementById("unit");
-const body = document.querySelector("#earners tbody");
-for (const name of Object.keys(window.earningsLookup)) {
+const earningsTable = document.querySelector("#earners table");
+const educationUnits = new Set(window.earningsLookup.educationUnits);
+const reportingUnits = new Set(window.earningsLookup.payments.map(p => p.u));
+for (const name of ["Citywide", "Education", ...Array.from(reportingUnits).sort()]) {
   unit.add(new Option(name, name));
 }
+
+function paymentsFor(name) {
+  const { payments } = window.earningsLookup;
+  if (name === "Citywide") return payments;
+  if (name === "Education") return payments.filter(p => educationUnits.has(p.u));
+  return payments.filter(p => p.u === name);
+}
+
 function showPayments() {
-  body.replaceChildren();
-  for (const payment of window.earningsLookup[unit.value]) {
-    const row = body.insertRow();
-    for (const field of ["n", "u", "t", "tot", "rg", "ot", "dt", "qn"]) {
-      const value = payment[field];
-      row.insertCell().textContent = typeof value === "number" ? dollars(value) : value;
-    }
-  }
+  const rows = paymentsFor(unit.value).map(p => [
+    p.n, p.u, p.t, p.tot, p.rg, p.ot, p.dt, p.qn,
+  ]);
+  replaceRankingRows(earningsTable, rows);
 }
 unit.addEventListener("change", showPayments);
 showPayments();
-
-for (const input of document.querySelectorAll(".search-group")) {
-  const rows = input.nextElementSibling.querySelector("tbody").rows;
-  input.addEventListener("input", () => {
-    for (const row of rows) {
-      row.hidden = !row.cells[0].textContent.toLowerCase().includes(input.value.trim().toLowerCase());
-    }
-  });
-}

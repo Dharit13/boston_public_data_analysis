@@ -118,7 +118,7 @@ In 2025 the busiest hour started at 17:00 with 210 dispatches. The quietest star
 
 Interstate 93 combines 132 dispatch records in 2025, including 106 labeled Interstate 93 and 26 labeled I93. Ramps and intersections retain their own labels.
 
-Street names come from the primary field when available, then the reported cross streets. Longer or busier roads can have more dispatches. A risk comparison would need traffic volumes.
+Street names come from the primary field when available, then the reported cross streets. The 1,527 street and intersection labels cover 3,243 dispatches. Another 169 have neither a street nor a cross street. Longer or busier roads can have more dispatches. A risk comparison would need traffic volumes.
 
 ### 2025 dispatches by location type
 
@@ -128,7 +128,7 @@ Street names come from the primary field when available, then the reported cross
 | Intersection | 1,384 |
 | Other | 169 |
 
-### Most frequent street labels in 2025
+### 2025 dispatches by street or intersection
 
 | Category | Dispatches |
 | --- | --- |
@@ -143,14 +143,7 @@ Street names come from the primary field when available, then the reported cross
 | Columbia Rd | 33 |
 | William T Morrissey Blvd | 30 |
 
-<details><summary>Show remaining 2 of 12 rows</summary>
-
-| Category | Dispatches |
-| --- | --- |
-| Tremont St | 29 |
-| Commonwealth Ave | 25 |
-
-</details>
+[Search all 1,527 entries in the interactive ranking](https://dharit13.github.io/boston_public_data_analysis/vision-zero/#tab=streets).
 
 ## Coverage and sources
 

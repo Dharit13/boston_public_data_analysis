@@ -1,7 +1,7 @@
 import unittest
 import json
 from pathlib import Path
-from analyze_vision_zero import _unify, street_of
+from analyze_vision_zero import _unify, briefing_from_rows, street_of
 from common import parse_dt
 
 
@@ -31,6 +31,38 @@ class DispatchTest(unittest.TestCase):
         self.assertNotEqual(street_of("Ramp - to I-93 North", "", ""), "Interstate 93")
         self.assertEqual(street_of("", "I93", "High St"), "Interstate 93 & High St")
         self.assertEqual(street_of("", "Main St", "First St"), "Main St & First St")
+
+    def test_street_and_cross_street_ties_survive_the_preview_limit(self):
+        labels = [f"Street {i:02d}" for i in range(18)]
+        records = [{"street": name} for name in reversed(labels)]
+        records.extend([{"xstreet1": "Street 16"}, {"street": ""}])
+        rows = [
+            _unify(dict(record, dispatch_ts="2025-05-01T12:00:00Z"), "dispatch_ts")
+            for record in records
+        ]
+        streets = briefing_from_rows(rows, [], {})["streets_2025"]
+        self.assertEqual(streets[0], {"label": "Street 16", "value": 2})
+        self.assertEqual(
+            streets[1:], [{"label": s, "value": 1} for s in labels if s != "Street 16"]
+        )
+
+    def test_street_ranking_keeps_all_named_dispatches_and_ties(self):
+        data = json.loads(
+            (Path(__file__).parent / "outputs/vision_zero_stats.json").read_text()
+        )
+        streets = data["streets_2025"]
+        self.assertEqual(len(streets), 1527)
+        self.assertEqual(len({r["label"] for r in streets}), 1527)
+        self.assertEqual(sum(r["value"] for r in streets), 3412 - 169)
+        self.assertEqual(
+            streets[11:14],
+            [
+                {"label": "Commonwealth Ave", "value": 25},
+                {"label": "James J Storrow Memorial Dr", "value": 25},
+                {"label": "Warren St", "value": 25},
+            ],
+        )
+        self.assertEqual(streets[-1], {"label": "Zeigler St & Warren St", "value": 1})
 
     def test_revised_release(self):
         data = json.loads(

@@ -538,8 +538,9 @@ def count_by(rows, keyfn) -> Counter:
     return c
 
 
-def top(counter: Counter, n=12):
-    return [{"label": str(k), "value": v} for k, v in counter.most_common(n) if k or k == 0]
+def top(counter: Counter, n=None):
+    ranked = sorted(counter.items(), key=lambda item: (-item[1], str(item[0])))
+    return [{"label": str(k), "value": v} for k, v in ranked if k or k == 0][:n]
 
 
 def year_list(counter: Counter, years: list[int]) -> list[int]:
@@ -968,8 +969,8 @@ def main() -> None:
             "violence_peak_hour": clock_2025["violence_peak_hour"],
             "month": month_2025,
             "families": top(family_2025, 12),
-            "workload": top(workload_2025, 10),
-            "top_desc": top(desc_2025, 15),
+            "workload": top(workload_2025),
+            "top_desc": top(desc_2025),
         },
         "matched_periods": matched_periods,
         "month_2026": [month_2026[m] for m in range(1, date_max_2026 + 1)],
@@ -1007,7 +1008,7 @@ def main() -> None:
         "repeat_streets_2024": top(street_2024, 12),
         "repeat_streets_2025": top(street_2025, 12),
         "repeat_violence_streets": top(street_viol_2025, 10),
-        "repeat_shop_streets": top(street_shop_2025, 8),
+        "repeat_shop_streets": top(street_shop_2025),
         "repeat_service_streets": top(street_service_2025, 8),
         "shootings": {
             "n": len(shootings),
@@ -1028,8 +1029,8 @@ def main() -> None:
                 for y, totals in sorted(shoot_dist_year.items())
                 for d, n in sorted(totals.items()) if n == max(totals.values())
             ],
-            "race": top(shoot_race, 8),
-            "gender": top(shoot_gender, 6),
+            "race": top(shoot_race),
+            "gender": top(shoot_gender),
             "area_series": {district_label(d): [shoot_dist_year[y][d] for y in range(2015, 2026)] for d in ("B2", "B3", "C11", "E13", "E18", "D4")},
         },
         "shots_fired": {

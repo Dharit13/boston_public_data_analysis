@@ -245,7 +245,7 @@ The City recorded $183.32M in overtime. Police accounted for 55.5%. In 93 rows, 
 
 ## Highest pay
 
-20 of the 20 largest gross payments in 2025 were in the Police Department. Select any reporting unit, the Education group or the citywide list. Amounts include the cents reported by the City. Gross includes pay components beyond those shown.
+20 of the 20 largest gross payments in 2025 were in the Police Department. The interactive ranking covers all 25,397 payroll rows. Filter by reporting unit or the Education group. Gross includes pay components beyond those shown.
 
 ## Name matches
 
@@ -367,7 +367,7 @@ Group counts include transfers between departments. The added share uses current
 
 ## Education and ZIPs
 
-### Most common education titles in 2025
+### Education titles by payroll row count in 2025
 
 | Title | Rows | Median pay | Gross |
 | --- | --- | --- | --- |
@@ -381,6 +381,236 @@ Group counts include transfers between departments. The added share uses current
 | Instructional Coach | 198 | $142,165.22 | $25.79M |
 | Speech & Language Pathologist | 187 | $123,192.39 | $19.67M |
 | Nurse | 184 | $119,955.22 | $19.65M |
+
+<details><summary>Show remaining 223 of 233 rows</summary>
+
+| Title | Rows | Median pay | Gross |
+| --- | --- | --- | --- |
+| ABA Specialist (BTU) | 177 | $60,111.29 | $8.84M |
+| Community Field Coordinator | 176 | $84,345.10 | $13.82M |
+| Surround Care Paraprofessional | 169 | $55,434.65 | $8.66M |
+| SpEd Support Svcs Coordinator | 155 | $139,935.98 | $20.33M |
+| Per Diem Substitute Teacher | 136 | $5,724.50 | $1.16M |
+| Specialist (BTU) | 132 | $126,957.23 | $14.99M |
+| Family Liaison BTU | 127 | $94,354.10 | $10.77M |
+| Sub Teacher - Retiree | 120 | $15,088.12 | $2.20M |
+| School Psychologist(1) | 113 | $131,405.07 | $13.93M |
+| Substitute Nurse | 111 | $3,281.70 | $899,493.38 |
+| Occupational Therapist | 88 | $120,013.22 | $9.28M |
+| Intern 3 | 84 | $6,223.77 | $671,113.89 |
+| Cluster Substitute | 77 | $48,102.34 | $3.20M |
+| Sen Clerk School Sec 766-15B | 77 | $44,058.14 | $3.24M |
+| Manager NonAcad C | 76 | $105,087.65 | $7.16M |
+| Librarian | 75 | $115,732.04 | $8.17M |
+| Coach (NonTPP) | 68 | $6,581.65 | $552,725.17 |
+| Principal Elementary | 68 | $167,968.28 | $11.07M |
+| Student Dev Counselor (1) | 68 | $142,871.98 | $9.42M |
+| Prin Clerk/School Sec 23E | 63 | $72,079.92 | $4.35M |
+| Program Director (Basas 9A) | 62 | $140,992.08 | $7.59M |
+| Sum Sch - BTU Prof | 54 | $6,064.00 | $371,538.88 |
+| Asst Headmaster | 47 | $146,482.19 | $6.10M |
+| School Counselor | 46 | $126,131.81 | $5.49M |
+| Director (NonAcad) D | 45 | $129,412.17 | $5.17M |
+| Prin Clerk/School Sec 23 | 43 | $67,719.66 | $2.71M |
+| Per Diem Substitute Teacher HE | 41 | $27,935.88 | $956,566.23 |
+| Head of School | 39 | $169,765.41 | $6.37M |
+| Sub Lunch Monitor | 37 | $2,250.00 | $125,204.48 |
+| Employment Agreement | 33 | $15,000.00 | $828,684.09 |
+| Summer BTU Para | 33 | $5,530.50 | $180,352.10 |
+| Security Para | 32 | $61,551.20 | $1.86M |
+| Clinical Coordinator | 29 | $133,532.99 | $3.45M |
+| Coord-Manager B | 29 | $80,365.14 | $1.87M |
+| Program Director (Basas 10B) | 28 | $127,801.54 | $3.40M |
+| Physical Therapist | 26 | $130,191.49 | $2.83M |
+| Program Director (Basas 9) | 26 | $139,195.81 | $3.43M |
+| AGUPerDiem Clerical Substitute | 24 | $5,154.76 | $208,509.47 |
+| Asst Principal Elementary | 24 | $144,891.91 | $3.00M |
+| Coord Climate & Culture 3A BAS | 24 | $96,281.84 | $2.15M |
+| Hot Line Worker | 23 | $10,000.00 | $224,662.50 |
+| SPED Coverage Paraprofessional | 23 | $54,746.94 | $1.21M |
+| Director Of Instruction | 22 | $136,126.22 | $2.67M |
+| Principal Middle | 22 | $171,127.07 | $3.57M |
+| Coord-Manager (B) | 21 | $71,334.94 | $1.26M |
+| Staff Asst (B) | 20 | $73,515.16 | $1.46M |
+| Asst Director (Basas 11B) | 19 | $147,168.04 | $2.48M |
+| Before/After School Support | 19 | $10,481.25 | $255,532.93 |
+| Rotc Instructor | 18 | $109,597.10 | $1.66M |
+| Analyst (C) | 16 | $100,276.81 | $1.42M |
+| Director (D) (non-ac) | 16 | $114,801.11 | $1.64M |
+| Manager (C) (non-ac) | 16 | $90,558.25 | $1.40M |
+| Mgr Climate & Culture 4A BAS | 16 | $114,367.72 | $1.80M |
+| Cluster Paraprofessional | 15 | $39,748.76 | $633,708.81 |
+| Head Staff Assistant 28 | 15 | $82,902.22 | $1.08M |
+| Registrar | 15 | $138,728.90 | $1.99M |
+| Technician (B) | 15 | $80,774.98 | $1.21M |
+| Director C Non Acad | 14 | $119,975.43 | $1.60M |
+| Cluster Substitute ES | 13 | $34,431.34 | $400,383.20 |
+| Manager (D) (non-ac) | 13 | $111,737.14 | $1.34M |
+| Site Supervisor | 13 | $10,168.00 | $131,104.00 |
+| Technician B | 13 | $80,365.14 | $955,313.25 |
+| HUB Coordinator | 12 | $100,277.48 | $1.07M |
+| Student Registration Spec (B) | 12 | $80,887.30 | $976,370.28 |
+| Asst Principal Middle | 11 | $141,959.42 | $1.49M |
+| Coord-Manager (C) | 11 | $109,684.23 | $1.18M |
+| Director (BASAS 11B) | 11 | $141,623.58 | $1.42M |
+| Project Manager (C) | 11 | $100,276.81 | $1.04M |
+| Pupil Adjustment Counselor(1) | 11 | $131,149.23 | $1.37M |
+| Supervisor Of Attendance | 11 | $135,349.48 | $1.40M |
+| Coord-Manager C | 10 | $83,344.00 | $740,841.80 |
+| Sen Computer Repair Technician | 10 | $69,260.49 | $705,104.78 |
+| Adult Ed-Tchr/Asst | 9 | $6,336.96 | $124,610.26 |
+| Asst Director C | 9 | $107,714.54 | $966,441.25 |
+| Operational Leader | 9 | $166,268.13 | $1.49M |
+| Prin Clerk/School Sec 19 | 9 | $47,166.35 | $439,611.03 |
+| Tutor Home & Hospital | 9 | $3,424.03 | $73,444.80 |
+| Board Member (Stipend) | 8 | $6,250.00 | $57,083.33 |
+| Comm Connections Fac | 8 | $145,498.44 | $1.10M |
+| Health Para | 8 | $65,866.07 | $486,316.14 |
+| Library Paraprofessional | 8 | $56,468.50 | $365,425.05 |
+| Senior Director (BASAS 12B) | 8 | $156,434.11 | $1.14M |
+| Sign Language Interpreter | 8 | $68,609.04 | $557,491.13 |
+| Sub Nurse-Retiree | 8 | $10,541.22 | $136,221.60 |
+| Substitute Nurse HE | 8 | $43,361.71 | $345,691.40 |
+| Asst Program Director (7) | 7 | $142,339.73 | $900,092.46 |
+| Asst Superintendent | 7 | $177,877.78 | $1.11M |
+| Deputy Chief (Non-Acad)(E) | 7 | $184,827.37 | $1.25M |
+| Director (C) | 7 | $108,542.90 | $754,574.52 |
+| Elementary Superintendent(F) | 7 | $205,922.71 | $1.33M |
+| Manager (C) | 7 | $106,177.53 | $730,797.47 |
+| NACC Specialist (BTU) | 7 | $148,577.43 | $1.05M |
+| Technician (C) | 7 | $97,337.33 | $698,895.54 |
+| Customer Service Rep(A) | 6 | $58,542.57 | $350,458.96 |
+| Director (D) | 6 | $116,886.69 | $607,783.71 |
+| Executive Director E (NonAcad) | 6 | $149,195.24 | $736,793.16 |
+| Lifeguard | 6 | $12,821.83 | $77,087.17 |
+| New Teacher Developer | 6 | $141,462.55 | $827,302.87 |
+| Program Director Basas 10 | 6 | $148,456.24 | $786,560.32 |
+| Specialist (C) | 6 | $95,413.02 | $485,904.10 |
+| Sr Clerk - School Secretary 19 | 6 | $63,723.50 | $376,502.96 |
+| Asst Director (D) (non ac) | 5 | $129,919.51 | $634,068.04 |
+| Director D (ACAD) | 5 | $152,627.38 | $750,570.40 |
+| Head Staff Asst 28 (HMCB) | 5 | $24,950.29 | $231,082.25 |
+| Manager (D) | 5 | $97,924.38 | $410,737.97 |
+| Program Director (BASAS 11B) | 5 | $156,015.90 | $781,059.63 |
+| Program Director Basas 11 | 5 | $129,743.92 | $580,142.78 |
+| Small Learning Comm Leader | 5 | $157,069.34 | $754,310.02 |
+| Asst Director (Basas 10B) | 4 | $142,756.97 | $573,455.87 |
+| Coordinator (C) | 4 | $102,483.04 | $414,622.50 |
+| Coordinator C | 4 | $102,390.06 | $425,492.24 |
+| Director | 4 | $133,935.80 | $524,511.73 |
+| Director (Basas 10B) (non-ac) | 4 | $117,958.94 | $456,057.73 |
+| Manager (NonAcad) (D) | 4 | $130,108.51 | $462,884.64 |
+| Prin Clerk/School Sec 28 | 4 | $80,717.04 | $327,478.59 |
+| Secondary Superintendent (F) | 4 | $206,856.23 | $820,558.04 |
+| Service Representative | 4 | $104,604.20 | $429,872.64 |
+| SpEd Support Svcs Supervisor | 4 | $148,026.16 | $573,868.92 |
+| Staff Assistant B | 4 | $75,874.48 | $309,684.00 |
+| Student Services Coordinator | 4 | $131,351.64 | $555,767.17 |
+| Surround Care Cluster Para | 4 | $51,999.59 | $189,457.97 |
+| AGUPerDiemClerical Sub Retiree | 3 | $12,150.66 | $58,693.40 |
+| Admin Asst (B) | 3 | $77,474.16 | $202,895.12 |
+| Admin Asst (C) | 3 | $99,838.20 | $295,305.04 |
+| Coord | 3 | $78,357.02 | $239,377.74 |
+| Coordinator (BTU) | 3 | $143,027.78 | $433,241.35 |
+| Coordinator 9 | 3 | $147,144.81 | $441,847.96 |
+| Director (E) | 3 | $151,784.98 | $450,101.53 |
+| Guidance Advisor(1) | 3 | $41,297.03 | $160,298.06 |
+| Prin Clerk/School Sec 26 | 3 | $68,520.45 | $201,964.79 |
+| Principal Fellow | 3 | $153,594.64 | $431,483.65 |
+| Sen Analyst(C) | 3 | $122,253.87 | $300,479.62 |
+| Sen Clerk-School Secretary 15 | 3 | $19,245.32 | $62,879.98 |
+| Special Assistant | 3 | $95,391.96 | $328,604.15 |
+| Special Assistant (C) | 3 | $116,347.31 | $347,375.49 |
+| Swimming Instructor | 3 | $129,001.46 | $366,893.50 |
+| Audiologist | 2 | $132,733.12 | $265,466.23 |
+| BPS Bi-Weekly 26 Leave | 2 | $6,319.70 | $12,639.39 |
+| BPS Weekly Custodian Leave | 2 | $112,305.25 | $224,610.49 |
+| Chief Academic Officer(F) | 2 | $161,009.34 | $322,018.68 |
+| Chief Engagement Officer(F) | 2 | $200,609.03 | $401,218.06 |
+| Chief Information Officer | 2 | $69,171.26 | $138,342.52 |
+| Chief Officer (Acad) (F) | 2 | $199,589.13 | $399,178.25 |
+| Deputy Chief | 2 | $128,952.30 | $257,904.59 |
+| Director (Basas 10B) | 2 | $147,501.55 | $295,003.09 |
+| Director (E) (non-ac) | 2 | $179,082.96 | $358,165.91 |
+| Executive Director ACAD (E) | 2 | $160,231.05 | $320,462.10 |
+| Head Staff Assistant 31 | 2 | $46,649.37 | $93,298.73 |
+| Hot Line Worker HE | 2 | $21,951.68 | $43,903.35 |
+| Job Placement Specialist | 2 | $89,304.02 | $178,608.04 |
+| Jr Coordinator (B) | 2 | $85,216.94 | $170,433.88 |
+| Manager | 2 | $94,556.51 | $189,113.01 |
+| Part Time Service Specialist | 2 | $37,593.75 | $75,187.50 |
+| Prin Clerk Typist 27 | 2 | $80,821.50 | $161,642.99 |
+| Prog Director 9A BAS NonAcad | 2 | $99,809.36 | $199,618.72 |
+| Program Director (C) | 2 | $70,490.22 | $140,980.43 |
+| Sen Coordinator (C) (non-ac) | 2 | $99,533.20 | $199,066.39 |
+| Sen Specialist C | 2 | $49,055.77 | $98,111.53 |
+| Sen Technician (C) | 2 | $70,253.28 | $140,506.56 |
+| Spec Asst | 2 | $92,913.82 | $185,827.63 |
+| Spec Asst/Community Liaison | 2 | $99,000.88 | $198,001.75 |
+| Sum Sch- ABA Specialist (BTU) | 2 | $5,685.00 | $11,370.00 |
+| Admin Sec 28 | 1 | $79,711.30 | $79,711.30 |
+| Assistant Director | 1 | $139,354.02 | $139,354.02 |
+| Asst Director (C) | 1 | $123,877.41 | $123,877.41 |
+| Asst Director Basas 9 | 1 | $135,116.12 | $135,116.12 |
+| Business Agent | 1 | $163,581.27 | $163,581.27 |
+| C O T A Para | 1 | $70,425.50 | $70,425.50 |
+| Chief of Equity | 1 | $181,358.30 | $181,358.30 |
+| Chief of Schools | 1 | $237,214.13 | $237,214.13 |
+| Chief of Student Support | 1 | $208,981.90 | $208,981.90 |
+| Citywide Hub SchCoordinatorBTU | 1 | $121,732.63 | $121,732.63 |
+| Coach (TPP) | 1 | $16,611.94 | $16,611.94 |
+| Coordinator 4 | 1 | $14,101.12 | $14,101.12 |
+| Coordinator 7 | 1 | $130,000.00 | $130,000.00 |
+| Deputy Chief (ACAD) | 1 | $183,212.35 | $183,212.35 |
+| Deputy Director | 1 | $109,295.63 | $109,295.63 |
+| Deputy Director (D) | 1 | $115,570.36 | $115,570.36 |
+| Deputy Superintendent-(non-ac) | 1 | $232,459.49 | $232,459.49 |
+| Developer(C) | 1 | $10,682.16 | $10,682.16 |
+| Director (Basas 12B Acad) | 1 | $45,713.50 | $45,713.50 |
+| Director (non-ac) | 1 | $143,320.96 | $143,320.96 |
+| Director E ACAD | 1 | $160,906.01 | $160,906.01 |
+| Director E Non Acad | 1 | $168,801.82 | $168,801.82 |
+| Director of Admin and Finance | 1 | $123,491.77 | $123,491.77 |
+| Fam & Comm Outreach Coord | 1 | $37,865.59 | $37,865.59 |
+| HERN Service Coordinator | 1 | $127,044.01 | $127,044.01 |
+| Head Admin Clerk-31 | 1 | $86,233.94 | $86,233.94 |
+| Head Staff Assistant 27 | 1 | $79,018.81 | $79,018.81 |
+| Human Resources Generalist | 1 | $101,223.05 | $101,223.05 |
+| Intern I | 1 | $19,840.00 | $19,840.00 |
+| Jr Coordinator (C) | 1 | $99,119.90 | $99,119.90 |
+| Jr Specialist (BTU) | 1 | $137,465.11 | $137,465.11 |
+| Jr Technician (A) | 1 | $52,853.27 | $52,853.27 |
+| Jr. Coordinator B | 1 | $79,228.42 | $79,228.42 |
+| Lead Sign Language Interpreter | 1 | $96,378.55 | $96,378.55 |
+| Manager 12 | 1 | $146,459.28 | $146,459.28 |
+| Nurse Specialist | 1 | $152,217.27 | $152,217.27 |
+| Planner(C) | 1 | $123,283.65 | $123,283.65 |
+| Prin Clerk Typist 19 | 1 | $77,268.84 | $77,268.84 |
+| Prin Clerk Typist 23 | 1 | $66,475.13 | $66,475.13 |
+| Prin Clerk Typist 31 | 1 | $85,974.41 | $85,974.41 |
+| Prin Clerk/School Sec 21E | 1 | $61,817.87 | $61,817.87 |
+| Prog Director (D) (non-ac) | 1 | $149,986.59 | $149,986.59 |
+| Program Director C | 1 | $121,652.84 | $121,652.84 |
+| SEIMS Support Asst 23 | 1 | $83,143.33 | $83,143.33 |
+| Secretary | 1 | $67,721.90 | $67,721.90 |
+| Sen Computer Operations Tech | 1 | $86,313.75 | $86,313.75 |
+| Sen Manager | 1 | $107,819.64 | $107,819.64 |
+| Sen Prog Dir 12 (non-ac) | 1 | $133,470.77 | $133,470.77 |
+| Sen Prog Director (Basas 11B) | 1 | $150,385.30 | $150,385.30 |
+| Sen Program Coord C Non Acad | 1 | $124,887.93 | $124,887.93 |
+| Senior Deputy Superintendent | 1 | $210,736.81 | $210,736.81 |
+| Senior Director | 1 | $130,234.81 | $130,234.81 |
+| Senior Director (BASAS 12) | 1 | $160,142.54 | $160,142.54 |
+| Senior Project Manager (C) | 1 | $72,118.67 | $72,118.67 |
+| Special Projects Manager | 1 | $85,269.03 | $85,269.03 |
+| Specialist (BTU) non ac | 1 | $148,700.66 | $148,700.66 |
+| Specialist B (Non-Acad) | 1 | $100,214.27 | $100,214.27 |
+| Summer 1-1 Para(BTU) | 1 | $6,263.00 | $6,263.00 |
+| Summer Program Coord | 1 | $16,929.00 | $16,929.00 |
+| Superintendent | 1 | $377,789.47 | $377,789.47 |
+| User Support Technician | 1 | $89,481.95 | $89,481.95 |
+
+</details>
 
 ### Selected postal areas in 2025
 

@@ -98,8 +98,13 @@ def _per_day(n: int, year: int, last: str) -> float:
     return round(n / _days_in_year(year), 1)
 
 
-def _top(counter: Counter, n: int = 12) -> list[dict]:
-    return [{"label": k, "value": v} for k, v in counter.most_common() if k][:n]
+def _ranking(counter: Counter) -> list[dict]:
+    """Keep all named groups. The site controls the number visible at a time."""
+    return [
+        {"label": k, "value": v}
+        for k, v in sorted(counter.items(), key=lambda x: (-x[1], x[0]))
+        if k
+    ]
 
 
 def _in_span(dt: datetime) -> bool:
@@ -369,8 +374,6 @@ def briefing_from_rows(
     open_rows = [r for r in tickets if r["status"].lower() == "open"]
     wz_cat = Counter(w["category"] for w in workzones)
     wz_nb = Counter(w["neighborhood"] for w in workzones)
-    def breakdown(counter):
-        return [{"label": k, "value": v} for k, v in sorted(counter.items(), key=lambda pair: (-pair[1], pair[0]))]
     light_n = quality.get("streetlight_n") or len(lights)
     snow_n = quality.get("snow_raw") or 0
 
@@ -396,16 +399,18 @@ def briefing_from_rows(
         "hour_2025": [Counter(r["hour"] for r in y2025).get(h, 0) for h in range(24)],
         "weekday_2025": [Counter(r["weekday"] for r in y2025).get(d, 0) for d in range(7)],
         "month_2025": [Counter(r["month"] for r in y2025).get(m, 0) for m in range(1, 13)],
-        "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025), 12),
-        "streets_2025": _top(Counter(r["street"] for r in y2025), 12),
-        "families_2025": breakdown(fam_2025),
+        "neighborhoods_2025": _ranking(Counter(r["neighborhood"] for r in y2025)),
+        "streets_2025": _ranking(Counter(r["street"] for r in y2025)),
+        "families_2025": _ranking(fam_2025),
         "family_codes_2025": {
             family: sorted(codes, key=lambda code: (len(re.sub(r"\D", "", code)), code))
             for family, codes in sorted(observed_codes.items())
         },
         "top_codes_2025": [
             {"code": code, "description": desc, "n": n}
-            for (code, desc), n in codes_2025.most_common(12)
+            for (code, desc), n in sorted(
+                codes_2025.items(), key=lambda pair: (-pair[1], pair[0])
+            )
         ],
         "fines_2025": {
             "total": round(sum(r["fine"] for r in y2025), 2),
@@ -417,7 +422,7 @@ def briefing_from_rows(
         },
         "open_caseload": {
             "n": len(open_rows),
-            "neighborhoods": _top(Counter(r["neighborhood"] for r in open_rows), 8),
+            "neighborhoods": _ranking(Counter(r["neighborhood"] for r in open_rows)),
         },
         "workzones": {
             "rows": len(workzones),
@@ -428,8 +433,8 @@ def briefing_from_rows(
             "multiple_neighborhoods": quality.get("workzone_multiple_neighborhoods", 0),
             "as_of": quality.get("workzone_as_of"),
             "source_modified": quality.get("workzone_source_modified"),
-            "categories": breakdown(wz_cat),
-            "neighborhoods": breakdown(wz_nb),
+            "categories": _ranking(wz_cat),
+            "neighborhoods": _ranking(wz_nb),
         },
         "streetlights": {
             "n": light_n,

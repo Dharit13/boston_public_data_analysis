@@ -95,24 +95,24 @@
 </tbody></table></div>
 <p class="callout warn">Some incident numbers appear with different alarm dates. Counting each date separately would raise the 2018 building fire count from 378 to 385. See Sources and coverage for all affected years.</p>
 <h2>The mix of recorded incidents in 2024</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>Incident group</th><th>Incidents</th><th>Share</th></tr></thead><tbody>
-<tr><td>Service call</td><td>25,853</td><td>43.2%</td></tr>
-<tr><td>False alarm / false call</td><td>21,675</td><td>36.2%</td></tr>
-<tr><td>Good intent</td><td>6,299</td><td>10.5%</td></tr>
-<tr><td>Fire</td><td>3,697</td><td>6.2%</td></tr>
-<tr><td>Hazardous condition</td><td>2,128</td><td>3.6%</td></tr>
-<tr><td>Special incident</td><td>196</td><td>0.3%</td></tr>
-<tr><td>Explosion / overpressure (no fire)</td><td>34</td><td>0.1%</td></tr>
-<tr><td>Severe weather</td><td>8</td><td>0.0%</td></tr>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Incident group</th><th>Incidents</th><th>Share</th></tr></thead><tbody>
+<tr><td>Service call</td><td>25,853</td><td data-sort-value="43.16747370178661">43.2%</td></tr>
+<tr><td>False alarm / false call</td><td>21,675</td><td data-sort-value="36.191350809818">36.2%</td></tr>
+<tr><td>Good intent</td><td>6,299</td><td data-sort-value="10.51761562865253">10.5%</td></tr>
+<tr><td>Fire</td><td>3,697</td><td data-sort-value="6.172983803640006">6.2%</td></tr>
+<tr><td>Hazardous condition</td><td>2,128</td><td data-sort-value="3.5531808315244615">3.6%</td></tr>
+<tr><td>Special incident</td><td>196</td><td data-sort-value="0.3272666555351478">0.3%</td></tr>
+<tr><td>Explosion / overpressure (no fire)</td><td>34</td><td data-sort-value="0.05677074636834196">0.1%</td></tr>
+<tr><td>Severe weather</td><td>8</td><td data-sort-value="0.01335782267490399">0.0%</td></tr>
 </tbody></table></div>
 <h2>January and February only</h2>
 <p>The first two months are present in both years. The 2024 period had 60 days, including leap day, and 2025 had 59. Daily averages were 144.3 and 144.4 primary incidents respectively. March 2025 is incomplete.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Measure</th><th>Jan–Feb 2024</th><th>Jan–Feb 2025</th><th>Count change</th></tr></thead><tbody>
-<tr><td>Primary incidents</td><td>8,661</td><td>8,521</td><td>−1.6%</td></tr>
-<tr><td>Service calls</td><td>3,677</td><td>3,373</td><td>−8.3%</td></tr>
-<tr><td>False alarms</td><td>3,159</td><td>3,187</td><td>+0.9%</td></tr>
-<tr><td>Fires</td><td>564</td><td>601</td><td>+6.6%</td></tr>
-<tr><td>Building fires</td><td>59</td><td>51</td><td>−13.6%</td></tr>
+<tr><td>Primary incidents</td><td>8,661</td><td>8,521</td><td data-sort-value="-1.6164415194550252">−1.6%</td></tr>
+<tr><td>Service calls</td><td>3,677</td><td>3,373</td><td data-sort-value="-8.267609464237147">−8.3%</td></tr>
+<tr><td>False alarms</td><td>3,159</td><td>3,187</td><td data-sort-value="0.8863564419119951">+0.9%</td></tr>
+<tr><td>Fires</td><td>564</td><td>601</td><td data-sort-value="6.560283687943258">+6.6%</td></tr>
+<tr><td>Building fires</td><td>59</td><td>51</td><td data-sort-value="-13.559322033898303">−13.6%</td></tr>
 </tbody></table></div>
 </section>
 <section id="department" class="tab-panel">
@@ -121,7 +121,7 @@
 <h3>Fires by alarm hour · 2024</h3><div class="chart-box"><canvas id="cHourFire" role="img" aria-label="Fires by alarm hour · 2024"></canvas></div>
 <h3>Primary incidents by weekday · 2024</h3><div class="chart-box"><canvas id="cWeek" role="img" aria-label="Primary incidents by weekday · 2024"></canvas></div>
 <h3>Primary incidents by month · 2024</h3><div class="chart-box"><canvas id="cMonth" role="img" aria-label="Primary incidents by month · 2024"></canvas></div>
-<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Frequent incident types in 2024</th><th>Count</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>2024 incident type</th><th>Count</th></tr></thead><tbody>
 <tr><td>553 Public service</td><td>18,160</td></tr>
 <tr><td>745 Alarm system activation, no fire - unintentional</td><td>5,958</td></tr>
 <tr><td>600 Good intent call, Other</td><td>4,100</td></tr>
@@ -134,8 +134,118 @@
 <tr><td>552 Police matter</td><td>1,177</td></tr>
 <tr><td>522 Water or steam leak</td><td>941</td></tr>
 <tr><td>715 Local alarm system, malicious false alarm</td><td>928</td></tr>
+<tr><td>500 Service Call, other</td><td>867</td></tr>
+<tr><td>511 Lock-out</td><td>822</td></tr>
+<tr><td>622 No Incident found on arrival at dispatch address</td><td>721</td></tr>
+<tr><td>700 False alarm or false call, Other</td><td>652</td></tr>
+<tr><td>551 Assist police or other governmental agency</td><td>621</td></tr>
+<tr><td>712 Direct tie to FD, malicious false alarm</td><td>602</td></tr>
+<tr><td>746 Carbon monoxide detector activation, no CO</td><td>584</td></tr>
+<tr><td>736 CO detector activation due to malfunction</td><td>563</td></tr>
+<tr><td>740 Unintentional transmission of alarm, Other</td><td>445</td></tr>
+<tr><td>424 Carbon monoxide incident</td><td>425</td></tr>
+<tr><td>711 Municipal alarm system, malicious false alarm</td><td>410</td></tr>
+<tr><td>412 Gas leak (natural gas or LPG)</td><td>390</td></tr>
+<tr><td>621 Wrong location</td><td>382</td></tr>
+<tr><td>111 Building fire</td><td>352</td></tr>
+<tr><td>651 Smoke scare, odor of smoke</td><td>350</td></tr>
+<tr><td>744 Detector activation, no fire - unintentional</td><td>313</td></tr>
+<tr><td>550 Public service assistance, Other</td><td>308</td></tr>
+<tr><td>151 Outside rubbish, trash or waste fire</td><td>289</td></tr>
+<tr><td>611 Dispatched &amp; cancelled en route</td><td>278</td></tr>
+<tr><td>445 Arcing, shorted electrical equipment</td><td>189</td></tr>
+<tr><td>900 Special type of incident, Other</td><td>188</td></tr>
+<tr><td>641 Vicinity alarm (incident in other location)</td><td>184</td></tr>
+<tr><td>413 Oil or other combustible liquid spill</td><td>183</td></tr>
+<tr><td>400 Hazardous condition, Other</td><td>167</td></tr>
+<tr><td>142 Brush or brush-and-grass mixture fire</td><td>166</td></tr>
+<tr><td>652 Steam, vapor, fog or dust thought to be smoke</td><td>163</td></tr>
+<tr><td>444 Power line down</td><td>159</td></tr>
+<tr><td>442 Overheated motor</td><td>158</td></tr>
+<tr><td>440 Electrical  wiring/equipment problem, Other</td><td>138</td></tr>
+<tr><td>131 Passenger vehicle fire</td><td>134</td></tr>
+<tr><td>731 Sprinkler activation due to malfunction</td><td>134</td></tr>
+<tr><td>118 Trash or rubbish fire, contained</td><td>122</td></tr>
+<tr><td>730 System malfunction, Other</td><td>114</td></tr>
+<tr><td>510 Person in distress, Other</td><td>107</td></tr>
+<tr><td>741 Sprinkler activation, no fire - unintentional</td><td>107</td></tr>
+<tr><td>411 Gasoline or other flammable liquid spill</td><td>99</td></tr>
+<tr><td>555 Defective elevator, no occupants</td><td>98</td></tr>
+<tr><td>143 Grass fire</td><td>94</td></tr>
+<tr><td>734 Heat detector activation due to malfunction</td><td>92</td></tr>
+<tr><td>154 Dumpster or other outside trash receptacle fire</td><td>83</td></tr>
+<tr><td>441 Heat from short circuit (wiring), defective/worn</td><td>66</td></tr>
+<tr><td>671 HazMat release investigation w/no HazMat</td><td>66</td></tr>
+<tr><td>150 Outside rubbish fire, Other</td><td>56</td></tr>
+<tr><td>160 Special outside fire, Other</td><td>53</td></tr>
+<tr><td>531 Smoke or odor removal</td><td>51</td></tr>
+<tr><td>710 Malicious, mischievous false call, Other</td><td>51</td></tr>
+<tr><td>713 Telephone, malicious false alarm</td><td>46</td></tr>
+<tr><td>116 Fuel burner/boiler malfunction, fire confined</td><td>45</td></tr>
+<tr><td>512 Ring or jewelry removal</td><td>41</td></tr>
+<tr><td>462 Aircraft standby</td><td>39</td></tr>
+<tr><td>653 Smoke from barbecue, tar kettle</td><td>31</td></tr>
+<tr><td>422 Chemical spill or leak</td><td>27</td></tr>
+<tr><td>561 Unauthorized burning</td><td>26</td></tr>
+<tr><td>141 Forest, woods or wildland fire</td><td>24</td></tr>
+<tr><td>162 Outside equipment fire</td><td>24</td></tr>
+<tr><td>721 Bomb scare - no bomb</td><td>24</td></tr>
+<tr><td>461 Building or structure weakened or collapsed</td><td>22</td></tr>
+<tr><td>742 Extinguishing system activation</td><td>21</td></tr>
+<tr><td>140 Natural vegetation fire, Other</td><td>20</td></tr>
+<tr><td>732 Extinguishing system activation due to malfunction</td><td>19</td></tr>
+<tr><td>112 Fires in structure other than in a building</td><td>18</td></tr>
+<tr><td>520 Water problem, Other</td><td>17</td></tr>
+<tr><td>542 Animal rescue</td><td>17</td></tr>
+<tr><td>421 Chemical hazard (no spill or leak)</td><td>15</td></tr>
+<tr><td>650 Steam, Other gas mistaken for smoke, Other</td><td>15</td></tr>
+<tr><td>541 Animal problem</td><td>13</td></tr>
+<tr><td>132 Road freight or transport vehicle fire</td><td>10</td></tr>
+<tr><td>410 Combustible/flammable gas/liquid condition, other</td><td>9</td></tr>
+<tr><td>443 Breakdown of light ballast</td><td>8</td></tr>
+<tr><td>460 Accident, potential accident, Other</td><td>8</td></tr>
+<tr><td>631 Authorized controlled burning</td><td>8</td></tr>
+<tr><td>211 Overpressure rupture of steam pipe or pipeline</td><td>7</td></tr>
+<tr><td>251 Excessive heat, scorch burns with no ignition</td><td>7</td></tr>
+<tr><td>423 Refrigeration leak</td><td>7</td></tr>
+<tr><td>911 Citizen complaint</td><td>7</td></tr>
+<tr><td>114 Chimney or flue fire, confined to chimney or flue</td><td>6</td></tr>
+<tr><td>117 Commercial Compactor fire, confined to rubbish</td><td>6</td></tr>
+<tr><td>420 Toxic condition, Other</td><td>6</td></tr>
+<tr><td>451 Biological hazard, confirmed or suspected</td><td>6</td></tr>
+<tr><td>481 Attempt to burn</td><td>6</td></tr>
+<tr><td>130 Mobile property (vehicle) fire, Other</td><td>5</td></tr>
+<tr><td>210 Overpressure rupture from steam, Other</td><td>5</td></tr>
+<tr><td>571 Cover assignment, standby, moveup</td><td>4</td></tr>
+<tr><td>138 Off-road vehicle or heavy equipment fire</td><td>3</td></tr>
+<tr><td>212 Overpressure rupture of steam boiler</td><td>3</td></tr>
+<tr><td>231 Chemical reaction rupture of process vessel</td><td>3</td></tr>
+<tr><td>812 Flood assessment</td><td>3</td></tr>
+<tr><td>115 Incinerator overload or malfunction, fire confined</td><td>2</td></tr>
+<tr><td>134 Water vehicle fire</td><td>2</td></tr>
+<tr><td>152 Garbage dump or sanitary landfill fire</td><td>2</td></tr>
+<tr><td>200 Overpressure rupture, explosion, overheat other</td><td>2</td></tr>
+<tr><td>222 Overpressure rupture of boiler from air or gas</td><td>2</td></tr>
+<tr><td>240 Explosion (no fire), Other</td><td>2</td></tr>
+<tr><td>521 Water evacuation</td><td>2</td></tr>
+<tr><td>813 Wind storm, tornado/hurricane assessment</td><td>2</td></tr>
+<tr><td>814 Lightning strike (no fire)</td><td>2</td></tr>
+<tr><td>122 Fire in motor home, camper, recreational vehicle</td><td>1</td></tr>
+<tr><td>133 Rail vehicle fire</td><td>1</td></tr>
+<tr><td>135 Aircraft fire</td><td>1</td></tr>
+<tr><td>153 Construction or demolition landfill fire</td><td>1</td></tr>
+<tr><td>155 Outside stationary compactor/compacted trash fire</td><td>1</td></tr>
+<tr><td>161 Outside storage fire</td><td>1</td></tr>
+<tr><td>163 Outside gas or vapor combustion explosion</td><td>1</td></tr>
+<tr><td>220 Overpressure rupture from air or gas, Other</td><td>1</td></tr>
+<tr><td>243 Fireworks explosion (no fire)</td><td>1</td></tr>
+<tr><td>244 Dust explosion (no fire)</td><td>1</td></tr>
+<tr><td>463 Vehicle accident, general cleanup(no fluid)</td><td>1</td></tr>
+<tr><td>632 Prescribed fire</td><td>1</td></tr>
+<tr><td>800 Severe weather or natural disaster, Other</td><td>1</td></tr>
+<tr><td>954 Rapid Police Response/Unable to speak freely</td><td>1</td></tr>
 </tbody></table></div>
-<h2>ZIP areas with the most recorded false alarms</h2>
+<h2>Recorded false alarms by ZIP area</h2>
 <p>The refreshed extract combines address fields. ZIP groups allow comparison without inferring a street from free text. An area count cannot identify a repeatedly malfunctioning alarm or a responsible owner.</p>
 <div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>ZIP area</th><th>2024 false alarms</th></tr></thead><tbody>
 <tr><td>Dorchester</td><td>3,835</td></tr>
@@ -150,19 +260,23 @@
 <tr><td>East Boston</td><td>986</td></tr>
 <tr><td>Mattapan</td><td>800</td></tr>
 <tr><td>Charlestown</td><td>563</td></tr>
+<tr><td>Hyde Park</td><td>491</td></tr>
+<tr><td>Seaport / Fort Point</td><td>453</td></tr>
+<tr><td>Roslindale</td><td>432</td></tr>
+<tr><td>West Roxbury</td><td>428</td></tr>
 </tbody></table></div>
 <h2>District totals</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>District</th><th>2024 incidents</th><th>Fires</th><th>Fire share</th><th>Service calls</th><th>False alarms</th></tr></thead><tbody>
-<tr><td>1</td><td>2,875</td><td>160</td><td>5.6%</td><td>1,336</td><td>986</td></tr>
-<tr><td>3</td><td>7,778</td><td>272</td><td>3.5%</td><td>3,619</td><td>2,807</td></tr>
-<tr><td>4</td><td>10,737</td><td>605</td><td>5.6%</td><td>4,120</td><td>4,376</td></tr>
-<tr><td>6</td><td>5,859</td><td>328</td><td>5.6%</td><td>2,708</td><td>1,982</td></tr>
-<tr><td>7</td><td>7,545</td><td>496</td><td>6.6%</td><td>3,329</td><td>2,604</td></tr>
-<tr><td>8</td><td>4,138</td><td>334</td><td>8.1%</td><td>1,760</td><td>1,413</td></tr>
-<tr><td>9</td><td>8,695</td><td>566</td><td>6.5%</td><td>3,497</td><td>3,302</td></tr>
-<tr><td>10</td><td>3,298</td><td>238</td><td>7.2%</td><td>1,899</td><td>796</td></tr>
-<tr><td>11</td><td>4,829</td><td>329</td><td>6.8%</td><td>1,745</td><td>2,146</td></tr>
-<tr><td>12</td><td>4,135</td><td>369</td><td>8.9%</td><td>1,840</td><td>1,263</td></tr>
+<tr><td>1</td><td>2,875</td><td>160</td><td data-sort-value="5.565217391304348">5.6%</td><td>1,336</td><td>986</td></tr>
+<tr><td>3</td><td>7,778</td><td>272</td><td data-sort-value="3.497042941630239">3.5%</td><td>3,619</td><td>2,807</td></tr>
+<tr><td>4</td><td>10,737</td><td>605</td><td data-sort-value="5.634721058023657">5.6%</td><td>4,120</td><td>4,376</td></tr>
+<tr><td>6</td><td>5,859</td><td>328</td><td data-sort-value="5.598224953063663">5.6%</td><td>2,708</td><td>1,982</td></tr>
+<tr><td>7</td><td>7,545</td><td>496</td><td data-sort-value="6.573889993373095">6.6%</td><td>3,329</td><td>2,604</td></tr>
+<tr><td>8</td><td>4,138</td><td>334</td><td data-sort-value="8.071532141130982">8.1%</td><td>1,760</td><td>1,413</td></tr>
+<tr><td>9</td><td>8,695</td><td>566</td><td data-sort-value="6.509488211615871">6.5%</td><td>3,497</td><td>3,302</td></tr>
+<tr><td>10</td><td>3,298</td><td>238</td><td data-sort-value="7.216494845360825">7.2%</td><td>1,899</td><td>796</td></tr>
+<tr><td>11</td><td>4,829</td><td>329</td><td data-sort-value="6.813004762890868">6.8%</td><td>1,745</td><td>2,146</td></tr>
+<tr><td>12</td><td>4,135</td><td>369</td><td data-sort-value="8.923821039903265">8.9%</td><td>1,840</td><td>1,263</td></tr>
 </tbody></table></div>
 <p>One incident in 2024 has no numeric district.</p>
 </section>
@@ -219,13 +333,13 @@
 <h3>Confined cooking and building fires by individual code</h3><div class="chart-box"><canvas id="cCookBldg" role="img" aria-label="Confined cooking and building fires by individual code"></canvas></div>
 <h3>Fires by broader group</h3><div class="chart-box"><canvas id="cFamily" role="img" aria-label="Fires by broader group"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Fire group · 2012–2024</th><th>Fires</th><th>Fire share</th><th>Estimated loss</th></tr></thead><tbody>
-<tr><td>Confined / contained fire (mostly cooking)</td><td>40,841</td><td>64.0%</td><td><data value="6290511.00" title="$6,290,511.00">$6.29M</data></td></tr>
-<tr><td>Building / structure fire</td><td>5,548</td><td>8.7%</td><td><data value="516040458.00" title="$516,040,458.00">$516.04M</data></td></tr>
-<tr><td>Outside trash / dumpster</td><td>6,474</td><td>10.1%</td><td>$548,540.00</td></tr>
-<tr><td>Vegetation / brush / grass</td><td>6,136</td><td>9.6%</td><td><data value="1209953.00" title="$1,209,953.00">$1.21M</data></td></tr>
-<tr><td>Vehicle fire</td><td>2,936</td><td>4.6%</td><td><data value="33391446.00" title="$33,391,446.00">$33.39M</data></td></tr>
-<tr><td>Other outside fire</td><td>1,039</td><td>1.6%</td><td>$885,005.00</td></tr>
-<tr><td>Other fire</td><td>856</td><td>1.3%</td><td><data value="1442720.00" title="$1,442,720.00">$1.44M</data></td></tr>
+<tr><td>Confined / contained fire (mostly cooking)</td><td>40,841</td><td data-sort-value="63.98402005326649">64.0%</td><td><data value="6290511.00" title="$6,290,511.00">$6.29M</data></td></tr>
+<tr><td>Building / structure fire</td><td>5,548</td><td data-sort-value="8.691837693874353">8.7%</td><td><data value="516040458.00" title="$516,040,458.00">$516.04M</data></td></tr>
+<tr><td>Outside trash / dumpster</td><td>6,474</td><td data-sort-value="10.14256619144603">10.1%</td><td>$548,540.00</td></tr>
+<tr><td>Vegetation / brush / grass</td><td>6,136</td><td data-sort-value="9.613034623217922">9.6%</td><td><data value="1209953.00" title="$1,209,953.00">$1.21M</data></td></tr>
+<tr><td>Vehicle fire</td><td>2,936</td><td data-sort-value="4.599718000939997">4.6%</td><td><data value="33391446.00" title="$33,391,446.00">$33.39M</data></td></tr>
+<tr><td>Other outside fire</td><td>1,039</td><td data-sort-value="1.627761240795864">1.6%</td><td>$885,005.00</td></tr>
+<tr><td>Other fire</td><td>856</td><td data-sort-value="1.3410621964593452">1.3%</td><td><data value="1442720.00" title="$1,442,720.00">$1.44M</data></td></tr>
 </tbody></table></div>
 <p>Estimated loss combines reported property and contents damage in nominal dollars. 18,380 incidents recorded positive amounts. Estimates may be incomplete and differ from insurance payments.</p>
 <h3>Estimated loss by year · nominal dollars</h3><div class="chart-box"><canvas id="cLoss" data-currency="USD" role="img" aria-label="Estimated loss by year · nominal dollars"></canvas></div>

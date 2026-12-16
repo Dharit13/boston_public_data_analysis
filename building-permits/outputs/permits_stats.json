@@ -622,6 +622,10 @@
     {
       "label": "Use of Premises",
       "value": 48
+    },
+    {
+      "label": "Foundation Permit",
+      "value": 23
     }
   ],
   "occupancy_2025": [
@@ -748,6 +752,54 @@
     {
       "label": "Financial District / Waterfront",
       "value": 1320
+    },
+    {
+      "label": "Mattapan",
+      "value": 1217
+    },
+    {
+      "label": "Charlestown",
+      "value": 1171
+    },
+    {
+      "label": "Roxbury",
+      "value": 1157
+    },
+    {
+      "label": "Seaport / Fort Point",
+      "value": 1108
+    },
+    {
+      "label": "Fenway / Kenmore",
+      "value": 980
+    },
+    {
+      "label": "West End / Beacon Hill",
+      "value": 947
+    },
+    {
+      "label": "Allston",
+      "value": 917
+    },
+    {
+      "label": "Beacon Hill / Downtown",
+      "value": 746
+    },
+    {
+      "label": "Downtown / North End",
+      "value": 532
+    },
+    {
+      "label": "Chinatown / Leather District",
+      "value": 503
+    },
+    {
+      "label": "Mission Hill / Roxbury",
+      "value": 377
+    },
+    {
+      "label": "North End",
+      "value": 314
     }
   ],
   "status_2025": [
@@ -829,6 +881,86 @@
     {
       "label": "Roslindale Neighborhood",
       "value": 51
+    },
+    {
+      "label": "South End Neighborhood",
+      "value": 43
+    },
+    {
+      "label": "Boston Proper",
+      "value": 34
+    },
+    {
+      "label": "East Boston Neighborhood",
+      "value": 33
+    },
+    {
+      "label": "Greater Mattapan Neighborhood",
+      "value": 30
+    },
+    {
+      "label": "Charlestown Neighborhood",
+      "value": 26
+    },
+    {
+      "label": "North End Neighborhood",
+      "value": 22
+    },
+    {
+      "label": "Mission Hill Neighborhood",
+      "value": 15
+    },
+    {
+      "label": "Government Center/Markets",
+      "value": 10
+    },
+    {
+      "label": "Fenway Neighborhood",
+      "value": 9
+    },
+    {
+      "label": "South Boston",
+      "value": 7
+    },
+    {
+      "label": "Chinatown",
+      "value": 6
+    },
+    {
+      "label": "Bay Village Neighborhood",
+      "value": 4
+    },
+    {
+      "label": "Bulfinch Triangle",
+      "value": 4
+    },
+    {
+      "label": "Audbon Circle Neighborhood",
+      "value": 3
+    },
+    {
+      "label": "Huntington Avenue/Prudential Center",
+      "value": 3
+    },
+    {
+      "label": "Midtown Cultural",
+      "value": 3
+    },
+    {
+      "label": "Newmarket Industrial Commercial Neighborhood District",
+      "value": 3
+    },
+    {
+      "label": "Leather District",
+      "value": 2
+    },
+    {
+      "label": "Harborpark: Charlestown Waterfront",
+      "value": 1
+    },
+    {
+      "label": "Harborpark: Fort Point Waterfront",
+      "value": 1
     }
   ],
   "vs_2019": {

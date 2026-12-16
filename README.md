@@ -25,7 +25,7 @@ Fire, payroll, permits, food safety and Public Works group ZIPs 02121, 02122, 02
 
 Dollar amounts of $1.00M and above use **M** for millions and **B** for billions, rounded to two decimal places. Choose **Show exact amounts** for full values in the briefing text, tables and chart tooltips. Chart axes stay compact. Tables sort on the original amounts.
 
-Long rankings show the first ten entries. Choose **Show all** to expand a chart or table and **Show first 10** to collapse it. Sorting and search include every entry in the ranking. Time series and data quality checks stay visible in full.
+Rankings start with up to ten entries. Choose **Show all** to search the entire ranking, browse 25 entries per page or jump to a page number. Select a table heading to sort all matching rows, including those on later pages. Percentages sort by the underlying rate, even when the displayed values round to the same number. **Show first 10** clears the search and returns to the first ten in the selected order. Time series and data quality checks stay visible in full.
 
 ## Preview and test without raw data
 

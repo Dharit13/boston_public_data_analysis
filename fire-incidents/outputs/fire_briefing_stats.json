@@ -1037,6 +1037,446 @@
     {
       "label": "715 Local alarm system, malicious false alarm",
       "value": 928
+    },
+    {
+      "label": "500 Service Call, other",
+      "value": 867
+    },
+    {
+      "label": "511 Lock-out",
+      "value": 822
+    },
+    {
+      "label": "622 No Incident found on arrival at dispatch address",
+      "value": 721
+    },
+    {
+      "label": "700 False alarm or false call, Other",
+      "value": 652
+    },
+    {
+      "label": "551 Assist police or other governmental agency",
+      "value": 621
+    },
+    {
+      "label": "712 Direct tie to FD, malicious false alarm",
+      "value": 602
+    },
+    {
+      "label": "746 Carbon monoxide detector activation, no CO",
+      "value": 584
+    },
+    {
+      "label": "736 CO detector activation due to malfunction",
+      "value": 563
+    },
+    {
+      "label": "740 Unintentional transmission of alarm, Other",
+      "value": 445
+    },
+    {
+      "label": "424 Carbon monoxide incident",
+      "value": 425
+    },
+    {
+      "label": "711 Municipal alarm system, malicious false alarm",
+      "value": 410
+    },
+    {
+      "label": "412 Gas leak (natural gas or LPG)",
+      "value": 390
+    },
+    {
+      "label": "621 Wrong location",
+      "value": 382
+    },
+    {
+      "label": "111 Building fire",
+      "value": 352
+    },
+    {
+      "label": "651 Smoke scare, odor of smoke",
+      "value": 350
+    },
+    {
+      "label": "744 Detector activation, no fire - unintentional",
+      "value": 313
+    },
+    {
+      "label": "550 Public service assistance, Other",
+      "value": 308
+    },
+    {
+      "label": "151 Outside rubbish, trash or waste fire",
+      "value": 289
+    },
+    {
+      "label": "611 Dispatched & cancelled en route",
+      "value": 278
+    },
+    {
+      "label": "445 Arcing, shorted electrical equipment",
+      "value": 189
+    },
+    {
+      "label": "900 Special type of incident, Other",
+      "value": 188
+    },
+    {
+      "label": "641 Vicinity alarm (incident in other location)",
+      "value": 184
+    },
+    {
+      "label": "413 Oil or other combustible liquid spill",
+      "value": 183
+    },
+    {
+      "label": "400 Hazardous condition, Other",
+      "value": 167
+    },
+    {
+      "label": "142 Brush or brush-and-grass mixture fire",
+      "value": 166
+    },
+    {
+      "label": "652 Steam, vapor, fog or dust thought to be smoke",
+      "value": 163
+    },
+    {
+      "label": "444 Power line down",
+      "value": 159
+    },
+    {
+      "label": "442 Overheated motor",
+      "value": 158
+    },
+    {
+      "label": "440 Electrical  wiring/equipment problem, Other",
+      "value": 138
+    },
+    {
+      "label": "131 Passenger vehicle fire",
+      "value": 134
+    },
+    {
+      "label": "731 Sprinkler activation due to malfunction",
+      "value": 134
+    },
+    {
+      "label": "118 Trash or rubbish fire, contained",
+      "value": 122
+    },
+    {
+      "label": "730 System malfunction, Other",
+      "value": 114
+    },
+    {
+      "label": "510 Person in distress, Other",
+      "value": 107
+    },
+    {
+      "label": "741 Sprinkler activation, no fire - unintentional",
+      "value": 107
+    },
+    {
+      "label": "411 Gasoline or other flammable liquid spill",
+      "value": 99
+    },
+    {
+      "label": "555 Defective elevator, no occupants",
+      "value": 98
+    },
+    {
+      "label": "143 Grass fire",
+      "value": 94
+    },
+    {
+      "label": "734 Heat detector activation due to malfunction",
+      "value": 92
+    },
+    {
+      "label": "154 Dumpster or other outside trash receptacle fire",
+      "value": 83
+    },
+    {
+      "label": "441 Heat from short circuit (wiring), defective/worn",
+      "value": 66
+    },
+    {
+      "label": "671 HazMat release investigation w/no HazMat",
+      "value": 66
+    },
+    {
+      "label": "150 Outside rubbish fire, Other",
+      "value": 56
+    },
+    {
+      "label": "160 Special outside fire, Other",
+      "value": 53
+    },
+    {
+      "label": "531 Smoke or odor removal",
+      "value": 51
+    },
+    {
+      "label": "710 Malicious, mischievous false call, Other",
+      "value": 51
+    },
+    {
+      "label": "713 Telephone, malicious false alarm",
+      "value": 46
+    },
+    {
+      "label": "116 Fuel burner/boiler malfunction, fire confined",
+      "value": 45
+    },
+    {
+      "label": "512 Ring or jewelry removal",
+      "value": 41
+    },
+    {
+      "label": "462 Aircraft standby",
+      "value": 39
+    },
+    {
+      "label": "653 Smoke from barbecue, tar kettle",
+      "value": 31
+    },
+    {
+      "label": "422 Chemical spill or leak",
+      "value": 27
+    },
+    {
+      "label": "561 Unauthorized burning",
+      "value": 26
+    },
+    {
+      "label": "141 Forest, woods or wildland fire",
+      "value": 24
+    },
+    {
+      "label": "162 Outside equipment fire",
+      "value": 24
+    },
+    {
+      "label": "721 Bomb scare - no bomb",
+      "value": 24
+    },
+    {
+      "label": "461 Building or structure weakened or collapsed",
+      "value": 22
+    },
+    {
+      "label": "742 Extinguishing system activation",
+      "value": 21
+    },
+    {
+      "label": "140 Natural vegetation fire, Other",
+      "value": 20
+    },
+    {
+      "label": "732 Extinguishing system activation due to malfunction",
+      "value": 19
+    },
+    {
+      "label": "112 Fires in structure other than in a building",
+      "value": 18
+    },
+    {
+      "label": "520 Water problem, Other",
+      "value": 17
+    },
+    {
+      "label": "542 Animal rescue",
+      "value": 17
+    },
+    {
+      "label": "421 Chemical hazard (no spill or leak)",
+      "value": 15
+    },
+    {
+      "label": "650 Steam, Other gas mistaken for smoke, Other",
+      "value": 15
+    },
+    {
+      "label": "541 Animal problem",
+      "value": 13
+    },
+    {
+      "label": "132 Road freight or transport vehicle fire",
+      "value": 10
+    },
+    {
+      "label": "410 Combustible/flammable gas/liquid condition, other",
+      "value": 9
+    },
+    {
+      "label": "443 Breakdown of light ballast",
+      "value": 8
+    },
+    {
+      "label": "460 Accident, potential accident, Other",
+      "value": 8
+    },
+    {
+      "label": "631 Authorized controlled burning",
+      "value": 8
+    },
+    {
+      "label": "211 Overpressure rupture of steam pipe or pipeline",
+      "value": 7
+    },
+    {
+      "label": "251 Excessive heat, scorch burns with no ignition",
+      "value": 7
+    },
+    {
+      "label": "423 Refrigeration leak",
+      "value": 7
+    },
+    {
+      "label": "911 Citizen complaint",
+      "value": 7
+    },
+    {
+      "label": "114 Chimney or flue fire, confined to chimney or flue",
+      "value": 6
+    },
+    {
+      "label": "117 Commercial Compactor fire, confined to rubbish",
+      "value": 6
+    },
+    {
+      "label": "420 Toxic condition, Other",
+      "value": 6
+    },
+    {
+      "label": "451 Biological hazard, confirmed or suspected",
+      "value": 6
+    },
+    {
+      "label": "481 Attempt to burn",
+      "value": 6
+    },
+    {
+      "label": "130 Mobile property (vehicle) fire, Other",
+      "value": 5
+    },
+    {
+      "label": "210 Overpressure rupture from steam, Other",
+      "value": 5
+    },
+    {
+      "label": "571 Cover assignment, standby, moveup",
+      "value": 4
+    },
+    {
+      "label": "138 Off-road vehicle or heavy equipment fire",
+      "value": 3
+    },
+    {
+      "label": "212 Overpressure rupture of steam boiler",
+      "value": 3
+    },
+    {
+      "label": "231 Chemical reaction rupture of process vessel",
+      "value": 3
+    },
+    {
+      "label": "812 Flood assessment",
+      "value": 3
+    },
+    {
+      "label": "115 Incinerator overload or malfunction, fire confined",
+      "value": 2
+    },
+    {
+      "label": "134 Water vehicle fire",
+      "value": 2
+    },
+    {
+      "label": "152 Garbage dump or sanitary landfill fire",
+      "value": 2
+    },
+    {
+      "label": "200 Overpressure rupture, explosion, overheat other",
+      "value": 2
+    },
+    {
+      "label": "222 Overpressure rupture of boiler from air or gas",
+      "value": 2
+    },
+    {
+      "label": "240 Explosion (no fire), Other",
+      "value": 2
+    },
+    {
+      "label": "521 Water evacuation",
+      "value": 2
+    },
+    {
+      "label": "813 Wind storm, tornado/hurricane assessment",
+      "value": 2
+    },
+    {
+      "label": "814 Lightning strike (no fire)",
+      "value": 2
+    },
+    {
+      "label": "122 Fire in motor home, camper, recreational vehicle",
+      "value": 1
+    },
+    {
+      "label": "133 Rail vehicle fire",
+      "value": 1
+    },
+    {
+      "label": "135 Aircraft fire",
+      "value": 1
+    },
+    {
+      "label": "153 Construction or demolition landfill fire",
+      "value": 1
+    },
+    {
+      "label": "155 Outside stationary compactor/compacted trash fire",
+      "value": 1
+    },
+    {
+      "label": "161 Outside storage fire",
+      "value": 1
+    },
+    {
+      "label": "163 Outside gas or vapor combustion explosion",
+      "value": 1
+    },
+    {
+      "label": "220 Overpressure rupture from air or gas, Other",
+      "value": 1
+    },
+    {
+      "label": "243 Fireworks explosion (no fire)",
+      "value": 1
+    },
+    {
+      "label": "244 Dust explosion (no fire)",
+      "value": 1
+    },
+    {
+      "label": "463 Vehicle accident, general cleanup(no fluid)",
+      "value": 1
+    },
+    {
+      "label": "632 Prescribed fire",
+      "value": 1
+    },
+    {
+      "label": "800 Severe weather or natural disaster, Other",
+      "value": 1
+    },
+    {
+      "label": "954 Rapid Police Response/Unable to speak freely",
+      "value": 1
     }
   ],
   "top_fire_types_2024": [
@@ -1366,6 +1806,22 @@
     {
       "label": "Charlestown",
       "value": 563
+    },
+    {
+      "label": "Hyde Park",
+      "value": 491
+    },
+    {
+      "label": "Seaport / Fort Point",
+      "value": 453
+    },
+    {
+      "label": "Roslindale",
+      "value": 432
+    },
+    {
+      "label": "West Roxbury",
+      "value": 428
     }
   ],
   "nb_profile": [

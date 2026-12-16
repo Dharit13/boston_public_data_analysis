@@ -1011,6 +1011,402 @@
       {
         "label": "M/V ACCIDENT - OTHER",
         "value": 1705
+      },
+      {
+        "label": "LARCENY ALL OTHERS",
+        "value": 1688
+      },
+      {
+        "label": "THREATS TO DO BODILY HARM",
+        "value": 1656
+      },
+      {
+        "label": "ASSAULT - AGGRAVATED",
+        "value": 1509
+      },
+      {
+        "label": "MISSING PERSON - LOCATED",
+        "value": 1340
+      },
+      {
+        "label": "VAL - VIOLATION OF AUTO LAW",
+        "value": 1299
+      },
+      {
+        "label": "HARASSMENT/ CRIMINAL HARASSMENT",
+        "value": 1059
+      },
+      {
+        "label": "PROPERTY - FOUND",
+        "value": 1048
+      },
+      {
+        "label": "M/V ACCIDENT - PERSONAL INJURY",
+        "value": 899
+      },
+      {
+        "label": "SICK/INJURED/MEDICAL - PERSON",
+        "value": 876
+      },
+      {
+        "label": "SICK ASSIST - DRUG RELATED ILLNESS",
+        "value": 802
+      },
+      {
+        "label": "AUTO THEFT",
+        "value": 797
+      },
+      {
+        "label": "FRAUD - FALSE PRETENSE / SCHEME",
+        "value": 788
+      },
+      {
+        "label": "ROBBERY",
+        "value": 671
+      },
+      {
+        "label": "WARRANT ARREST - OUTSIDE OF BOSTON WARRANT",
+        "value": 613
+      },
+      {
+        "label": "SUDDEN DEATH",
+        "value": 573
+      },
+      {
+        "label": "M/V ACCIDENT - INVOLVING PEDESTRIAN - INJURY",
+        "value": 569
+      },
+      {
+        "label": "SERVICE TO OTHER AGENCY",
+        "value": 554
+      },
+      {
+        "label": "TRESPASSING",
+        "value": 533
+      },
+      {
+        "label": "LARCENY THEFT OF BICYCLE",
+        "value": 518
+      },
+      {
+        "label": "BURGLARY - RESIDENTIAL",
+        "value": 502
+      },
+      {
+        "label": "FRAUD - CREDIT CARD / ATM FRAUD",
+        "value": 455
+      },
+      {
+        "label": "MISSING PERSON - NOT REPORTED - LOCATED",
+        "value": 447
+      },
+      {
+        "label": "BURGLARY - COMMERICAL",
+        "value": 407
+      },
+      {
+        "label": "VAL - OPERATING AFTER REV/SUSP.",
+        "value": 402
+      },
+      {
+        "label": "FIRE REPORT",
+        "value": 396
+      },
+      {
+        "label": "AUTO THEFT - MOTORCYCLE / SCOOTER",
+        "value": 381
+      },
+      {
+        "label": "M/V - LEAVING SCENE - PERSONAL INJURY",
+        "value": 355
+      },
+      {
+        "label": "LANDLORD - TENANT",
+        "value": 339
+      },
+      {
+        "label": "SICK/INJURED/MEDICAL - POLICE",
+        "value": 334
+      },
+      {
+        "label": "WEAPON VIOLATION - CARRY/ POSSESSING/ SALE/ TRAFFICKING/ OTHER",
+        "value": 299
+      },
+      {
+        "label": "M/V ACCIDENT - POLICE VEHICLE",
+        "value": 284
+      },
+      {
+        "label": "FORGERY / COUNTERFEITING",
+        "value": 281
+      },
+      {
+        "label": "ANIMAL INCIDENTS (DOG BITES, LOST DOG, ETC)",
+        "value": 279
+      },
+      {
+        "label": "M/V ACCIDENT - OTHER CITY VEHICLE",
+        "value": 277
+      },
+      {
+        "label": "LICENSE PREMISE VIOLATION",
+        "value": 274
+      },
+      {
+        "label": "PROPERTY - ACCIDENTAL DAMAGE",
+        "value": 269
+      },
+      {
+        "label": "M/V ACCIDENT - INVOLVING BICYCLE - INJURY",
+        "value": 254
+      },
+      {
+        "label": "LARCENY THEFT OF MV PARTS & ACCESSORIES",
+        "value": 244
+      },
+      {
+        "label": "FRAUD - WIRE",
+        "value": 243
+      },
+      {
+        "label": "BALLISTICS EVIDENCE/FOUND",
+        "value": 204
+      },
+      {
+        "label": "MISSING PERSON",
+        "value": 200
+      },
+      {
+        "label": "FIREARM/WEAPON - FOUND OR CONFISCATED",
+        "value": 195
+      },
+      {
+        "label": "DISTURBING THE PEACE/ DISORDERLY CONDUCT/ GATHERING CAUSING ANNOYANCE/ NOISY PAR",
+        "value": 181
+      },
+      {
+        "label": "RECOVERED - MV RECOVERED IN BOSTON (STOLEN OUTSIDE BOSTON)",
+        "value": 179
+      },
+      {
+        "label": "FRAUD - IMPERSONATION",
+        "value": 178
+      },
+      {
+        "label": "M/V PLATES - LOST",
+        "value": 178
+      },
+      {
+        "label": "DEATH INVESTIGATION",
+        "value": 174
+      },
+      {
+        "label": "STOLEN PROPERTY - BUYING / RECEIVING / POSSESSING",
+        "value": 158
+      },
+      {
+        "label": "SEARCH WARRANT",
+        "value": 156
+      },
+      {
+        "label": "EXTORTION OR BLACKMAIL",
+        "value": 142
+      },
+      {
+        "label": "M/V ACCIDENT - INVOLVING PEDESTRIAN - NO INJURY",
+        "value": 139
+      },
+      {
+        "label": "M/V ACCIDENT - INVOLVING BICYCLE - NO INJURY",
+        "value": 117
+      },
+      {
+        "label": "VIOLATION - CITY ORDINANCE",
+        "value": 91
+      },
+      {
+        "label": "LIQUOR/ALCOHOL - DRINKING IN PUBLIC",
+        "value": 90
+      },
+      {
+        "label": "OPERATING UNDER THE INFLUENCE (OUI) ALCOHOL",
+        "value": 86
+      },
+      {
+        "label": "VAL - OPERATING W/O AUTHORIZATION LAWFUL",
+        "value": 77
+      },
+      {
+        "label": "NOISY PARTY/RADIO-NO ARREST",
+        "value": 71
+      },
+      {
+        "label": "AUTO THEFT - LEASED/RENTED VEHICLE",
+        "value": 62
+      },
+      {
+        "label": "FIRE REPORT/ALARM - FALSE",
+        "value": 58
+      },
+      {
+        "label": "LARCENY PICK-POCKET",
+        "value": 58
+      },
+      {
+        "label": "HARBOR INCIDENT / VIOLATION",
+        "value": 52
+      },
+      {
+        "label": "FRAUD - WELFARE",
+        "value": 49
+      },
+      {
+        "label": "EMBEZZLEMENT",
+        "value": 47
+      },
+      {
+        "label": "WARRANT ARREST - BOSTON WARRANT (MUST BE SUPPLEMENTAL)",
+        "value": 45
+      },
+      {
+        "label": "PROPERTY - LOST THEN LOCATED",
+        "value": 42
+      },
+      {
+        "label": "PROPERTY - STOLEN THEN RECOVERED",
+        "value": 41
+      },
+      {
+        "label": "SUICIDE / SUICIDE ATTEMPT",
+        "value": 40
+      },
+      {
+        "label": "FUGITIVE FROM JUSTICE",
+        "value": 39
+      },
+      {
+        "label": "GRAFFITI",
+        "value": 37
+      },
+      {
+        "label": "DRUGS - POSSESSION OF DRUG PARAPHANALIA",
+        "value": 35
+      },
+      {
+        "label": "EVADING FARE",
+        "value": 31
+      },
+      {
+        "label": "OTHER OFFENSE",
+        "value": 31
+      },
+      {
+        "label": "ARSON",
+        "value": 30
+      },
+      {
+        "label": "DANGEROUS OR HAZARDOUS CONDITION",
+        "value": 29
+      },
+      {
+        "label": "AFFRAY",
+        "value": 27
+      },
+      {
+        "label": "INJURY BICYCLE NO M/V INVOLVED",
+        "value": 27
+      },
+      {
+        "label": "LARCENY PURSE SNATCH - NO FORCE",
+        "value": 25
+      },
+      {
+        "label": "ANIMAL ABUSE",
+        "value": 24
+      },
+      {
+        "label": "BOMB THREAT",
+        "value": 24
+      },
+      {
+        "label": "MURDER, NON-NEGLIGENT MANSLAUGHTER",
+        "value": 24
+      },
+      {
+        "label": "BREAKING AND ENTERING (B&E) MOTOR VEHICLE",
+        "value": 21
+      },
+      {
+        "label": "INTIMIDATING WITNESS",
+        "value": 20
+      },
+      {
+        "label": "RECOVERED - MV RECOVERED IN BOSTON (STOLEN IN BOSTON) MUST BE SUPPLEMENTAL",
+        "value": 19
+      },
+      {
+        "label": "AIRCRAFT INCIDENTS",
+        "value": 15
+      },
+      {
+        "label": "TRUANCY / RUNAWAY",
+        "value": 14
+      },
+      {
+        "label": "BREAKING AND ENTERING (B&E) MOTOR VEHICLE (NO PROPERTY STOLEN)",
+        "value": 13
+      },
+      {
+        "label": "OPERATING UNDER THE INFLUENCE (OUI) DRUGS",
+        "value": 10
+      },
+      {
+        "label": "KIDNAPPING/CUSTODIAL KIDNAPPING/ ABDUCTION",
+        "value": 8
+      },
+      {
+        "label": "FIREARM/WEAPON - LOST",
+        "value": 6
+      },
+      {
+        "label": "CHILD REQUIRING ASSISTANCE (FOMERLY CHINS)",
+        "value": 4
+      },
+      {
+        "label": "FIREARM/WEAPON - ACCIDENTAL INJURY / DEATH",
+        "value": 4
+      },
+      {
+        "label": "LIQUOR LAW VIOLATION",
+        "value": 4
+      },
+      {
+        "label": "PRISONER - SUICIDE / SUICIDE ATTEMPT",
+        "value": 3
+      },
+      {
+        "label": "PROSTITUTION - SOLICITING",
+        "value": 2
+      },
+      {
+        "label": "PROTECTIVE CUSTODY / SAFEKEEPING",
+        "value": 2
+      },
+      {
+        "label": "DRUNKENNESS",
+        "value": 1
+      },
+      {
+        "label": "EXPLOSIVES - TURNED IN OR FOUND",
+        "value": 1
+      },
+      {
+        "label": "MANSLAUGHTER - VEHICLE - NEGLIGENCE",
+        "value": 1
+      },
+      {
+        "label": "POSSESSION OF BURGLARIOUS TOOLS",
+        "value": 1
       }
     ]
   },
@@ -2233,6 +2629,854 @@
     {
       "label": "WASHINGTON ST (C11)",
       "value": 115
+    },
+    {
+      "label": "COLUMBUS AVE (D4)",
+      "value": 113
+    },
+    {
+      "label": "BLUE HILL AVE (B2)",
+      "value": 108
+    },
+    {
+      "label": "BLUE HILL AVE (B3)",
+      "value": 87
+    },
+    {
+      "label": "HUNTINGTON AVE (D4)",
+      "value": 86
+    },
+    {
+      "label": "CENTRE ST (E13)",
+      "value": 81
+    },
+    {
+      "label": "BORDER ST (A7)",
+      "value": 72
+    },
+    {
+      "label": "COLUMBUS AVE (E13)",
+      "value": 70
+    },
+    {
+      "label": "WASHINGTON ST (D4)",
+      "value": 67
+    },
+    {
+      "label": "CHARLES ST (A1)",
+      "value": 66
+    },
+    {
+      "label": "HUNTINGTON AVE & HUNTINGTON AVE BOSTON, MA 02116 U (D4)",
+      "value": 64
+    },
+    {
+      "label": "CENTRAL SQ (A7)",
+      "value": 61
+    },
+    {
+      "label": "HARRISON AVE (D4)",
+      "value": 57
+    },
+    {
+      "label": "TREMONT ST (B2)",
+      "value": 52
+    },
+    {
+      "label": "DUDLEY ST (B2)",
+      "value": 49
+    },
+    {
+      "label": "MARTIN LUTHER KING JR BLVD (B2)",
+      "value": 44
+    },
+    {
+      "label": "WASHINGTON ST (E5)",
+      "value": 42
+    },
+    {
+      "label": "TRUMAN PKWY (E18)",
+      "value": 37
+    },
+    {
+      "label": "SCHOOL ST (A1)",
+      "value": 34
+    },
+    {
+      "label": "AMERICAN LEGION HWY (E18)",
+      "value": 33
+    },
+    {
+      "label": "CAMBRIDGE ST (D14)",
+      "value": 33
+    },
+    {
+      "label": "HARVARD AVE (D14)",
+      "value": 29
+    },
+    {
+      "label": "E BROADWAY (C6)",
+      "value": 25
+    },
+    {
+      "label": "RING RD (D4)",
+      "value": 25
+    },
+    {
+      "label": "MASSACHUSETTS AVE (D4)",
+      "value": 24
+    },
+    {
+      "label": "STUART ST (A1)",
+      "value": 21
+    },
+    {
+      "label": "SUMMER ST (A1)",
+      "value": 21
+    },
+    {
+      "label": "MASSACHUSETTS AVE (C6)",
+      "value": 20
+    },
+    {
+      "label": "SEAPORT BLVD (C6)",
+      "value": 20
+    },
+    {
+      "label": "WASHINGTON ST (D14)",
+      "value": 20
+    },
+    {
+      "label": "CENTRE ST (E5)",
+      "value": 19
+    },
+    {
+      "label": "TALBOT AVE (B3)",
+      "value": 19
+    },
+    {
+      "label": "HYDE PARK AVE (E18)",
+      "value": 17
+    },
+    {
+      "label": "MORTON ST (B3)",
+      "value": 17
+    },
+    {
+      "label": "PIER 4 BLVD (C6)",
+      "value": 17
+    },
+    {
+      "label": "MELNEA CASS BLVD (B2)",
+      "value": 16
+    },
+    {
+      "label": "VFW PKWY (E5)",
+      "value": 15
+    },
+    {
+      "label": "WASHINGTON ST (E13)",
+      "value": 14
+    },
+    {
+      "label": "FANEUIL HALL MARKETPLACE (A1)",
+      "value": 12
+    },
+    {
+      "label": "GIBSON ST (C11)",
+      "value": 11
+    },
+    {
+      "label": "HANOVER ST (A1)",
+      "value": 11
+    },
+    {
+      "label": "MARKET ST (D14)",
+      "value": 10
+    },
+    {
+      "label": "WILLIAM T MORRISSEY BLVD (C11)",
+      "value": 10
+    },
+    {
+      "label": "TREMONT ST (D4)",
+      "value": 9
+    },
+    {
+      "label": "WASHINGTON ST (B2)",
+      "value": 9
+    },
+    {
+      "label": "WESTLAND AVE (D4)",
+      "value": 9
+    },
+    {
+      "label": "ALLSTATE ROAD (C6)",
+      "value": 8
+    },
+    {
+      "label": "DISTRICT AVE (C6)",
+      "value": 8
+    },
+    {
+      "label": "GALLIVAN BLVD (C11)",
+      "value": 8
+    },
+    {
+      "label": "LONGWOOD AVE (B2)",
+      "value": 8
+    },
+    {
+      "label": "PARK PLZ (A1)",
+      "value": 8
+    },
+    {
+      "label": "RIVER ST (B3)",
+      "value": 8
+    },
+    {
+      "label": "SPRING ST (E5)",
+      "value": 8
+    },
+    {
+      "label": "AUSTIN ST (A15)",
+      "value": 7
+    },
+    {
+      "label": "E COTTAGE ST (C11)",
+      "value": 7
+    },
+    {
+      "label": "SARATOGA ST (A7)",
+      "value": 7
+    },
+    {
+      "label": "W BROADWAY (C6)",
+      "value": 7
+    },
+    {
+      "label": "CAUSEWAY ST (A1)",
+      "value": 6
+    },
+    {
+      "label": "CENTRE STREET (E13)",
+      "value": 6
+    },
+    {
+      "label": "DORCHESTER AVE (C6)",
+      "value": 6
+    },
+    {
+      "label": "NEWBURY STREET (D4)",
+      "value": 6
+    },
+    {
+      "label": "NORTH ST (A1)",
+      "value": 6
+    },
+    {
+      "label": "RIVER ST (E18)",
+      "value": 6
+    },
+    {
+      "label": "TREMONT ST (A1)",
+      "value": 6
+    },
+    {
+      "label": "WARREN ST (B2)",
+      "value": 6
+    },
+    {
+      "label": "BRIGHTON AVE (D14)",
+      "value": 5
+    },
+    {
+      "label": "CONGRESS ST (C6)",
+      "value": 5
+    },
+    {
+      "label": "CORINTH ST (E5)",
+      "value": 5
+    },
+    {
+      "label": "N HARVARD ST (D14)",
+      "value": 5
+    },
+    {
+      "label": "WILLIAM T MORRISSEY BLVD (C6)",
+      "value": 5
+    },
+    {
+      "label": "BEACON ST (D14)",
+      "value": 4
+    },
+    {
+      "label": "BOWDOIN ST (C11)",
+      "value": 4
+    },
+    {
+      "label": "BOYLSTON ST (A1)",
+      "value": 4
+    },
+    {
+      "label": "CANAL ST (A1)",
+      "value": 4
+    },
+    {
+      "label": "COMMONWEALTH AVE (D14)",
+      "value": 4
+    },
+    {
+      "label": "HUNTINGTON AVE (B2)",
+      "value": 4
+    },
+    {
+      "label": "JERSEY ST (D4)",
+      "value": 4
+    },
+    {
+      "label": "NORFOLK ST (B3)",
+      "value": 4
+    },
+    {
+      "label": "SOLDIERS FIELD RD (D14)",
+      "value": 4
+    },
+    {
+      "label": "SUDBURY ST (A1)",
+      "value": 4
+    },
+    {
+      "label": "WASHINGTON STREET (A1)",
+      "value": 4
+    },
+    {
+      "label": "ADAMS ST (C11)",
+      "value": 3
+    },
+    {
+      "label": "CENTER PLZ (A1)",
+      "value": 3
+    },
+    {
+      "label": "COLUMBIA RD (C11)",
+      "value": 3
+    },
+    {
+      "label": "COMMONWEALTH AVE (D4)",
+      "value": 3
+    },
+    {
+      "label": "DARTMOUTH ST (D4)",
+      "value": 3
+    },
+    {
+      "label": "GENEVA AVENUE (C11)",
+      "value": 3
+    },
+    {
+      "label": "MACYS (C6)",
+      "value": 3
+    },
+    {
+      "label": "MAVERICK SQ (A7)",
+      "value": 3
+    },
+    {
+      "label": "PARK DR (D4)",
+      "value": 3
+    },
+    {
+      "label": "SAVIN HILL AVE (C11)",
+      "value": 3
+    },
+    {
+      "label": "WORCESTER SQ (D4)",
+      "value": 3
+    },
+    {
+      "label": "BUNKER HILL ST (A15)",
+      "value": 2
+    },
+    {
+      "label": "COLUMBIA RD (B2)",
+      "value": 2
+    },
+    {
+      "label": "CUMMINS HWY (E18)",
+      "value": 2
+    },
+    {
+      "label": "DORCHESTER ST (C6)",
+      "value": 2
+    },
+    {
+      "label": "E EAGLE ST (A7)",
+      "value": 2
+    },
+    {
+      "label": "GAY HEAD ST (E13)",
+      "value": 2
+    },
+    {
+      "label": "GUEST ST (D14)",
+      "value": 2
+    },
+    {
+      "label": "HARRISON AVENUE (D4)",
+      "value": 2
+    },
+    {
+      "label": "HUNTINGTON AVENUE (D4)",
+      "value": 2
+    },
+    {
+      "label": "MACYS (External)",
+      "value": 2
+    },
+    {
+      "label": "MASSACHUSETTS AVENUE (C6)",
+      "value": 2
+    },
+    {
+      "label": "MERIDIAN ST (A7)",
+      "value": 2
+    },
+    {
+      "label": "N MARKET ST (A1)",
+      "value": 2
+    },
+    {
+      "label": "PARKER ST (B2)",
+      "value": 2
+    },
+    {
+      "label": "PIER 4 BOULEVARD (C6)",
+      "value": 2
+    },
+    {
+      "label": "RING RD & BOYLSTON ST BOSTON, MA 02199 UNITED STAT (D4)",
+      "value": 2
+    },
+    {
+      "label": "SOUTHAMPTON ST (C6)",
+      "value": 2
+    },
+    {
+      "label": "STATE ST (A1)",
+      "value": 2
+    },
+    {
+      "label": "UNION PARK (D4)",
+      "value": 2
+    },
+    {
+      "label": "VINE ST (A15)",
+      "value": 2
+    },
+    {
+      "label": "WASHINGTON STREET (D14)",
+      "value": 2
+    },
+    {
+      "label": "WASHINGTON STREET (D4)",
+      "value": 2
+    },
+    {
+      "label": "WOLCOTT SQ (E18)",
+      "value": 2
+    },
+    {
+      "label": "ALBANY ST & MASSACHUSETTS AVE BOSTON, MA 02118 UNI (D4)",
+      "value": 1
+    },
+    {
+      "label": "ALLSTATE (C6)",
+      "value": 1
+    },
+    {
+      "label": "ALLSTATE RD & WILLOW CT (C6)",
+      "value": 1
+    },
+    {
+      "label": "AUSTIN ST (E18)",
+      "value": 1
+    },
+    {
+      "label": "B ALLSTATE RD (C6)",
+      "value": 1
+    },
+    {
+      "label": "BEACON ST & MASSACHUSETTS AVE BOSTON, MA 02115 UNI (D4)",
+      "value": 1
+    },
+    {
+      "label": "BEDFORD ST (A1)",
+      "value": 1
+    },
+    {
+      "label": "BELGRADE AVE (E5)",
+      "value": 1
+    },
+    {
+      "label": "BEST BUY (C6)",
+      "value": 1
+    },
+    {
+      "label": "BLUE HILL AVENUE (B3)",
+      "value": 1
+    },
+    {
+      "label": "BOWDOIN ST & CAMBRIDGE ST BOSTON, MA 02114 UNITED (A1)",
+      "value": 1
+    },
+    {
+      "label": "BOYLSTON ST & KILMARNOCK ST BOSTON, MA 02215 UNITE (D4)",
+      "value": 1
+    },
+    {
+      "label": "BOYLSTON ST & RING RD BOSTON, MA 02199 UNITED STAT (D4)",
+      "value": 1
+    },
+    {
+      "label": "BOYLSTON ST (E13)",
+      "value": 1
+    },
+    {
+      "label": "BOYLSTON STREET (A1)",
+      "value": 1
+    },
+    {
+      "label": "BOYLSTON STREET (D4)",
+      "value": 1
+    },
+    {
+      "label": "BROOKLINE AVE (D4)",
+      "value": 1
+    },
+    {
+      "label": "CAMBRIDGE STREET (A1)",
+      "value": 1
+    },
+    {
+      "label": "CAMBRIDGE STREET (D14)",
+      "value": 1
+    },
+    {
+      "label": "CHAUNCY ST & SUMMER ST BOSTON, MA 02110 UNITED STA (A1)",
+      "value": 1
+    },
+    {
+      "label": "COLUMBUS AVENUE (E13)",
+      "value": 1
+    },
+    {
+      "label": "COMMONWEALTH AVE & HARVARD AVE BRIGHTON, MA 02134 (D14)",
+      "value": 1
+    },
+    {
+      "label": "COPLEY PL (D4)",
+      "value": 1
+    },
+    {
+      "label": "CUMMINS HWY (B3)",
+      "value": 1
+    },
+    {
+      "label": "DORCHESTER AVENUE (C11)",
+      "value": 1
+    },
+    {
+      "label": "E 8TH ST & BREWSTER ST BOSTON, MA 02127 UNITED STA (C6)",
+      "value": 1
+    },
+    {
+      "label": "E BERKELEY ST (D4)",
+      "value": 1
+    },
+    {
+      "label": "E CONCORD ST (D4)",
+      "value": 1
+    },
+    {
+      "label": "E EIGHTH ST (C6)",
+      "value": 1
+    },
+    {
+      "label": "E SPRINGFIELD ST (D4)",
+      "value": 1
+    },
+    {
+      "label": "ESSEX ST & WASHINGTON ST BOSTON, MA 02116 UNITED S (A1)",
+      "value": 1
+    },
+    {
+      "label": "FAMOUS FOOTWEAR (C6)",
+      "value": 1
+    },
+    {
+      "label": "FAN PIER BLVD (C6)",
+      "value": 1
+    },
+    {
+      "label": "FAN PIER BOULEVARD (C6)",
+      "value": 1
+    },
+    {
+      "label": "FEDERAL ST (A1)",
+      "value": 1
+    },
+    {
+      "label": "FORD ST & SARATOGA ST EAST BOSTON, MA 02128 UNITED (A7)",
+      "value": 1
+    },
+    {
+      "label": "FREEPORT ST (C11)",
+      "value": 1
+    },
+    {
+      "label": "GLENWAY ST (B3)",
+      "value": 1
+    },
+    {
+      "label": "GREEN ST (E13)",
+      "value": 1
+    },
+    {
+      "label": "HAMMOND ST (D4)",
+      "value": 1
+    },
+    {
+      "label": "HANCOCK ST (A1)",
+      "value": 1
+    },
+    {
+      "label": "HANCOCK ST (B2)",
+      "value": 1
+    },
+    {
+      "label": "HANOVER ST & JOHN F. FITZGERALD SURFACE RD BOSTON, (A1)",
+      "value": 1
+    },
+    {
+      "label": "HARRISON AVE & E SPRINGFIELD ST BOSTON, MA 02118 U (D4)",
+      "value": 1
+    },
+    {
+      "label": "HARRISON AVE (B2)",
+      "value": 1
+    },
+    {
+      "label": "HARVARD (D14)",
+      "value": 1
+    },
+    {
+      "label": "HARVARD AVENUE (D14)",
+      "value": 1
+    },
+    {
+      "label": "HARVARD ST (B3)",
+      "value": 1
+    },
+    {
+      "label": "HIGH ST (A1)",
+      "value": 1
+    },
+    {
+      "label": "HILLSIDE ST (B2)",
+      "value": 1
+    },
+    {
+      "label": "HUNTINGTON AVE & MASSACHUSETTS AVE BOSTON, MA 0211 (D4)",
+      "value": 1
+    },
+    {
+      "label": "HUNTINGTON AVE & RING RD BOSTON, MA 02199 UNITED S (D4)",
+      "value": 1
+    },
+    {
+      "label": "HYDE PARK AVE (E13)",
+      "value": 1
+    },
+    {
+      "label": "HYDE PARK AVENUE (E18)",
+      "value": 1
+    },
+    {
+      "label": "IPSWICH ST & BOYLSTON ST BOSTON, MA 02215 UNITED S (D4)",
+      "value": 1
+    },
+    {
+      "label": "JOSEPHINE ST & DITSON ST BOSTON, MA 02122 UNITED S (C11)",
+      "value": 1
+    },
+    {
+      "label": "KINGSTON ST & BEDFORD ST BOSTON, MA 02110 UNITED S (A1)",
+      "value": 1
+    },
+    {
+      "label": "LAGRANGE ST (E5)",
+      "value": 1
+    },
+    {
+      "label": "MARTIN LUTHER KING BLVD (B2)",
+      "value": 1
+    },
+    {
+      "label": "MELNEA CASS BLVD & WASHINGTON ST ROXBURY, MA 02119 (B2)",
+      "value": 1
+    },
+    {
+      "label": "MORRISSEY BLVD (C11)",
+      "value": 1
+    },
+    {
+      "label": "MUSIC HALL PL & WINTER ST BOSTON, MA 02111 UNITED (A1)",
+      "value": 1
+    },
+    {
+      "label": "N HARVARD STREET (D14)",
+      "value": 1
+    },
+    {
+      "label": "P ST (C6)",
+      "value": 1
+    },
+    {
+      "label": "PARK ST (B3)",
+      "value": 1
+    },
+    {
+      "label": "PEMBROKE ST (D4)",
+      "value": 1
+    },
+    {
+      "label": "RING ROAD (D4)",
+      "value": 1
+    },
+    {
+      "label": "SAVIN HILL AVENUE (C11)",
+      "value": 1
+    },
+    {
+      "label": "SCHOOL STREET (A1)",
+      "value": 1
+    },
+    {
+      "label": "SHAWMUT AVE (B2)",
+      "value": 1
+    },
+    {
+      "label": "SHAWMUT AVE (D4)",
+      "value": 1
+    },
+    {
+      "label": "SOUTH ST (E13)",
+      "value": 1
+    },
+    {
+      "label": "STATE STREET (A1)",
+      "value": 1
+    },
+    {
+      "label": "STOUGHTON ST (C11)",
+      "value": 1
+    },
+    {
+      "label": "SUMMER ST & HAWLEY ST BOSTON, MA 02110 UNITED STAT (A1)",
+      "value": 1
+    },
+    {
+      "label": "SUMMER STREET (A1)",
+      "value": 1
+    },
+    {
+      "label": "SUMNER ST (A7)",
+      "value": 1
+    },
+    {
+      "label": "TARGET (C6)",
+      "value": 1
+    },
+    {
+      "label": "TARGET (External)",
+      "value": 1
+    },
+    {
+      "label": "TJ MAX (C6)",
+      "value": 1
+    },
+    {
+      "label": "TOPEKA ST & SOUTHAMPTON ST ROXBURY, MA 02118 UNITE (C6)",
+      "value": 1
+    },
+    {
+      "label": "TRUMAN PARKWAY (E18)",
+      "value": 1
+    },
+    {
+      "label": "VAN NESS ST & JERSEY ST BOSTON, MA 02215 UNITED ST (D4)",
+      "value": 1
+    },
+    {
+      "label": "VFW PARKWAY (E5)",
+      "value": 1
+    },
+    {
+      "label": "W HOWELL ST (C6)",
+      "value": 1
+    },
+    {
+      "label": "W NEWTON ST (D4)",
+      "value": 1
+    },
+    {
+      "label": "WALGREENS CENTRAL SQ (A7)",
+      "value": 1
+    },
+    {
+      "label": "WALK HILL ST (B3)",
+      "value": 1
+    },
+    {
+      "label": "WARREN ST & WASHINGTON ST ROXBURY, MA 02119 UNITED (B2)",
+      "value": 1
+    },
+    {
+      "label": "WASHINGTON ST & BOYLSTON SQ BOSTON, MA 02116 UNITE (A1)",
+      "value": 1
+    },
+    {
+      "label": "WASHINGTON ST & SUMMER ST BOSTON, MA 02111 UNITED (A1)",
+      "value": 1
+    },
+    {
+      "label": "WASHINGTON ST & WINTER ST (A1)",
+      "value": 1
+    },
+    {
+      "label": "WASHINGTON ST (External)",
+      "value": 1
+    },
+    {
+      "label": "WEST ST (A1)",
+      "value": 1
+    },
+    {
+      "label": "WESTERN AVE (D14)",
+      "value": 1
+    },
+    {
+      "label": "WILLIAM C KELLY SQ (A7)",
+      "value": 1
+    },
+    {
+      "label": "WOODROW AVE (B3)",
+      "value": 1
+    },
+    {
+      "label": "WORCESTER SQUARE (D4)",
+      "value": 1
     }
   ],
   "repeat_service_streets": [

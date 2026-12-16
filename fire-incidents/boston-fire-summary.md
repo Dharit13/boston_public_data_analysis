@@ -128,7 +128,7 @@ The first two months are present in both years. The 2024 period had 60 days, inc
 
 In 2024, the most common alarm hour began at 11:00. Among fires it began at 18:00. Recorded alarm times provide no measure of time on scene.
 
-| Frequent incident types in 2024 | Count |
+| 2024 incident type | Count |
 | --- | --- |
 | 553 Public service | 18,160 |
 | 745 Alarm system activation, no fire - unintentional | 5,958 |
@@ -141,16 +141,126 @@ In 2024, the most common alarm hour began at 11:00. Among fires it began at 18:0
 | 733 Smoke detector activation due to malfunction | 1,376 |
 | 552 Police matter | 1,177 |
 
-<details><summary>Show remaining 2 of 12 rows</summary>
+<details><summary>Show remaining 112 of 122 rows</summary>
 
-| Frequent incident types in 2024 | Count |
+| 2024 incident type | Count |
 | --- | --- |
 | 522 Water or steam leak | 941 |
 | 715 Local alarm system, malicious false alarm | 928 |
+| 500 Service Call, other | 867 |
+| 511 Lock-out | 822 |
+| 622 No Incident found on arrival at dispatch address | 721 |
+| 700 False alarm or false call, Other | 652 |
+| 551 Assist police or other governmental agency | 621 |
+| 712 Direct tie to FD, malicious false alarm | 602 |
+| 746 Carbon monoxide detector activation, no CO | 584 |
+| 736 CO detector activation due to malfunction | 563 |
+| 740 Unintentional transmission of alarm, Other | 445 |
+| 424 Carbon monoxide incident | 425 |
+| 711 Municipal alarm system, malicious false alarm | 410 |
+| 412 Gas leak (natural gas or LPG) | 390 |
+| 621 Wrong location | 382 |
+| 111 Building fire | 352 |
+| 651 Smoke scare, odor of smoke | 350 |
+| 744 Detector activation, no fire - unintentional | 313 |
+| 550 Public service assistance, Other | 308 |
+| 151 Outside rubbish, trash or waste fire | 289 |
+| 611 Dispatched & cancelled en route | 278 |
+| 445 Arcing, shorted electrical equipment | 189 |
+| 900 Special type of incident, Other | 188 |
+| 641 Vicinity alarm (incident in other location) | 184 |
+| 413 Oil or other combustible liquid spill | 183 |
+| 400 Hazardous condition, Other | 167 |
+| 142 Brush or brush-and-grass mixture fire | 166 |
+| 652 Steam, vapor, fog or dust thought to be smoke | 163 |
+| 444 Power line down | 159 |
+| 442 Overheated motor | 158 |
+| 440 Electrical  wiring/equipment problem, Other | 138 |
+| 131 Passenger vehicle fire | 134 |
+| 731 Sprinkler activation due to malfunction | 134 |
+| 118 Trash or rubbish fire, contained | 122 |
+| 730 System malfunction, Other | 114 |
+| 510 Person in distress, Other | 107 |
+| 741 Sprinkler activation, no fire - unintentional | 107 |
+| 411 Gasoline or other flammable liquid spill | 99 |
+| 555 Defective elevator, no occupants | 98 |
+| 143 Grass fire | 94 |
+| 734 Heat detector activation due to malfunction | 92 |
+| 154 Dumpster or other outside trash receptacle fire | 83 |
+| 441 Heat from short circuit (wiring), defective/worn | 66 |
+| 671 HazMat release investigation w/no HazMat | 66 |
+| 150 Outside rubbish fire, Other | 56 |
+| 160 Special outside fire, Other | 53 |
+| 531 Smoke or odor removal | 51 |
+| 710 Malicious, mischievous false call, Other | 51 |
+| 713 Telephone, malicious false alarm | 46 |
+| 116 Fuel burner/boiler malfunction, fire confined | 45 |
+| 512 Ring or jewelry removal | 41 |
+| 462 Aircraft standby | 39 |
+| 653 Smoke from barbecue, tar kettle | 31 |
+| 422 Chemical spill or leak | 27 |
+| 561 Unauthorized burning | 26 |
+| 141 Forest, woods or wildland fire | 24 |
+| 162 Outside equipment fire | 24 |
+| 721 Bomb scare - no bomb | 24 |
+| 461 Building or structure weakened or collapsed | 22 |
+| 742 Extinguishing system activation | 21 |
+| 140 Natural vegetation fire, Other | 20 |
+| 732 Extinguishing system activation due to malfunction | 19 |
+| 112 Fires in structure other than in a building | 18 |
+| 520 Water problem, Other | 17 |
+| 542 Animal rescue | 17 |
+| 421 Chemical hazard (no spill or leak) | 15 |
+| 650 Steam, Other gas mistaken for smoke, Other | 15 |
+| 541 Animal problem | 13 |
+| 132 Road freight or transport vehicle fire | 10 |
+| 410 Combustible/flammable gas/liquid condition, other | 9 |
+| 443 Breakdown of light ballast | 8 |
+| 460 Accident, potential accident, Other | 8 |
+| 631 Authorized controlled burning | 8 |
+| 211 Overpressure rupture of steam pipe or pipeline | 7 |
+| 251 Excessive heat, scorch burns with no ignition | 7 |
+| 423 Refrigeration leak | 7 |
+| 911 Citizen complaint | 7 |
+| 114 Chimney or flue fire, confined to chimney or flue | 6 |
+| 117 Commercial Compactor fire, confined to rubbish | 6 |
+| 420 Toxic condition, Other | 6 |
+| 451 Biological hazard, confirmed or suspected | 6 |
+| 481 Attempt to burn | 6 |
+| 130 Mobile property (vehicle) fire, Other | 5 |
+| 210 Overpressure rupture from steam, Other | 5 |
+| 571 Cover assignment, standby, moveup | 4 |
+| 138 Off-road vehicle or heavy equipment fire | 3 |
+| 212 Overpressure rupture of steam boiler | 3 |
+| 231 Chemical reaction rupture of process vessel | 3 |
+| 812 Flood assessment | 3 |
+| 115 Incinerator overload or malfunction, fire confined | 2 |
+| 134 Water vehicle fire | 2 |
+| 152 Garbage dump or sanitary landfill fire | 2 |
+| 200 Overpressure rupture, explosion, overheat other | 2 |
+| 222 Overpressure rupture of boiler from air or gas | 2 |
+| 240 Explosion (no fire), Other | 2 |
+| 521 Water evacuation | 2 |
+| 813 Wind storm, tornado/hurricane assessment | 2 |
+| 814 Lightning strike (no fire) | 2 |
+| 122 Fire in motor home, camper, recreational vehicle | 1 |
+| 133 Rail vehicle fire | 1 |
+| 135 Aircraft fire | 1 |
+| 153 Construction or demolition landfill fire | 1 |
+| 155 Outside stationary compactor/compacted trash fire | 1 |
+| 161 Outside storage fire | 1 |
+| 163 Outside gas or vapor combustion explosion | 1 |
+| 220 Overpressure rupture from air or gas, Other | 1 |
+| 243 Fireworks explosion (no fire) | 1 |
+| 244 Dust explosion (no fire) | 1 |
+| 463 Vehicle accident, general cleanup(no fluid) | 1 |
+| 632 Prescribed fire | 1 |
+| 800 Severe weather or natural disaster, Other | 1 |
+| 954 Rapid Police Response/Unable to speak freely | 1 |
 
 </details>
 
-### ZIP areas with the most recorded false alarms
+### Recorded false alarms by ZIP area
 
 The refreshed extract combines address fields. ZIP groups allow comparison without inferring a street from free text. An area count cannot identify a repeatedly malfunctioning alarm or a responsible owner.
 
@@ -167,12 +277,16 @@ The refreshed extract combines address fields. ZIP groups allow comparison witho
 | South Boston | 1,077 |
 | East Boston | 986 |
 
-<details><summary>Show remaining 2 of 12 rows</summary>
+<details><summary>Show remaining 6 of 16 rows</summary>
 
 | ZIP area | 2024 false alarms |
 | --- | --- |
 | Mattapan | 800 |
 | Charlestown | 563 |
+| Hyde Park | 491 |
+| Seaport / Fort Point | 453 |
+| Roslindale | 432 |
+| West Roxbury | 428 |
 
 </details>
 

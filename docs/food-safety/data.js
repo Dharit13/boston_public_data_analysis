@@ -680,6 +680,510 @@ window.FOOD = {
         {
           "label": "Sanitizing Solutions  Testing Devices (Pf)",
           "value": 344
+        },
+        {
+          "label": "Packaged and Unpackaged Food-Separation  Packaging  and Segregation (P)",
+          "value": 272
+        },
+        {
+          "label": "Handwashing Cleanser  Availability (Pf)",
+          "value": 250
+        },
+        {
+          "label": "(A)(1) Time/Temperature Control for Safety Food  Hot and Cold Holding (P)",
+          "value": 211
+        },
+        {
+          "label": "Clean-up of Vomiting and Diarrheal Events (Pf)",
+          "value": 199
+        },
+        {
+          "label": "(A)  (B) and (C)(1)  (4)-(16) Demonstration (Pf)",
+          "value": 161
+        },
+        {
+          "label": "Backflow Prevention (P)",
+          "value": 154
+        },
+        {
+          "label": "Consumption of Animal Foods that are Raw  Undercooked  or Not Otherwise Processed to Eliminate Pathogens (Pf)",
+          "value": 141
+        },
+        {
+          "label": "Manual and Mechanical Warewashing Equipment  Chemical Sanitization-Temperature  pH  Concentration and Hardness (P)",
+          "value": 141
+        },
+        {
+          "label": "Backflow Prevention  Air Gap (P)",
+          "value": 133
+        },
+        {
+          "label": "Food Labels (Pf)",
+          "value": 122
+        },
+        {
+          "label": "Common Name-Working Containers (Pf)",
+          "value": 118
+        },
+        {
+          "label": "Cleaning Agents and Sanitizers  Availability (Pf)",
+          "value": 102
+        },
+        {
+          "label": "Temperature Measuring Devices  Manual and Mechanical Warewashing (Pf)",
+          "value": 102
+        },
+        {
+          "label": "Prohibiting Animals (Pf)",
+          "value": 96
+        },
+        {
+          "label": "Cooling  Heating  and Holding Capacities-Equipment (Pf)",
+          "value": 95
+        },
+        {
+          "label": "System Maintained in Good Repair (P)",
+          "value": 93
+        },
+        {
+          "label": "Food-Contact Surfaces-Cleanability (Pf)",
+          "value": 72
+        },
+        {
+          "label": "Shell stock  Maintaining Identification (Pf)",
+          "value": 72
+        },
+        {
+          "label": "Segregation and Location-Distressed Merchandise (Pf)",
+          "value": 70
+        },
+        {
+          "label": "Food Temperature Measuring Devices (Pf)",
+          "value": 67
+        },
+        {
+          "label": "Cooling (P)",
+          "value": 64
+        },
+        {
+          "label": "When to Wash (P)",
+          "value": 64
+        },
+        {
+          "label": "Mechanical Warewashing Equipment  Hot Water Sanitization Temperatures (Pf)",
+          "value": 63
+        },
+        {
+          "label": "(A )Cooling Methods (Pf)",
+          "value": 56
+        },
+        {
+          "label": "Assignment (Pf)",
+          "value": 53
+        },
+        {
+          "label": "Discarding or Reconditioning Unsafe  Adulterated  or Contaminated Food (P)",
+          "value": 53
+        },
+        {
+          "label": "Sanitizers  Criteria-Chemicals (P)",
+          "value": 52
+        },
+        {
+          "label": "Warewashing Machines  Temperature Measuring Devices (Pf)",
+          "value": 50
+        },
+        {
+          "label": "Conformance with Approved Procedures (Pf)",
+          "value": 43
+        },
+        {
+          "label": "Handwashing Sinks-Numbers and Capacities (Pf)",
+          "value": 43
+        },
+        {
+          "label": "Safe  Unadulterated and Honestly Presented (P)",
+          "value": 42
+        },
+        {
+          "label": "Compliance with Food Law (P)",
+          "value": 39
+        },
+        {
+          "label": "(A) Gloves  Use Limitation (P)",
+          "value": 38
+        },
+        {
+          "label": "Backflow Prevention Device  When Required (P)",
+          "value": 37
+        },
+        {
+          "label": "Equipment Food-Contact Surfaces and Utensils-Frequency (P)",
+          "value": 37
+        },
+        {
+          "label": "Warewashing Machines  Automatic Dispensing of Detergents and Sanitizers (Pf)",
+          "value": 37
+        },
+        {
+          "label": "Where to Wash (Pf)",
+          "value": 33
+        },
+        {
+          "label": "Cleaning Procedure (P)",
+          "value": 28
+        },
+        {
+          "label": "Manual and Mechanical Warewashing Equipment  Chemical Sanitization-Temperature  pH  Concentration and Hardness (Pf)",
+          "value": 28
+        },
+        {
+          "label": "Package Integrity (Pf)",
+          "value": 28
+        },
+        {
+          "label": "Handwashing Sinks  Installation (Pf)",
+          "value": 27
+        },
+        {
+          "label": "Handwashing Sinks-Location and Placement (Pf)",
+          "value": 27
+        },
+        {
+          "label": "Hot Water and Chemical-Methods (P)",
+          "value": 27
+        },
+        {
+          "label": "Reheating for Hot Holding (P)",
+          "value": 27
+        },
+        {
+          "label": "Temperature Measuring Devices-Functionality (Pf)",
+          "value": 27
+        },
+        {
+          "label": "Preventing Contamination from Hands (P)",
+          "value": 26
+        },
+        {
+          "label": "Capacity-Quantity and Availability (Pf)",
+          "value": 23
+        },
+        {
+          "label": "Warewashing Equipment  Determining Chemical Sanitizer Concentration (Pf)",
+          "value": 22
+        },
+        {
+          "label": "Separation-Storage (P)",
+          "value": 19
+        },
+        {
+          "label": "Time as a Public Health Control ( Pf)",
+          "value": 19
+        },
+        {
+          "label": "Rodent Bait Stations (P)",
+          "value": 18
+        },
+        {
+          "label": "(C)(2) (3) and (17) Demonstration (Pf)",
+          "value": 13
+        },
+        {
+          "label": "Conformance with Approved Procedures (P)",
+          "value": 13
+        },
+        {
+          "label": "Manual Warewashing  Sink Compartment Requirements (Pf)",
+          "value": 13
+        },
+        {
+          "label": "Before Use After Cleaning (P)",
+          "value": 11
+        },
+        {
+          "label": "Bottled Drinking Water (P)",
+          "value": 11
+        },
+        {
+          "label": "Food Display-Preventing Contamination by Consumers (P)",
+          "value": 11
+        },
+        {
+          "label": "Non-Continuous Cooking of Raw Animal Foods (Pf)",
+          "value": 11
+        },
+        {
+          "label": "Pressure (Pf)",
+          "value": 11
+        },
+        {
+          "label": "Preventing Contamination When Tasting (P)",
+          "value": 11
+        },
+        {
+          "label": "Preventing Contamination from Hands (Pf)",
+          "value": 11
+        },
+        {
+          "label": "Variance Requirement (Pf)",
+          "value": 11
+        },
+        {
+          "label": "Restriction and Storage-Medicines (P)",
+          "value": 10
+        },
+        {
+          "label": "Food Contact with Equipment  Utensils  and Linens (P)",
+          "value": 9
+        },
+        {
+          "label": "Manual Warewashing Equipment  Hot Water Sanitization Temperatures (P)",
+          "value": 9
+        },
+        {
+          "label": "Mechanical Warewashing Equipment  Wash Solution Temperature (Pf)",
+          "value": 9
+        },
+        {
+          "label": "Ice (P)",
+          "value": 8
+        },
+        {
+          "label": "Ice Used as Exterior Coolant  Prohibited as Ingredient (P)",
+          "value": 8
+        },
+        {
+          "label": "Restricted Use Pesticides  Criteria (P)",
+          "value": 8
+        },
+        {
+          "label": "Washing Fruits and Vegetables (Pf)",
+          "value": 8
+        },
+        {
+          "label": "(B) Good Repair and Calibration (Pf)",
+          "value": 7
+        },
+        {
+          "label": "Conveying Sewage (P)",
+          "value": 7
+        },
+        {
+          "label": "Ready-To-Eat Time/Temperature Control for Safety Food  Disposition (P)",
+          "value": 7
+        },
+        {
+          "label": "Warewashing Equipment  Cleaning Agents (Pf)",
+          "value": 7
+        },
+        {
+          "label": "Conditions of Use (P)",
+          "value": 6
+        },
+        {
+          "label": "Restriction-Presence and Use (Pf)",
+          "value": 6
+        },
+        {
+          "label": "Approved-Materials (P)",
+          "value": 5
+        },
+        {
+          "label": "Clean condition-Hands and Arms (P)",
+          "value": 5
+        },
+        {
+          "label": "Cleaning Maintenance Tools  Preventing Contamination (Pf)",
+          "value": 5
+        },
+        {
+          "label": "Records  Creation  & Retention (Pf)",
+          "value": 5
+        },
+        {
+          "label": "(A) & (C) Responsibility of Permit Holder  Person in Charge  and Conditional Employees (P)",
+          "value": 4
+        },
+        {
+          "label": "(A) Consumer Self-Service Operations (P)",
+          "value": 4
+        },
+        {
+          "label": "Parasite Destruction (P)",
+          "value": 4
+        },
+        {
+          "label": "Temperature Measuring Devices  Food-Accuracy (Pf)",
+          "value": 4
+        },
+        {
+          "label": "(B) and (C) Consumer Self-Service Operations (Pf)",
+          "value": 3
+        },
+        {
+          "label": "(O) Person in Charge-Duties (Pf)",
+          "value": 3
+        },
+        {
+          "label": "Exclusions & Restrictions (P)",
+          "value": 3
+        },
+        {
+          "label": "Reduced Oxygen Packaging  Criteria (Pf)",
+          "value": 3
+        },
+        {
+          "label": "Separation-Storage and Display  Stock and Retail Sale (P)",
+          "value": 3
+        },
+        {
+          "label": "Toilet Tissue  Availability (Pf)",
+          "value": 3
+        },
+        {
+          "label": "(A) Ceasing Operations and Reporting (Pf)",
+          "value": 2
+        },
+        {
+          "label": "(B) & (E) Responsibility of Permit Holder  Person in Charge  and Conditional Employees (Pf )",
+          "value": 2
+        },
+        {
+          "label": "Approved System and Cleanable Fixtures (P)",
+          "value": 2
+        },
+        {
+          "label": "Characteristics-Materials for Construction and Repair (P)",
+          "value": 2
+        },
+        {
+          "label": "Conditions of Use (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Food Temperature Measuring Devices (P)",
+          "value": 2
+        },
+        {
+          "label": "Handling Prohibition-Animals (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Identifying Information  Prominence-Original Containers (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Juice Treated-Commercially Processed (P)",
+          "value": 2
+        },
+        {
+          "label": "Manual Warewashing Equipment  Wash Solution Temperature (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Poisonous or Toxic Material Containers-Container Prohibitions (P)",
+          "value": 2
+        },
+        {
+          "label": "Raw Animal Foods-Cooking (P)",
+          "value": 2
+        },
+        {
+          "label": "Raw Animal Foods-Cooking (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Refrigerated Medicines  Storage (P)",
+          "value": 2
+        },
+        {
+          "label": "Single-Service and Single-Use Articles  Required Use (P)",
+          "value": 2
+        },
+        {
+          "label": "Time as a Public Health Control (P)",
+          "value": 2
+        },
+        {
+          "label": "Tracking Powders  Pest Control and Monitoring (P)",
+          "value": 2
+        },
+        {
+          "label": "Treating Juice (Pf)",
+          "value": 2
+        },
+        {
+          "label": "(D) and (F) Responsibility of Permit Holder  Person in Charge  and Conditional Employees Responsibility of the PIC to Exclude or Restrict (P)",
+          "value": 1
+        },
+        {
+          "label": "Backflow Prevention Device  Carbonator (P)",
+          "value": 1
+        },
+        {
+          "label": "CIP Equipment (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Compliance with Food Law  (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Documentation of Proposed Variance and Justification (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Eggs (P)",
+          "value": 1
+        },
+        {
+          "label": "Non-Continuous Cooking of Raw Animal Foods (P)",
+          "value": 1
+        },
+        {
+          "label": "Prohibiting a Cross Connection (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Protection from Unapproved Additives (P)",
+          "value": 1
+        },
+        {
+          "label": "Reduced Oxygen Packaging  Criteria (P)",
+          "value": 1
+        },
+        {
+          "label": "Removal  Adjustment  or Retention of Exclusions & Restrictions (P)",
+          "value": 1
+        },
+        {
+          "label": "Restriction and Storage-Medicines ( Pf)",
+          "value": 1
+        },
+        {
+          "label": "Shell stock Identification (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Shucked Shellfish  Packaging and Identification (Pf)",
+          "value": 1
+        },
+        {
+          "label": "System Flushing and Sanitization-Operation and Maintenance (P)",
+          "value": 1
+        },
+        {
+          "label": "System-Distribution  Delivery  and Retention (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Temperature Measuring Devices  Ambient Air and Water-Accuracy (Pf)",
+          "value": 1
+        },
+        {
+          "label": "uspension of Permit with Notice (P)",
+          "value": 1
         }
       ],
       "top_minor": [
@@ -714,6 +1218,582 @@ window.FOOD = {
         {
           "label": "In-Use Utensils  Between-Use Storage (C)",
           "value": 367
+        },
+        {
+          "label": "Maintaining Premises  Unnecessary Items and Litter (C)",
+          "value": 356
+        },
+        {
+          "label": "Nonfood-Contact Surfaces (C)",
+          "value": 349
+        },
+        {
+          "label": "Food Storage-Preventing Contamination from the Premises (C)",
+          "value": 341
+        },
+        {
+          "label": "Ventilation Hood Systems  Filters (C)",
+          "value": 335
+        },
+        {
+          "label": "Outer Openings  Protected (C)",
+          "value": 315
+        },
+        {
+          "label": "Good Repair and Proper Adjustment-Equipment (C)",
+          "value": 313
+        },
+        {
+          "label": "Surface Characteristics-Indoor Areas (C)",
+          "value": 299
+        },
+        {
+          "label": "(B) and (C) Equipment  Food-Contact Surfaces  Nonfood-Contact Surfaces  and Utensils (C)",
+          "value": 267
+        },
+        {
+          "label": "Cutting Surfaces (C)",
+          "value": 249
+        },
+        {
+          "label": "(A) Certified Food Protection Manager (C)",
+          "value": 236
+        },
+        {
+          "label": "Effectiveness-Hair Restraints (C)",
+          "value": 234
+        },
+        {
+          "label": "Miscellaneous Sources of Contamination (C)",
+          "value": 215
+        },
+        {
+          "label": "Handwashing Signage  (C)",
+          "value": 197
+        },
+        {
+          "label": "Temperature Measuring Devices-Functionality  (C)",
+          "value": 177
+        },
+        {
+          "label": "Cleaning  Frequency and Restrictions (C)",
+          "value": 170
+        },
+        {
+          "label": "Controlling Pests (C)",
+          "value": 169
+        },
+        {
+          "label": "Walls and Ceilings  Attachments (C)",
+          "value": 163
+        },
+        {
+          "label": "Packaged and Unpackaged Food-Separation  Packaging  and Segregation  (C)",
+          "value": 141
+        },
+        {
+          "label": "Cleaning Floors  Dustless Methods (C)",
+          "value": 133
+        },
+        {
+          "label": "Removing Dead or Trapped Birds  Insects  Rodents and other Pest (C)",
+          "value": 130
+        },
+        {
+          "label": "Thawing (C)",
+          "value": 126
+        },
+        {
+          "label": "Maintaining Refuse Areas and Enclosures (C)",
+          "value": 120
+        },
+        {
+          "label": "Cleaning of Plumbing Fixtures (C)",
+          "value": 103
+        },
+        {
+          "label": "Sponges Use Limitation (C)",
+          "value": 100
+        },
+        {
+          "label": "Intensity-Lighting (C)",
+          "value": 78
+        },
+        {
+          "label": "Toilet Room Receptacle  Covered (C)",
+          "value": 78
+        },
+        {
+          "label": "Drying Mops (C)",
+          "value": 74
+        },
+        {
+          "label": "Food Storage  Prohibited Areas (C)",
+          "value": 73
+        },
+        {
+          "label": "Wall and Ceiling Coverings and Coatings (C)",
+          "value": 72
+        },
+        {
+          "label": "Service Sink (C)",
+          "value": 71
+        },
+        {
+          "label": "Characteristics-Materials for Construction and Repair (C)",
+          "value": 65
+        },
+        {
+          "label": "Outside Receptacles (C)",
+          "value": 57
+        },
+        {
+          "label": "Covering Receptacles (C)",
+          "value": 54
+        },
+        {
+          "label": "Floor and Wall Junctures  Coved  and Enclosed or Sealed (C)",
+          "value": 53
+        },
+        {
+          "label": "Grease Trap(C)",
+          "value": 52
+        },
+        {
+          "label": "Storing Maintenance Tools (C)",
+          "value": 50
+        },
+        {
+          "label": "Light Bulbs  Protective Shielding (C)",
+          "value": 49
+        },
+        {
+          "label": "(A) and (C) Good Repair and Calibration-Utensils and Temperature and Pressure Measuring Devices (C)",
+          "value": 48
+        },
+        {
+          "label": "Using Dressing Rooms and Lockers (C)",
+          "value": 48
+        },
+        {
+          "label": "Anti-Choking",
+          "value": 38
+        },
+        {
+          "label": "Receptacles (C)",
+          "value": 38
+        },
+        {
+          "label": "Floors  Walls  and Ceilings  Utility Lines (C)",
+          "value": 37
+        },
+        {
+          "label": "When a HACCP Plan is Required (C)",
+          "value": 37
+        },
+        {
+          "label": "Standards of Identity (C)",
+          "value": 36
+        },
+        {
+          "label": "Prohibitions (C)",
+          "value": 34
+        },
+        {
+          "label": "Wood  Use Limitation (C)",
+          "value": 34
+        },
+        {
+          "label": "Cleaning Receptacles (C)",
+          "value": 31
+        },
+        {
+          "label": "Mechanical-Ventilation (C)",
+          "value": 31
+        },
+        {
+          "label": "(A)  (B) and (D) Equipment  Utensils  Linens and Single-Service and Single-Use Articles Storing (C)",
+          "value": 30
+        },
+        {
+          "label": "Food Preparation (C)",
+          "value": 30
+        },
+        {
+          "label": "Wiping Cloths  Air Drying Location (C)",
+          "value": 30
+        },
+        {
+          "label": "Outdoor Storage Surface (C)",
+          "value": 28
+        },
+        {
+          "label": "Storage-Other Personal Care Items (C)",
+          "value": 27
+        },
+        {
+          "label": "Storage or Display of Food in Contact with Water or Ice (C)",
+          "value": 26
+        },
+        {
+          "label": "Warewashing Machines  Manufacturers\u2019 Operating Instructions (C)",
+          "value": 26
+        },
+        {
+          "label": "(B) Cooling Methods (C)",
+          "value": 25
+        },
+        {
+          "label": "Drain boards (C)",
+          "value": 25
+        },
+        {
+          "label": "Toilet Rooms  Enclosed (C)",
+          "value": 25
+        },
+        {
+          "label": "Equipment and Utensils-Durability and Strength (C)",
+          "value": 24
+        },
+        {
+          "label": "(A) and (C) Equipment  Utensils  Linens and Single-Service and Single-Use Articles-Storing (C)",
+          "value": 23
+        },
+        {
+          "label": "Frequency-Removal (C)",
+          "value": 23
+        },
+        {
+          "label": "Storage Refuse  Recyclables and Returnable (C)",
+          "value": 23
+        },
+        {
+          "label": "Ventilation Hood Systems  Adequacy (C)",
+          "value": 23
+        },
+        {
+          "label": "Equipment Food-Contact Surfaces and Utensils-Frequency (C)",
+          "value": 22
+        },
+        {
+          "label": "Eating  Drinking  or Using Tobacco (C)",
+          "value": 21
+        },
+        {
+          "label": "Cooking and Baking Equipment (C)",
+          "value": 20
+        },
+        {
+          "label": "Heating  Ventilation  Air Conditioning System Vents (C)",
+          "value": 19
+        },
+        {
+          "label": "Warewashing Machine  Data Plate Operation Specifications (C)",
+          "value": 19
+        },
+        {
+          "label": "Equipment and Utensils  Air-Drying Required (C)",
+          "value": 17
+        },
+        {
+          "label": "Kitchenware and Tableware-Preventing Contamination (C)",
+          "value": 15
+        },
+        {
+          "label": "Clean Condition-Outer Clothing (C)",
+          "value": 13
+        },
+        {
+          "label": "Food Labels (C)",
+          "value": 13
+        },
+        {
+          "label": "Rinsing Procedures (C)",
+          "value": 13
+        },
+        {
+          "label": "Ventilation Hood Systems  Drip Prevention (C)",
+          "value": 13
+        },
+        {
+          "label": "Area  Enclosures and Receptacles  Good Repair (C)",
+          "value": 12
+        },
+        {
+          "label": "Manual Warewashing  Sink Compartment Requirements (C)",
+          "value": 10
+        },
+        {
+          "label": "Single-Service and Single-Use Articles-Use Limitations (C)",
+          "value": 10
+        },
+        {
+          "label": "Equipment  Clothes Washers  Dryers and Storage Cabinets  Contamination Prevention Location (C)",
+          "value": 9
+        },
+        {
+          "label": "Other Liquid Wastes and Rainwater (C)",
+          "value": 9
+        },
+        {
+          "label": "Warewashing Sinks and Drain boards  Self-Draining (C)",
+          "value": 9
+        },
+        {
+          "label": "Mechanical Washing (C)",
+          "value": 8
+        },
+        {
+          "label": "Surface Characteristics-Outdoor Areas (C)",
+          "value": 8
+        },
+        {
+          "label": "Walls and Ceilings  Studs  Joists  and Rafters (C)",
+          "value": 8
+        },
+        {
+          "label": "Warewashing Machines  Flow Pressure Device (C)",
+          "value": 8
+        },
+        {
+          "label": "Closing Toilet Room Doors (C)",
+          "value": 7
+        },
+        {
+          "label": "Designation-Dressing Areas and Lockers (C)",
+          "value": 7
+        },
+        {
+          "label": "Insect Control Devices  Design and Installation (C)",
+          "value": 7
+        },
+        {
+          "label": "Preventing Contamination from Hands (C)",
+          "value": 7
+        },
+        {
+          "label": "Using Drain Plugs (C)",
+          "value": 7
+        },
+        {
+          "label": "Warewashing Equipment  Clean Solutions (C)",
+          "value": 7
+        },
+        {
+          "label": "Clean Linens (C)",
+          "value": 6
+        },
+        {
+          "label": "Floor Covering  Mats and Duckboards (C)",
+          "value": 6
+        },
+        {
+          "label": "Outdoor Enclosure (C)",
+          "value": 6
+        },
+        {
+          "label": "Storage Areas  Rooms and Receptacles  Capacity and Availability (C)",
+          "value": 6
+        },
+        {
+          "label": "Toilets and Urinals (C)",
+          "value": 6
+        },
+        {
+          "label": "Warewashing Sinks  Use Limitation (C)",
+          "value": 6
+        },
+        {
+          "label": "Exterior Walls and Roofs  Protective Barrier (C)",
+          "value": 5
+        },
+        {
+          "label": "Handwashing Aids and Devices  Use Restrictions (C)",
+          "value": 5
+        },
+        {
+          "label": "Honestly Presented (C)",
+          "value": 5
+        },
+        {
+          "label": "Linens and Napkins  Use Limitations (C)",
+          "value": 5
+        },
+        {
+          "label": "Backflow Prevention Device  Location (C)",
+          "value": 4
+        },
+        {
+          "label": "Pressure Measuring Devices  Mechanical Warewashing Equipment (C)",
+          "value": 4
+        },
+        {
+          "label": "Storage of Soiled Linens (C)",
+          "value": 4
+        },
+        {
+          "label": "Variances (C)",
+          "value": 4
+        },
+        {
+          "label": "Warewashing Equipment  Cleaning Frequency (C)",
+          "value": 4
+        },
+        {
+          "label": "Designated Areas-Employee Accommodations for eating / drinking/smoking (C)",
+          "value": 3
+        },
+        {
+          "label": "Equipment Compartments  Drainage (C)",
+          "value": 3
+        },
+        {
+          "label": "Flushing a Waste Retention Tank (C)",
+          "value": 3
+        },
+        {
+          "label": "Other Forms of Information (C)",
+          "value": 3
+        },
+        {
+          "label": "Outside Storage Prohibitions (C)",
+          "value": 3
+        },
+        {
+          "label": "Washing Fruits and Vegetables (C)",
+          "value": 3
+        },
+        {
+          "label": "Can Openers (C)",
+          "value": 2
+        },
+        {
+          "label": "Compliance with Food Law (C)",
+          "value": 2
+        },
+        {
+          "label": "Condiments  Protection (C)",
+          "value": 2
+        },
+        {
+          "label": "Dispensing Equipment  Protection of Equipment and Food (C)",
+          "value": 2
+        },
+        {
+          "label": "Frozen Food (C)",
+          "value": 2
+        },
+        {
+          "label": "Hot Oil Filtering Equipment (C)",
+          "value": 2
+        },
+        {
+          "label": "Manual Warewashing Equipment  Chemical Sanitization Using Detergent-Sanitizers (C)",
+          "value": 2
+        },
+        {
+          "label": "Nonstick Coatings  Use Limitation (C)",
+          "value": 2
+        },
+        {
+          "label": "Outdoor refuse Areas  Curbed and Graded to Drain (C)",
+          "value": 2
+        },
+        {
+          "label": "Shells  Use Limitations (C)",
+          "value": 2
+        },
+        {
+          "label": "Approved System and Cleanable Fixtures (C)",
+          "value": 1
+        },
+        {
+          "label": "Beverage Tubing  Separation (C)",
+          "value": 1
+        },
+        {
+          "label": "Characteristics-Single-Service and Single-Use (C)",
+          "value": 1
+        },
+        {
+          "label": "Cleaning Implements and Supplies (C)",
+          "value": 1
+        },
+        {
+          "label": "Conditioning Device  Location (C)",
+          "value": 1
+        },
+        {
+          "label": "Conveniently Located (C)",
+          "value": 1
+        },
+        {
+          "label": "Fixed Equipment  Elevation or Sealing (C)",
+          "value": 1
+        },
+        {
+          "label": "Floor Carpeting  Restrictions and Installation (C)",
+          "value": 1
+        },
+        {
+          "label": "Handwashing Sinks  Installation (C)",
+          "value": 1
+        },
+        {
+          "label": "Kick Plates Removable (C)",
+          "value": 1
+        },
+        {
+          "label": "Microwave Ovens (C)",
+          "value": 1
+        },
+        {
+          "label": "Molluscan Shellfish  Original Container (C)",
+          "value": 1
+        },
+        {
+          "label": "Outdoor Food Vending Areas. Overhead Protection (C)",
+          "value": 1
+        },
+        {
+          "label": "Outdoor Servicing Areas  Overhead Protection (C)",
+          "value": 1
+        },
+        {
+          "label": "Preset Tableware (C)",
+          "value": 1
+        },
+        {
+          "label": "Prohibition-Jewelry (C)",
+          "value": 1
+        },
+        {
+          "label": "Protective Cover or Device (C)",
+          "value": 1
+        },
+        {
+          "label": "Shell stock  Condition (C)",
+          "value": 1
+        },
+        {
+          "label": "Storage Areas  Redeeming Machines  Receptacles and Waste Handling Units  Location (C)",
+          "value": 1
+        },
+        {
+          "label": "Tracking Powders  Pest Control and Monitoring (C)",
+          "value": 1
+        },
+        {
+          "label": "Using Clean Tableware for Second Portions and Refills (C)",
+          "value": 1
+        },
+        {
+          "label": "Vended Time/Temperature Control for Safety Food  Original Container (C)",
+          "value": 1
+        },
+        {
+          "label": "Washing  Procedures for Alternative Manual Warewashing Equipment (C)",
+          "value": 1
         }
       ],
       "by_category": [
@@ -871,6 +1951,474 @@ window.FOOD = {
         {
           "label": "Ready-To-Eat Time/Temperature Control for Safety Food  Date Marking (Pf)",
           "value": 384
+        },
+        {
+          "label": "Hand Drying Provision (Pf)",
+          "value": 357
+        },
+        {
+          "label": "Clean-up of Vomiting and Diarrheal Events (Pf)",
+          "value": 282
+        },
+        {
+          "label": "Handwashing Cleanser  Availability (Pf)",
+          "value": 229
+        },
+        {
+          "label": "Packaged and Unpackaged Food-Separation  Packaging  and Segregation (P)",
+          "value": 215
+        },
+        {
+          "label": "(A)(1) Time/Temperature Control for Safety Food  Hot and Cold Holding (P)",
+          "value": 200
+        },
+        {
+          "label": "Consumption of Animal Foods that are Raw  Undercooked  or Not Otherwise Processed to Eliminate Pathogens (Pf)",
+          "value": 198
+        },
+        {
+          "label": "Temperature Measuring Devices  Manual and Mechanical Warewashing (Pf)",
+          "value": 169
+        },
+        {
+          "label": "Manual and Mechanical Warewashing Equipment  Chemical Sanitization-Temperature  pH  Concentration and Hardness (P)",
+          "value": 167
+        },
+        {
+          "label": "Cleaning Agents and Sanitizers  Availability (Pf)",
+          "value": 149
+        },
+        {
+          "label": "Backflow Prevention  Air Gap (P)",
+          "value": 143
+        },
+        {
+          "label": "Food Labels (Pf)",
+          "value": 121
+        },
+        {
+          "label": "Segregation and Location-Distressed Merchandise (Pf)",
+          "value": 120
+        },
+        {
+          "label": "Food Temperature Measuring Devices (Pf)",
+          "value": 117
+        },
+        {
+          "label": "Shell stock  Maintaining Identification (Pf)",
+          "value": 111
+        },
+        {
+          "label": "Common Name-Working Containers (Pf)",
+          "value": 106
+        },
+        {
+          "label": "(A)  (B) and (C)(1)  (4)-(16) Demonstration (Pf)",
+          "value": 102
+        },
+        {
+          "label": "Cooling  Heating  and Holding Capacities-Equipment (Pf)",
+          "value": 91
+        },
+        {
+          "label": "Mechanical Warewashing Equipment  Hot Water Sanitization Temperatures (Pf)",
+          "value": 90
+        },
+        {
+          "label": "System Maintained in Good Repair (P)",
+          "value": 82
+        },
+        {
+          "label": "Prohibiting Animals (Pf)",
+          "value": 73
+        },
+        {
+          "label": "Food-Contact Surfaces-Cleanability (Pf)",
+          "value": 64
+        },
+        {
+          "label": "Compliance with Food Law (P)",
+          "value": 60
+        },
+        {
+          "label": "Handwashing Sinks  Installation (Pf)",
+          "value": 56
+        },
+        {
+          "label": "Handwashing Sinks-Numbers and Capacities (Pf)",
+          "value": 52
+        },
+        {
+          "label": "Sanitizers  Criteria-Chemicals (P)",
+          "value": 52
+        },
+        {
+          "label": "Assignment (Pf)",
+          "value": 50
+        },
+        {
+          "label": "Conformance with Approved Procedures (Pf)",
+          "value": 50
+        },
+        {
+          "label": "When to Wash (P)",
+          "value": 50
+        },
+        {
+          "label": "(A )Cooling Methods (Pf)",
+          "value": 48
+        },
+        {
+          "label": "Conformance with Approved Procedures (P)",
+          "value": 45
+        },
+        {
+          "label": "Handwashing Sinks-Location and Placement (Pf)",
+          "value": 45
+        },
+        {
+          "label": "Warewashing Machines  Temperature Measuring Devices (Pf)",
+          "value": 44
+        },
+        {
+          "label": "Manual and Mechanical Warewashing Equipment  Chemical Sanitization-Temperature  pH  Concentration and Hardness (Pf)",
+          "value": 43
+        },
+        {
+          "label": "Warewashing Machines  Automatic Dispensing of Detergents and Sanitizers (Pf)",
+          "value": 43
+        },
+        {
+          "label": "Safe  Unadulterated and Honestly Presented (P)",
+          "value": 36
+        },
+        {
+          "label": "Temperature Measuring Devices-Functionality (Pf)",
+          "value": 36
+        },
+        {
+          "label": "Cooling (P)",
+          "value": 28
+        },
+        {
+          "label": "(A) Gloves  Use Limitation (P)",
+          "value": 26
+        },
+        {
+          "label": "Food Display-Preventing Contamination by Consumers (P)",
+          "value": 26
+        },
+        {
+          "label": "Ice Used as Exterior Coolant  Prohibited as Ingredient (P)",
+          "value": 25
+        },
+        {
+          "label": "Preventing Contamination from Hands (P)",
+          "value": 25
+        },
+        {
+          "label": "Cleaning Procedure (P)",
+          "value": 24
+        },
+        {
+          "label": "Package Integrity (Pf)",
+          "value": 23
+        },
+        {
+          "label": "Reheating for Hot Holding (P)",
+          "value": 22
+        },
+        {
+          "label": "Mechanical Warewashing Equipment  Wash Solution Temperature (Pf)",
+          "value": 21
+        },
+        {
+          "label": "Separation-Storage (P)",
+          "value": 21
+        },
+        {
+          "label": "Discarding or Reconditioning Unsafe  Adulterated  or Contaminated Food (P)",
+          "value": 20
+        },
+        {
+          "label": "Before Use After Cleaning (P)",
+          "value": 19
+        },
+        {
+          "label": "Where to Wash (Pf)",
+          "value": 19
+        },
+        {
+          "label": "Capacity-Quantity and Availability (Pf)",
+          "value": 18
+        },
+        {
+          "label": "Clean condition-Hands and Arms (P)",
+          "value": 18
+        },
+        {
+          "label": "Ready-To-Eat Time/Temperature Control for Safety Food  Disposition (P)",
+          "value": 17
+        },
+        {
+          "label": "Washing Fruits and Vegetables (Pf)",
+          "value": 16
+        },
+        {
+          "label": "Equipment Food-Contact Surfaces and Utensils-Frequency (P)",
+          "value": 15
+        },
+        {
+          "label": "Non-Continuous Cooking of Raw Animal Foods (Pf)",
+          "value": 14
+        },
+        {
+          "label": "Variance Requirement (Pf)",
+          "value": 14
+        },
+        {
+          "label": "Warewashing Equipment  Determining Chemical Sanitizer Concentration (Pf)",
+          "value": 13
+        },
+        {
+          "label": "Backflow Prevention Device  When Required (P)",
+          "value": 12
+        },
+        {
+          "label": "Manual Warewashing  Sink Compartment Requirements (Pf)",
+          "value": 12
+        },
+        {
+          "label": "Preventing Contamination from Hands (Pf)",
+          "value": 12
+        },
+        {
+          "label": "Restriction and Storage-Medicines (P)",
+          "value": 10
+        },
+        {
+          "label": "Shell stock Identification (Pf)",
+          "value": 10
+        },
+        {
+          "label": "Manual Warewashing Equipment  Hot Water Sanitization Temperatures (P)",
+          "value": 9
+        },
+        {
+          "label": "Reduced Oxygen Packaging  Criteria (Pf)",
+          "value": 9
+        },
+        {
+          "label": "Time as a Public Health Control ( Pf)",
+          "value": 9
+        },
+        {
+          "label": "Food Contact with Equipment  Utensils  and Linens (P)",
+          "value": 8
+        },
+        {
+          "label": "Rodent Bait Stations (P)",
+          "value": 8
+        },
+        {
+          "label": "Raw Animal Foods-Cooking (P)",
+          "value": 7
+        },
+        {
+          "label": "Fish (P)",
+          "value": 6
+        },
+        {
+          "label": "Hot Water and Chemical-Methods (P)",
+          "value": 6
+        },
+        {
+          "label": "Warewashing Equipment  Cleaning Agents (Pf)",
+          "value": 6
+        },
+        {
+          "label": "Identifying Information  Prominence-Original Containers (Pf)",
+          "value": 5
+        },
+        {
+          "label": "Restriction-Presence and Use (Pf)",
+          "value": 5
+        },
+        {
+          "label": "(B) Good Repair and Calibration (Pf)",
+          "value": 4
+        },
+        {
+          "label": "Cleaning Maintenance Tools  Preventing Contamination (Pf)",
+          "value": 4
+        },
+        {
+          "label": "Parasite Destruction (P)",
+          "value": 4
+        },
+        {
+          "label": "Poisonous or Toxic Material Containers-Container Prohibitions (P)",
+          "value": 4
+        },
+        {
+          "label": "Reduced Oxygen Packaging  Criteria (P)",
+          "value": 4
+        },
+        {
+          "label": "Treating Juice (Pf)",
+          "value": 4
+        },
+        {
+          "label": "(A) Consumer Self-Service Operations (P)",
+          "value": 3
+        },
+        {
+          "label": "Compliance with Food Law  (Pf)",
+          "value": 3
+        },
+        {
+          "label": "Conditions of Use (Pf)",
+          "value": 3
+        },
+        {
+          "label": "Pressure (Pf)",
+          "value": 3
+        },
+        {
+          "label": "Shucked Shellfish  Packaging and Identification (Pf)",
+          "value": 3
+        },
+        {
+          "label": "Toilet Tissue  Availability (Pf)",
+          "value": 3
+        },
+        {
+          "label": "(A)  (B)  (C)  (E) and (G) Pasteurized Foods  Prohibited Re-Service  and Prohibited Food (P)",
+          "value": 2
+        },
+        {
+          "label": "(C)(2) (3) and (17) Demonstration (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Characteristics-Materials for Construction and Repair (P)",
+          "value": 2
+        },
+        {
+          "label": "Characteristics-Single-Service and Single-Use (P)",
+          "value": 2
+        },
+        {
+          "label": "Documentation of Proposed Variance and Justification (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Food Temperature Measuring Devices (P)",
+          "value": 2
+        },
+        {
+          "label": "Records  Creation  & Retention (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Restricted Use Pesticides  Criteria (P)",
+          "value": 2
+        },
+        {
+          "label": "Separation-Storage and Display  Stock and Retail Sale (P)",
+          "value": 2
+        },
+        {
+          "label": "System Flushing and Sanitization-Operation and Maintenance (P)",
+          "value": 2
+        },
+        {
+          "label": "System-Distribution  Delivery  and Retention (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Temperature Measuring Devices  Ambient Air and Water-Accuracy (Pf)",
+          "value": 2
+        },
+        {
+          "label": "Temperature Measuring Devices  Food-Accuracy (Pf)",
+          "value": 2
+        },
+        {
+          "label": "(A) Ceasing Operations and Reporting (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Backflow Prevention Device  Carbonator (P)",
+          "value": 1
+        },
+        {
+          "label": "Backflow Prevention Device  Design Standard (P)",
+          "value": 1
+        },
+        {
+          "label": "Conditions of Use (P)",
+          "value": 1
+        },
+        {
+          "label": "Dispensing Equipment  Protection of Equipment and Food (P)",
+          "value": 1
+        },
+        {
+          "label": "Eggs and Milk Products  Pasteurized (P)",
+          "value": 1
+        },
+        {
+          "label": "Handling Prohibition-Animals (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Hose  Construction and Identification (P)",
+          "value": 1
+        },
+        {
+          "label": "Ice (P)",
+          "value": 1
+        },
+        {
+          "label": "Manual Warewashing Equipment  Heaters and Baskets (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Non-Continuous Cooking of Raw Animal Foods (P)",
+          "value": 1
+        },
+        {
+          "label": "Removing Mobile Food Establishment Wastes (Pf)",
+          "value": 1
+        },
+        {
+          "label": "Restriction and Storage-Medicines ( Pf)",
+          "value": 1
+        },
+        {
+          "label": "Single-Service and Single-Use Articles  Required Use (P)",
+          "value": 1
+        },
+        {
+          "label": "Standards-Quality (P)",
+          "value": 1
+        },
+        {
+          "label": "Time as a Public Health Control (P)",
+          "value": 1
+        },
+        {
+          "label": "Treating Juice (P)",
+          "value": 1
+        },
+        {
+          "label": "Wild Mushrooms (P)",
+          "value": 1
+        },
+        {
+          "label": "uspension of Permit with Notice (P)",
+          "value": 1
         }
       ],
       "top_minor": [
@@ -905,6 +2453,590 @@ window.FOOD = {
         {
           "label": "Food Storage Containers Identified with Common Name of Food (C)",
           "value": 402
+        },
+        {
+          "label": "Maintaining Premises  Unnecessary Items and Litter (C)",
+          "value": 391
+        },
+        {
+          "label": "Food Storage-Preventing Contamination from the Premises (C)",
+          "value": 367
+        },
+        {
+          "label": "Miscellaneous Sources of Contamination (C)",
+          "value": 346
+        },
+        {
+          "label": "(A) Certified Food Protection Manager (C)",
+          "value": 337
+        },
+        {
+          "label": "Good Repair and Proper Adjustment-Equipment (C)",
+          "value": 333
+        },
+        {
+          "label": "Handwashing Signage  (C)",
+          "value": 325
+        },
+        {
+          "label": "Controlling Pests (C)",
+          "value": 324
+        },
+        {
+          "label": "(B) and (C) Equipment  Food-Contact Surfaces  Nonfood-Contact Surfaces  and Utensils (C)",
+          "value": 311
+        },
+        {
+          "label": "Wiping Cloths  Use Limitation (C)",
+          "value": 292
+        },
+        {
+          "label": "Nonfood-Contact Surfaces (C)",
+          "value": 276
+        },
+        {
+          "label": "Effectiveness-Hair Restraints (C)",
+          "value": 248
+        },
+        {
+          "label": "Ventilation Hood Systems  Filters (C)",
+          "value": 247
+        },
+        {
+          "label": "Surface Characteristics-Indoor Areas (C)",
+          "value": 227
+        },
+        {
+          "label": "Cutting Surfaces (C)",
+          "value": 218
+        },
+        {
+          "label": "Temperature Measuring Devices-Functionality  (C)",
+          "value": 214
+        },
+        {
+          "label": "Service Sink (C)",
+          "value": 202
+        },
+        {
+          "label": "Cleaning Floors  Dustless Methods (C)",
+          "value": 177
+        },
+        {
+          "label": "Cleaning  Frequency and Restrictions (C)",
+          "value": 162
+        },
+        {
+          "label": "Floors  Walls  and Ceilings  Utility Lines (C)",
+          "value": 111
+        },
+        {
+          "label": "Maintaining Refuse Areas and Enclosures (C)",
+          "value": 107
+        },
+        {
+          "label": "Packaged and Unpackaged Food-Separation  Packaging  and Segregation  (C)",
+          "value": 103
+        },
+        {
+          "label": "Backflow Prevention Device  Location (C)",
+          "value": 101
+        },
+        {
+          "label": "Walls and Ceilings  Attachments (C)",
+          "value": 93
+        },
+        {
+          "label": "Sponges Use Limitation (C)",
+          "value": 91
+        },
+        {
+          "label": "Removing Dead or Trapped Birds  Insects  Rodents and other Pest (C)",
+          "value": 88
+        },
+        {
+          "label": "Wall and Ceiling Coverings and Coatings (C)",
+          "value": 85
+        },
+        {
+          "label": "Food Preparation (C)",
+          "value": 83
+        },
+        {
+          "label": "Outside Receptacles (C)",
+          "value": 75
+        },
+        {
+          "label": "Characteristics-Materials for Construction and Repair (C)",
+          "value": 73
+        },
+        {
+          "label": "Drying Mops (C)",
+          "value": 71
+        },
+        {
+          "label": "Thawing (C)",
+          "value": 71
+        },
+        {
+          "label": "Intensity-Lighting (C)",
+          "value": 69
+        },
+        {
+          "label": "Toilet Room Receptacle  Covered (C)",
+          "value": 66
+        },
+        {
+          "label": "Food Storage  Prohibited Areas (C)",
+          "value": 57
+        },
+        {
+          "label": "Cleaning of Plumbing Fixtures (C)",
+          "value": 56
+        },
+        {
+          "label": "Floor and Wall Junctures  Coved  and Enclosed or Sealed (C)",
+          "value": 54
+        },
+        {
+          "label": "Prohibitions (C)",
+          "value": 53
+        },
+        {
+          "label": "(A)  (B) and (D) Equipment  Utensils  Linens and Single-Service and Single-Use Articles Storing (C)",
+          "value": 50
+        },
+        {
+          "label": "Receptacles (C)",
+          "value": 49
+        },
+        {
+          "label": "Storing Maintenance Tools (C)",
+          "value": 49
+        },
+        {
+          "label": "Cooking and Baking Equipment (C)",
+          "value": 46
+        },
+        {
+          "label": "Wiping Cloths  Air Drying Location (C)",
+          "value": 42
+        },
+        {
+          "label": "Light Bulbs  Protective Shielding (C)",
+          "value": 40
+        },
+        {
+          "label": "Covering Receptacles (C)",
+          "value": 39
+        },
+        {
+          "label": "Warewashing Machines  Manufacturers\u2019 Operating Instructions (C)",
+          "value": 37
+        },
+        {
+          "label": "(A) and (C) Good Repair and Calibration-Utensils and Temperature and Pressure Measuring Devices (C)",
+          "value": 36
+        },
+        {
+          "label": "Grease Trap(C)",
+          "value": 36
+        },
+        {
+          "label": "Cleaning Receptacles (C)",
+          "value": 34
+        },
+        {
+          "label": "Using Dressing Rooms and Lockers (C)",
+          "value": 32
+        },
+        {
+          "label": "Ventilation Hood Systems  Adequacy (C)",
+          "value": 31
+        },
+        {
+          "label": "(A) and (C) Equipment  Utensils  Linens and Single-Service and Single-Use Articles-Storing (C)",
+          "value": 29
+        },
+        {
+          "label": "Equipment and Utensils  Air-Drying Required (C)",
+          "value": 28
+        },
+        {
+          "label": "Toilet Rooms  Enclosed (C)",
+          "value": 28
+        },
+        {
+          "label": "Drain boards (C)",
+          "value": 27
+        },
+        {
+          "label": "Anti-Choking",
+          "value": 26
+        },
+        {
+          "label": "Storage Refuse  Recyclables and Returnable (C)",
+          "value": 23
+        },
+        {
+          "label": "When a HACCP Plan is Required (C)",
+          "value": 22
+        },
+        {
+          "label": "(B) Cooling Methods (C)",
+          "value": 20
+        },
+        {
+          "label": "Eating  Drinking  or Using Tobacco (C)",
+          "value": 20
+        },
+        {
+          "label": "Standards of Identity (C)",
+          "value": 20
+        },
+        {
+          "label": "Using Drain Plugs (C)",
+          "value": 19
+        },
+        {
+          "label": "Warewashing Machine  Data Plate Operation Specifications (C)",
+          "value": 19
+        },
+        {
+          "label": "Floor Covering  Mats and Duckboards (C)",
+          "value": 18
+        },
+        {
+          "label": "Food Labels (C)",
+          "value": 18
+        },
+        {
+          "label": "Mechanical-Ventilation (C)",
+          "value": 18
+        },
+        {
+          "label": "Clean Condition-Outer Clothing (C)",
+          "value": 17
+        },
+        {
+          "label": "Heating  Ventilation  Air Conditioning System Vents (C)",
+          "value": 16
+        },
+        {
+          "label": "Preset Tableware (C)",
+          "value": 14
+        },
+        {
+          "label": "Ventilation Hood Systems  Drip Prevention (C)",
+          "value": 14
+        },
+        {
+          "label": "Equipment and Utensils-Durability and Strength (C)",
+          "value": 13
+        },
+        {
+          "label": "Outdoor Storage Surface (C)",
+          "value": 13
+        },
+        {
+          "label": "Single-Service and Single-Use Articles-Use Limitations (C)",
+          "value": 12
+        },
+        {
+          "label": "Handwashing Aids and Devices  Use Restrictions (C)",
+          "value": 11
+        },
+        {
+          "label": "Outside Storage Prohibitions (C)",
+          "value": 11
+        },
+        {
+          "label": "Storage or Display of Food in Contact with Water or Ice (C)",
+          "value": 11
+        },
+        {
+          "label": "Area  Enclosures and Receptacles  Good Repair (C)",
+          "value": 10
+        },
+        {
+          "label": "Storage-Other Personal Care Items (C)",
+          "value": 10
+        },
+        {
+          "label": "Wood  Use Limitation (C)",
+          "value": 10
+        },
+        {
+          "label": "Designation-Dressing Areas and Lockers (C)",
+          "value": 9
+        },
+        {
+          "label": "Equipment Food-Contact Surfaces and Utensils-Frequency (C)",
+          "value": 9
+        },
+        {
+          "label": "Linens and Napkins  Use Limitations (C)",
+          "value": 9
+        },
+        {
+          "label": "Frozen Food (C)",
+          "value": 8
+        },
+        {
+          "label": "Manual Warewashing  Sink Compartment Requirements (C)",
+          "value": 8
+        },
+        {
+          "label": "Warewashing Sinks and Drain boards  Self-Draining (C)",
+          "value": 8
+        },
+        {
+          "label": "Exterior Walls and Roofs  Protective Barrier (C)",
+          "value": 7
+        },
+        {
+          "label": "Frequency-Removal (C)",
+          "value": 7
+        },
+        {
+          "label": "Insect Control Devices  Design and Installation (C)",
+          "value": 7
+        },
+        {
+          "label": "Other Liquid Wastes and Rainwater (C)",
+          "value": 7
+        },
+        {
+          "label": "Closing Toilet Room Doors (C)",
+          "value": 6
+        },
+        {
+          "label": "Condiments  Protection (C)",
+          "value": 6
+        },
+        {
+          "label": "Storage Areas  Rooms and Receptacles  Capacity and Availability (C)",
+          "value": 6
+        },
+        {
+          "label": "Characteristics-Single-Service and Single-Use (C)",
+          "value": 5
+        },
+        {
+          "label": "Compliance with Food Law (C)",
+          "value": 5
+        },
+        {
+          "label": "Designated Areas-Employee Accommodations for eating / drinking/smoking (C)",
+          "value": 5
+        },
+        {
+          "label": "Honestly Presented (C)",
+          "value": 5
+        },
+        {
+          "label": "Shells  Use Limitations (C)",
+          "value": 5
+        },
+        {
+          "label": "Variances (C)",
+          "value": 5
+        },
+        {
+          "label": "Clean Linens (C)",
+          "value": 4
+        },
+        {
+          "label": "Kitchenware and Tableware-Preventing Contamination (C)",
+          "value": 4
+        },
+        {
+          "label": "Other Forms of Information (C)",
+          "value": 4
+        },
+        {
+          "label": "Prohibition-Jewelry (C)",
+          "value": 4
+        },
+        {
+          "label": "Rinsing Procedures (C)",
+          "value": 4
+        },
+        {
+          "label": "Surface Characteristics-Outdoor Areas (C)",
+          "value": 4
+        },
+        {
+          "label": "Warewashing Equipment  Clean Solutions (C)",
+          "value": 4
+        },
+        {
+          "label": "Warewashing Equipment  Cleaning Frequency (C)",
+          "value": 4
+        },
+        {
+          "label": "Warewashing Sinks  Use Limitation (C)",
+          "value": 4
+        },
+        {
+          "label": "Can Openers (C)",
+          "value": 3
+        },
+        {
+          "label": "Conditions of Use (C)",
+          "value": 3
+        },
+        {
+          "label": "Dispensing Equipment  Protection of Equipment and Food (C)",
+          "value": 3
+        },
+        {
+          "label": "Equipment  Clothes Washers  Dryers and Storage Cabinets  Contamination Prevention Location (C)",
+          "value": 3
+        },
+        {
+          "label": "Handwashing Sinks  Installation (C)",
+          "value": 3
+        },
+        {
+          "label": "Manual Warewashing Equipment  Chemical Sanitization Using Detergent-Sanitizers (C)",
+          "value": 3
+        },
+        {
+          "label": "Storage Areas  Redeeming Machines  Receptacles and Waste Handling Units  Location (C)",
+          "value": 3
+        },
+        {
+          "label": "Vended Time/Temperature Control for Safety Food  Original Container (C)",
+          "value": 3
+        },
+        {
+          "label": "Warewashing Machines  Flow Pressure Device (C)",
+          "value": 3
+        },
+        {
+          "label": "(B)-(D) Gloves  Use Limitations (C)",
+          "value": 2
+        },
+        {
+          "label": "Approved System and Cleanable Fixtures (C)",
+          "value": 2
+        },
+        {
+          "label": "Equipment Compartments  Drainage (C)",
+          "value": 2
+        },
+        {
+          "label": "Outdoor Enclosure (C)",
+          "value": 2
+        },
+        {
+          "label": "Outdoor Food Vending Areas. Overhead Protection (C)",
+          "value": 2
+        },
+        {
+          "label": "Pressure Measuring Devices  Mechanical Warewashing Equipment (C)",
+          "value": 2
+        },
+        {
+          "label": "Preventing Contamination from Hands (C)",
+          "value": 2
+        },
+        {
+          "label": "Shell stock Identification (C)",
+          "value": 2
+        },
+        {
+          "label": "Storage of Soiled Linens (C)",
+          "value": 2
+        },
+        {
+          "label": "Toilets and Urinals (C)",
+          "value": 2
+        },
+        {
+          "label": "Using Clean Tableware for Second Portions and Refills (C)",
+          "value": 2
+        },
+        {
+          "label": "Using a Pump and Hoses  Backflow Prevention (C)",
+          "value": 2
+        },
+        {
+          "label": "Walls and Ceilings  Studs  Joists  and Rafters (C)",
+          "value": 2
+        },
+        {
+          "label": "Capacity and Drainage (C)",
+          "value": 1
+        },
+        {
+          "label": "Cleaning Implements and Supplies (C)",
+          "value": 1
+        },
+        {
+          "label": "Conditioning Device  Location (C)",
+          "value": 1
+        },
+        {
+          "label": "Fixed Equipment  Spacing or Sealing-Installation (C)",
+          "value": 1
+        },
+        {
+          "label": "Floor Carpeting  Restrictions and Installation (C)",
+          "value": 1
+        },
+        {
+          "label": "Hot Oil Filtering Equipment (C)",
+          "value": 1
+        },
+        {
+          "label": "Kick Plates Removable (C)",
+          "value": 1
+        },
+        {
+          "label": "Living or Sleeping Quarters  Separation (C)",
+          "value": 1
+        },
+        {
+          "label": "Mechanical Warewashing Equipment  Sanitization Pressure (C)",
+          "value": 1
+        },
+        {
+          "label": "Microwave Ovens (C)",
+          "value": 1
+        },
+        {
+          "label": "Outdoor refuse Areas  Curbed and Graded to Drain (C)",
+          "value": 1
+        },
+        {
+          "label": "Protective Cover or Device (C)",
+          "value": 1
+        },
+        {
+          "label": "Receptacles or Vehicles (C)",
+          "value": 1
+        },
+        {
+          "label": "Specifications-Laundering Frequency (C)",
+          "value": 1
+        },
+        {
+          "label": "Time/Temperature Control for Safety Food  Slacking (C)",
+          "value": 1
+        },
+        {
+          "label": "Warewashing Machines  Internal Baffles (C)",
+          "value": 1
+        },
+        {
+          "label": "Washing Fruits and Vegetables (C)",
+          "value": 1
+        },
+        {
+          "label": "Wet Cleaning (C)",
+          "value": 1
         }
       ],
       "by_category": [

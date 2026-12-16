@@ -6,7 +6,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, change, money, pct  # noqa: E402
+from briefing import Briefing, change, money, pct, ratio  # noqa: E402
 
 
 def rate(value):
@@ -27,11 +27,6 @@ def main():
 
     def series(key):
         return [r[key] for r in annual]
-
-    def searchable(key, label):
-        b.panels.append(
-            f'<label for="{key}">{label}</label><input type="search" id="{key}" class="search-group" autocomplete="off">'
-        )
 
     b.tab("summary", "Overview")
     b.stats(
@@ -91,7 +86,7 @@ def main():
     )
     b.table(
         ["2025 component", "Amount", "Share of gross"],
-        [(v, money(y[k]), pct(y[k], y["gross"])) for k, v in components.items()],
+        [(v, money(y[k]), ratio(y[k], y["gross"])) for k, v in components.items()],
     )
     gap = y["gross_less_components"]
     if gap:
@@ -126,7 +121,6 @@ def main():
         kind="horizontal",
         currency=True,
     )
-    searchable("department", "Find a department")
     b.table(
         ["Department", "Rows", "Gross pay", "Share", "Median"],
         [
@@ -134,7 +128,7 @@ def main():
                 r["d"],
                 r["rows"],
                 money(r["gross"]),
-                pct(r["gross"], y["gross"]),
+                ratio(r["gross"], y["gross"]),
                 money(r["median"]),
             )
             for r in groups
@@ -164,21 +158,20 @@ def main():
         {"Rows": [r["police"]["rows"] for r in annual]},
         kind="bar",
     )
-    searchable("otGroup", "Filter overtime by department")
     b.table(
         ["Department", "Overtime", "Regular", "Share of city overtime"],
         [
-            (r["d"], money(r["ot"]), money(r["regular"]), pct(r["ot"], y["ot"]))
+            (r["d"], money(r["ot"]), money(r["regular"]), ratio(r["ot"], y["ot"]))
             for r in sorted(groups, key=lambda r: -r["ot"])
         ],
         ranked=True,
     )
 
     b.tab("earners", "Highest pay")
-    city = d["top20"]["Citywide"]
+    city = d["payments"][:20]
     n = sum(r["u"] == "Boston Police Department" for r in city)
     b.paragraph(
-        f"{n} of the {len(city)} largest gross payments in 2025 were in the Police Department. Select any reporting unit, the Education group or the citywide list. Amounts include the cents reported by the City. Gross includes pay components beyond those shown."
+        f"{n} of the {len(city)} largest gross payments in 2025 were in the Police Department. The interactive ranking covers all {y['rows']:,} payroll rows. Filter by reporting unit or the Education group. Gross includes pay components beyond those shown."
     )
     b.panels.append(
         '<label for="unit">Reporting unit</label><select id="unit"></select>'
@@ -192,7 +185,10 @@ def main():
     b.extra_scripts["lookup.js"] = (
         "window.earningsLookup = "
         + json.dumps(
-            d["top20"], ensure_ascii=False, allow_nan=False, separators=(",", ":")
+            {"payments": d["payments"], "educationUnits": d["education_unit_names"]},
+            ensure_ascii=False,
+            allow_nan=False,
+            separators=(",", ":"),
         )
         + ";\n"
         + (HERE / "lookup.js").read_text()
@@ -254,7 +250,6 @@ def main():
     b.paragraph(
         "Group counts include transfers between departments. The added share uses current keys and the absent share uses prior keys. A dash indicates a zero denominator."
     )
-    searchable("changeGroup", "Find a group")
     b.table(
         [
             "Group",
@@ -271,9 +266,9 @@ def main():
                 r["prev"],
                 r["n"],
                 r["added"],
-                rate(r["added_pct"]),
+                ratio(r["added"], r["n"], digits=2),
                 r["left"],
-                rate(r["left_pct"]),
+                ratio(r["left"], r["prev"], digits=2),
             )
             for r in sorted(d["department_changes"], key=lambda r: -r["n"])
         ],
@@ -281,7 +276,7 @@ def main():
     )
 
     b.tab("areas", "Education and ZIPs")
-    b.heading("Most common education titles in 2025")
+    b.heading("Education titles by payroll row count in 2025")
     b.table(
         ["Title", "Rows", "Median pay", "Gross"],
         [
@@ -320,7 +315,7 @@ def main():
                 r["gaps"],
                 money(r["gross_less_components"]),
                 r["above_regular"],
-                rate(r["above_200k"]),
+                ratio(r["above_200k_rows"], r["rows"], digits=2),
             )
             for r in annual
         ],

@@ -5,7 +5,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, DAYS, HOURS, MONTHS, change, pct  # noqa: E402
+from briefing import Briefing, DAYS, HOURS, MONTHS, change, pct, ratio  # noqa: E402
 
 
 def main():
@@ -13,6 +13,8 @@ def main():
                  "Annual trends and partial 2026 records · City files retrieved December 16, 2026")
     data = b.load("crime_briefing_stats")
     y, q, partial = data["y2025"], data["quality"], data["y2026_ytd"]
+    if sum(r["value"] for r in y["top_desc"]) != y["n"]:
+        raise ValueError("Rebuild the complete 2025 primary description ranking.")
     s, shots = data["shootings"], data["shots_fired"]
     years = data["years"]
     bicycle_no_mv = q["bicycle_no_mv_by_year"]
@@ -99,7 +101,7 @@ def main():
     b.chart("cMix", "One primary report group per report ID", years,
             {row["name"]: row["data"] for row in data["stacked"]["series"]}, kind="bar", stacked=True)
     b.table(["2025 report group", "Reports", "Share of reports"],
-            ((r["label"], r["value"], pct(r["value"], y["n"])) for r in y["workload"]), ranked=True)
+            ((r["label"], r["value"], ratio(r["value"], y["n"])) for r in y["workload"]), ranked=True)
     b.paragraph("Service and administrative reports include investigations, medical assistance, verbal disputes and other service records. "
                 "Warrants and trespassing fall under enforcement. The broader assault group also includes threats and harassment.")
     b.paragraph(f"In 2025, Other includes {bicycle_no_mv[years.index(2025)]:,} bicycle injury reports "
@@ -121,10 +123,12 @@ def main():
             {"Reports": data["hour_violence_2025"]}, kind="bar")
     b.chart("cWeek", "2025 reports by weekday", DAYS, {"Reports": data["weekday_2025"]}, kind="bar")
     b.chart("cMonth", "2025 reports by month", MONTHS, {"Reports": data["month_2025"]}, kind="bar")
-    b.table(["Most frequent primary descriptions in 2025", "Reports"],
+    b.table(["2025 primary description", "Reports"],
             ((r["label"], r["value"]) for r in y["top_desc"]), ranked=True)
     b.heading("Shoplifting reports by street and district")
-    b.paragraph("A street can span many addresses. Listed locations may be places of reporting.")
+    located = sum(r["value"] for r in data["repeat_shop_streets"])
+    b.paragraph(f"Of {y['shop']:,} shoplifting reports, {located:,} have both a street and a district. "
+                "A street can span many addresses. Listed locations may be places of reporting.")
     b.table(["Street and district", "2025 shoplifting reports"], ((r["label"], r["value"]) for r in data["repeat_shop_streets"]), ranked=True)
 
     b.tab("city", "Districts")
@@ -149,7 +153,7 @@ def main():
                 f"In 2025 the same districts account for {last['core']} of {last['n']} ({last['share']:.0f}%).")
     b.chart("cCore", "Share of shooting victims in B2, B3 and C11 (%)", victim_years, {"Percent": [r["share"] for r in s["core_by_year"]]})
     b.table(["Year", "Victims", "Fatal", "B2, B3, C11", "Share", "Shots-fired rows", "Distinct shots-fired IDs"],
-            ((v["year"], v["n"], v["fatal"], c["core"], pct(c["core"], v["n"]), t["n"], t["distinct_ids"])
+            ((v["year"], v["n"], v["fatal"], c["core"], ratio(c["core"], v["n"]), t["n"], t["distinct_ids"])
              for v, c, t in zip(s["by_year"], s["core_by_year"], shots["by_year"], strict=True)))
     b.paragraph(f"The separate shots-fired file covers reports of gunfire without a struck victim. Its {shots['n']:,} rows contain "
                 f"{shots['distinct_ids']:,} distinct IDs in 2015–2025. Repeated IDs can represent duplicates or differing records. "
@@ -158,11 +162,11 @@ def main():
             {"Distinct IDs": [r["distinct_ids"] for r in shots["by_year"]]}, kind="bar")
     shot_rows = {r["label"]: r["value"] for r in shots["districts"]}
     b.table(["District · 2015–2025", "Victims", "Victim share", "Shots-fired rows"],
-            ((r["label"], r["value"], pct(r["value"], s["n"]), shot_rows[r["label"]]) for r in s["districts"]), ranked=True)
+            ((r["label"], r["value"], ratio(r["value"], s["n"]), shot_rows[r["label"]]) for r in s["districts"]), ranked=True)
     b.heading("Victims in the 2015–2025 file")
     for key in ("race", "gender"):
         b.table(["Recorded " + key, "Victims", "Share of all victims"],
-                ((r["label"], r["value"], pct(r["value"], s["n"])) for r in s[key]))
+                ((r["label"], r["value"], ratio(r["value"], s["n"])) for r in s[key]), ranked=True)
     b.paragraph(f"The multi-victim flag appears on {s['multi_victim']:,} victim rows. Each table includes unknown values. "
                 "These are descriptive counts. Risk comparisons require appropriate population and exposure measures.")
     guns = data["guns"]["by_year"]
@@ -195,7 +199,7 @@ def main():
                 "The table shows days below half the comparison median. This check cannot establish whether records are missing.")
     b.table(["Date", "Weekday", "Report IDs", "Same-weekday median", "Share of median"],
             ((r["date"], DAYS[date.fromisoformat(r["date"]).weekday()], r["reports"], f"{r['median']:,.1f}",
-              pct(r["reports"], r["median"])) for r in low_days))
+              ratio(r["reports"], r["median"])) for r in low_days))
     b.paragraph(f"March 8–13, 2024 had {gap:,} reports in six days. The same weekdays one week earlier "
                 f"(March 1–6) had {before:,} reports and one week later (March 15–20) had {after:,}. "
                 "All published reports remain in the annual totals.", warn=True)

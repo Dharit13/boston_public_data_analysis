@@ -97,7 +97,7 @@
     </div>
     <p>One result can have many checks. The star grouping describes what was recorded in the extract. The City does not confirm when each check’s status was last changed, so this cannot establish the severity at the time of inspection or an official grade.</p>
     <h3>Two- and three-star failed checks, 2025</h3>
-    <table>
+    <table data-limit="10">
       <thead><tr><th>Check description</th><th class="num">Failed outcomes</th></tr></thead>
       <tbody id="reasonRows"></tbody>
     </table>
@@ -181,6 +181,10 @@ const put = (id, val) => { el(id).textContent = val; };
 const endDate = new Date(q.insp_max + "T12:00:00Z").toLocaleDateString("en-US", {
   month: "long", day: "numeric", year: "numeric", timeZone: "UTC"
 });
+// Keep display rounding separate from the sort key, including at a page boundary.
+const failureShare = (r, outcomes) => outcomes
+  ? {text: pct(r.fail_rate), sortValue: 100 * r.fails / outcomes}
+  : "—";
 const fill = (id, rows, numericFrom) => {
   const target = el(id);
   target.replaceChildren();
@@ -188,7 +192,8 @@ const fill = (id, rows, numericFrom) => {
     const tr = target.insertRow();
     row.forEach((value, index) => {
       const td = tr.insertCell();
-      td.textContent = value;
+      td.textContent = value.text ?? value;
+      if (value.sortValue != null) td.dataset.sortValue = value.sortValue;
       if (index >= numericFrom) td.className = "num";
     });
   });
@@ -198,7 +203,7 @@ const rows = S.by_year;
 put("lastDate", endDate);
 put("partial", "Through " + endDate + ", Boston recorded " + num(ytd.events) + " events, including " +
     num(ytd.n) + " pass/fail outcomes and " + num(ytd.fails) + " failures. This is a partial year.");
-fill("yearRows", rows.map(r => [r.year, num(r.events), num(r.not_required), num(r.other), num(r.n), num(r.passes), num(r.fails), pct(r.fail_rate)]), 1);
+fill("yearRows", rows.map(r => [r.year, num(r.events), num(r.not_required), num(r.other), num(r.n), num(r.passes), num(r.fails), failureShare(r, r.n)]), 1);
 put("codeSummary", "Of " + num(y.passes) + " passes, " + num(y.results.HE_Pass) +
     " were HE_Pass and " + num(y.results.HE_Filed) + " were HE_Filed, a pass with minor violations.");
 const codeLabels = {
@@ -223,7 +228,7 @@ put("timing", "The busiest hour began at " + S.hour_2025.indexOf(peak) +
     num(S.weekday_2025[2]) + " and " + num(S.weekday_2025[1]) + " events.");
 const zipRows = S.fail_rate_zip_year.filter(r => r.year === 2025 && r.inspections >= 80)
   .sort((a,b) => b.inspections - a.inspections || a.zip.localeCompare(b.zip));
-fill("zipRows", zipRows.map(r => [r.zip, r.neighborhood || "Unmapped", num(r.inspections), num(r.fails), pct(r.fail_rate)]), 2);
+fill("zipRows", zipRows.map(r => [r.zip, r.neighborhood || "Unmapped", num(r.inspections), num(r.fails), failureShare(r, r.inspections)]), 2);
 const win = S.place_windows;
 const time = el("placeYear"), category = el("placeCategory");
 const yearTitle = w => w.ytd ? "YTD through " + endDate : String(w.year);

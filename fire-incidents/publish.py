@@ -4,7 +4,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, DAYS, HOURS, MONTHS, change, money, pct  # noqa: E402
+from briefing import Briefing, DAYS, HOURS, MONTHS, change, money, pct, ratio  # noqa: E402
 
 
 def main():
@@ -15,6 +15,9 @@ def main():
     volumes = [r["incidents"] for r in d["by_year"] if r["year"] in years]
     fires, buildings, cooking = loss["fire_n_year"], loss["bldg_year"], loss["cook_year"]
     start, y = d["y2012"], d["y2024"]
+    if (sum(r["value"] for r in d["top_types_2024"]) != y["n"]
+            or sum(r["value"] for r in d["neighborhoods_false_2024"]) != y["false_alarms"]):
+        raise ValueError("Rebuild the complete 2024 incident type and false alarm rankings.")
     all_loss, fire_loss = loss["total_loss_2012_2024"], loss["total_fire_loss"]
     if (a["n"] != d["boston_primaries"] or volumes[-1] != y["n"]
             or fires != [r["value"] for r in d["year_fires"] if r["year"] in years]
@@ -109,7 +112,8 @@ def main():
                     f"would raise the {year} building fire count from {building_count:,} to "
                     f"{building_count + largest['building']:,}. See Sources and coverage for all affected years.", warn=True)
     b.heading("The mix of recorded incidents in 2024")
-    b.table(["Incident group", "Incidents", "Share"], ((r["label"], r["value"], pct(r["value"], y["n"])) for r in d["mix_2024"]))
+    b.table(["Incident group", "Incidents", "Share"],
+            ((r["label"], r["value"], ratio(r["value"], y["n"])) for r in d["mix_2024"]), ranked=True)
     b.heading("January and February only")
     jan, feb = d["jan_feb"]["2024"], d["jan_feb"]["2025"]
     b.paragraph("The first two months are present in both years. The 2024 period had 60 days, including leap day, "
@@ -128,15 +132,15 @@ def main():
                                      ("cWeek", "Primary incidents by weekday", DAYS, "weekday_2024"),
                                      ("cMonth", "Primary incidents by month", MONTHS, "month_2024")]:
         b.chart(key, label + " · 2024", ticks, {"Count": d[column]}, kind="bar")
-    b.table(["Frequent incident types in 2024", "Count"], ((r["label"], r["value"]) for r in d["top_types_2024"]), ranked=True)
-    b.heading("ZIP areas with the most recorded false alarms")
+    b.table(["2024 incident type", "Count"], ((r["label"], r["value"]) for r in d["top_types_2024"]), ranked=True)
+    b.heading("Recorded false alarms by ZIP area")
     b.paragraph("The refreshed extract combines address fields. ZIP groups allow comparison without inferring a street from free text. "
                 "An area count cannot identify a repeatedly malfunctioning alarm or a responsible owner.")
     b.table(["ZIP area", "2024 false alarms"], ((r["label"], r["value"]) for r in d["neighborhoods_false_2024"]), ranked=True)
     b.heading("District totals")
     districts = d["district_series_2024"]
     b.table(["District", "2024 incidents", "Fires", "Fire share", "Service calls", "False alarms"],
-            ((key, sum(v.values()), v.get("Fire", 0), pct(v.get("Fire", 0), sum(v.values())),
+            ((key, sum(v.values()), v.get("Fire", 0), ratio(v.get("Fire", 0), sum(v.values())),
               v.get("Service call", 0), v.get("False alarm / false call", 0)) for key, v in districts.items()))
     missing = y["n"] - sum(sum(v.values()) for v in districts.values())
     if missing:
@@ -175,7 +179,7 @@ def main():
             {"Confined cooking (113)": cooking, "Building (111)": buildings})
     b.chart("cFamily", "Fires by broader group", years, loss["family_year"], kind="bar", stacked=True)
     b.table(["Fire group · 2012–2024", "Fires", "Fire share", "Estimated loss"],
-            ((name, count, pct(count, sum(fires)), money(loss["family_loss"][name])) for name, count in loss["family_tot"]))
+            ((name, count, ratio(count, sum(fires)), money(loss["family_loss"][name])) for name, count in loss["family_tot"]))
     b.paragraph(f"Estimated loss combines reported property and contents damage in nominal dollars. "
                 f"{loss['total_loss_events']:,} incidents recorded positive amounts. Estimates may be incomplete and differ from insurance payments.")
     b.chart("cLoss", "Estimated loss by year · nominal dollars", years,

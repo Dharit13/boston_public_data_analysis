@@ -1,5 +1,6 @@
 """Run with python3 -m unittest discover -s crime-incidents."""
 from datetime import date, timedelta
+from hashlib import sha256
 import json
 import subprocess
 import sys
@@ -59,6 +60,28 @@ class PoliceAudit(unittest.TestCase):
             self.assertEqual(sum(r["value"] for r in s[key]), s["n"])
         self.assertEqual(s["core_by_year"][-1], {"year": 2025, "n": 120, "core": 84, "share": 70.0})
         self.assertEqual([r["year"] for r in s["leaders"] if r["district"] == "B3"], [2022, 2023, 2025])
+
+    def test_full_2025_rankings_match_source_and_summary(self):
+        # Independent RMS counts by primary description and by nonblank street
+        # and district on shoplifting reports. Pin every pair in count/label order.
+        y = self.d["y2025"]
+        summary = (HERE / "boston-police-summary.md").read_text().splitlines()
+        self.assertEqual(y["shop"], 4340)
+        for source, size, total, tenth, last, digest in [
+            (y["top_desc"], 114, y["n"], ("VANDALISM", 2474),
+             ("POSSESSION OF BURGLARIOUS TOOLS", 1),
+             "186c8eb40f2585d8922ff9af0fc885807e2dc6f6a36c041120b668205e811611"),
+            (self.d["repeat_shop_streets"], 220, y["shop"] - 3, ("BLUE HILL AVE (B2)", 108),
+             ("WORCESTER SQUARE (D4)", 1),
+             "41a1e07659984fd4fe0026a314eaad94ce41fc45888a230cbb37f7b5fdfda151"),
+        ]:
+            with self.subTest(size=size):
+                rows = [(r["label"], r["value"]) for r in source]
+                self.assertEqual((len(rows), sum(n for _, n in rows)), (size, total))
+                self.assertEqual((rows[9], rows[-1]), (tenth, last))
+                self.assertEqual(sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest(), digest)
+                expected = [f"| {label} | {n:,} |" for label, n in rows]
+                self.assertEqual([line for line in summary if line in expected], expected)
 
     def test_shots_have_two_units(self):
         s = self.d["shots_fired"]

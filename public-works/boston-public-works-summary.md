@@ -100,7 +100,9 @@ We grouped the City’s violation codes by their descriptions. Each ticket count
 
 </details>
 
-### Most common codes in 2025
+### Violation codes by 2025 ticket count
+
+The 44 codes appeared in 73,084 distinct ticket and code pairs. A ticket with several codes counts once under each of those codes.
 
 | Code | Source description | Tickets |
 | --- | --- | --- |
@@ -115,12 +117,44 @@ We grouped the City’s violation codes by their descriptions. Each ticket count
 | 22b | Unregistered motor vehicles- 2 | 295 |
 | 8 | Trash illegally dump container | 278 |
 
-<details><summary>Show remaining 2 of 12 rows</summary>
+<details><summary>Show remaining 34 of 44 rows</summary>
 
 | Code | Source description | Tickets |
 | --- | --- | --- |
 | 21b | illegal parking prop owner 2 | 252 |
 | 19a | Site Cleanliness license – WAR | 231 |
+| 27c | Occupying City prop wo permit | 225 |
+| 4 | Maint a dumpster wopermit | 215 |
+| 21a | illegal parking prop owner 1 | 188 |
+| 27b | Occupying City prop wo permit | 149 |
+| 19b | Site Cleanliness license – VIO | 140 |
+| 17b | Failure clear sidewalk - snow: | 113 |
+| 22a | Unregistered motor vehicles-1 | 101 |
+| 25 | No Number On A Building | 85 |
+| 15a | Removal snow private prop | 78 |
+| 9b | Illegal dumping 1-5 cubic yd.: | 65 |
+| 18 | Posting signs wo authority | 19 |
+| 26 | Non-Emergency Auto Repair | 18 |
+| 29 | Illegal Vending | 14 |
+| 33b | Graffiti on building- 2 | 13 |
+| 5 | Transporting refuse without pe | 10 |
+| 33a | Graffiti on building- 1 | 8 |
+| 15b | Removal snow private property | 7 |
+| 16b | Removal snow non-res property | 7 |
+| 15c | Removal snow private property | 6 |
+| 7 | Failure clean sidewalk com | 5 |
+| 16a | Removal snow non-res property | 4 |
+| 23b | Shopping Cart - 2 | 4 |
+| 28 | Illegal vending: fruit | 4 |
+| 15d | Removal snow private property | 3 |
+| 13 | Illegal dumping: Haz Waste | 2 |
+| 23a | Shopping Cart - 1 | 2 |
+| 39b | Sign: Zoning Code Art 11-2&sub | 2 |
+| 44 | Failure To Register | 2 |
+| 10a | Illegal dumping park | 1 |
+| 20a | Large building recycling- 1 | 1 |
+| 30b | Crying out wares - 2 | 1 |
+| 40 | Failure to secure a Re-Inspect | 1 |
 
 </details>
 
@@ -128,7 +162,7 @@ We grouped the City’s violation codes by their descriptions. Each ticket count
 
 ### Ticket locations in 2025
 
-Dorchester had the largest mapped total with 12,524 tickets. The analysis groups ZIP codes 02121, 02122, 02124 and 02125 as Dorchester. These ZIP groups approximate neighborhoods and can differ from the City’s labels in the work-zone and 311 files. Longer streets can cover more addresses, and the counts do not adjust for population or enforcement activity.
+Dorchester had the largest mapped total with 12,524 tickets. The area ranking covers 63,217 tickets and excludes 9 without a mapped ZIP code. The street ranking includes 2,219 distinct labels. The analysis groups ZIP codes 02121, 02122, 02124 and 02125 as Dorchester. These ZIP groups approximate neighborhoods and can differ from the City’s labels in the work-zone and 311 files. Longer streets can cover more addresses, and the counts do not adjust for population or enforcement activity.
 
 | ZIP-based area | 2025 tickets |
 | --- | --- |
@@ -143,18 +177,30 @@ Dorchester had the largest mapped total with 12,524 tickets. The analysis groups
 | Mattapan | 2,811 |
 | Mission Hill / Roxbury | 2,779 |
 
-<details><summary>Show remaining 2 of 12 rows</summary>
+<details><summary>Show remaining 14 of 24 rows</summary>
 
 | ZIP-based area | 2025 tickets |
 | --- | --- |
 | North End | 2,740 |
 | West End / Beacon Hill | 2,487 |
+| Jamaica Plain | 2,111 |
+| Fenway / Longwood | 1,819 |
+| Hyde Park | 1,643 |
+| Fenway / Kenmore | 1,560 |
+| Charlestown | 1,408 |
+| Roslindale | 1,376 |
+| Chinatown / Leather District | 772 |
+| West Roxbury | 711 |
+| Downtown / North End | 620 |
+| Beacon Hill / Downtown | 509 |
+| Financial District / Waterfront | 99 |
+| Seaport / Fort Point | 59 |
 
 </details>
 
 ### Open cases include older tickets
 
-118,982 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025.
+118,982 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025. The chart excludes 5 open tickets without a mapped ZIP code.
 
 ## Time
 

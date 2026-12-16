@@ -1,4 +1,5 @@
 """Run with python3 -m unittest discover -s fire-incidents."""
+from hashlib import sha256
 import json
 import subprocess
 import sys
@@ -88,6 +89,27 @@ class FireAudit(unittest.TestCase):
         self.assertEqual(self.stats["y2024"]["building_fires"], 352)
         self.assertEqual(self.stats["y2024"]["fires"], 3697)
         self.assertEqual(self.stats["y2024"]["cooking"], 2174)
+
+    def test_full_2024_rankings_match_source_and_summary(self):
+        # Independently grouped 2024 mapped primary IDs by code + description
+        # and, for 7xx incidents, ZIP area. Pin every pair in count/label order.
+        y = self.stats["y2024"]
+        summary = (HERE / "boston-fire-summary.md").read_text().splitlines()
+        for key, size, total, tenth, last, digest in [
+            ("top_types_2024", 122, y["n"], ("552 Police matter", 1177),
+             ("954 Rapid Police Response/Unable to speak freely", 1),
+             "d37cee662ad013f20f9da9464f806e73e3a30880de4a288dba49f6f743645bbc"),
+            ("neighborhoods_false_2024", 16, y["false_alarms"], ("East Boston", 986),
+             ("West Roxbury", 428),
+             "1448f0226f83a40edee444f9a9d537c055c83d1c72351690f0d686babdc2b9db"),
+        ]:
+            with self.subTest(key=key):
+                rows = [(r["label"], r["value"]) for r in self.stats[key]]
+                self.assertEqual((len(rows), sum(n for _, n in rows)), (size, total))
+                self.assertEqual((rows[9], rows[-1]), (tenth, last))
+                self.assertEqual(sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest(), digest)
+                expected = [f"| {label} | {n:,} |" for label, n in rows]
+                self.assertEqual([line for line in summary if line in expected], expected)
 
     def test_consistent_cohort_across_all_three_outputs(self):
         self.assertEqual(self.stats["boston_primaries"], self.area["n"])

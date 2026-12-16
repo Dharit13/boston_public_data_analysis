@@ -150,24 +150,47 @@ p { margin-bottom: 12px; color: #ccc; }
   background: #1e2a38; padding: 6px 10px;
 }
 .amount-toggle:hover { background: #263b52; }
-.beyond-limit { display: none; }
 .ranking-footer:not([hidden]) {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; margin: -10px 0 22px; color: #b9c3cf; font-size: .82rem;
+  flex-wrap: wrap; gap: 8px 12px; margin: -10px 0 22px; color: #b9c3cf; font-size: .82rem;
   font-variant-numeric: tabular-nums; overflow-anchor: none;
 }
+.ranking-footer:has(.ranking-toggle[aria-expanded="true"]) {
+  margin: 8px 0; padding: 10px 0; scroll-margin-top: 16px;
+  border-block: 1px solid #333;
+}
+.ranking-footer input { margin: 0; border-color: #526174; }
+.ranking-footer input[type="search"] { flex: 1 1 180px; min-width: 0; }
+.ranking-pages:not([hidden]) {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.ranking-pages label { white-space: nowrap; }
+.ranking-pages input { width: 5.25em; padding-inline: 5px; }
 .ranking-footer button {
   display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
   background: #1e2a38; color: #a7d2ff; border: 1px solid #466381;
   border-radius: 5px; font: inherit; font-weight: 600; padding: 10px 14px;
   scroll-margin-bottom: 6vh;
 }
-.ranking-footer button:hover { background: #263b52; border-color: #80b5ef; }
-.ranking-footer button::after {
+.ranking-pages button { padding: 9px 8px; }
+.ranking-footer button:disabled { opacity: .55; cursor: default; }
+.ranking-footer button:enabled:hover { background: #263b52; border-color: #80b5ef; }
+.ranking-toggle::after {
   content: ""; width: 6px; height: 6px; border: solid currentColor;
   border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
 }
-.ranking-footer button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.ranking-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+@media (max-width: 600px) {
+  .ranking-footer input[type="search"] { flex-basis: 100%; }
+  table[data-limit]:has(th:nth-child(2):last-child) th { white-space: normal; }
+  table[data-limit]:has(th:nth-child(2):last-child) td:first-child { overflow-wrap: anywhere; }
+  table[data-limit]:has(th:nth-child(2):last-child) :is(th,td):last-child {
+    text-align: right; width: 30%;
+  }
+  .ranking-pages:not([hidden]) { width: 100%; justify-content: space-between; }
+  .ranking-pages button { padding-inline: 6px; }
+  .ranking-pages input { width: 4.6em; }
+}
 data[title] { font-variant-numeric: tabular-nums; cursor: help; }
 td data[title] { white-space: nowrap; }
 .exact-amounts .stats:has(data) {

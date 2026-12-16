@@ -5,7 +5,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, HOURS, DAYS, MONTHS, change, money, pct  # noqa: E402
+from briefing import Briefing, HOURS, DAYS, MONTHS, change, money, pct, ratio  # noqa: E402
 
 
 def main():
@@ -139,10 +139,8 @@ def main():
         )
 
     def share(row):
-        if row["amount"] < 0 and row["year_total"] > 0:
-            # A single decimal would display these small negative shares as −0.0%.
-            return f"−{-100 * row['amount'] / row['year_total']:.4f}%"
-        return pct(row["amount"], row["year_total"])
+        # A single decimal would display these small negative shares as −0.0%.
+        return ratio(row["amount"], row["year_total"], digits=4 if row["amount"] < 0 else 1)
 
     b.table(
         [
@@ -174,13 +172,13 @@ def main():
     ]
     b.chart(
         "mixByYear",
-        "Annual permits by type",
+        "Annual permits by type, eight most common across 2012–2025 and all others",
         years,
         {**selected, "Other types": other},
         kind="bar",
         stacked=True,
     )
-    categories("types_2025", "Most frequent permit types in 2025")
+    categories("types_2025", "Permits issued by type in 2025")
     categories("occupancy_2025", "Permits by recorded occupancy group in 2025")
     categories(
         "valuation_2025",
@@ -193,10 +191,13 @@ def main():
     )
 
     b.tab("place", "Location and status")
+    mapped = sum(r["value"] for r in d["neighborhoods_2025"])
     b.paragraph(
-        "ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The table shows the most frequent mapped areas. Status is a snapshot of the 2025 issue cohort and can change over time."
+        "ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. "
+        f"The area ranking covers {mapped:,} permits and excludes {y['n'] - mapped:,} without a mapped ZIP code. "
+        "Status is a snapshot of the 2025 issue cohort and can change over time."
     )
-    categories("neighborhoods_2025", "Leading ZIP areas for 2025 permit issues")
+    categories("neighborhoods_2025", "Permits issued by ZIP-based area in 2025")
     categories("status_2025", "Status of 2025 permits at extraction")
     b.tab("timing", "Issue times")
     b.paragraph(
@@ -248,7 +249,13 @@ def main():
         f"Decisions on all {q['zba_appeals']:,} dated appeals, including partial 2026",
         "Appeals",
     )
-    categories("zba_districts_2025", "Leading zoning districts in 2025", "Appeals")
+    districts = d["zba_districts_2025"]
+    assigned = sum(r["value"] for r in districts)
+    b.paragraph(
+        f"The {len(districts):,} named districts account for {assigned:,} appeals in 2025. "
+        f"The ranking excludes {c['n'] - assigned:,} appeals without a district."
+    )
+    categories("zba_districts_2025", "Appeals by zoning district in 2025", "Appeals")
 
     b.tab("coverage", "Coverage and sources")
     b.paragraph(

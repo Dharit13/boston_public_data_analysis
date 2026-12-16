@@ -103,6 +103,9 @@ def summary(s):
     )
     codes = ranked_table("| Code | Events |\n| --- | ---: |",
                          [f"| `{v['label']}` | {v['value']:,} |" for v in s["results_2025"]])
+    reasons = ranked_table(
+        "| Two- or three-star failed check | Failed outcomes in 2025 |\n| --- | ---: |",
+        ["| " + r["label"].replace("|", r"\|") + f" | {r['value']:,} |" for r in sev["top_major"]])
     zips = sorted((r for r in s["fail_rate_zip_year"]
                    if r["year"] == 2025 and r["inspections"] >= 80),
                   key=lambda r: (-r["inspections"], r["zip"]))
@@ -139,6 +142,10 @@ Passes include `HE_Pass` and `HE_Filed`. Failures include `HE_Fail`, `HE_FailExt
 ## Failed checks within failed outcomes
 
 Of {y['fails']:,} failed outcomes, **{sev['major']:,} ({sev['major_share']:.1f}%)** had a two- or three-star check marked `Fail`. Another {sev['minor_only']:,} had only one-star failed checks among those with a star level, and {sev['unstarred']:,} had no failed starred check. Counting every high-star check regardless of status would give {sev['major_including_passed_checks']:,}. The snapshot cannot establish whether a check's status changed after inspection. This classification is an analytical description, not an official City grade.
+
+Each description counts once per failed outcome. An outcome can include multiple descriptions.
+
+{reasons}
 
 ## Time and geography
 

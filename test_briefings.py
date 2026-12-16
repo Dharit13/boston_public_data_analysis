@@ -45,6 +45,37 @@ def chart(slug, key):
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_rounded_percentages_keep_full_precision_and_missing_denominators(self):
+        from scripts.briefing import Briefing, change, ratio
+
+        b = Briefing(ROOT, "test", "Example", "Example")
+        values = [ratio(77, 170), ratio(144, 318), change(8, 7), ratio(1, 0)]
+        self.assertEqual(values, ["45.3%", "45.3%", "−12.5%", "—"])
+        b.table(["Share"], [(value,) for value in values])
+        html = "".join(b.panels)
+        keys = [float(x) for x in re.findall(r'data-sort-value="([^"]+)"', html)]
+        self.assertEqual(keys, [7700 / 170, 14400 / 318, -12.5])
+        self.assertGreater(keys[0], keys[1])
+        self.assertIn("<td>—</td>", html)
+        self.assertNotIn("data-sort-value", b.md[-1])
+
+    def test_large_rankings_keep_the_complete_payload_outside_the_initial_dom(self):
+        from scripts.briefing import Briefing
+
+        b = Briefing(ROOT, "test", "Example", "Example")
+        b.tab("places", "Places")
+        rows = [(f"Location {i}", 1001 - i) for i in range(1001)]
+        b.table(["Place", "Count"], rows, ranked=True)
+        html = "".join(b.panels)
+        self.assertEqual(html.count("<tr>"), 11)
+        self.assertIn("<td>Location 9</td>", html)
+        self.assertNotIn("Location 10", html)
+        self.assertIn("Search all 1,001", b.md[-1])
+        self.assertIn("#tab=places", b.md[-1])
+        script = b.extra_scripts["ranking-data-0.js"]
+        payload = json.loads(script.split("), ", 1)[1].removesuffix(");\n"))
+        self.assertEqual(payload, [[label, f"{n:,}"] for label, n in rows])
+
     def test_compact_currency_keeps_original_amounts(self):
         from scripts.briefing import amount_html
 

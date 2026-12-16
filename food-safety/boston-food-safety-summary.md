@@ -61,6 +61,152 @@ Passes include `HE_Pass` and `HE_Filed`. Failures include `HE_Fail`, `HE_FailExt
 
 Of 5,001 failed outcomes, **3,628 (72.5%)** had a two- or three-star check marked `Fail`. Another 1,274 had only one-star failed checks among those with a star level, and 99 had no failed starred check. Counting every high-star check regardless of status would give 4,032. The snapshot cannot establish whether a check's status changed after inspection. This classification is an analytical description, not an official City grade.
 
+Each description counts once per failed outcome. An outcome can include multiple descriptions.
+
+| Two- or three-star failed check | Failed outcomes in 2025 |
+| --- | ---: |
+| Controlling Pests (Pf) | 984 |
+| (A) Equipment  Food-Contact Surfaces  Nonfood-Contact Surfaces  and Utensils (Pf) | 543 |
+| (A)(2) and (B) Time/Temperature Control for Safety Food  Hot and Cold Holding (P) | 517 |
+| Using a Handwashing Sink-Operation and Maintenance (Pf) | 426 |
+| (A)-(P) Person-In-Charge-Duties (Pf) | 418 |
+| Ready-To-Eat Time/Temperature Control for Safety Food  Date Marking (Pf) | 367 |
+| Hand Drying Provision (Pf) | 360 |
+| Sanitizing Solutions  Testing Devices (Pf) | 344 |
+| Packaged and Unpackaged Food-Separation  Packaging  and Segregation (P) | 272 |
+| Handwashing Cleanser  Availability (Pf) | 250 |
+
+<details><summary>Show remaining 124 of 134 rows</summary>
+
+| Two- or three-star failed check | Failed outcomes in 2025 |
+| --- | ---: |
+| (A)(1) Time/Temperature Control for Safety Food  Hot and Cold Holding (P) | 211 |
+| Clean-up of Vomiting and Diarrheal Events (Pf) | 199 |
+| (A)  (B) and (C)(1)  (4)-(16) Demonstration (Pf) | 161 |
+| Backflow Prevention (P) | 154 |
+| Consumption of Animal Foods that are Raw  Undercooked  or Not Otherwise Processed to Eliminate Pathogens (Pf) | 141 |
+| Manual and Mechanical Warewashing Equipment  Chemical Sanitization-Temperature  pH  Concentration and Hardness (P) | 141 |
+| Backflow Prevention  Air Gap (P) | 133 |
+| Food Labels (Pf) | 122 |
+| Common Name-Working Containers (Pf) | 118 |
+| Cleaning Agents and Sanitizers  Availability (Pf) | 102 |
+| Temperature Measuring Devices  Manual and Mechanical Warewashing (Pf) | 102 |
+| Prohibiting Animals (Pf) | 96 |
+| Cooling  Heating  and Holding Capacities-Equipment (Pf) | 95 |
+| System Maintained in Good Repair (P) | 93 |
+| Food-Contact Surfaces-Cleanability (Pf) | 72 |
+| Shell stock  Maintaining Identification (Pf) | 72 |
+| Segregation and Location-Distressed Merchandise (Pf) | 70 |
+| Food Temperature Measuring Devices (Pf) | 67 |
+| Cooling (P) | 64 |
+| When to Wash (P) | 64 |
+| Mechanical Warewashing Equipment  Hot Water Sanitization Temperatures (Pf) | 63 |
+| (A )Cooling Methods (Pf) | 56 |
+| Assignment (Pf) | 53 |
+| Discarding or Reconditioning Unsafe  Adulterated  or Contaminated Food (P) | 53 |
+| Sanitizers  Criteria-Chemicals (P) | 52 |
+| Warewashing Machines  Temperature Measuring Devices (Pf) | 50 |
+| Conformance with Approved Procedures (Pf) | 43 |
+| Handwashing Sinks-Numbers and Capacities (Pf) | 43 |
+| Safe  Unadulterated and Honestly Presented (P) | 42 |
+| Compliance with Food Law (P) | 39 |
+| (A) Gloves  Use Limitation (P) | 38 |
+| Backflow Prevention Device  When Required (P) | 37 |
+| Equipment Food-Contact Surfaces and Utensils-Frequency (P) | 37 |
+| Warewashing Machines  Automatic Dispensing of Detergents and Sanitizers (Pf) | 37 |
+| Where to Wash (Pf) | 33 |
+| Cleaning Procedure (P) | 28 |
+| Manual and Mechanical Warewashing Equipment  Chemical Sanitization-Temperature  pH  Concentration and Hardness (Pf) | 28 |
+| Package Integrity (Pf) | 28 |
+| Handwashing Sinks  Installation (Pf) | 27 |
+| Handwashing Sinks-Location and Placement (Pf) | 27 |
+| Hot Water and Chemical-Methods (P) | 27 |
+| Reheating for Hot Holding (P) | 27 |
+| Temperature Measuring Devices-Functionality (Pf) | 27 |
+| Preventing Contamination from Hands (P) | 26 |
+| Capacity-Quantity and Availability (Pf) | 23 |
+| Warewashing Equipment  Determining Chemical Sanitizer Concentration (Pf) | 22 |
+| Separation-Storage (P) | 19 |
+| Time as a Public Health Control ( Pf) | 19 |
+| Rodent Bait Stations (P) | 18 |
+| (C)(2) (3) and (17) Demonstration (Pf) | 13 |
+| Conformance with Approved Procedures (P) | 13 |
+| Manual Warewashing  Sink Compartment Requirements (Pf) | 13 |
+| Before Use After Cleaning (P) | 11 |
+| Bottled Drinking Water (P) | 11 |
+| Food Display-Preventing Contamination by Consumers (P) | 11 |
+| Non-Continuous Cooking of Raw Animal Foods (Pf) | 11 |
+| Pressure (Pf) | 11 |
+| Preventing Contamination When Tasting (P) | 11 |
+| Preventing Contamination from Hands (Pf) | 11 |
+| Variance Requirement (Pf) | 11 |
+| Restriction and Storage-Medicines (P) | 10 |
+| Food Contact with Equipment  Utensils  and Linens (P) | 9 |
+| Manual Warewashing Equipment  Hot Water Sanitization Temperatures (P) | 9 |
+| Mechanical Warewashing Equipment  Wash Solution Temperature (Pf) | 9 |
+| Ice (P) | 8 |
+| Ice Used as Exterior Coolant  Prohibited as Ingredient (P) | 8 |
+| Restricted Use Pesticides  Criteria (P) | 8 |
+| Washing Fruits and Vegetables (Pf) | 8 |
+| (B) Good Repair and Calibration (Pf) | 7 |
+| Conveying Sewage (P) | 7 |
+| Ready-To-Eat Time/Temperature Control for Safety Food  Disposition (P) | 7 |
+| Warewashing Equipment  Cleaning Agents (Pf) | 7 |
+| Conditions of Use (P) | 6 |
+| Restriction-Presence and Use (Pf) | 6 |
+| Approved-Materials (P) | 5 |
+| Clean condition-Hands and Arms (P) | 5 |
+| Cleaning Maintenance Tools  Preventing Contamination (Pf) | 5 |
+| Records  Creation  & Retention (Pf) | 5 |
+| (A) & (C) Responsibility of Permit Holder  Person in Charge  and Conditional Employees (P) | 4 |
+| (A) Consumer Self-Service Operations (P) | 4 |
+| Parasite Destruction (P) | 4 |
+| Temperature Measuring Devices  Food-Accuracy (Pf) | 4 |
+| (B) and (C) Consumer Self-Service Operations (Pf) | 3 |
+| (O) Person in Charge-Duties (Pf) | 3 |
+| Exclusions & Restrictions (P) | 3 |
+| Reduced Oxygen Packaging  Criteria (Pf) | 3 |
+| Separation-Storage and Display  Stock and Retail Sale (P) | 3 |
+| Toilet Tissue  Availability (Pf) | 3 |
+| (A) Ceasing Operations and Reporting (Pf) | 2 |
+| (B) & (E) Responsibility of Permit Holder  Person in Charge  and Conditional Employees (Pf ) | 2 |
+| Approved System and Cleanable Fixtures (P) | 2 |
+| Characteristics-Materials for Construction and Repair (P) | 2 |
+| Conditions of Use (Pf) | 2 |
+| Food Temperature Measuring Devices (P) | 2 |
+| Handling Prohibition-Animals (Pf) | 2 |
+| Identifying Information  Prominence-Original Containers (Pf) | 2 |
+| Juice Treated-Commercially Processed (P) | 2 |
+| Manual Warewashing Equipment  Wash Solution Temperature (Pf) | 2 |
+| Poisonous or Toxic Material Containers-Container Prohibitions (P) | 2 |
+| Raw Animal Foods-Cooking (P) | 2 |
+| Raw Animal Foods-Cooking (Pf) | 2 |
+| Refrigerated Medicines  Storage (P) | 2 |
+| Single-Service and Single-Use Articles  Required Use (P) | 2 |
+| Time as a Public Health Control (P) | 2 |
+| Tracking Powders  Pest Control and Monitoring (P) | 2 |
+| Treating Juice (Pf) | 2 |
+| (D) and (F) Responsibility of Permit Holder  Person in Charge  and Conditional Employees Responsibility of the PIC to Exclude or Restrict (P) | 1 |
+| Backflow Prevention Device  Carbonator (P) | 1 |
+| CIP Equipment (Pf) | 1 |
+| Compliance with Food Law  (Pf) | 1 |
+| Documentation of Proposed Variance and Justification (Pf) | 1 |
+| Eggs (P) | 1 |
+| Non-Continuous Cooking of Raw Animal Foods (P) | 1 |
+| Prohibiting a Cross Connection (Pf) | 1 |
+| Protection from Unapproved Additives (P) | 1 |
+| Reduced Oxygen Packaging  Criteria (P) | 1 |
+| Removal  Adjustment  or Retention of Exclusions & Restrictions (P) | 1 |
+| Restriction and Storage-Medicines ( Pf) | 1 |
+| Shell stock Identification (Pf) | 1 |
+| Shucked Shellfish  Packaging and Identification (Pf) | 1 |
+| System Flushing and Sanitization-Operation and Maintenance (P) | 1 |
+| System-Distribution  Delivery  and Retention (Pf) | 1 |
+| Temperature Measuring Devices  Ambient Air and Water-Accuracy (Pf) | 1 |
+| uspension of Permit with Notice (P) | 1 |
+
+</details>
+
 ## Time and geography
 
 The busiest hour for recording results began at 11 a.m. Boston time (2,656 events). The clock covers every event, including administrative outcomes. It cannot establish when an inspector arrived, how long a visit took or how many inspectors were needed.

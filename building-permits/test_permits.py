@@ -83,6 +83,46 @@ class PermitsTest(unittest.TestCase):
         self.assertEqual(large["year_excluding"], 500000.29)
         self.assertEqual(negative["year_excluding"], 1000500000.31)
 
+    def test_rankings_keep_all_labels_even_when_the_trend_groups_minor_types(self):
+        labels = [f"Group {i:02d}" for i in range(16)]
+        self.src.write_text(
+            "permitnumber,issued_date,permittypedescr\n"
+            + "".join(f"{i},2025-01-02,{label}\n" for i, label in enumerate(reversed(labels)))
+        )
+        permits, qa = load_permits(self.src)
+        for permit in permits:
+            permit["neighborhood"] = permit["type"]
+        appeals = [
+            dict(year=2025, tracker_rows=1, missing_parent=0, decision="", zoning_district=label)
+            for label in reversed(labels)
+        ]
+        data = briefing_from_rows(permits, appeals, qa)
+        self.assertEqual([s["name"] for s in data["stacked"]["series"]], labels[:8])
+        for key in ("types_2025", "neighborhoods_2025", "zba_districts_2025"):
+            self.assertEqual(data[key], [{"label": label, "value": 1} for label in labels])
+
+    def test_full_rankings_reconcile_to_named_permits_and_appeals(self):
+        d = json.loads(
+            (Path(__file__).parent / "outputs/permits_stats.json").read_text()
+        )
+        for key, size, total in [
+            ("types_2025", 13, 36774),
+            ("neighborhoods_2025", 24, 36774 - 179),
+            ("zba_districts_2025", 28, 783 - 3),
+        ]:
+            with self.subTest(key=key):
+                rows = d[key]
+                self.assertEqual(len(rows), size)
+                self.assertEqual(len({r["label"] for r in rows}), size)
+                self.assertEqual(sum(r["value"] for r in rows), total)
+                self.assertEqual(rows, sorted(rows, key=lambda r: (-r["value"], r["label"])))
+        self.assertEqual(d["types_2025"][-1], {"label": "Foundation Permit", "value": 23})
+        self.assertEqual(d["neighborhoods_2025"][12], {"label": "Mattapan", "value": 1217})
+        self.assertEqual(d["zba_districts_2025"][8:10], [
+            {"label": "South End Neighborhood", "value": 43},
+            {"label": "Boston Proper", "value": 34},
+        ])
+
     def test_release(self):
         d = json.loads(
             (Path(__file__).parent / "outputs/permits_stats.json").read_text()

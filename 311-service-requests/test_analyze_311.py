@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import unittest
 
 from analyze_311 import briefing_from_rows, family_of, unify_legacy, unify_new
@@ -90,7 +92,44 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(family_of("", "Building Maintenance Violations"), "Housing / ISD")
         self.assertEqual(family_of("", "Construction Debris"), "Sanitation / streets")
 
-    def test_neighborhood_cutoff_applies_only_to_the_published_table(self):
+    def test_all_services_and_locations_survive_ties_and_input_reordering(self):
+        rows = [
+            dict(legacy(i), type=f"Type {i:02d}", street=f"Street {i:02d}", neighborhood="North")
+            for i in range(20)
+        ]
+        rows.extend([
+            dict(legacy(20), type="Type 10", street="Street 10", neighborhood="South"),
+            dict(legacy(21), type="Type 10", street="", neighborhood="North"),
+        ])
+        stats = briefing_from_rows(rows, {})
+        reverse = briefing_from_rows(reversed(rows), {})
+        for key in ("top_types_2025", "repeat_streets_2025"):
+            self.assertEqual(stats[key], reverse[key])
+        services = stats["top_types_2025"]
+        self.assertEqual(len(services), 20)
+        self.assertEqual(services[0], {"label": "Type 10", "value": 3})
+        self.assertEqual(services[-1], {"label": "Type 19", "value": 1})
+        locations = stats["repeat_streets_2025"]
+        self.assertEqual(len(locations), 21)
+        self.assertEqual(locations[10:12], [
+            {"label": "Street 10 (North)", "value": 1},
+            {"label": "Street 10 (South)", "value": 1},
+        ])
+
+    def test_legacy_rankings_reconcile_to_2025_source_counts(self):
+        data = json.loads((Path(__file__).parent / "outputs/311_briefing_stats.json").read_text())
+        services = data["top_types_2025"]
+        self.assertEqual(len(services), 161)
+        self.assertEqual(sum(r["value"] for r in services), 276093)
+        self.assertEqual(services[15], {"label": "Traffic Signal Inspection", "value": 4681})
+        self.assertEqual(services[-1], {"label": "Walk-In Service Inquiry", "value": 1})
+        locations = data["repeat_streets_2025"]
+        self.assertEqual(len(locations), 73504)
+        self.assertEqual(len({r["label"] for r in locations}), 73504)
+        self.assertEqual(sum(r["value"] for r in locations), 276093 - 1699)
+        self.assertEqual(locations[-1], {"label": "Pier 4 Eighth St (Charlestown)", "value": 1})
+
+    def test_neighborhood_ranking_keeps_all_nonblank_labels(self):
         labels = [f"Area {i}" for i in range(18)] + ["Area 7", "Boston", ""]
         rows = [dict(legacy(i), neighborhood=name) for i, name in enumerate(labels)]
         places = briefing_from_rows(rows, {})["neighborhoods_2025"]
@@ -100,8 +139,6 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual({r["label"] for r in places}, set(labels) - {""})
 
     def test_saved_release_cohorts_and_families_reconcile(self):
-        import json
-        from pathlib import Path
         data = json.loads((Path(__file__).parent / "outputs/311_briefing_stats.json").read_text())
         sla = data["on_time_2025"]
         self.assertEqual(sla["eligible"] + sla["closed_no_target"] + sla["open"], data["y2025"]["n"])

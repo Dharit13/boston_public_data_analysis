@@ -17,6 +17,8 @@ The 2025 extract contains 3,412 dispatches. The busiest local hour began at 5 p.
 
 In 2025 the primary street field includes 106 records labeled Interstate 93 and 26 labeled I93. The location table combines them under Interstate 93 (132). Exact variants of the road name are standardized, including on cross streets. Ramp names and intersections remain separate. Dispatch locations can differ from crash locations.
 
+Use **Show all** in the interactive briefing to search and page through all 1,527 street and intersection labels. Together they cover 3,243 of the 3,412 dispatches in 2025. The other 169 have no usable street or cross street. Tied counts are ordered alphabetically.
+
 The derived JSON uses `fatal_incidents` for the annual counts, `fatal_incidents_YYYY` for individual years and `fatal_modes` for incident classifications. The original City filename is unchanged.
 
 ## Reproduce

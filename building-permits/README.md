@@ -12,6 +12,8 @@ The [approved permits](https://data.boston.gov/dataset/approved-building-permits
 
 The [Zoning Board of Appeal tracker](https://data.boston.gov/dataset/zoning-board-of-appeal-tracker), `zba-tracker.csv`, contains dates through December 10, 2026. Each appeal number (`boa_apno`) counts once. Dates use submission, receipt and final decision in that order of preference. A single appeal can reference several applications, and a tracker row may lack a parent application ID. The 923 dated tracker rows for 2025 include 783 distinct appeals. Appeals remain separate from permit counts.
 
+Use **Show all** to search and page through the full 2025 rankings. All 13 permit types together cover 36,774 permits. The 24 ZIP-based areas cover 36,595 permits, leaving 179 without a mapped ZIP. The 28 named zoning districts account for 780 of 783 distinct appeals. Three appeals have no recorded district.
+
 Nominal declared values can repeat across documents on a project. Between 2019 and 2025, the total rose 12.4% including certificates of occupancy and fell 24.2% without them. Both figures describe sums of declarations. Estimating construction spending requires project-level linkage and review of unusually large entries.
 
 ## How sensitive are the totals?

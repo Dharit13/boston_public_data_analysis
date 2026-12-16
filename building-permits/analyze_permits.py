@@ -248,12 +248,13 @@ def load_zba(path: Path) -> tuple[list[dict], dict]:
     return list(seen.values()), out
 
 
-def _top(counter: Counter, n: int = 12) -> list[dict]:
+def _ranking(counter: Counter) -> list[dict]:
+    """Keep all named groups. The site controls the number visible at a time."""
     return [
         {"label": k, "value": v}
         for k, v in sorted(counter.items(), key=lambda x: (-x[1], x[0]))
         if k
-    ][:n]
+    ]
 
 
 def _days_in_year(year: int) -> int:
@@ -328,12 +329,9 @@ def briefing_from_rows(permits: list[dict], zba: list[dict], quality: dict) -> d
         if r["year"] in COMPLETE_YEARS:
             if r["type"]:
                 type_year[r["year"]][r["type"]] += 1
-    type_names = [
-        name
-        for name, _ in Counter(
-            r["type"] for r in permits if r["year"] in COMPLETE_YEARS and r["type"]
-        ).most_common(8)
-    ]
+    # This trend chart explicitly compares the eight most common types across years.
+    totals = Counter(r["type"] for r in permits if r["year"] in COMPLETE_YEARS and r["type"])
+    type_names = sorted(totals, key=lambda name: (-totals[name], name))[:8]
     stacked = {
         "years": COMPLETE_YEARS,
         "series": [
@@ -374,22 +372,22 @@ def briefing_from_rows(permits: list[dict], zba: list[dict], quality: dict) -> d
         "month_2025": [
             Counter(r["month"] for r in y2025).get(m, 0) for m in range(1, 13)
         ],
-        "types_2025": _top(Counter(r["type"] for r in y2025), 12),
-        "occupancy_2025": _top(occ_2025, 12),
+        "types_2025": _ranking(Counter(r["type"] for r in y2025)),
+        "occupancy_2025": _ranking(occ_2025),
         "valuation_2025": [
             {"label": k, "value": v / 100}
             for k, v in sorted(val_2025.items(), key=lambda kv: (-kv[1], kv[0]))
             if k
         ],
-        "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025), 12),
-        "status_2025": _top(Counter(r["status"] for r in y2025), 8),
+        "neighborhoods_2025": _ranking(Counter(r["neighborhood"] for r in y2025)),
+        "status_2025": _ranking(Counter(r["status"] for r in y2025)),
         "zba_2019": appeal_counts(2019),
         "zba_2025": appeal_counts(2025),
         "zba_2026_ytd": appeal_counts(2026),
-        "zba_decisions": _top(
-            Counter(r["decision"] or "No decision recorded" for r in zba), 8
+        "zba_decisions": _ranking(
+            Counter(r["decision"] or "No decision recorded" for r in zba)
         ),
-        "zba_districts_2025": _top(Counter(r["zoning_district"] for r in zba_2025), 8),
+        "zba_districts_2025": _ranking(Counter(r["zoning_district"] for r in zba_2025)),
         "vs_2019": {
             "permits_pct": change("n"),
             "valuation_pct": change("valuation"),

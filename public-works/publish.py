@@ -98,26 +98,36 @@ page.table(["Code family", "Tickets", "Assessed fines", "2025 codes"], [
     for r in d["families_2025"]], ranked=True)
 page.chart("cMix", "Five most common families across 2012–2025, tickets per year", years,
            {r["name"]: r["data"] for r in d["stacked_families"]["series"][:5]})
-page.heading("Most common codes in 2025")
+page.heading("Violation codes by 2025 ticket count")
+codes = d["top_codes_2025"]
+page.paragraph(
+    f"The {len(codes):,} codes appeared in {sum(r['n'] for r in codes):,} distinct ticket and code pairs. "
+    "A ticket with several codes counts once under each of those codes."
+)
 page.table(["Code", "Source description", "Tickets"],
-           [(r["code"], r["description"], r["n"]) for r in d["top_codes_2025"]], ranked=True)
+           [(r["code"], r["description"], r["n"]) for r in codes], ranked=True)
 
 page.tab("place", "Place and status")
 page.heading("Ticket locations in 2025")
 top = d["neighborhoods_2025"][0]
+mapped = sum(r["value"] for r in d["neighborhoods_2025"])
 page.paragraph(
-    f"{top['label']} had the largest mapped total with {top['value']:,} tickets. The analysis groups ZIP codes "
+    f"{top['label']} had the largest mapped total with {top['value']:,} tickets. "
+    f"The area ranking covers {mapped:,} tickets and excludes {n - mapped:,} without a mapped ZIP code. "
+    f"The street ranking includes {len(d['streets_2025']):,} distinct labels. The analysis groups ZIP codes "
     "02121, 02122, 02124 and 02125 as Dorchester. These ZIP groups approximate neighborhoods and can differ "
     "from the City’s labels in the work-zone and 311 files. Longer streets can cover more addresses, "
     "and the counts do not adjust for population or enforcement activity."
 )
-bars("cNb", "Leading ZIP-based areas by 2025 tickets", d["neighborhoods_2025"], "Tickets")
-bars("cStreet", "Most frequent street names on 2025 tickets", d["streets_2025"], "Tickets")
+bars("cNb", "2025 tickets by ZIP-based area", d["neighborhoods_2025"], "Tickets")
+bars("cStreet", "2025 tickets by recorded street", d["streets_2025"], "Tickets")
 page.table(["ZIP-based area", "2025 tickets"], [(r["label"], r["value"]) for r in d["neighborhoods_2025"]], ranked=True)
 page.heading("Open cases include older tickets")
+mapped_open = sum(r["value"] for r in current["neighborhoods"])
 page.paragraph(f"{current['n']:,} ticket identifiers had a latest status of Open across all years. "
-               f"This snapshot includes some of the {n:,} tickets first observed in 2025.")
-bars("cOpen", "Eight ZIP-based areas with the most open tickets at the snapshot", current["neighborhoods"], "Open tickets")
+               f"This snapshot includes some of the {n:,} tickets first observed in 2025. "
+               f"The chart excludes {current['n'] - mapped_open:,} open tickets without a mapped ZIP code.")
+bars("cOpen", "Open tickets by ZIP-based area at the snapshot", current["neighborhoods"], "Open tickets")
 
 page.tab("clock", "Time")
 page.heading("When the first status was recorded")
