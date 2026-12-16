@@ -140,8 +140,15 @@ In 2024, the most common alarm hour began at 11:00. Among fires it began at 18:0
 | 113 Cooking fire, confined to container | 2,174 |
 | 733 Smoke detector activation due to malfunction | 1,376 |
 | 552 Police matter | 1,177 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| Frequent incident types in 2024 | Count |
+| --- | --- |
 | 522 Water or steam leak | 941 |
 | 715 Local alarm system, malicious false alarm | 928 |
+
+</details>
 
 ### ZIP areas with the most recorded false alarms
 
@@ -159,8 +166,15 @@ The refreshed extract combines address fields. ZIP groups allow comparison witho
 | Jamaica Plain | 1,154 |
 | South Boston | 1,077 |
 | East Boston | 986 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| ZIP area | 2024 false alarms |
+| --- | --- |
 | Mattapan | 800 |
 | Charlestown | 563 |
+
+</details>
 
 ### District totals
 
@@ -195,12 +209,19 @@ Dorchester recorded the most fires in 13 of 13 years. Its fire count changed fro
 | Jamaica Plain | 32,450 | 3,356 | 348 | 1,788 | $16.61M |
 | South Boston | 30,764 | 2,561 | 217 | 1,475 | $20.76M |
 | East Boston | 28,625 | 2,704 | 289 | 1,305 | $52.51M |
+
+<details><summary>Show remaining 6 of 16 rows</summary>
+
+| ZIP area · 2012–2024 | Incidents | Fires | Building fires | Confined cooking | All loss |
+| --- | --- | --- | --- | --- | --- |
 | Mattapan | 22,546 | 3,025 | 261 | 1,998 | $26.69M |
 | West Roxbury | 18,167 | 1,668 | 137 | 837 | $13.69M |
 | Hyde Park | 18,138 | 2,318 | 223 | 1,266 | $21.86M |
 | Roslindale | 16,717 | 1,688 | 194 | 760 | $18.98M |
 | Charlestown | 15,742 | 1,337 | 100 | 477 | $13.65M |
 | Seaport / Fort Point | 9,378 | 616 | 45 | 227 | $6.90M |
+
+</details>
 
 | Year | Most primary incidents | Count | Most fires | Fires |
 | --- | --- | --- | --- | --- |

@@ -25,6 +25,8 @@ Fire, payroll, permits, food safety and Public Works group ZIPs 02121, 02122, 02
 
 Dollar amounts of $1.00M and above use **M** for millions and **B** for billions, rounded to two decimal places. Choose **Show exact amounts** for full values in the briefing text, tables and chart tooltips. Chart axes stay compact. Tables sort on the original amounts.
 
+Long rankings show the first ten entries. Choose **Show all** to expand a chart or table and **Show first 10** to collapse it. Sorting and search include every entry in the ranking. Time series and data quality checks stay visible in full.
+
 ## Preview and test without raw data
 
 Use Python 3.11 or later with an IANA time zone database. Run from the repository root.

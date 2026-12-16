@@ -66,9 +66,9 @@
 </tbody></table></div>
 <h2>What the tickets covered</h2>
 <p>We grouped the City’s violation codes by their descriptions. Each ticket counts once in every group it includes. This produced 68,016 ticket-and-family combinations from 63,226 ticket identifiers in 2025. Each fine counts once per ticket and code. The table lists the codes observed in 2025.</p>
-<h3>Tickets with each code family, 2025</h3><div class="chart-box"><canvas id="cFamily" role="img" aria-label="Tickets with each code family, 2025"></canvas></div>
-<h3>Assessed fines by family, 2025 (US dollars)</h3><div class="chart-box"><canvas id="cFines" data-currency="USD" role="img" aria-label="Assessed fines by family, 2025 (US dollars)"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Code family</th><th>Tickets</th><th>Assessed fines</th><th>2025 codes</th></tr></thead><tbody>
+<h3>Tickets with each code family, 2025</h3><div class="chart-box"><canvas id="cFamily" data-limit="10" role="img" aria-label="Tickets with each code family, 2025"></canvas></div>
+<h3>Assessed fines by family, 2025 (US dollars)</h3><div class="chart-box"><canvas id="cFines" data-currency="USD" data-limit="10" role="img" aria-label="Assessed fines by family, 2025 (US dollars)"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Code family</th><th>Tickets</th><th>Assessed fines</th><th>2025 codes</th></tr></thead><tbody>
 <tr><td>Trash storage and overflow</td><td>50,433</td><td><data value="2359425.00" title="$2,359,425.00">$2.36M</data></td><td>1, 2, 3</td></tr>
 <tr><td>Overgrown weeds</td><td>6,001</td><td>$90,015.00</td><td>24</td></tr>
 <tr><td>Sidewalk snow clearance</td><td>5,934</td><td>$462,850.00</td><td>17a, 17b, 17c</td></tr>
@@ -94,7 +94,7 @@
 </tbody></table></div>
 <h3>Five most common families across 2012–2025, tickets per year</h3><div class="chart-box"><canvas id="cMix" role="img" aria-label="Five most common families across 2012–2025, tickets per year"></canvas></div>
 <h2>Most common codes in 2025</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>Code</th><th>Source description</th><th>Tickets</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Code</th><th>Source description</th><th>Tickets</th></tr></thead><tbody>
 <tr><td>1</td><td>Improper storage trash: res</td><td>39,697</td></tr>
 <tr><td>3</td><td>Overfilling of barrel/dumpster</td><td>11,538</td></tr>
 <tr><td>24</td><td>Overgrown Weeds On Property</td><td>6,001</td></tr>
@@ -112,9 +112,9 @@
 <section id="place" class="tab-panel">
 <h2>Ticket locations in 2025</h2>
 <p>Dorchester had the largest mapped total with 12,524 tickets. The analysis groups ZIP codes 02121, 02122, 02124 and 02125 as Dorchester. These ZIP groups approximate neighborhoods and can differ from the City’s labels in the work-zone and 311 files. Longer streets can cover more addresses, and the counts do not adjust for population or enforcement activity.</p>
-<h3>Top 12 ZIP-based areas by 2025 tickets</h3><div class="chart-box"><canvas id="cNb" role="img" aria-label="Top 12 ZIP-based areas by 2025 tickets"></canvas></div>
-<h3>Top 12 street names by 2025 tickets</h3><div class="chart-box"><canvas id="cStreet" role="img" aria-label="Top 12 street names by 2025 tickets"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>ZIP-based area</th><th>2025 tickets</th></tr></thead><tbody>
+<h3>Leading ZIP-based areas by 2025 tickets</h3><div class="chart-box"><canvas id="cNb" data-limit="10" role="img" aria-label="Leading ZIP-based areas by 2025 tickets"></canvas></div>
+<h3>Most frequent street names on 2025 tickets</h3><div class="chart-box"><canvas id="cStreet" data-limit="10" role="img" aria-label="Most frequent street names on 2025 tickets"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>ZIP-based area</th><th>2025 tickets</th></tr></thead><tbody>
 <tr><td>Dorchester</td><td>12,524</td></tr>
 <tr><td>South Boston</td><td>4,933</td></tr>
 <tr><td>Brighton</td><td>4,402</td></tr>
@@ -130,7 +130,7 @@
 </tbody></table></div>
 <h2>Open cases include older tickets</h2>
 <p>118,982 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025.</p>
-<h3>Eight ZIP-based areas with the most open tickets at the snapshot</h3><div class="chart-box"><canvas id="cOpen" role="img" aria-label="Eight ZIP-based areas with the most open tickets at the snapshot"></canvas></div>
+<h3>Eight ZIP-based areas with the most open tickets at the snapshot</h3><div class="chart-box"><canvas id="cOpen" data-limit="10" role="img" aria-label="Eight ZIP-based areas with the most open tickets at the snapshot"></canvas></div>
 </section>
 <section id="clock" class="tab-panel">
 <h2>When the first status was recorded</h2>
@@ -146,8 +146,8 @@
 <h2>Work-zone report updated 2026-12-15</h2>
 <p class="callout warn">The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows have no permit and 26 contain apparent placeholders such as SINKHOLE or EXCA-. The number of distinct jobs cannot be established from these strings.</p>
 <p>30 strings have more than one category and 9 span multiple neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. Rows can repeat a location. The breakdowns use the City’s neighborhood labels and cover every entry, including rows without a usable permit.</p>
-<h3>Work-zone entries by project category (top eight)</h3><div class="chart-box"><canvas id="cWzCat" role="img" aria-label="Work-zone entries by project category (top eight)"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Project category</th><th>Report rows</th></tr></thead><tbody>
+<h3>Work-zone entries by project category</h3><div class="chart-box"><canvas id="cWzCat" data-limit="10" role="img" aria-label="Work-zone entries by project category"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Project category</th><th>Report rows</th></tr></thead><tbody>
 <tr><td>MAINTENANCE</td><td>193</td></tr>
 <tr><td>NEW CONDUIT AND/OR MAIN</td><td>153</td></tr>
 <tr><td>EMERGENCY</td><td>152</td></tr>
@@ -160,8 +160,8 @@
 <tr><td>NEW DRAIN LINE SERVICE CONNECTION</td><td>1</td></tr>
 <tr><td>NEW SEWER LINE SERVICE CONNECTION</td><td>1</td></tr>
 </tbody></table></div>
-<h3>Work-zone entries by neighborhood (top eight)</h3><div class="chart-box"><canvas id="cWzNb" role="img" aria-label="Work-zone entries by neighborhood (top eight)"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Neighborhood</th><th>Report rows</th></tr></thead><tbody>
+<h3>Work-zone entries by neighborhood</h3><div class="chart-box"><canvas id="cWzNb" data-limit="10" role="img" aria-label="Work-zone entries by neighborhood"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Neighborhood</th><th>Report rows</th></tr></thead><tbody>
 <tr><td>ALLSTON/BRIGHTON</td><td>77</td></tr>
 <tr><td>SOUTH DORCHESTER/MATTAPAN</td><td>71</td></tr>
 <tr><td>NORTH DORCHESTER</td><td>69</td></tr>

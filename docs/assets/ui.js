@@ -71,17 +71,52 @@ function lineChart(id, labels, series, opts) {
 function wrapTick(ctx, label, width) {
   const lines = [];
   let line = "";
-  for (const word of String(label).split(/\s+/)) {
-    const next = line ? line + " " + word : word;
+  // Wrap compound labels such as DORCHESTER/MATTAPAN without changing their text.
+  for (const part of String(label).split(/(?=\s)|(?<=[/-])/)) {
+    const next = line + part;
     if (line && ctx.measureText(next).width > width) {
       lines.push(line);
-      line = word;
+      line = part.trimStart();
     } else {
       line = next;
     }
   }
   lines.push(line);
   return lines;
+}
+
+// Keep the disclosure outside the scrolling table or resizable canvas box.
+function rankingControl(container, target, label, render) {
+  const limit = Number(target.dataset.limit);
+  const footer = document.createElement("div");
+  footer.className = "ranking-footer";
+  const status = document.createElement("span");
+  status.setAttribute("aria-live", "polite");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-controls", target.id);
+  footer.append(status, button);
+  container.after(footer);
+
+  let total = 0;
+  let expanded = false;
+  function update(count) {
+    if (count !== total) expanded = false;
+    total = count;
+    const visible = expanded ? total : Math.min(limit, total);
+    footer.hidden = total <= limit;
+    status.textContent = "Showing " + visible + " of " + total;
+    button.textContent = expanded ? "Show first " + limit : "Show all " + total;
+    button.setAttribute("aria-expanded", String(expanded));
+    button.setAttribute("aria-label", button.textContent + " · " + label);
+    render(visible);
+  }
+  button.addEventListener("click", () => {
+    expanded = !expanded;
+    update(total);
+    if (!expanded) button.scrollIntoView({ block: "end" });
+  });
+  return update;
 }
 
 // Keep small categories readable without inflating bars that are under one pixel.
@@ -113,7 +148,9 @@ function barChart(id, labels, series, opts) {
   const ctx = document.getElementById(id);
   if (!ctx) return;
   const horizontal = !!opts?.horizontal;
+  const limit = Number(ctx.dataset.limit) || labels.length;
   const ticks = {};
+  let setHeight;
   if (horizontal) {
     const drawing = ctx.getContext("2d");
     drawing.save();
@@ -123,12 +160,15 @@ function barChart(id, labels, series, opts) {
     drawing.restore();
     ticks.autoSkip = false;
     ticks.callback = value => lines[value];
-    const rowHeight = 16 * Math.max(...lines.map(label => label.length)) + 8;
-    ctx.parentElement.style.minHeight = (56 + labels.length * rowHeight) + "px";
+    setHeight = count => {
+      const rowHeight = 16 * Math.max(...lines.slice(0, count).map(label => label.length)) + 8;
+      ctx.parentElement.style.minHeight = (56 + count * rowHeight) + "px";
+    };
+    setHeight(Math.min(limit, labels.length));
   } else if (series.length > 4) {
     ctx.parentElement.classList.add("tall");
   }
-  new Chart(ctx, {
+  const chart = new Chart(ctx, {
     type: "bar",
     plugins: opts?.showValues ? [barValues(opts.currency)] : [],
     data: {
@@ -142,6 +182,8 @@ function barChart(id, labels, series, opts) {
     },
     options: {
       indexAxis: opts && opts.horizontal ? "y" : "x",
+      // Moving bars would briefly draw their value labels on top of one another.
+      ...(horizontal ? { animation: false } : {}),
       responsive: true,
       maintainAspectRatio: false,
       plugins: chartPlugins(series, opts),
@@ -151,6 +193,20 @@ function barChart(id, labels, series, opts) {
       },
     },
   });
+  if (!horizontal || labels.length <= limit) return;
+  const title = ctx.getAttribute("aria-label");
+  const update = rankingControl(ctx.parentElement, ctx, title, count => {
+    // Always start from the full source arrays so repeated toggles lose nothing.
+    chart.data.labels = labels.slice(0, count);
+    chart.data.datasets.forEach((dataset, i) => {
+      dataset.data = series[i].data.slice(0, count);
+    });
+    ctx.setAttribute("aria-label", title + " · " + count + " of " + labels.length);
+    setHeight(count);
+    chart.resize();
+    chart.update("none");
+  });
+  update(labels.length);
 }
 
 function pieChart(id, slices) {
@@ -254,6 +310,23 @@ function applyTableSort(table) {
   }
 }
 
+function bindTableRanking(table, viewport) {
+  const tbody = table.tBodies[0];
+  const label = Array.from(table.tHead.rows[0].cells, cell => cell.textContent).join(", ");
+  const update = rankingControl(viewport, table, label, count => {
+    // The earnings search owns row.hidden. Count only matches in the current sort order.
+    let matches = 0;
+    for (const row of tbody.rows) {
+      row.classList.toggle("beyond-limit", !row.hidden && ++matches > count);
+    }
+  });
+  const refresh = () => update(tbody.querySelectorAll("tr:not([hidden])").length);
+  refresh();
+  new MutationObserver(refresh).observe(tbody, {
+    childList: true, subtree: true, attributeFilter: ["hidden"],
+  });
+}
+
 function bindSortableTables() {
   if (!document.querySelector("table thead")) return;
   document.querySelectorAll(".tabs").forEach((tabs) => {
@@ -284,7 +357,7 @@ function bindSortableTables() {
     }
     tabs.after(hint);
   });
-  document.querySelectorAll("table").forEach((table) => {
+  document.querySelectorAll("table").forEach((table, index) => {
     if (table.dataset.sortable === "1") return;
     const viewport = document.createElement("div");
     viewport.className = "table-scroll";
@@ -295,6 +368,10 @@ function bindSortableTables() {
     viewport.append(table);
     if (!table.tHead || !table.tBodies.length) return;
     table.dataset.sortable = "1";
+    if (table.dataset.limit) {
+      if (!table.id) table.id = "ranking-" + index;
+      bindTableRanking(table, viewport);
+    }
     table.querySelectorAll("thead th").forEach(th => th.tabIndex = 0);
     table.addEventListener("keydown", (event) => {
       if (event.target.matches("thead th") && ["Enter", " "].includes(event.key)) {

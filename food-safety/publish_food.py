@@ -79,6 +79,15 @@ def intro(s):
 {clock(s)}</p>"""
 
 
+def ranked_table(header, rows):
+    preview = "\n".join([header, *rows[:10]])
+    if len(rows) <= 10:
+        return preview
+    more = "\n".join([header, *rows[10:]])
+    return (f"{preview}\n\n<details><summary>Show remaining {len(rows)-10} of {len(rows)} rows</summary>"
+            f"\n\n{more}\n\n</details>")
+
+
 def summary(s):
     q, y, ytd = s["quality"], s["y2025"], s["y2026_ytd"]
     sev = s["fail_severity"]["y2025"]
@@ -92,12 +101,15 @@ def summary(s):
         f"{w['always_pass_n']:,} | {w['repeat_n']:,} |"
         for w in s["place_windows"].values()
     )
-    codes = "\n".join(f"| `{v['label']}` | {v['value']:,} |" for v in s["results_2025"])
+    codes = ranked_table("| Code | Events |\n| --- | ---: |",
+                         [f"| `{v['label']}` | {v['value']:,} |" for v in s["results_2025"]])
     zips = sorted((r for r in s["fail_rate_zip_year"]
                    if r["year"] == 2025 and r["inspections"] >= 80),
                   key=lambda r: (-r["inspections"], r["zip"]))
-    table = "\n".join(f"| {r['zip']} | {r['neighborhood']} | {r['inspections']:,} | "
-                      f"{r['fails']:,} | {r['fail_rate']:.1f}% |" for r in zips[:8])
+    table = ranked_table(
+        "| ZIP | Approximate area | Outcomes | Failures | Failure share |\n| --- | --- | ---: | ---: | ---: |",
+        [f"| {r['zip']} | {r['neighborhood']} | {r['inspections']:,} | "
+         f"{r['fails']:,} | {r['fail_rate']:.1f}% |" for r in zips])
     return f"""# Boston food inspection outcomes
 
 [Interactive briefing]({URL}) · [Reproduction instructions](README.md) · [City result dictionary]({DICTIONARY})
@@ -122,8 +134,6 @@ Through **{date.fromisoformat(q['insp_max']):%d %B %Y}**, the partial 2026 extra
 
 Passes include `HE_Pass` and `HE_Filed`. Failures include `HE_Fail`, `HE_FailExt`, `HE_FAILNOR`, `Fail` and `Failed`. The annual table keeps `HE_NotReq` separate. Its other-events column includes all remaining codes.
 
-| Code | Events |
-| --- | ---: |
 {codes}
 
 ## Failed checks within failed outcomes
@@ -134,10 +144,8 @@ Of {y['fails']:,} failed outcomes, **{sev['major']:,} ({sev['major_share']:.1f}%
 
 {clock(s)} The clock covers every event, including administrative outcomes. It cannot establish when an inspector arrived, how long a visit took or how many inspectors were needed.
 
-The table shows the eight highest-volume ZIP codes with at least 80 pass/fail outcomes in 2025. ZIP labels approximate neighborhoods. The Dorchester label covers 02121, 02122, 02124 and 02125. Each ZIP retains its own rate. Differences in inspection mix, follow-ups and reporting limit comparisons.
+The table ranks ZIP codes with at least 80 pass/fail outcomes in 2025 by outcome count. ZIP labels approximate neighborhoods. The Dorchester label covers 02121, 02122, 02124 and 02125. Each ZIP retains its own rate. Differences in inspection mix, follow-ups and reporting limit comparisons.
 
-| ZIP | Approximate area | Outcomes | Failures | Failure share |
-| --- | --- | ---: | ---: | ---: |
 {table}
 
 ## License histories without business rankings

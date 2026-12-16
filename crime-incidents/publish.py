@@ -99,7 +99,7 @@ def main():
     b.chart("cMix", "One primary report group per report ID", years,
             {row["name"]: row["data"] for row in data["stacked"]["series"]}, kind="bar", stacked=True)
     b.table(["2025 report group", "Reports", "Share of reports"],
-            ((r["label"], r["value"], pct(r["value"], y["n"])) for r in y["workload"]))
+            ((r["label"], r["value"], pct(r["value"], y["n"])) for r in y["workload"]), ranked=True)
     b.paragraph("Service and administrative reports include investigations, medical assistance, verbal disputes and other service records. "
                 "Warrants and trespassing fall under enforcement. The broader assault group also includes threats and harassment.")
     b.paragraph(f"In 2025, Other includes {bicycle_no_mv[years.index(2025)]:,} bicycle injury reports "
@@ -122,17 +122,17 @@ def main():
     b.chart("cWeek", "2025 reports by weekday", DAYS, {"Reports": data["weekday_2025"]}, kind="bar")
     b.chart("cMonth", "2025 reports by month", MONTHS, {"Reports": data["month_2025"]}, kind="bar")
     b.table(["Most frequent primary descriptions in 2025", "Reports"],
-            ((r["label"], r["value"]) for r in y["top_desc"]))
+            ((r["label"], r["value"]) for r in y["top_desc"]), ranked=True)
     b.heading("Shoplifting reports by street and district")
     b.paragraph("A street can span many addresses. Listed locations may be places of reporting.")
-    b.table(["Street and district", "2025 shoplifting reports"], ((r["label"], r["value"]) for r in data["repeat_shop_streets"]))
+    b.table(["Street and district", "2025 shoplifting reports"], ((r["label"], r["value"]) for r in data["repeat_shop_streets"]), ranked=True)
 
     b.tab("city", "Districts")
     b.paragraph("District labels use a familiar neighborhood for orientation. Police district boundaries and neighborhood boundaries differ.")
     b.chart("cAreaVol", "Report volume in the five districts with the most reports in 2025", years,
             {r["district"]: data["area_volume"][r["district"]] for r in districts[:5]})
     b.table(["District", "2025 reports", "Selected offenses", "Service and admin", "Shoplifting"],
-            ((r["district"], r["incidents"], r["serious"], r["service"], r["shoplifting"]) for r in districts))
+            ((r["district"], r["incidents"], r["serious"], r["service"], r["shoplifting"]) for r in districts), ranked=True)
     b.paragraph(f"Another {y['n'] - sum(r['incidents'] for r in districts):,} reports lack a recognized district. "
                 "Shoplifting is a description flag, so the columns can overlap.")
     b.chart("cShootArea", "Shooting victims in the six highest-count districts across 2015–2025", victim_years, s["area_series"])
@@ -158,7 +158,7 @@ def main():
             {"Distinct IDs": [r["distinct_ids"] for r in shots["by_year"]]}, kind="bar")
     shot_rows = {r["label"]: r["value"] for r in shots["districts"]}
     b.table(["District · 2015–2025", "Victims", "Victim share", "Shots-fired rows"],
-            ((r["label"], r["value"], pct(r["value"], s["n"]), shot_rows[r["label"]]) for r in s["districts"]))
+            ((r["label"], r["value"], pct(r["value"], s["n"]), shot_rows[r["label"]]) for r in s["districts"]), ranked=True)
     b.heading("Victims in the 2015–2025 file")
     for key in ("race", "gender"):
         b.table(["Recorded " + key, "Victims", "Share of all victims"],

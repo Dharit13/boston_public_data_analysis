@@ -54,9 +54,9 @@
 </section>
 <section id="departments" class="tab-panel">
 <p>We grouped 144 school and education units together. The 75 groups outside the ten largest total <data value="300278339.25" title="$300,278,339.25">$300.28M</data>, or 12.23% of gross pay.</p>
-<h3>Largest groups by gross pay in 2025</h3><div class="chart-box"><canvas id="largest" data-currency="USD" role="img" aria-label="Largest groups by gross pay in 2025"></canvas></div>
+<h3>Department groups by gross pay in 2025</h3><div class="chart-box"><canvas id="largest" data-currency="USD" data-limit="10" role="img" aria-label="Department groups by gross pay in 2025"></canvas></div>
 <label for="department">Find a department</label><input type="search" id="department" class="search-group" autocomplete="off">
-<div style="overflow-x:auto"><table><thead><tr><th>Department</th><th>Rows</th><th>Gross pay</th><th>Share</th><th>Median</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Department</th><th>Rows</th><th>Gross pay</th><th>Share</th><th>Median</th></tr></thead><tbody>
 <tr><td>Education</td><td>12,806</td><td><data value="1094399696.77" title="$1,094,399,696.77">$1.09B</data></td><td>44.6%</td><td>$92,484.19</td></tr>
 <tr><td>Boston Police Department</td><td>3,094</td><td><data value="534478396.68" title="$534,478,396.68">$534.48M</data></td><td>21.8%</td><td>$178,751.45</td></tr>
 <tr><td>Boston Fire Department</td><td>1,805</td><td><data value="316676060.00" title="$316,676,060.00">$316.68M</data></td><td>12.9%</td><td>$174,515.75</td></tr>
@@ -149,7 +149,7 @@
 <h3>Annual overtime pay</h3><div class="chart-box"><canvas id="overtimeTrend" data-currency="USD" role="img" aria-label="Annual overtime pay"></canvas></div>
 <h3>Police Department payroll rows</h3><div class="chart-box"><canvas id="policeRows" role="img" aria-label="Police Department payroll rows"></canvas></div>
 <label for="otGroup">Filter overtime by department</label><input type="search" id="otGroup" class="search-group" autocomplete="off">
-<div style="overflow-x:auto"><table><thead><tr><th>Department</th><th>Overtime</th><th>Regular</th><th>Share of city overtime</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Department</th><th>Overtime</th><th>Regular</th><th>Share of city overtime</th></tr></thead><tbody>
 <tr><td>Boston Police Department</td><td><data value="101655214.50" title="$101,655,214.50">$101.66M</data></td><td><data value="307674421.08" title="$307,674,421.08">$307.67M</data></td><td>55.5%</td></tr>
 <tr><td>Boston Fire Department</td><td><data value="49885789.98" title="$49,885,789.98">$49.89M</data></td><td><data value="229634827.64" title="$229,634,827.64">$229.63M</data></td><td>27.2%</td></tr>
 <tr><td>Public Works Department</td><td><data value="8930813.88" title="$8,930,813.88">$8.93M</data></td><td><data value="23477748.47" title="$23,477,748.47">$23.48M</data></td><td>4.9%</td></tr>
@@ -240,7 +240,7 @@
 <section id="earners" class="tab-panel">
 <p>20 of the 20 largest gross payments in 2025 were in the Police Department. Select any reporting unit, the Education group or the citywide list. Amounts include the cents reported by the City. Gross includes pay components beyond those shown.</p>
 <label for="unit">Reporting unit</label><select id="unit"></select>
-<div style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Unit</th><th>Title</th><th>Gross</th><th>Regular</th><th>Overtime</th><th>Detail</th><th>Quinn</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Name</th><th>Unit</th><th>Title</th><th>Gross</th><th>Regular</th><th>Overtime</th><th>Detail</th><th>Quinn</th></tr></thead><tbody>
 </tbody></table></div>
 </section>
 <section id="changes" class="tab-panel">
@@ -262,100 +262,100 @@
 </tbody></table></div>
 <h3>2015 name keys appearing in each year (%)</h3><div class="chart-box"><canvas id="cohort" role="img" aria-label="2015 name keys appearing in each year (%)"></canvas></div>
 <p>10,246 keys from 2015 appeared in 2025. Of those, 9,739 appeared in all eleven reports and accounted for 51.91% of 2025 gross pay.</p>
-<h2>Within each group, 2024 to 2025</h2>
+<h2>Groups by number of distinct name keys in 2025</h2>
 <p>Group counts include transfers between departments. The added share uses current keys and the absent share uses prior keys. A dash indicates a zero denominator.</p>
 <label for="changeGroup">Find a group</label><input type="search" id="changeGroup" class="search-group" autocomplete="off">
-<div style="overflow-x:auto"><table><thead><tr><th>Group</th><th>2024 keys</th><th>2025 keys</th><th>Added</th><th>Added share</th><th>Absent</th><th>Absent share</th></tr></thead><tbody>
-<tr><td>ASD Human Resources</td><td>92</td><td>93</td><td>29</td><td>31.18%</td><td>28</td><td>30.43%</td></tr>
-<tr><td>ASD Intergvernmtl Relations</td><td>9</td><td>7</td><td>0</td><td>0.00%</td><td>2</td><td>22.22%</td></tr>
-<tr><td>ASD Office Of Labor Relation</td><td>13</td><td>13</td><td>5</td><td>38.46%</td><td>5</td><td>38.46%</td></tr>
-<tr><td>ASD Office of Budget Mangmnt</td><td>29</td><td>29</td><td>6</td><td>20.69%</td><td>6</td><td>20.69%</td></tr>
-<tr><td>Age Strong</td><td>97</td><td>103</td><td>16</td><td>15.53%</td><td>10</td><td>10.31%</td></tr>
-<tr><td>Assessing Department</td><td>84</td><td>88</td><td>15</td><td>17.05%</td><td>11</td><td>13.10%</td></tr>
-<tr><td>Auditing Department</td><td>41</td><td>43</td><td>6</td><td>13.95%</td><td>4</td><td>9.76%</td></tr>
-<tr><td>Black Male Ad</td><td>12</td><td>14</td><td>3</td><td>21.43%</td><td>1</td><td>8.33%</td></tr>
-<tr><td>Boston City Council</td><td>156</td><td>141</td><td>47</td><td>33.33%</td><td>62</td><td>39.74%</td></tr>
-<tr><td>Boston Cntr - Youth &amp; Families</td><td>414</td><td>460</td><td>128</td><td>27.83%</td><td>82</td><td>19.81%</td></tr>
-<tr><td>Boston Fire Department</td><td>1,915</td><td>1,801</td><td>86</td><td>4.78%</td><td>200</td><td>10.44%</td></tr>
-<tr><td>Boston Police Department</td><td>3,481</td><td>3,087</td><td>275</td><td>8.91%</td><td>669</td><td>19.22%</td></tr>
-<tr><td>Boston Public Library</td><td>533</td><td>556</td><td>60</td><td>10.79%</td><td>37</td><td>6.94%</td></tr>
-<tr><td>Boston Retirement System</td><td>54</td><td>61</td><td>8</td><td>13.11%</td><td>1</td><td>1.85%</td></tr>
-<tr><td>Boston School Committee</td><td>10</td><td>9</td><td>2</td><td>22.22%</td><td>3</td><td>30.00%</td></tr>
-<tr><td>Budget</td><td>27</td><td>31</td><td>10</td><td>32.26%</td><td>6</td><td>22.22%</td></tr>
-<tr><td>Business Services</td><td>92</td><td>94</td><td>26</td><td>27.66%</td><td>24</td><td>26.09%</td></tr>
-<tr><td>Capital Planning</td><td>14</td><td>17</td><td>4</td><td>23.53%</td><td>1</td><td>7.14%</td></tr>
-<tr><td>Cemetery Division</td><td>28</td><td>33</td><td>7</td><td>21.21%</td><td>2</td><td>7.14%</td></tr>
-<tr><td>Chief of Staff</td><td>16</td><td>18</td><td>6</td><td>33.33%</td><td>4</td><td>25.00%</td></tr>
-<tr><td>City Clerk</td><td>15</td><td>17</td><td>2</td><td>11.76%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Comm. for Persons with Disabil</td><td>9</td><td>9</td><td>1</td><td>11.11%</td><td>1</td><td>11.11%</td></tr>
-<tr><td>Communications</td><td>14</td><td>11</td><td>2</td><td>18.18%</td><td>5</td><td>35.71%</td></tr>
-<tr><td>Consumer Affairs &amp; Licensing</td><td>26</td><td>27</td><td>3</td><td>11.11%</td><td>2</td><td>7.69%</td></tr>
-<tr><td>Data Info and Sys Improvement</td><td>1</td><td>11</td><td>10</td><td>90.91%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Dpt of Innovation &amp; Technology</td><td>177</td><td>201</td><td>46</td><td>22.89%</td><td>22</td><td>12.43%</td></tr>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Group</th><th>2024 keys</th><th>2025 keys</th><th>Added</th><th>Added share</th><th>Absent</th><th>Absent share</th></tr></thead><tbody>
 <tr><td>Education</td><td>12,673</td><td>12,789</td><td>1,471</td><td>11.50%</td><td>1,355</td><td>10.69%</td></tr>
-<tr><td>Election Dept-Listing Board</td><td>27</td><td>23</td><td>19</td><td>82.61%</td><td>23</td><td>85.19%</td></tr>
-<tr><td>Election Division</td><td>38</td><td>47</td><td>13</td><td>27.66%</td><td>4</td><td>10.53%</td></tr>
-<tr><td>Emergency Preparedness</td><td>25</td><td>27</td><td>7</td><td>25.93%</td><td>5</td><td>20.00%</td></tr>
-<tr><td>Enrollment Services</td><td>10</td><td>9</td><td>0</td><td>0.00%</td><td>1</td><td>10.00%</td></tr>
-<tr><td>Environment Department</td><td>47</td><td>56</td><td>23</td><td>41.07%</td><td>14</td><td>29.79%</td></tr>
-<tr><td>Equity</td><td>16</td><td>20</td><td>12</td><td>60.00%</td><td>8</td><td>50.00%</td></tr>
-<tr><td>Facilities Management</td><td>631</td><td>609</td><td>38</td><td>6.24%</td><td>60</td><td>9.51%</td></tr>
-<tr><td>Fair Housing &amp; Equity</td><td>13</td><td>13</td><td>1</td><td>7.69%</td><td>1</td><td>7.69%</td></tr>
-<tr><td>Finance</td><td>31</td><td>25</td><td>5</td><td>20.00%</td><td>11</td><td>35.48%</td></tr>
-<tr><td>Finance Commission</td><td>3</td><td>4</td><td>1</td><td>25.00%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Food &amp; Nutrition Services</td><td>654</td><td>667</td><td>130</td><td>19.49%</td><td>117</td><td>17.89%</td></tr>
-<tr><td>Human Rights Commission</td><td>0</td><td>1</td><td>1</td><td>100.00%</td><td>0</td><td>—</td></tr>
-<tr><td>Human Services</td><td>49</td><td>52</td><td>12</td><td>23.08%</td><td>9</td><td>18.37%</td></tr>
-<tr><td>Immigrant Advancement</td><td>17</td><td>17</td><td>2</td><td>11.76%</td><td>2</td><td>11.76%</td></tr>
-<tr><td>Inspectional Services Dept</td><td>235</td><td>244</td><td>26</td><td>10.66%</td><td>17</td><td>7.23%</td></tr>
-<tr><td>Institutional Advancemt</td><td>3</td><td>3</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>LGBTQ+ Advancement</td><td>5</td><td>6</td><td>1</td><td>16.67%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Labor Compliance &amp; Worker Prot</td><td>15</td><td>15</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Labor Relations</td><td>20</td><td>15</td><td>3</td><td>20.00%</td><td>8</td><td>40.00%</td></tr>
-<tr><td>Law Department</td><td>79</td><td>77</td><td>12</td><td>15.58%</td><td>14</td><td>17.72%</td></tr>
-<tr><td>Legal Advisor</td><td>2</td><td>2</td><td>2</td><td>100.00%</td><td>2</td><td>100.00%</td></tr>
-<tr><td>Mayor&#x27;s Office</td><td>61</td><td>81</td><td>30</td><td>37.04%</td><td>10</td><td>16.39%</td></tr>
-<tr><td>Neighborhood Services</td><td>70</td><td>76</td><td>15</td><td>19.74%</td><td>9</td><td>12.86%</td></tr>
-<tr><td>OPAT</td><td>23</td><td>23</td><td>12</td><td>52.17%</td><td>12</td><td>52.17%</td></tr>
-<tr><td>Off of Eco Opp &amp; Incl</td><td>40</td><td>42</td><td>6</td><td>14.29%</td><td>4</td><td>10.00%</td></tr>
-<tr><td>Off of Historic Pres</td><td>17</td><td>16</td><td>2</td><td>12.50%</td><td>3</td><td>17.65%</td></tr>
-<tr><td>Off of Part Budgeting</td><td>3</td><td>3</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Offc of Language and Communica</td><td>16</td><td>15</td><td>6</td><td>40.00%</td><td>7</td><td>43.75%</td></tr>
-<tr><td>Office of Arts &amp; Culture</td><td>31</td><td>51</td><td>21</td><td>41.18%</td><td>1</td><td>3.23%</td></tr>
-<tr><td>Office of Finance</td><td>13</td><td>12</td><td>2</td><td>16.67%</td><td>3</td><td>23.08%</td></tr>
-<tr><td>Office of Food Justice</td><td>11</td><td>10</td><td>2</td><td>20.00%</td><td>3</td><td>27.27%</td></tr>
-<tr><td>Office of Housing</td><td>170</td><td>163</td><td>17</td><td>10.43%</td><td>24</td><td>14.12%</td></tr>
-<tr><td>Office of Human Resources BPS</td><td>114</td><td>106</td><td>29</td><td>27.36%</td><td>37</td><td>32.46%</td></tr>
-<tr><td>Office of People Operations</td><td>8</td><td>8</td><td>3</td><td>37.50%</td><td>3</td><td>37.50%</td></tr>
-<tr><td>Office of Streets</td><td>42</td><td>45</td><td>10</td><td>22.22%</td><td>7</td><td>16.67%</td></tr>
-<tr><td>Office of Tourism</td><td>13</td><td>14</td><td>1</td><td>7.14%</td><td>0</td><td>0.00%</td></tr>
-<tr><td>Office ofWorkforce Development</td><td>65</td><td>78</td><td>21</td><td>26.92%</td><td>8</td><td>12.31%</td></tr>
-<tr><td>Operations</td><td>9</td><td>8</td><td>1</td><td>12.50%</td><td>2</td><td>22.22%</td></tr>
-<tr><td>Parks Department</td><td>389</td><td>396</td><td>73</td><td>18.43%</td><td>66</td><td>16.97%</td></tr>
-<tr><td>Planning</td><td>187</td><td>219</td><td>45</td><td>20.55%</td><td>13</td><td>6.95%</td></tr>
-<tr><td>Planning &amp; Engineering</td><td>65</td><td>71</td><td>12</td><td>16.90%</td><td>6</td><td>9.23%</td></tr>
-<tr><td>Procurement</td><td>39</td><td>36</td><td>1</td><td>2.78%</td><td>4</td><td>10.26%</td></tr>
-<tr><td>Property Management</td><td>190</td><td>197</td><td>33</td><td>16.75%</td><td>26</td><td>13.68%</td></tr>
-<tr><td>Public Facilities Department</td><td>88</td><td>89</td><td>8</td><td>8.99%</td><td>7</td><td>7.95%</td></tr>
-<tr><td>Public Works Department</td><td>405</td><td>401</td><td>63</td><td>15.71%</td><td>67</td><td>16.54%</td></tr>
-<tr><td>Registry Division</td><td>24</td><td>33</td><td>13</td><td>39.39%</td><td>4</td><td>16.67%</td></tr>
-<tr><td>Safety Services</td><td>87</td><td>90</td><td>15</td><td>16.67%</td><td>12</td><td>13.79%</td></tr>
-<tr><td>Strategy</td><td>1</td><td>1</td><td>1</td><td>100.00%</td><td>1</td><td>100.00%</td></tr>
-<tr><td>Supplier Diversity</td><td>12</td><td>14</td><td>4</td><td>28.57%</td><td>2</td><td>16.67%</td></tr>
-<tr><td>Traffic Division</td><td>365</td><td>410</td><td>102</td><td>24.88%</td><td>57</td><td>15.62%</td></tr>
+<tr><td>Boston Police Department</td><td>3,481</td><td>3,087</td><td>275</td><td>8.91%</td><td>669</td><td>19.22%</td></tr>
+<tr><td>Boston Fire Department</td><td>1,915</td><td>1,801</td><td>86</td><td>4.78%</td><td>200</td><td>10.44%</td></tr>
 <tr><td>Transportation</td><td>784</td><td>760</td><td>85</td><td>11.18%</td><td>109</td><td>13.90%</td></tr>
+<tr><td>Food &amp; Nutrition Services</td><td>654</td><td>667</td><td>130</td><td>19.49%</td><td>117</td><td>17.89%</td></tr>
+<tr><td>Facilities Management</td><td>631</td><td>609</td><td>38</td><td>6.24%</td><td>60</td><td>9.51%</td></tr>
+<tr><td>Boston Public Library</td><td>533</td><td>556</td><td>60</td><td>10.79%</td><td>37</td><td>6.94%</td></tr>
+<tr><td>Boston Cntr - Youth &amp; Families</td><td>414</td><td>460</td><td>128</td><td>27.83%</td><td>82</td><td>19.81%</td></tr>
+<tr><td>Traffic Division</td><td>365</td><td>410</td><td>102</td><td>24.88%</td><td>57</td><td>15.62%</td></tr>
+<tr><td>Public Works Department</td><td>405</td><td>401</td><td>63</td><td>15.71%</td><td>67</td><td>16.54%</td></tr>
+<tr><td>Parks Department</td><td>389</td><td>396</td><td>73</td><td>18.43%</td><td>66</td><td>16.97%</td></tr>
+<tr><td>Inspectional Services Dept</td><td>235</td><td>244</td><td>26</td><td>10.66%</td><td>17</td><td>7.23%</td></tr>
+<tr><td>Planning</td><td>187</td><td>219</td><td>45</td><td>20.55%</td><td>13</td><td>6.95%</td></tr>
+<tr><td>Dpt of Innovation &amp; Technology</td><td>177</td><td>201</td><td>46</td><td>22.89%</td><td>22</td><td>12.43%</td></tr>
+<tr><td>Property Management</td><td>190</td><td>197</td><td>33</td><td>16.75%</td><td>26</td><td>13.68%</td></tr>
+<tr><td>Office of Housing</td><td>170</td><td>163</td><td>17</td><td>10.43%</td><td>24</td><td>14.12%</td></tr>
+<tr><td>Boston City Council</td><td>156</td><td>141</td><td>47</td><td>33.33%</td><td>62</td><td>39.74%</td></tr>
+<tr><td>Office of Human Resources BPS</td><td>114</td><td>106</td><td>29</td><td>27.36%</td><td>37</td><td>32.46%</td></tr>
+<tr><td>Age Strong</td><td>97</td><td>103</td><td>16</td><td>15.53%</td><td>10</td><td>10.31%</td></tr>
+<tr><td>Business Services</td><td>92</td><td>94</td><td>26</td><td>27.66%</td><td>24</td><td>26.09%</td></tr>
+<tr><td>ASD Human Resources</td><td>92</td><td>93</td><td>29</td><td>31.18%</td><td>28</td><td>30.43%</td></tr>
+<tr><td>Safety Services</td><td>87</td><td>90</td><td>15</td><td>16.67%</td><td>12</td><td>13.79%</td></tr>
+<tr><td>Public Facilities Department</td><td>88</td><td>89</td><td>8</td><td>8.99%</td><td>7</td><td>7.95%</td></tr>
+<tr><td>Assessing Department</td><td>84</td><td>88</td><td>15</td><td>17.05%</td><td>11</td><td>13.10%</td></tr>
+<tr><td>Mayor&#x27;s Office</td><td>61</td><td>81</td><td>30</td><td>37.04%</td><td>10</td><td>16.39%</td></tr>
+<tr><td>Office ofWorkforce Development</td><td>65</td><td>78</td><td>21</td><td>26.92%</td><td>8</td><td>12.31%</td></tr>
+<tr><td>Law Department</td><td>79</td><td>77</td><td>12</td><td>15.58%</td><td>14</td><td>17.72%</td></tr>
+<tr><td>Neighborhood Services</td><td>70</td><td>76</td><td>15</td><td>19.74%</td><td>9</td><td>12.86%</td></tr>
+<tr><td>Planning &amp; Engineering</td><td>65</td><td>71</td><td>12</td><td>16.90%</td><td>6</td><td>9.23%</td></tr>
+<tr><td>Boston Retirement System</td><td>54</td><td>61</td><td>8</td><td>13.11%</td><td>1</td><td>1.85%</td></tr>
+<tr><td>Environment Department</td><td>47</td><td>56</td><td>23</td><td>41.07%</td><td>14</td><td>29.79%</td></tr>
 <tr><td>Transportation-Parking Clerk</td><td>50</td><td>53</td><td>10</td><td>18.87%</td><td>7</td><td>14.00%</td></tr>
+<tr><td>Human Services</td><td>49</td><td>52</td><td>12</td><td>23.08%</td><td>9</td><td>18.37%</td></tr>
+<tr><td>Office of Arts &amp; Culture</td><td>31</td><td>51</td><td>21</td><td>41.18%</td><td>1</td><td>3.23%</td></tr>
+<tr><td>Workers Compensation Service</td><td>49</td><td>48</td><td>13</td><td>27.08%</td><td>14</td><td>28.57%</td></tr>
+<tr><td>Election Division</td><td>38</td><td>47</td><td>13</td><td>27.66%</td><td>4</td><td>10.53%</td></tr>
+<tr><td>Office of Streets</td><td>42</td><td>45</td><td>10</td><td>22.22%</td><td>7</td><td>16.67%</td></tr>
+<tr><td>Auditing Department</td><td>41</td><td>43</td><td>6</td><td>13.95%</td><td>4</td><td>9.76%</td></tr>
+<tr><td>Off of Eco Opp &amp; Incl</td><td>40</td><td>42</td><td>6</td><td>14.29%</td><td>4</td><td>10.00%</td></tr>
+<tr><td>Procurement</td><td>39</td><td>36</td><td>1</td><td>2.78%</td><td>4</td><td>10.26%</td></tr>
+<tr><td>Cemetery Division</td><td>28</td><td>33</td><td>7</td><td>21.21%</td><td>2</td><td>7.14%</td></tr>
+<tr><td>Registry Division</td><td>24</td><td>33</td><td>13</td><td>39.39%</td><td>4</td><td>16.67%</td></tr>
 <tr><td>Treasury-Collecting Division</td><td>28</td><td>33</td><td>8</td><td>24.24%</td><td>3</td><td>10.71%</td></tr>
 <tr><td>Treasury-Treasury Division</td><td>37</td><td>33</td><td>5</td><td>15.15%</td><td>9</td><td>24.32%</td></tr>
-<tr><td>Veterans&#x27; Services</td><td>17</td><td>15</td><td>3</td><td>20.00%</td><td>5</td><td>29.41%</td></tr>
-<tr><td>Women&#x27;s Advancement</td><td>4</td><td>5</td><td>3</td><td>60.00%</td><td>2</td><td>50.00%</td></tr>
-<tr><td>Workers Compensation Service</td><td>49</td><td>48</td><td>13</td><td>27.08%</td><td>14</td><td>28.57%</td></tr>
+<tr><td>Budget</td><td>27</td><td>31</td><td>10</td><td>32.26%</td><td>6</td><td>22.22%</td></tr>
+<tr><td>ASD Office of Budget Mangmnt</td><td>29</td><td>29</td><td>6</td><td>20.69%</td><td>6</td><td>20.69%</td></tr>
+<tr><td>Consumer Affairs &amp; Licensing</td><td>26</td><td>27</td><td>3</td><td>11.11%</td><td>2</td><td>7.69%</td></tr>
+<tr><td>Emergency Preparedness</td><td>25</td><td>27</td><td>7</td><td>25.93%</td><td>5</td><td>20.00%</td></tr>
+<tr><td>Finance</td><td>31</td><td>25</td><td>5</td><td>20.00%</td><td>11</td><td>35.48%</td></tr>
+<tr><td>Election Dept-Listing Board</td><td>27</td><td>23</td><td>19</td><td>82.61%</td><td>23</td><td>85.19%</td></tr>
+<tr><td>OPAT</td><td>23</td><td>23</td><td>12</td><td>52.17%</td><td>12</td><td>52.17%</td></tr>
+<tr><td>Equity</td><td>16</td><td>20</td><td>12</td><td>60.00%</td><td>8</td><td>50.00%</td></tr>
+<tr><td>Chief of Staff</td><td>16</td><td>18</td><td>6</td><td>33.33%</td><td>4</td><td>25.00%</td></tr>
+<tr><td>Capital Planning</td><td>14</td><td>17</td><td>4</td><td>23.53%</td><td>1</td><td>7.14%</td></tr>
+<tr><td>City Clerk</td><td>15</td><td>17</td><td>2</td><td>11.76%</td><td>0</td><td>0.00%</td></tr>
+<tr><td>Immigrant Advancement</td><td>17</td><td>17</td><td>2</td><td>11.76%</td><td>2</td><td>11.76%</td></tr>
+<tr><td>Off of Historic Pres</td><td>17</td><td>16</td><td>2</td><td>12.50%</td><td>3</td><td>17.65%</td></tr>
 <tr><td>Youth Employment &amp; Opportunity</td><td>16</td><td>16</td><td>1</td><td>6.25%</td><td>1</td><td>6.25%</td></tr>
+<tr><td>Labor Compliance &amp; Worker Prot</td><td>15</td><td>15</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
+<tr><td>Labor Relations</td><td>20</td><td>15</td><td>3</td><td>20.00%</td><td>8</td><td>40.00%</td></tr>
+<tr><td>Offc of Language and Communica</td><td>16</td><td>15</td><td>6</td><td>40.00%</td><td>7</td><td>43.75%</td></tr>
+<tr><td>Veterans&#x27; Services</td><td>17</td><td>15</td><td>3</td><td>20.00%</td><td>5</td><td>29.41%</td></tr>
+<tr><td>Black Male Ad</td><td>12</td><td>14</td><td>3</td><td>21.43%</td><td>1</td><td>8.33%</td></tr>
+<tr><td>Office of Tourism</td><td>13</td><td>14</td><td>1</td><td>7.14%</td><td>0</td><td>0.00%</td></tr>
+<tr><td>Supplier Diversity</td><td>12</td><td>14</td><td>4</td><td>28.57%</td><td>2</td><td>16.67%</td></tr>
+<tr><td>ASD Office Of Labor Relation</td><td>13</td><td>13</td><td>5</td><td>38.46%</td><td>5</td><td>38.46%</td></tr>
+<tr><td>Fair Housing &amp; Equity</td><td>13</td><td>13</td><td>1</td><td>7.69%</td><td>1</td><td>7.69%</td></tr>
+<tr><td>Office of Finance</td><td>13</td><td>12</td><td>2</td><td>16.67%</td><td>3</td><td>23.08%</td></tr>
+<tr><td>Communications</td><td>14</td><td>11</td><td>2</td><td>18.18%</td><td>5</td><td>35.71%</td></tr>
+<tr><td>Data Info and Sys Improvement</td><td>1</td><td>11</td><td>10</td><td>90.91%</td><td>0</td><td>0.00%</td></tr>
+<tr><td>Office of Food Justice</td><td>11</td><td>10</td><td>2</td><td>20.00%</td><td>3</td><td>27.27%</td></tr>
+<tr><td>Boston School Committee</td><td>10</td><td>9</td><td>2</td><td>22.22%</td><td>3</td><td>30.00%</td></tr>
+<tr><td>Comm. for Persons with Disabil</td><td>9</td><td>9</td><td>1</td><td>11.11%</td><td>1</td><td>11.11%</td></tr>
+<tr><td>Enrollment Services</td><td>10</td><td>9</td><td>0</td><td>0.00%</td><td>1</td><td>10.00%</td></tr>
+<tr><td>Office of People Operations</td><td>8</td><td>8</td><td>3</td><td>37.50%</td><td>3</td><td>37.50%</td></tr>
+<tr><td>Operations</td><td>9</td><td>8</td><td>1</td><td>12.50%</td><td>2</td><td>22.22%</td></tr>
+<tr><td>ASD Intergvernmtl Relations</td><td>9</td><td>7</td><td>0</td><td>0.00%</td><td>2</td><td>22.22%</td></tr>
+<tr><td>LGBTQ+ Advancement</td><td>5</td><td>6</td><td>1</td><td>16.67%</td><td>0</td><td>0.00%</td></tr>
+<tr><td>Women&#x27;s Advancement</td><td>4</td><td>5</td><td>3</td><td>60.00%</td><td>2</td><td>50.00%</td></tr>
+<tr><td>Finance Commission</td><td>3</td><td>4</td><td>1</td><td>25.00%</td><td>0</td><td>0.00%</td></tr>
+<tr><td>Institutional Advancemt</td><td>3</td><td>3</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
+<tr><td>Off of Part Budgeting</td><td>3</td><td>3</td><td>0</td><td>0.00%</td><td>0</td><td>0.00%</td></tr>
+<tr><td>Legal Advisor</td><td>2</td><td>2</td><td>2</td><td>100.00%</td><td>2</td><td>100.00%</td></tr>
+<tr><td>Human Rights Commission</td><td>0</td><td>1</td><td>1</td><td>100.00%</td><td>0</td><td>—</td></tr>
+<tr><td>Strategy</td><td>1</td><td>1</td><td>1</td><td>100.00%</td><td>1</td><td>100.00%</td></tr>
 </tbody></table></div>
 </section>
 <section id="areas" class="tab-panel">
 <h2>Most common education titles in 2025</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>Title</th><th>Rows</th><th>Median pay</th><th>Gross</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Title</th><th>Rows</th><th>Median pay</th><th>Gross</th></tr></thead><tbody>
 <tr><td>Teacher</td><td>5,368</td><td>$122,847.90</td><td><data value="592005676.23" title="$592,005,676.23">$592.01M</data></td></tr>
 <tr><td>Paraprofessional</td><td>1,541</td><td>$54,695.64</td><td><data value="76074551.72" title="$76,074,551.72">$76.07M</data></td></tr>
 <tr><td>Lunch Hour Monitors</td><td>375</td><td>$12,192.17</td><td><data value="4545504.32" title="$4,545,504.32">$4.55M</data></td></tr>
@@ -369,7 +369,7 @@
 </tbody></table></div>
 <h2>Selected postal areas in 2025</h2>
 <p>These are groupings of reported postal codes. They cover only the listed ZIPs and do not establish residency. 21 rows lack a usable postal code.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Area</th><th>ZIP codes</th><th>Rows</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Area</th><th>ZIP codes</th><th>Rows</th></tr></thead><tbody>
 <tr><td>Dorchester</td><td>02121 02122 02124 02125</td><td>5,097</td></tr>
 <tr><td>Hyde Park</td><td>02136</td><td>1,873</td></tr>
 <tr><td>West Roxbury</td><td>02132</td><td>1,403</td></tr>

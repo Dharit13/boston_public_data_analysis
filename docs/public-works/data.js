@@ -623,7 +623,10 @@ window.PW = {
       "SERVICE",
       "CAPITAL",
       "SINKHOLE",
-      "TEST PITS"
+      "TEST PITS",
+      "DRILLING",
+      "NEW DRAIN LINE SERVICE CONNECTION",
+      "NEW SEWER LINE SERVICE CONNECTION"
     ],
     "series": [
       {
@@ -636,7 +639,10 @@ window.PW = {
           99,
           12,
           6,
-          4
+          4,
+          2,
+          1,
+          1
         ],
         "color": "#75b5ff"
       }
@@ -657,7 +663,13 @@ window.PW = {
       "SOUTH BOSTON",
       "SOUTH END/BACK BAY",
       "EAST BOSTON",
-      "ROXBURY"
+      "ROXBURY",
+      "MISSION HILL/FENWAY",
+      "JAMAICA PLAIN",
+      "BOSTON PROPER",
+      "NORTH END/BEACON HILL",
+      "HYDE PARK",
+      "CHARLESTOWN"
     ],
     "series": [
       {
@@ -670,7 +682,13 @@ window.PW = {
           62,
           61,
           59,
-          56
+          56,
+          51,
+          44,
+          40,
+          26,
+          25,
+          20
         ],
         "color": "#75b5ff"
       }

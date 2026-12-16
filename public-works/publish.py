@@ -95,12 +95,12 @@ bars("cFines", "Assessed fines by family, 2025 (US dollars)", assessed["by_famil
 fines = {r["label"]: r["value"] for r in assessed["by_family"]}
 page.table(["Code family", "Tickets", "Assessed fines", "2025 codes"], [
     (r["label"], r["value"], money(fines[r["label"]]), ", ".join(d["family_codes_2025"][r["label"]]))
-    for r in d["families_2025"]])
+    for r in d["families_2025"]], ranked=True)
 page.chart("cMix", "Five most common families across 2012–2025, tickets per year", years,
            {r["name"]: r["data"] for r in d["stacked_families"]["series"][:5]})
 page.heading("Most common codes in 2025")
 page.table(["Code", "Source description", "Tickets"],
-           [(r["code"], r["description"], r["n"]) for r in d["top_codes_2025"]])
+           [(r["code"], r["description"], r["n"]) for r in d["top_codes_2025"]], ranked=True)
 
 page.tab("place", "Place and status")
 page.heading("Ticket locations in 2025")
@@ -111,9 +111,9 @@ page.paragraph(
     "from the City’s labels in the work-zone and 311 files. Longer streets can cover more addresses, "
     "and the counts do not adjust for population or enforcement activity."
 )
-bars("cNb", "Top 12 ZIP-based areas by 2025 tickets", d["neighborhoods_2025"], "Tickets")
-bars("cStreet", "Top 12 street names by 2025 tickets", d["streets_2025"], "Tickets")
-page.table(["ZIP-based area", "2025 tickets"], [(r["label"], r["value"]) for r in d["neighborhoods_2025"]])
+bars("cNb", "Leading ZIP-based areas by 2025 tickets", d["neighborhoods_2025"], "Tickets")
+bars("cStreet", "Most frequent street names on 2025 tickets", d["streets_2025"], "Tickets")
+page.table(["ZIP-based area", "2025 tickets"], [(r["label"], r["value"]) for r in d["neighborhoods_2025"]], ranked=True)
 page.heading("Open cases include older tickets")
 page.paragraph(f"{current['n']:,} ticket identifiers had a latest status of Open across all years. "
                f"This snapshot includes some of the {n:,} tickets first observed in 2025.")
@@ -143,8 +143,8 @@ page.paragraph(
 )
 for field, key, title in [("categories", "cWzCat", "Project category"), ("neighborhoods", "cWzNb", "Neighborhood")]:
     rows = wz[field]
-    bars(key, f"Work-zone entries by {title.lower()} (top eight)", rows[:8], "Report rows")
-    page.table([title, "Report rows"], [(r["label"], r["value"]) for r in rows])
+    bars(key, f"Work-zone entries by {title.lower()}", rows, "Report rows")
+    page.table([title, "Report rows"], [(r["label"], r["value"]) for r in rows], ranked=True)
 page.heading("December 2016 streetlight inventory and December 2026 snow routes")
 page.paragraph(
     f"All {d['streetlights']['n']:,} records in the December 2016 streetlight inventory have coordinates. "

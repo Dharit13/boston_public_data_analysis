@@ -37,6 +37,7 @@ def main():
                 (r["label"], money(r["value"]) if currency else r["value"])
                 for r in items
             ],
+            ranked=True,
         )
 
     b.tab("overview", "Overview")

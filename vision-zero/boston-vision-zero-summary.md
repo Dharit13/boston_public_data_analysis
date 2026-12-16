@@ -142,8 +142,15 @@ Street names come from the primary field when available, then the reported cross
 | Centre St | 33 |
 | Columbia Rd | 33 |
 | William T Morrissey Blvd | 30 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| Category | Dispatches |
+| --- | --- |
 | Tremont St | 29 |
 | Commonwealth Ave | 25 |
+
+</details>
 
 ## Coverage and sources
 

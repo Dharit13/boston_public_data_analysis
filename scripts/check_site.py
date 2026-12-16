@@ -131,6 +131,68 @@ def check_charts(panel, label):
     )
 
 
+def check_rankings(page, panel, label):
+    """Compare previews with the first ten full entries, including every series."""
+    toggles = panel.locator(".ranking-footer button:visible").all()
+    if not toggles:
+        return 0
+
+    def entries(button):
+        return button.evaluate("""button => {
+            const target = document.getElementById(button.getAttribute("aria-controls"));
+            if (target.tagName === "TABLE") {
+                return [...target.tBodies[0].rows].filter(r => r.offsetHeight)
+                    .map(row => [...row.cells].map(c => c.textContent));
+            }
+            const chart = Chart.getChart(target);
+            return chart.data.labels.map((name, i) =>
+                [name, ...chart.data.datasets.map(s => s.data[i])]);
+        }""")
+
+    for button in toggles:
+        where = f"{label} {button.get_attribute('aria-controls')}"
+        preview = entries(button)
+        require(
+            len(preview) == 10 and button.get_attribute("aria-expanded") == "false",
+            f"{where} should start with ten entries",
+        )
+        button.press("Enter")
+        full = entries(button)
+        require(
+            len(full) > 10
+            and full[:10] == preview
+            and button.get_attribute("aria-expanded") == "true"
+            and button.inner_text() == "Show first 10",
+            f"{where} expansion lost or reordered entries",
+        )
+    check_layout(page, label + " expanded")
+    check_charts(panel, label + " expanded")
+    if panel.locator("#cFamily").count():
+        check_amounts(page, "public-works", "overview")
+    if panel.locator("#zipRate").count():
+        # Keep both ZIP charts in volume order, even for the failure rate.
+        page.evaluate("""() => {
+            const rows = [...document.querySelectorAll("#zipRows tr")];
+            for (const [id, col] of [["zipVolume", 2], ["zipRate", 4]]) {
+                const {labels, datasets} = Chart.getChart(id).data;
+                if (rows.length !== labels.length || rows.some((row, i) =>
+                    labels[i] !== row.cells[0].textContent ||
+                    datasets[0].data[i] !== Number(row.cells[col].textContent.replace(/[,%]/g, "")))) {
+                    throw Error(id + " does not match the expanded ZIP table");
+                }
+            }
+        }""")
+    for button in toggles:
+        full = entries(button)
+        button.press("Space")
+        require(
+            entries(button) == full[:10]
+            and button.inner_text() == f"Show all {len(full)}",
+            f"{label} collapse did not restore the preview",
+        )
+    return len(toggles)
+
+
 def check_currency_modes(page, label):
     """Check every amount against its raw value, including charts on inactive tabs."""
     if not page.locator("canvas[data-currency]").count():
@@ -174,7 +236,8 @@ def check_amounts(page, slug, key):
             "() => ['cFamily', 'cFines'].every(id => Chart.getChart(id)?.chartArea.width > 0)"
         )
         for exact in (False, True):
-            page.evaluate("""exact => {
+            page.evaluate(
+                """exact => {
                 for (const id of ["cFamily", "cFines"]) {
                     const chart = Chart.getChart(id);
                     chart.stop();
@@ -196,7 +259,9 @@ def check_amounts(page, slug, key):
                     if (JSON.stringify(labels) !== JSON.stringify(expected))
                         throw Error(id + " missing or incorrect bar values " + JSON.stringify(labels));
                 }
-            }""", exact)
+            }""",
+                exact,
+            )
             page.locator(".amount-toggle").click()
     if slug == "earnings" and key == "summary":
 
@@ -273,6 +338,15 @@ def check_filters(page, slug, key):
         }""")
         require(seen == 56, "Food filter options differ from the audited snapshot")
     elif slug == "earnings" and key == "earners":
+        toggle = page.locator("#earners .ranking-footer button")
+        short_unit = page.evaluate("""() => Object.keys(earningsLookup)
+            .find(name => earningsLookup[name].length < 10)""")
+        page.select_option("#unit", short_unit)
+        require(
+            not toggle.is_visible(), "Short payroll lookup still has an expand button"
+        )
+        page.select_option("#unit", "Citywide")
+        require(toggle.inner_text() == "Show all 20", "Payroll count did not refresh")
         seen = page.evaluate("""() => {
           const unit=document.getElementById('unit');
           for (const option of unit.options) {
@@ -299,15 +373,31 @@ def check_filters(page, slug, key):
         page.wait_for_function("""() => [...document.querySelectorAll('#earners tbody tr')].every(
           (r,i,rows) => !i || parseSortValue(rows[i-1].cells[3].textContent,true).n <=
           parseSortValue(r.cells[3].textContent,true).n)""")
+        visible = page.locator("#earners tbody tr:visible")
+        require(
+            visible.count() == 10
+            and visible.first.locator("td").nth(3).inner_text()
+            == page.evaluate("dollars(earningsLookup.Citywide.at(-1).tot)"),
+            "Payroll sort must include rows outside the preview",
+        )
     elif slug == "earnings" and key in {"departments", "changes", "overtime"}:
         panel = page.locator(".tab-panel.active")
         search = panel.locator("input.search-group")
-        search.fill("boston police")
-        # The search field directly precedes the table's outer wrapper.
-        visible = search.evaluate("""el => [...el.nextElementSibling.querySelectorAll('tbody tr')]
-            .filter(row => !row.hidden).map(row => row.cells[0].textContent)""")
-        require(visible == ["Boston Police Department"], f"Search failed on {key}")
+        table = panel.locator("table[data-limit]").first
+        rows = table.locator("tbody tr:visible")
+        last = table.locator("tbody tr").last.locator("td").first.inner_text()
+        for term, expected in [
+            ("boston police", "Boston Police Department"),
+            (last, last),
+        ]:
+            search.fill(term)
+            require(
+                rows.count() == 1
+                and rows.first.locator("td").first.inner_text() == expected,
+                f"{key} search failed for {term}",
+            )
         search.fill("")
+        require(rows.count() == 10, f"{key} search did not restore the preview")
 
 
 def check_viewport(browser, base, width, height):
@@ -376,6 +466,7 @@ def check_viewport(browser, base, width, height):
                 f"{where} not activated",
             )
             check_amounts(page, slug, key)
+            counts["rankings"] += check_rankings(page, active, where)
             check_filters(page, slug, key)
             check_layout(page, where)
             charts.extend(check_charts(active, where))
@@ -392,6 +483,7 @@ def check_viewport(browser, base, width, height):
         counts["tabs"] += len(tabs)
         counts["charts"] += len(charts)
         counts["sorts"] += 2
+    require(counts["rankings"] == 38, f"Unexpected ranking count {counts['rankings']}")
     for link in notes:
         response = page.goto(link, wait_until="load", timeout=30000)
         require(response.ok and not errors, f"Could not open {link} {errors}")
@@ -423,7 +515,7 @@ def main():
                 )
                 try:
                     totals = Counter()
-                    for width, height in [(1440, 900), (390, 844)]:
+                    for width, height in [(1440, 900), (390, 844), (320, 760)]:
                         totals.update(check_viewport(browser, base, width, height))
                     print("All desktop and mobile checks passed", dict(totals))
                 finally:

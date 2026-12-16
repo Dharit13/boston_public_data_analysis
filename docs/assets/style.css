@@ -150,6 +150,24 @@ p { margin-bottom: 12px; color: #ccc; }
   background: #1e2a38; padding: 6px 10px;
 }
 .amount-toggle:hover { background: #263b52; }
+.beyond-limit { display: none; }
+.ranking-footer:not([hidden]) {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin: -10px 0 22px; color: #b9c3cf; font-size: .82rem;
+  font-variant-numeric: tabular-nums; overflow-anchor: none;
+}
+.ranking-footer button {
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  background: #1e2a38; color: #a7d2ff; border: 1px solid #466381;
+  border-radius: 5px; font: inherit; font-weight: 600; padding: 10px 14px;
+  scroll-margin-bottom: 6vh;
+}
+.ranking-footer button:hover { background: #263b52; border-color: #80b5ef; }
+.ranking-footer button::after {
+  content: ""; width: 6px; height: 6px; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
+}
+.ranking-footer button[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
 data[title] { font-variant-numeric: tabular-nums; cursor: help; }
 td data[title] { white-space: nowrap; }
 .exact-amounts .stats:has(data) {

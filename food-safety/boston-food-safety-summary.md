@@ -47,8 +47,15 @@ Passes include `HE_Pass` and `HE_Filed`. Failures include `HE_Fail`, `HE_FailExt
 | `HE_NotReq` | 30 |
 | `HE_TSOP` | 17 |
 | `HE_Misc` | 3 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| Code | Events |
+| --- | ---: |
 | `HE_FAILNOR` | 2 |
 | `HE_Closure` | 1 |
+
+</details>
 
 ## Failed checks within failed outcomes
 
@@ -58,7 +65,7 @@ Of 5,001 failed outcomes, **3,628 (72.5%)** had a two- or three-star check marke
 
 The busiest hour for recording results began at 11 a.m. Boston time (2,656 events). The clock covers every event, including administrative outcomes. It cannot establish when an inspector arrived, how long a visit took or how many inspectors were needed.
 
-The table shows the eight highest-volume ZIP codes with at least 80 pass/fail outcomes in 2025. ZIP labels approximate neighborhoods. The Dorchester label covers 02121, 02122, 02124 and 02125. Each ZIP retains its own rate. Differences in inspection mix, follow-ups and reporting limit comparisons.
+The table ranks ZIP codes with at least 80 pass/fail outcomes in 2025 by outcome count. ZIP labels approximate neighborhoods. The Dorchester label covers 02121, 02122, 02124 and 02125. Each ZIP retains its own rate. Differences in inspection mix, follow-ups and reporting limit comparisons.
 
 | ZIP | Approximate area | Outcomes | Failures | Failure share |
 | --- | --- | ---: | ---: | ---: |
@@ -70,6 +77,33 @@ The table shows the eight highest-volume ZIP codes with at least 80 pass/fail ou
 | 02118 | South End | 521 | 272 | 52.2% |
 | 02111 | Chinatown / Leather District | 520 | 246 | 47.3% |
 | 02125 | Dorchester | 499 | 270 | 54.1% |
+| 02135 | Brighton | 479 | 165 | 34.4% |
+| 02134 | Allston | 478 | 207 | 43.3% |
+
+<details><summary>Show remaining 18 of 28 rows</summary>
+
+| ZIP | Approximate area | Outcomes | Failures | Failure share |
+| --- | --- | ---: | ---: | ---: |
+| 02130 | Jamaica Plain | 457 | 233 | 51.0% |
+| 02127 | South Boston | 434 | 179 | 41.2% |
+| 02114 | West End / Beacon Hill | 420 | 116 | 27.6% |
+| 02122 | Dorchester | 392 | 189 | 48.2% |
+| 02119 | Roxbury | 383 | 171 | 44.6% |
+| 02124 | Dorchester | 352 | 159 | 45.2% |
+| 02109 | Downtown / North End | 345 | 149 | 43.2% |
+| 02110 | Financial District / Waterfront | 330 | 129 | 39.1% |
+| 02108 | Beacon Hill / Downtown | 318 | 144 | 45.3% |
+| 02131 | Roslindale | 293 | 132 | 45.1% |
+| 02132 | West Roxbury | 290 | 147 | 50.7% |
+| 02113 | North End | 268 | 97 | 36.2% |
+| 02136 | Hyde Park | 260 | 133 | 51.2% |
+| 02129 | Charlestown | 204 | 43 | 21.1% |
+| 02126 | Mattapan | 197 | 93 | 47.2% |
+| 02120 | Mission Hill / Roxbury | 193 | 102 | 52.8% |
+| 02121 | Dorchester | 170 | 77 | 45.3% |
+| 02199 | Back Bay / Bay Village | 113 | 41 | 36.3% |
+
+</details>
 
 ## License histories without business rankings
 

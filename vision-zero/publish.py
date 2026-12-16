@@ -29,7 +29,7 @@ def main():
             {unit: [r["value"] for r in items]},
             kind="horizontal",
         )
-        b.table(["Category", unit], [(r["label"], r["value"]) for r in items])
+        b.table(["Category", unit], [(r["label"], r["value"]) for r in items], ranked=True)
 
     b.tab("overview", "Overview")
     b.stats(

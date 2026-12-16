@@ -71,13 +71,15 @@
     <p id="codeSummary"></p>
     <div class="grid-2">
       <div>
-        <h3>All recorded results in 2025</h3>
-        <div class="chart-box tall"><canvas id="resultMix" role="img" aria-label="Count of each result code in the adjacent table"></canvas></div>
+        <h3>Recorded results in 2025</h3>
+        <div class="chart-box tall"><canvas id="resultMix" data-limit="10" role="img" aria-label="Events by result code"></canvas></div>
       </div>
-      <table>
-        <thead><tr><th>Code</th><th>Interpretation</th><th class="num">Events</th></tr></thead>
-        <tbody id="resultRows"></tbody>
-      </table>
+      <div>
+        <table data-limit="10">
+          <thead><tr><th>Code</th><th>Interpretation</th><th class="num">Events</th></tr></thead>
+          <tbody id="resultRows"></tbody>
+        </table>
+      </div>
     </div>
     <h2>Failed checks within failed outcomes</h2>
     <p id="bandSummary"></p>
@@ -116,13 +118,13 @@
 
   <div id="city" class="tab-panel">
     <h2>How outcomes varied by ZIP code in 2025</h2>
-    <p>Both charts use the same eight ZIP codes with the largest numbers of pass/fail outcomes. A high volume can reflect more establishments or more follow-up visits. Differences in case mix limit what we can infer about any area.</p>
+    <p>Both charts rank ZIP codes by the number of pass/fail outcomes, starting with the ten busiest. A high volume can reflect more establishments or more follow-up visits. Differences in case mix limit what we can infer about any area.</p>
     <div class="grid-2">
-      <div><h3>Pass/fail outcomes</h3><div class="chart-box"><canvas id="zipVolume" role="img" aria-label="Outcome counts for the eight highest-volume ZIP codes"></canvas></div></div>
-      <div><h3>Failure share (%)</h3><div class="chart-box"><canvas id="zipRate" role="img" aria-label="Failure percentage for the same eight ZIP codes"></canvas></div></div>
+      <div><h3>Pass/fail outcomes</h3><div class="chart-box"><canvas id="zipVolume" data-limit="10" role="img" aria-label="Outcomes by ZIP code"></canvas></div></div>
+      <div><h3>Failure share (%)</h3><div class="chart-box"><canvas id="zipRate" data-limit="10" role="img" aria-label="Failure percentage by ZIP code in order of outcome count"></canvas></div></div>
     </div>
     <h3>ZIP codes with at least 80 pass/fail outcomes</h3>
-    <table><thead><tr><th>ZIP</th><th>Approximate area</th><th class="num">Outcomes</th><th class="num">Failures</th><th class="num">Failure share</th></tr></thead><tbody id="zipRows"></tbody></table>
+    <table data-limit="10"><thead><tr><th>ZIP</th><th>Approximate area</th><th class="num">Outcomes</th><th class="num">Failures</th><th class="num">Failure share</th></tr></thead><tbody id="zipRows"></tbody></table>
     <p class="caption">ZIP codes approximate neighborhoods. The Dorchester label covers 02121, 02122, 02124 and 02125. Each ZIP retains its own rate. Smaller samples and missing ZIPs remain in citywide counts.</p>
   </div>
 
@@ -221,7 +223,6 @@ put("timing", "The busiest hour began at " + S.hour_2025.indexOf(peak) +
     num(S.weekday_2025[2]) + " and " + num(S.weekday_2025[1]) + " events.");
 const zipRows = S.fail_rate_zip_year.filter(r => r.year === 2025 && r.inspections >= 80)
   .sort((a,b) => b.inspections - a.inspections || a.zip.localeCompare(b.zip));
-const topZip = zipRows.slice(0,8);
 fill("zipRows", zipRows.map(r => [r.zip, r.neighborhood || "Unmapped", num(r.inspections), num(r.fails), pct(r.fail_rate)]), 2);
 const win = S.place_windows;
 const time = el("placeYear"), category = el("placeCategory");
@@ -267,8 +268,8 @@ barChart("starRows", ["One star", "Two stars", "Three stars"], [{label: "Rows", 
 barChart("hours", S.hour_2025.map((_, i) => String(i).padStart(2,"0")), [{label: "Events", data: S.hour_2025, color: blue}]);
 barChart("weekdays", dayLabels, [{label: "Events", data: S.weekday_2025, color: blue}]);
 barChart("months", monthLabels, [{label: "Events", data: S.month_2025, color: blue}]);
-barChart("zipVolume", topZip.map(r => r.zip), [{label: "Outcomes", data: topZip.map(r => r.inspections), color: blue}], {horizontal: true});
-barChart("zipRate", topZip.map(r => r.zip), [{label: "Failure share (%)", data: topZip.map(r => r.fail_rate), color: amber}], {horizontal: true});
+barChart("zipVolume", zipRows.map(r => r.zip), [{label: "Outcomes", data: zipRows.map(r => r.inspections), color: blue}], {horizontal: true});
+barChart("zipRate", zipRows.map(r => r.zip), [{label: "Failure share (%)", data: zipRows.map(r => r.fail_rate), color: amber}], {horizontal: true});
 barChart("categoryTrend", years, ["Food and drinks", "Take-out", "Retail food", "Mobile food"].map((label, i) => ({
   label, data: S.category_by_year.map(r => r[label]), color: [blue, green, amber, "#b69cdb"][i]
 })), {stacked: true});

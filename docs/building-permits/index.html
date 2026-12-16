@@ -63,8 +63,8 @@
 </section>
 <section id="mix" class="tab-panel">
 <h3>Annual permits by type</h3><div class="chart-box"><canvas id="mixByYear" role="img" aria-label="Annual permits by type"></canvas></div>
-<h3>Most frequent permit types in 2025</h3><div class="chart-box"><canvas id="types_2025" role="img" aria-label="Most frequent permit types in 2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Permits</th></tr></thead><tbody>
+<h3>Most frequent permit types in 2025</h3><div class="chart-box"><canvas id="types_2025" data-limit="10" role="img" aria-label="Most frequent permit types in 2025"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Permits</th></tr></thead><tbody>
 <tr><td>Short Form Bldg Permit</td><td>11,437</td></tr>
 <tr><td>Electrical Permit</td><td>8,603</td></tr>
 <tr><td>Plumbing Permit</td><td>4,990</td></tr>
@@ -78,8 +78,8 @@
 <tr><td>Erect/New Construction</td><td>210</td></tr>
 <tr><td>Use of Premises</td><td>48</td></tr>
 </tbody></table></div>
-<h3>Permits by recorded occupancy group in 2025</h3><div class="chart-box"><canvas id="occupancy_2025" role="img" aria-label="Permits by recorded occupancy group in 2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Permits</th></tr></thead><tbody>
+<h3>Permits by recorded occupancy group in 2025</h3><div class="chart-box"><canvas id="occupancy_2025" data-limit="10" role="img" aria-label="Permits by recorded occupancy group in 2025"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Permits</th></tr></thead><tbody>
 <tr><td>1–2 family</td><td>14,489</td></tr>
 <tr><td>Commercial</td><td>9,920</td></tr>
 <tr><td>Multifamily</td><td>4,476</td></tr>
@@ -90,8 +90,8 @@
 <tr><td>Vacant land</td><td>227</td></tr>
 <tr><td>Unreported</td><td>12</td></tr>
 </tbody></table></div>
-<h3>Declared value by occupancy in 2025, dollars</h3><div class="chart-box"><canvas id="valuation_2025" data-currency="USD" role="img" aria-label="Declared value by occupancy in 2025, dollars"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Declared value</th></tr></thead><tbody>
+<h3>Declared value by occupancy in 2025, dollars</h3><div class="chart-box"><canvas id="valuation_2025" data-currency="USD" data-limit="10" role="img" aria-label="Declared value by occupancy in 2025, dollars"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Declared value</th></tr></thead><tbody>
 <tr><td>Commercial</td><td><data value="6084122677.32" title="$6,084,122,677.32">$6.08B</data></td></tr>
 <tr><td>Mixed</td><td><data value="2474852663.73" title="$2,474,852,663.73">$2.47B</data></td></tr>
 <tr><td>Multifamily</td><td><data value="1719100995.72" title="$1,719,100,995.72">$1.72B</data></td></tr>
@@ -106,8 +106,8 @@
 </section>
 <section id="place" class="tab-panel">
 <p>ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The table shows the most frequent mapped areas. Status is a snapshot of the 2025 issue cohort and can change over time.</p>
-<h3>Leading ZIP areas for 2025 permit issues</h3><div class="chart-box"><canvas id="neighborhoods_2025" role="img" aria-label="Leading ZIP areas for 2025 permit issues"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Permits</th></tr></thead><tbody>
+<h3>Leading ZIP areas for 2025 permit issues</h3><div class="chart-box"><canvas id="neighborhoods_2025" data-limit="10" role="img" aria-label="Leading ZIP areas for 2025 permit issues"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Permits</th></tr></thead><tbody>
 <tr><td>Dorchester</td><td>5,740</td></tr>
 <tr><td>Back Bay / Bay Village</td><td>2,692</td></tr>
 <tr><td>Jamaica Plain</td><td>2,275</td></tr>
@@ -121,8 +121,8 @@
 <tr><td>Fenway / Longwood</td><td>1,460</td></tr>
 <tr><td>Financial District / Waterfront</td><td>1,320</td></tr>
 </tbody></table></div>
-<h3>Status of 2025 permits at extraction</h3><div class="chart-box"><canvas id="status_2025" role="img" aria-label="Status of 2025 permits at extraction"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Permits</th></tr></thead><tbody>
+<h3>Status of 2025 permits at extraction</h3><div class="chart-box"><canvas id="status_2025" data-limit="10" role="img" aria-label="Status of 2025 permits at extraction"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Permits</th></tr></thead><tbody>
 <tr><td>Closed</td><td>19,967</td></tr>
 <tr><td>Open</td><td>16,807</td></tr>
 </tbody></table></div>
@@ -205,16 +205,16 @@
 <tr><td>2024</td><td>704</td><td>911</td><td>19</td></tr>
 <tr><td>2025</td><td>783</td><td>923</td><td>31</td></tr>
 </tbody></table></div>
-<h3>Decisions on all 11,850 dated appeals, including partial 2026</h3><div class="chart-box"><canvas id="zba_decisions" role="img" aria-label="Decisions on all 11,850 dated appeals, including partial 2026"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Appeals</th></tr></thead><tbody>
+<h3>Decisions on all 11,850 dated appeals, including partial 2026</h3><div class="chart-box"><canvas id="zba_decisions" data-limit="10" role="img" aria-label="Decisions on all 11,850 dated appeals, including partial 2026"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Appeals</th></tr></thead><tbody>
 <tr><td>Approved</td><td>8,851</td></tr>
 <tr><td>No decision recorded</td><td>1,382</td></tr>
 <tr><td>Denied</td><td>1,243</td></tr>
 <tr><td>Withdrawn</td><td>366</td></tr>
 <tr><td>Void</td><td>8</td></tr>
 </tbody></table></div>
-<h3>Leading zoning districts in 2025</h3><div class="chart-box"><canvas id="zba_districts_2025" role="img" aria-label="Leading zoning districts in 2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Appeals</th></tr></thead><tbody>
+<h3>Leading zoning districts in 2025</h3><div class="chart-box"><canvas id="zba_districts_2025" data-limit="10" role="img" aria-label="Leading zoning districts in 2025"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Appeals</th></tr></thead><tbody>
 <tr><td>Dorchester Neighborhood</td><td>127</td></tr>
 <tr><td>Jamaica Plain Neighborhood</td><td>63</td></tr>
 <tr><td>South Boston Neighborhood</td><td>62</td></tr>

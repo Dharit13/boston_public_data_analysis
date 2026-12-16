@@ -34,6 +34,7 @@ COLORS = [
 HOURS = [f"{h:02}:00" for h in range(24)]
 DAYS = "Mon Tue Wed Thu Fri Sat Sun".split()
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+RANK_LIMIT = 10
 
 
 def fmt(value):
@@ -149,7 +150,7 @@ class Briefing:
             )
         )
 
-    def table(self, headers, rows):
+    def table(self, headers, rows, *, ranked=False):
         def cells(row, tag):
             if len(row) != len(headers):
                 raise ValueError(f"Expected {len(headers)} columns in {row}")
@@ -167,8 +168,9 @@ class Briefing:
             )
 
         lines = [markdown(headers), markdown(["---"] * len(headers))]
+        limit = f' data-limit="{RANK_LIMIT}"' if ranked else ""
         self.panels.append(
-            f'<div style="overflow-x:auto"><table><thead>{cells(headers, "th")}</thead><tbody>'
+            f'<div style="overflow-x:auto"><table{limit}><thead>{cells(headers, "th")}</thead><tbody>'
         )
         for row in rows:
             row = [
@@ -178,6 +180,16 @@ class Briefing:
             self.panels.append(cells(row, "td"))
             lines.append(markdown(row))
         self.panels.append("</tbody></table></div>")
+        if ranked and len(lines) > RANK_LIMIT + 2:
+            # GitHub renders each side of the disclosure as its own table.
+            split = RANK_LIMIT + 2
+            lines[split:split] = [
+                "",
+                f"<details><summary>Show remaining {len(lines) - split} of {len(lines) - 2} rows</summary>",
+                "",
+                *lines[:2],
+            ]
+            lines.extend(["", "</details>"])
         self.md.append("\n".join(lines))
 
     def chart(
@@ -217,9 +229,10 @@ class Briefing:
             },
         }
         unit = ' data-currency="USD"' if currency else ""
+        limit = f' data-limit="{RANK_LIMIT}"' if kind == "horizontal" else ""
         self.panels.append(
             f'<h3>{escape(title)}</h3><div class="chart-box">'
-            f'<canvas id="{key}"{unit} role="img" aria-label="{escape(title)}"></canvas></div>'
+            f'<canvas id="{key}"{unit}{limit} role="img" aria-label="{escape(title)}"></canvas></div>'
         )
 
     def write(self, summary_name):

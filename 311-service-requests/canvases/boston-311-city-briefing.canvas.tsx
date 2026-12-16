@@ -18,6 +18,7 @@ type Chart = {
   series: { label: string; color: string; data: number[] }[];
   stacked: boolean;
   currency?: boolean;
+  previewRows?: number;
 };
 function amount(n: number, exact = false) {
   const scale = exact ? 1 : n >= 1e9 ? 1e9 : n >= 1e6 ? 1e6 : 1;
@@ -37,6 +38,15 @@ function Plot({ chart }: { chart: Chart }) {
     : Math.max(...series.map(s => s.data[i]))));
   const x = (i: number) => 91 + 396 * i / Math.max(1, labels.length - 1);
   const y = (v: number) => 168 - 148 * v / max;
+  const bars = chart.kind === "line" ? [] : labels.map((label, i) => <div key={i} style={{ display: "grid", gridTemplateColumns: "30% 1fr auto", alignItems: "center", gap: 9, marginBottom: 7 }}>
+    <span style={{ overflowWrap: "anywhere" }}>{label}</span>
+    <div style={{ background: "#25374a", display: stacked ? "flex" : "block" }}>
+      {series.map((s, k) => <div key={k} title={[s.label, format(s.data[i])].join(" · ")}
+        style={{ height: 12, width: (100*s.data[i]/max)+"%", background: s.color }} />)}
+    </div>
+    <span>{series.length === 1 ? format(series[0].data[i]) : ""}</span>
+  </div>);
+  const limit = chart.previewRows ?? bars.length;
   return <div style={{ padding: "10px 0" }}>
     <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
       {series.map((s, k) => <span key={k}><span style={{ color: s.color }} aria-hidden="true">■ </span>{s.label}</span>)}
@@ -57,15 +67,14 @@ function Plot({ chart }: { chart: Chart }) {
         </g>)}
       </svg>
     </div> : <div role="img" aria-label={title}>
-      {labels.map((label, i) => <div key={i} style={{ display: "grid", gridTemplateColumns: "30% 1fr auto", alignItems: "center", gap: 9, marginBottom: 7 }}>
-        <span style={{ overflowWrap: "anywhere" }}>{label}</span>
-        <div style={{ background: "#25374a", display: stacked ? "flex" : "block" }}>
-          {series.map((s, k) => <div key={k} title={[s.label, format(s.data[i])].join(" · ")}
-            style={{ height: 12, width: (100*s.data[i]/max)+"%", background: s.color }} />)}
-        </div>
-        <span>{series.length === 1 ? format(series[0].data[i]) : ""}</span>
-      </div>)}
+      {bars.slice(0, limit)}
     </div>}
+    {bars.length > limit && <details style={{ marginTop: 14 }}>
+      <summary style={{ cursor: "pointer", color: "#a8d8ff" }}>
+        Remaining {bars.length - limit} of {bars.length} categories
+      </summary>
+      {bars.slice(limit)}
+    </details>}
     <details style={{ marginTop: 14 }}>
       <summary style={{ cursor: "pointer", color: "#a8d8ff" }}>View exact values</summary>
       <div style={{ overflowX: "auto" }}>

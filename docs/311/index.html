@@ -28,7 +28,7 @@
 <div class="stat"><div class="stat-val">70,222</div><div class="stat-label">Still open in the 2025 file</div></div>
 <div class="stat"><div class="stat-val">4,129</div><div class="stat-label">New-system requests opened in 2025</div></div>
 </div>
-<h3>2025 legacy cases by status in the September 2026 file</h3><div class="chart-box"><canvas id="cOutcomes" role="img" aria-label="2025 legacy cases by status in the September 2026 file"></canvas></div>
+<h3>2025 legacy cases by status in the September 2026 file</h3><div class="chart-box"><canvas id="cOutcomes" data-limit="10" role="img" aria-label="2025 legacy cases by status in the September 2026 file"></canvas></div>
 <p class="callout warn">The legacy file recorded +8.8% compared with 2019 and −10.0% compared with 2024. Changes in service coverage make it impossible to tell from these totals alone how demand changed across Boston.</p>
 </section>
 <section id="overview" class="tab-panel">
@@ -91,7 +91,7 @@
 <tr><td>Fire / CO</td><td>96</td><td>30</td><td>0.0%</td></tr>
 </tbody></table></div>
 <h2>Most common legacy services in 2025</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>Service</th><th>Requests</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Service</th><th>Requests</th></tr></thead><tbody>
 <tr><td>Parking Enforcement</td><td>60,632</td></tr>
 <tr><td>Requests for Street Cleaning</td><td>20,917</td></tr>
 <tr><td>Improper Storage of Trash (Barrels)</td><td>20,083</td></tr>
@@ -108,7 +108,7 @@
 <tr><td>Tree Maintenance Requests</td><td>4,713</td></tr>
 <tr><td>Abandoned Vehicles</td><td>4,706</td></tr>
 </tbody></table></div>
-<h3>New-system requests by group through 2026-12-15</h3><div class="chart-box"><canvas id="cNew" role="img" aria-label="New-system requests by group through 2026-12-15"></canvas></div>
+<h3>New-system requests by group through 2026-12-15</h3><div class="chart-box"><canvas id="cNew" data-limit="10" role="img" aria-label="New-system requests by group through 2026-12-15"></canvas></div>
 <p>The new system recorded 105,517 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.</p>
 </section>
 <section id="department" class="tab-panel">
@@ -125,7 +125,7 @@
 <p>The timestamp comparison disagreed with the published on-time flag for 0 of 187,544 eligible closures.</p>
 <h2>How deadlines varied across police districts</h2>
 <p>E18 Hyde Park had the highest late share among eligible closures (20.9%). Differences in case mix, unresolved cases and target coverage limit comparisons between districts.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>District</th><th>All cases</th><th>Closed with target</th><th>Closed late</th><th>Late share</th><th>Open overdue</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>District</th><th>All cases</th><th>Closed with target</th><th>Closed late</th><th>Late share</th><th>Open overdue</th></tr></thead><tbody>
 <tr><td>D4 South End</td><td>52,999</td><td>32,532</td><td>3,027</td><td>9.3%</td><td>10,922</td></tr>
 <tr><td>A1 Downtown</td><td>33,507</td><td>22,680</td><td>2,070</td><td>9.1%</td><td>8,668</td></tr>
 <tr><td>C6 South Boston</td><td>28,804</td><td>16,895</td><td>1,614</td><td>9.6%</td><td>9,907</td></tr>
@@ -147,9 +147,9 @@
 <h3>Hour of opening, 2025 legacy requests</h3><div class="chart-box"><canvas id="cHour" role="img" aria-label="Hour of opening, 2025 legacy requests"></canvas></div>
 <h3>Weekday of opening, 2025 legacy requests</h3><div class="chart-box"><canvas id="cWeekday" role="img" aria-label="Weekday of opening, 2025 legacy requests"></canvas></div>
 <h3>Month of opening, 2025 legacy requests</h3><div class="chart-box"><canvas id="cMonth" role="img" aria-label="Month of opening, 2025 legacy requests"></canvas></div>
-<h2>Top 12 neighborhoods by 2025 legacy requests</h2>
-<p>Of the 22 neighborhood labels at intake, the 10 outside the table account for 41,352 requests. We also excluded 12,442 requests labeled only “Boston” and 1,875 without a neighborhood. These labels can differ from ZIP-based groups. The counts do not adjust for population or reporting rates.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Neighborhood</th><th>2025 requests</th></tr></thead><tbody>
+<h2>Neighborhoods by 2025 legacy requests</h2>
+<p>Of the 22 neighborhood labels at intake, the 12 outside the top 10 account for 60,466 requests. The table excludes 12,442 requests labeled only “Boston” and 1,875 without a neighborhood. These labels can differ from ZIP-based groups. The counts do not adjust for population or reporting rates.</p>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Neighborhood</th><th>2025 requests</th></tr></thead><tbody>
 <tr><td>Dorchester</td><td>34,831</td></tr>
 <tr><td>Roxbury</td><td>25,174</td></tr>
 <tr><td>South End</td><td>22,455</td></tr>
@@ -162,10 +162,20 @@
 <tr><td>Greater Mattapan</td><td>9,955</td></tr>
 <tr><td>Roslindale</td><td>9,601</td></tr>
 <tr><td>Hyde Park</td><td>9,513</td></tr>
+<tr><td>Beacon Hill</td><td>8,755</td></tr>
+<tr><td>West Roxbury</td><td>8,115</td></tr>
+<tr><td>Charlestown</td><td>7,724</td></tr>
+<tr><td>Fenway / Kenmore / Audubon Circle / Longwood</td><td>5,364</td></tr>
+<tr><td>Mission Hill</td><td>4,869</td></tr>
+<tr><td>South Boston</td><td>2,623</td></tr>
+<tr><td>Brighton</td><td>2,233</td></tr>
+<tr><td>Allston</td><td>1,179</td></tr>
+<tr><td>Mattapan</td><td>476</td></tr>
+<tr><td>Chestnut Hill</td><td>14</td></tr>
 </tbody></table></div>
 <h2>Most frequent location labels</h2>
 <p>A repeated address can be a shared intake location. Multiple cases can refer to one condition.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Recorded location and neighborhood</th><th>2025 requests</th></tr></thead><tbody>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Recorded location and neighborhood</th><th>2025 requests</th></tr></thead><tbody>
 <tr><td>391-397 Congress St (Boston)</td><td>377</td></tr>
 <tr><td>1138-1138 Washington St (South End)</td><td>360</td></tr>
 <tr><td>1 City Hall Plz (Boston)</td><td>271</td></tr>

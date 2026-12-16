@@ -61,6 +61,11 @@ We grouped 144 school and education units together. The 75 groups outside the te
 | Transportation | 761 | $25.92M | 1.1% | $33,696.22 |
 | Boston Cntr - Youth & Families | 460 | $22.95M | 0.9% | $51,208.13 |
 | Parks Department | 396 | $22.91M | 0.9% | $55,299.96 |
+
+<details><summary>Show remaining 75 of 85 rows</summary>
+
+| Department | Rows | Gross pay | Share | Median |
+| --- | --- | --- | --- | --- |
 | Inspectional Services Dept | 244 | $22.37M | 0.9% | $90,844.23 |
 | Planning | 219 | $20.52M | 0.8% | $89,492.35 |
 | Dpt of Innovation & Technology | 201 | $20.15M | 0.8% | $106,788.69 |
@@ -137,6 +142,8 @@ We grouped 144 school and education units together. The 75 groups outside the te
 | Strategy | 1 | $20,550.42 | 0.0% | $20,550.42 |
 | Human Rights Commission | 1 | $4,610.00 | 0.0% | $4,610.00 |
 
+</details>
+
 ## Overtime
 
 The City recorded $183.32M in overtime. Police accounted for 55.5%. In 93 rows, positive overtime exceeded regular pay. The pay records alone do not establish hours worked or why overtime was needed.
@@ -153,6 +160,11 @@ The City recorded $183.32M in overtime. Police accounted for 55.5%. In 93 rows, 
 | Transportation | $2.15M | $23.55M | 1.2% |
 | Facilities Management | $2.00M | $33.82M | 1.1% |
 | Planning & Engineering | $946,527.91 | $6.57M | 0.5% |
+
+<details><summary>Show remaining 75 of 85 rows</summary>
+
+| Department | Overtime | Regular | Share of city overtime |
+| --- | --- | --- | --- |
 | Boston Public Library | $893,950.81 | $36.88M | 0.5% |
 | Boston Retirement System | $589,215.39 | $4.52M | 0.3% |
 | Public Facilities Department | $563,354.83 | $9.63M | 0.3% |
@@ -229,6 +241,8 @@ The City recorded $183.32M in overtime. Police accounted for 55.5%. In 93 rows, 
 | Strategy | $0.00 | $895.41 | 0.0% |
 | Human Rights Commission | $0.00 | $4,610.00 | 0.0% |
 
+</details>
+
 ## Highest pay
 
 20 of the 20 largest gross payments in 2025 were in the Police Department. Select any reporting unit, the Education group or the citywide list. Amounts include the cents reported by the City. Gross includes pay components beyond those shown.
@@ -252,97 +266,104 @@ The 25,397 rows in 2025 contain 25,319 distinct name keys. Matching lowercased n
 
 10,246 keys from 2015 appeared in 2025. Of those, 9,739 appeared in all eleven reports and accounted for 51.91% of 2025 gross pay.
 
-### Within each group, 2024 to 2025
+### Groups by number of distinct name keys in 2025
 
 Group counts include transfers between departments. The added share uses current keys and the absent share uses prior keys. A dash indicates a zero denominator.
 
 | Group | 2024 keys | 2025 keys | Added | Added share | Absent | Absent share |
 | --- | --- | --- | --- | --- | --- | --- |
-| ASD Human Resources | 92 | 93 | 29 | 31.18% | 28 | 30.43% |
-| ASD Intergvernmtl Relations | 9 | 7 | 0 | 0.00% | 2 | 22.22% |
-| ASD Office Of Labor Relation | 13 | 13 | 5 | 38.46% | 5 | 38.46% |
-| ASD Office of Budget Mangmnt | 29 | 29 | 6 | 20.69% | 6 | 20.69% |
-| Age Strong | 97 | 103 | 16 | 15.53% | 10 | 10.31% |
-| Assessing Department | 84 | 88 | 15 | 17.05% | 11 | 13.10% |
-| Auditing Department | 41 | 43 | 6 | 13.95% | 4 | 9.76% |
-| Black Male Ad | 12 | 14 | 3 | 21.43% | 1 | 8.33% |
-| Boston City Council | 156 | 141 | 47 | 33.33% | 62 | 39.74% |
-| Boston Cntr - Youth & Families | 414 | 460 | 128 | 27.83% | 82 | 19.81% |
-| Boston Fire Department | 1,915 | 1,801 | 86 | 4.78% | 200 | 10.44% |
-| Boston Police Department | 3,481 | 3,087 | 275 | 8.91% | 669 | 19.22% |
-| Boston Public Library | 533 | 556 | 60 | 10.79% | 37 | 6.94% |
-| Boston Retirement System | 54 | 61 | 8 | 13.11% | 1 | 1.85% |
-| Boston School Committee | 10 | 9 | 2 | 22.22% | 3 | 30.00% |
-| Budget | 27 | 31 | 10 | 32.26% | 6 | 22.22% |
-| Business Services | 92 | 94 | 26 | 27.66% | 24 | 26.09% |
-| Capital Planning | 14 | 17 | 4 | 23.53% | 1 | 7.14% |
-| Cemetery Division | 28 | 33 | 7 | 21.21% | 2 | 7.14% |
-| Chief of Staff | 16 | 18 | 6 | 33.33% | 4 | 25.00% |
-| City Clerk | 15 | 17 | 2 | 11.76% | 0 | 0.00% |
-| Comm. for Persons with Disabil | 9 | 9 | 1 | 11.11% | 1 | 11.11% |
-| Communications | 14 | 11 | 2 | 18.18% | 5 | 35.71% |
-| Consumer Affairs & Licensing | 26 | 27 | 3 | 11.11% | 2 | 7.69% |
-| Data Info and Sys Improvement | 1 | 11 | 10 | 90.91% | 0 | 0.00% |
-| Dpt of Innovation & Technology | 177 | 201 | 46 | 22.89% | 22 | 12.43% |
 | Education | 12,673 | 12,789 | 1,471 | 11.50% | 1,355 | 10.69% |
-| Election Dept-Listing Board | 27 | 23 | 19 | 82.61% | 23 | 85.19% |
-| Election Division | 38 | 47 | 13 | 27.66% | 4 | 10.53% |
-| Emergency Preparedness | 25 | 27 | 7 | 25.93% | 5 | 20.00% |
-| Enrollment Services | 10 | 9 | 0 | 0.00% | 1 | 10.00% |
-| Environment Department | 47 | 56 | 23 | 41.07% | 14 | 29.79% |
-| Equity | 16 | 20 | 12 | 60.00% | 8 | 50.00% |
-| Facilities Management | 631 | 609 | 38 | 6.24% | 60 | 9.51% |
-| Fair Housing & Equity | 13 | 13 | 1 | 7.69% | 1 | 7.69% |
-| Finance | 31 | 25 | 5 | 20.00% | 11 | 35.48% |
-| Finance Commission | 3 | 4 | 1 | 25.00% | 0 | 0.00% |
-| Food & Nutrition Services | 654 | 667 | 130 | 19.49% | 117 | 17.89% |
-| Human Rights Commission | 0 | 1 | 1 | 100.00% | 0 | — |
-| Human Services | 49 | 52 | 12 | 23.08% | 9 | 18.37% |
-| Immigrant Advancement | 17 | 17 | 2 | 11.76% | 2 | 11.76% |
-| Inspectional Services Dept | 235 | 244 | 26 | 10.66% | 17 | 7.23% |
-| Institutional Advancemt | 3 | 3 | 0 | 0.00% | 0 | 0.00% |
-| LGBTQ+ Advancement | 5 | 6 | 1 | 16.67% | 0 | 0.00% |
-| Labor Compliance & Worker Prot | 15 | 15 | 0 | 0.00% | 0 | 0.00% |
-| Labor Relations | 20 | 15 | 3 | 20.00% | 8 | 40.00% |
-| Law Department | 79 | 77 | 12 | 15.58% | 14 | 17.72% |
-| Legal Advisor | 2 | 2 | 2 | 100.00% | 2 | 100.00% |
-| Mayor's Office | 61 | 81 | 30 | 37.04% | 10 | 16.39% |
-| Neighborhood Services | 70 | 76 | 15 | 19.74% | 9 | 12.86% |
-| OPAT | 23 | 23 | 12 | 52.17% | 12 | 52.17% |
-| Off of Eco Opp & Incl | 40 | 42 | 6 | 14.29% | 4 | 10.00% |
-| Off of Historic Pres | 17 | 16 | 2 | 12.50% | 3 | 17.65% |
-| Off of Part Budgeting | 3 | 3 | 0 | 0.00% | 0 | 0.00% |
-| Offc of Language and Communica | 16 | 15 | 6 | 40.00% | 7 | 43.75% |
-| Office of Arts & Culture | 31 | 51 | 21 | 41.18% | 1 | 3.23% |
-| Office of Finance | 13 | 12 | 2 | 16.67% | 3 | 23.08% |
-| Office of Food Justice | 11 | 10 | 2 | 20.00% | 3 | 27.27% |
-| Office of Housing | 170 | 163 | 17 | 10.43% | 24 | 14.12% |
-| Office of Human Resources BPS | 114 | 106 | 29 | 27.36% | 37 | 32.46% |
-| Office of People Operations | 8 | 8 | 3 | 37.50% | 3 | 37.50% |
-| Office of Streets | 42 | 45 | 10 | 22.22% | 7 | 16.67% |
-| Office of Tourism | 13 | 14 | 1 | 7.14% | 0 | 0.00% |
-| Office ofWorkforce Development | 65 | 78 | 21 | 26.92% | 8 | 12.31% |
-| Operations | 9 | 8 | 1 | 12.50% | 2 | 22.22% |
-| Parks Department | 389 | 396 | 73 | 18.43% | 66 | 16.97% |
-| Planning | 187 | 219 | 45 | 20.55% | 13 | 6.95% |
-| Planning & Engineering | 65 | 71 | 12 | 16.90% | 6 | 9.23% |
-| Procurement | 39 | 36 | 1 | 2.78% | 4 | 10.26% |
-| Property Management | 190 | 197 | 33 | 16.75% | 26 | 13.68% |
-| Public Facilities Department | 88 | 89 | 8 | 8.99% | 7 | 7.95% |
-| Public Works Department | 405 | 401 | 63 | 15.71% | 67 | 16.54% |
-| Registry Division | 24 | 33 | 13 | 39.39% | 4 | 16.67% |
-| Safety Services | 87 | 90 | 15 | 16.67% | 12 | 13.79% |
-| Strategy | 1 | 1 | 1 | 100.00% | 1 | 100.00% |
-| Supplier Diversity | 12 | 14 | 4 | 28.57% | 2 | 16.67% |
-| Traffic Division | 365 | 410 | 102 | 24.88% | 57 | 15.62% |
+| Boston Police Department | 3,481 | 3,087 | 275 | 8.91% | 669 | 19.22% |
+| Boston Fire Department | 1,915 | 1,801 | 86 | 4.78% | 200 | 10.44% |
 | Transportation | 784 | 760 | 85 | 11.18% | 109 | 13.90% |
+| Food & Nutrition Services | 654 | 667 | 130 | 19.49% | 117 | 17.89% |
+| Facilities Management | 631 | 609 | 38 | 6.24% | 60 | 9.51% |
+| Boston Public Library | 533 | 556 | 60 | 10.79% | 37 | 6.94% |
+| Boston Cntr - Youth & Families | 414 | 460 | 128 | 27.83% | 82 | 19.81% |
+| Traffic Division | 365 | 410 | 102 | 24.88% | 57 | 15.62% |
+| Public Works Department | 405 | 401 | 63 | 15.71% | 67 | 16.54% |
+
+<details><summary>Show remaining 75 of 85 rows</summary>
+
+| Group | 2024 keys | 2025 keys | Added | Added share | Absent | Absent share |
+| --- | --- | --- | --- | --- | --- | --- |
+| Parks Department | 389 | 396 | 73 | 18.43% | 66 | 16.97% |
+| Inspectional Services Dept | 235 | 244 | 26 | 10.66% | 17 | 7.23% |
+| Planning | 187 | 219 | 45 | 20.55% | 13 | 6.95% |
+| Dpt of Innovation & Technology | 177 | 201 | 46 | 22.89% | 22 | 12.43% |
+| Property Management | 190 | 197 | 33 | 16.75% | 26 | 13.68% |
+| Office of Housing | 170 | 163 | 17 | 10.43% | 24 | 14.12% |
+| Boston City Council | 156 | 141 | 47 | 33.33% | 62 | 39.74% |
+| Office of Human Resources BPS | 114 | 106 | 29 | 27.36% | 37 | 32.46% |
+| Age Strong | 97 | 103 | 16 | 15.53% | 10 | 10.31% |
+| Business Services | 92 | 94 | 26 | 27.66% | 24 | 26.09% |
+| ASD Human Resources | 92 | 93 | 29 | 31.18% | 28 | 30.43% |
+| Safety Services | 87 | 90 | 15 | 16.67% | 12 | 13.79% |
+| Public Facilities Department | 88 | 89 | 8 | 8.99% | 7 | 7.95% |
+| Assessing Department | 84 | 88 | 15 | 17.05% | 11 | 13.10% |
+| Mayor's Office | 61 | 81 | 30 | 37.04% | 10 | 16.39% |
+| Office ofWorkforce Development | 65 | 78 | 21 | 26.92% | 8 | 12.31% |
+| Law Department | 79 | 77 | 12 | 15.58% | 14 | 17.72% |
+| Neighborhood Services | 70 | 76 | 15 | 19.74% | 9 | 12.86% |
+| Planning & Engineering | 65 | 71 | 12 | 16.90% | 6 | 9.23% |
+| Boston Retirement System | 54 | 61 | 8 | 13.11% | 1 | 1.85% |
+| Environment Department | 47 | 56 | 23 | 41.07% | 14 | 29.79% |
 | Transportation-Parking Clerk | 50 | 53 | 10 | 18.87% | 7 | 14.00% |
+| Human Services | 49 | 52 | 12 | 23.08% | 9 | 18.37% |
+| Office of Arts & Culture | 31 | 51 | 21 | 41.18% | 1 | 3.23% |
+| Workers Compensation Service | 49 | 48 | 13 | 27.08% | 14 | 28.57% |
+| Election Division | 38 | 47 | 13 | 27.66% | 4 | 10.53% |
+| Office of Streets | 42 | 45 | 10 | 22.22% | 7 | 16.67% |
+| Auditing Department | 41 | 43 | 6 | 13.95% | 4 | 9.76% |
+| Off of Eco Opp & Incl | 40 | 42 | 6 | 14.29% | 4 | 10.00% |
+| Procurement | 39 | 36 | 1 | 2.78% | 4 | 10.26% |
+| Cemetery Division | 28 | 33 | 7 | 21.21% | 2 | 7.14% |
+| Registry Division | 24 | 33 | 13 | 39.39% | 4 | 16.67% |
 | Treasury-Collecting Division | 28 | 33 | 8 | 24.24% | 3 | 10.71% |
 | Treasury-Treasury Division | 37 | 33 | 5 | 15.15% | 9 | 24.32% |
-| Veterans' Services | 17 | 15 | 3 | 20.00% | 5 | 29.41% |
-| Women's Advancement | 4 | 5 | 3 | 60.00% | 2 | 50.00% |
-| Workers Compensation Service | 49 | 48 | 13 | 27.08% | 14 | 28.57% |
+| Budget | 27 | 31 | 10 | 32.26% | 6 | 22.22% |
+| ASD Office of Budget Mangmnt | 29 | 29 | 6 | 20.69% | 6 | 20.69% |
+| Consumer Affairs & Licensing | 26 | 27 | 3 | 11.11% | 2 | 7.69% |
+| Emergency Preparedness | 25 | 27 | 7 | 25.93% | 5 | 20.00% |
+| Finance | 31 | 25 | 5 | 20.00% | 11 | 35.48% |
+| Election Dept-Listing Board | 27 | 23 | 19 | 82.61% | 23 | 85.19% |
+| OPAT | 23 | 23 | 12 | 52.17% | 12 | 52.17% |
+| Equity | 16 | 20 | 12 | 60.00% | 8 | 50.00% |
+| Chief of Staff | 16 | 18 | 6 | 33.33% | 4 | 25.00% |
+| Capital Planning | 14 | 17 | 4 | 23.53% | 1 | 7.14% |
+| City Clerk | 15 | 17 | 2 | 11.76% | 0 | 0.00% |
+| Immigrant Advancement | 17 | 17 | 2 | 11.76% | 2 | 11.76% |
+| Off of Historic Pres | 17 | 16 | 2 | 12.50% | 3 | 17.65% |
 | Youth Employment & Opportunity | 16 | 16 | 1 | 6.25% | 1 | 6.25% |
+| Labor Compliance & Worker Prot | 15 | 15 | 0 | 0.00% | 0 | 0.00% |
+| Labor Relations | 20 | 15 | 3 | 20.00% | 8 | 40.00% |
+| Offc of Language and Communica | 16 | 15 | 6 | 40.00% | 7 | 43.75% |
+| Veterans' Services | 17 | 15 | 3 | 20.00% | 5 | 29.41% |
+| Black Male Ad | 12 | 14 | 3 | 21.43% | 1 | 8.33% |
+| Office of Tourism | 13 | 14 | 1 | 7.14% | 0 | 0.00% |
+| Supplier Diversity | 12 | 14 | 4 | 28.57% | 2 | 16.67% |
+| ASD Office Of Labor Relation | 13 | 13 | 5 | 38.46% | 5 | 38.46% |
+| Fair Housing & Equity | 13 | 13 | 1 | 7.69% | 1 | 7.69% |
+| Office of Finance | 13 | 12 | 2 | 16.67% | 3 | 23.08% |
+| Communications | 14 | 11 | 2 | 18.18% | 5 | 35.71% |
+| Data Info and Sys Improvement | 1 | 11 | 10 | 90.91% | 0 | 0.00% |
+| Office of Food Justice | 11 | 10 | 2 | 20.00% | 3 | 27.27% |
+| Boston School Committee | 10 | 9 | 2 | 22.22% | 3 | 30.00% |
+| Comm. for Persons with Disabil | 9 | 9 | 1 | 11.11% | 1 | 11.11% |
+| Enrollment Services | 10 | 9 | 0 | 0.00% | 1 | 10.00% |
+| Office of People Operations | 8 | 8 | 3 | 37.50% | 3 | 37.50% |
+| Operations | 9 | 8 | 1 | 12.50% | 2 | 22.22% |
+| ASD Intergvernmtl Relations | 9 | 7 | 0 | 0.00% | 2 | 22.22% |
+| LGBTQ+ Advancement | 5 | 6 | 1 | 16.67% | 0 | 0.00% |
+| Women's Advancement | 4 | 5 | 3 | 60.00% | 2 | 50.00% |
+| Finance Commission | 3 | 4 | 1 | 25.00% | 0 | 0.00% |
+| Institutional Advancemt | 3 | 3 | 0 | 0.00% | 0 | 0.00% |
+| Off of Part Budgeting | 3 | 3 | 0 | 0.00% | 0 | 0.00% |
+| Legal Advisor | 2 | 2 | 2 | 100.00% | 2 | 100.00% |
+| Human Rights Commission | 0 | 1 | 1 | 100.00% | 0 | — |
+| Strategy | 1 | 1 | 1 | 100.00% | 1 | 100.00% |
+
+</details>
 
 ## Education and ZIPs
 
@@ -377,7 +398,14 @@ These are groupings of reported postal codes. They cover only the listed ZIPs an
 | Allston-Brighton | 02134 02135 02163 | 947 |
 | Mattapan | 02126 | 940 |
 | South Boston / Seaport | 02127 02210 | 860 |
+
+<details><summary>Show remaining 1 of 11 rows</summary>
+
+| Area | ZIP codes | Rows |
+| --- | --- | --- |
 | Quincy | 02169 02170 02171 | 629 |
+
+</details>
 
 ## Data checks
 

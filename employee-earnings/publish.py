@@ -120,9 +120,9 @@ def main():
     )
     b.chart(
         "largest",
-        "Largest groups by gross pay in 2025",
-        [r["d"] for r in groups[:10]],
-        {"Gross": [r["gross"] for r in groups[:10]]},
+        "Department groups by gross pay in 2025",
+        [r["d"] for r in groups],
+        {"Gross": [r["gross"] for r in groups]},
         kind="horizontal",
         currency=True,
     )
@@ -139,6 +139,7 @@ def main():
             )
             for r in groups
         ],
+        ranked=True,
     )
 
     b.tab("overtime", "Overtime")
@@ -170,6 +171,7 @@ def main():
             (r["d"], money(r["ot"]), money(r["regular"]), pct(r["ot"], y["ot"]))
             for r in sorted(groups, key=lambda r: -r["ot"])
         ],
+        ranked=True,
     )
 
     b.tab("earners", "Highest pay")
@@ -182,7 +184,9 @@ def main():
         '<label for="unit">Reporting unit</label><select id="unit"></select>'
     )
     b.table(
-        ["Name", "Unit", "Title", "Gross", "Regular", "Overtime", "Detail", "Quinn"], []
+        ["Name", "Unit", "Title", "Gross", "Regular", "Overtime", "Detail", "Quinn"],
+        [],
+        ranked=True,
     )
     b.md.pop()
     b.extra_scripts["lookup.js"] = (
@@ -246,7 +250,7 @@ def main():
     b.paragraph(
         f"{y['cohort']:,} keys from 2015 appeared in 2025. Of those, {d['continuous']:,} appeared in all eleven reports and accounted for {rate(d['continuous_pay_pct'])} of 2025 gross pay."
     )
-    b.heading("Within each group, 2024 to 2025")
+    b.heading("Groups by number of distinct name keys in 2025")
     b.paragraph(
         "Group counts include transfers between departments. The added share uses current keys and the absent share uses prior keys. A dash indicates a zero denominator."
     )
@@ -271,8 +275,9 @@ def main():
                 r["left"],
                 rate(r["left_pct"]),
             )
-            for r in d["department_changes"]
+            for r in sorted(d["department_changes"], key=lambda r: -r["n"])
         ],
+        ranked=True,
     )
 
     b.tab("areas", "Education and ZIPs")
@@ -283,6 +288,7 @@ def main():
             (r["title"], r["rows"], money(r["median"]), money(r["gross"]))
             for r in d["titles"]
         ],
+        ranked=True,
     )
     b.heading("Selected postal areas in 2025")
     b.paragraph(
@@ -291,6 +297,7 @@ def main():
     b.table(
         ["Area", "ZIP codes", "Rows"],
         [(r["area"], r["zips"], r["rows"]) for r in d["zips"]],
+        ranked=True,
     )
 
     b.tab("checks", "Data checks")

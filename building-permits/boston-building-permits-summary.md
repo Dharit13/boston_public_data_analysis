@@ -75,8 +75,15 @@ The largest flagged entry, Plumbing Permit PL1407060, accounts for $2.10B (12.6%
 | Certificate of Occupancy | 1,198 |
 | Electrical Temporary Service | 410 |
 | Amendment to a Long Form | 393 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| Category | Permits |
+| --- | --- |
 | Erect/New Construction | 210 |
 | Use of Premises | 48 |
+
+</details>
 
 ### Permits by recorded occupancy group in 2025
 
@@ -126,8 +133,15 @@ ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122,
 | East Boston | 1,736 |
 | Brighton | 1,622 |
 | South End | 1,468 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| Category | Permits |
+| --- | --- |
 | Fenway / Longwood | 1,460 |
 | Financial District / Waterfront | 1,320 |
+
+</details>
 
 ### Status of 2025 permits at extraction
 

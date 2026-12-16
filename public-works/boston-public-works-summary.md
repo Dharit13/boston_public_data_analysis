@@ -80,6 +80,11 @@ We grouped the City’s violation codes by their descriptions. Each ticket count
 | Site cleanliness licenses | 371 | $140,000.00 | 19a, 19b |
 | Dumpster permits | 215 | $64,500.00 | 4 |
 | Snow removal from property | 105 | $7,650.00 | 15a, 15b, 15c, 15d, 16a, 16b |
+
+<details><summary>Show remaining 12 of 22 rows</summary>
+
+| Code family | Tickets | Assessed fines | 2025 codes |
+| --- | --- | --- | --- |
 | Missing building numbers | 85 | $4,250.00 | 25 |
 | Graffiti | 21 | $3,400.00 | 33a, 33b |
 | Signs | 21 | $5,900.00 | 18, 39b |
@@ -92,6 +97,8 @@ We grouped the City’s violation codes by their descriptions. Each ticket count
 | Calling out wares | 1 | $100.00 | 30b |
 | Inspections | 1 | $300.00 | 40 |
 | Large-building recycling | 1 | $150.00 | 20a |
+
+</details>
 
 ### Most common codes in 2025
 
@@ -107,8 +114,15 @@ We grouped the City’s violation codes by their descriptions. Each ticket count
 | 17c | Failure clear sidewalk - snow | 1,070 |
 | 22b | Unregistered motor vehicles- 2 | 295 |
 | 8 | Trash illegally dump container | 278 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| Code | Source description | Tickets |
+| --- | --- | --- |
 | 21b | illegal parking prop owner 2 | 252 |
 | 19a | Site Cleanliness license – WAR | 231 |
+
+</details>
 
 ## Place and status
 
@@ -128,8 +142,15 @@ Dorchester had the largest mapped total with 12,524 tickets. The analysis groups
 | Roxbury | 2,867 |
 | Mattapan | 2,811 |
 | Mission Hill / Roxbury | 2,779 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| ZIP-based area | 2025 tickets |
+| --- | --- |
 | North End | 2,740 |
 | West End / Beacon Hill | 2,487 |
+
+</details>
 
 ### Open cases include older tickets
 
@@ -167,7 +188,14 @@ The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows h
 | TEST PITS | 4 |
 | DRILLING | 2 |
 | NEW DRAIN LINE SERVICE CONNECTION | 1 |
+
+<details><summary>Show remaining 1 of 11 rows</summary>
+
+| Project category | Report rows |
+| --- | --- |
 | NEW SEWER LINE SERVICE CONNECTION | 1 |
+
+</details>
 
 | Neighborhood | Report rows |
 | --- | --- |
@@ -181,10 +209,17 @@ The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows h
 | ROXBURY | 56 |
 | MISSION HILL/FENWAY | 51 |
 | JAMAICA PLAIN | 44 |
+
+<details><summary>Show remaining 4 of 14 rows</summary>
+
+| Neighborhood | Report rows |
+| --- | --- |
 | BOSTON PROPER | 40 |
 | NORTH END/BEACON HILL | 26 |
 | HYDE PARK | 25 |
 | CHARLESTOWN | 20 |
+
+</details>
 
 ### December 2016 streetlight inventory and December 2026 snow routes
 

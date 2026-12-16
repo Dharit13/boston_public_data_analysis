@@ -108,11 +108,18 @@ The same service list applies across years. Unshoveled sidewalks count as snow r
 | Poor Conditions of Property | 9,063 |
 | Pick up Dead Animal | 8,699 |
 | Sidewalk Repair (Make Safe) | 6,707 |
+
+<details><summary>Show remaining 5 of 15 rows</summary>
+
+| Service | Requests |
+| --- | --- |
 | Unshoveled Sidewalk | 6,478 |
 | Sign Repair | 6,398 |
 | Rodent Activity | 5,225 |
 | Tree Maintenance Requests | 4,713 |
 | Abandoned Vehicles | 4,706 |
+
+</details>
 
 The new system recorded 105,517 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.
 
@@ -149,9 +156,16 @@ E18 Hyde Park had the highest late share among eligible closures (20.9%). Differ
 | E13 Jamaica Plain | 16,683 | 11,605 | 2,078 | 17.9% | 3,701 |
 | E5 West Roxbury | 16,212 | 11,570 | 2,112 | 18.3% | 3,663 |
 | B3 Mattapan | 14,973 | 11,186 | 1,546 | 13.8% | 2,896 |
+
+<details><summary>Show remaining 3 of 13 rows</summary>
+
+| District | All cases | Closed with target | Closed late | Late share | Open overdue |
+| --- | --- | --- | --- | --- | --- |
 | E18 Hyde Park | 11,697 | 9,178 | 1,917 | 20.9% | 1,930 |
 | A15 Charlestown | 7,721 | 4,728 | 811 | 17.2% | 2,645 |
 | Unknown | 1,791 | 1,442 | 186 | 12.9% | 201 |
+
+</details>
 
 ## Time and place
 
@@ -159,9 +173,9 @@ E18 Hyde Park had the highest late share among eligible closures (20.9%). Differ
 
 The busiest opening hour in 2025 began at 08:00 Boston time, with 23,430 legacy cases. These timestamps record intake. They cannot measure staff time or the duration of the underlying problem.
 
-### Top 12 neighborhoods by 2025 legacy requests
+### Neighborhoods by 2025 legacy requests
 
-Of the 22 neighborhood labels at intake, the 10 outside the table account for 41,352 requests. We also excluded 12,442 requests labeled only “Boston” and 1,875 without a neighborhood. These labels can differ from ZIP-based groups. The counts do not adjust for population or reporting rates.
+Of the 22 neighborhood labels at intake, the 12 outside the top 10 account for 60,466 requests. The table excludes 12,442 requests labeled only “Boston” and 1,875 without a neighborhood. These labels can differ from ZIP-based groups. The counts do not adjust for population or reporting rates.
 
 | Neighborhood | 2025 requests |
 | --- | --- |
@@ -175,8 +189,25 @@ Of the 22 neighborhood labels at intake, the 10 outside the table account for 41
 | Jamaica Plain | 15,975 |
 | Back Bay | 15,398 |
 | Greater Mattapan | 9,955 |
+
+<details><summary>Show remaining 12 of 22 rows</summary>
+
+| Neighborhood | 2025 requests |
+| --- | --- |
 | Roslindale | 9,601 |
 | Hyde Park | 9,513 |
+| Beacon Hill | 8,755 |
+| West Roxbury | 8,115 |
+| Charlestown | 7,724 |
+| Fenway / Kenmore / Audubon Circle / Longwood | 5,364 |
+| Mission Hill | 4,869 |
+| South Boston | 2,623 |
+| Brighton | 2,233 |
+| Allston | 1,179 |
+| Mattapan | 476 |
+| Chestnut Hill | 14 |
+
+</details>
 
 ### Most frequent location labels
 
@@ -194,8 +225,15 @@ A repeated address can be a shared intake location. Multiple cases can refer to 
 | 62 Kirkwood Rd (Allston / Brighton) | 152 |
 | 544P Massachusetts Ave (Roxbury) | 147 |
 | Intersection Public Alley No. 414 & Public Alley No. 415 (Back Bay) | 143 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| Recorded location and neighborhood | 2025 requests |
+| --- | --- |
 | 307 Foster St (Allston / Brighton) | 141 |
 | 446-456 W Broadway (South Boston / South Boston Waterfront) | 138 |
+
+</details>
 
 ## Sources
 

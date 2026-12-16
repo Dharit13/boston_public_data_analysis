@@ -6,7 +6,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, DAYS, HOURS, MONTHS, change, pct  # noqa: E402
+from briefing import Briefing, DAYS, HOURS, MONTHS, RANK_LIMIT, change, pct  # noqa: E402
 
 page = Briefing(HERE, "311", "Boston 311 service requests",
                 "Cases opened from 2016 through partial 2026. The City moved services to a new system in stages. "
@@ -107,7 +107,7 @@ page.table(["Legacy service group", "2019", "2025", "Share of 2025"], [
     (r["label"], series[r["label"]][years.index(2019)], r["value"], pct(r["value"], n))
     for r in d["families_2025"]])
 page.heading("Most common legacy services in 2025")
-page.table(["Service", "Requests"], [(r["label"], r["value"]) for r in d["top_types_2025"]])
+page.table(["Service", "Requests"], [(r["label"], r["value"]) for r in d["top_types_2025"]], ranked=True)
 new = new_ytd["families"]
 page.chart("cNew", f"New-system requests by group through {new_ytd['last_day']}", [r["label"] for r in new],
            {"Requests": [r["value"] for r in new]}, kind="horizontal")
@@ -139,7 +139,7 @@ page.paragraph(f"{worst['district']} had the highest late share among eligible c
                "coverage limit comparisons between districts.")
 page.table(["District", "All cases", "Closed with target", "Closed late", "Late share", "Open overdue"], [
     (r["district"], r["incidents"], r["eligible"], r["overdue"], pct(r["overdue"], r["eligible"]),
-     r["open_overdue"]) for r in districts])
+     r["open_overdue"]) for r in districts], ranked=True)
 
 page.tab("city", "Time and place")
 page.heading("When residents and staff opened requests")
@@ -154,20 +154,20 @@ neighborhoods = {r["label"]: r["value"] for r in d["neighborhoods_2025"]}
 missing = n - sum(neighborhoods.values())
 generic = neighborhoods.pop("Boston", 0)
 ranked = sorted(neighborhoods.items(), key=lambda item: (-item[1], item[0]))
-places = ranked[:12]
-remaining = sum(count for _, count in ranked[len(places):])
-page.heading(f"Top {len(places)} neighborhoods by 2025 legacy requests")
+remaining = ranked[RANK_LIMIT:]
+page.heading("Neighborhoods by 2025 legacy requests")
 page.paragraph(
-    f"Of the {len(ranked)} neighborhood labels at intake, the {len(ranked) - len(places)} "
-    f"outside the table account for {remaining:,} requests. We also excluded {generic:,} requests labeled "
+    f"Of the {len(ranked)} neighborhood labels at intake, the {len(remaining)} "
+    f"outside the top {RANK_LIMIT} account for {sum(count for _, count in remaining):,} requests. "
+    f"The table excludes {generic:,} requests labeled "
     f"only “Boston” and {missing:,} without a neighborhood. These labels can differ from ZIP-based groups. "
     "The counts do not adjust for population or reporting rates."
 )
-page.table(["Neighborhood", "2025 requests"], places)
+page.table(["Neighborhood", "2025 requests"], ranked, ranked=True)
 page.heading("Most frequent location labels")
 page.paragraph("A repeated address can be a shared intake location. Multiple cases can refer to one condition.")
 page.table(["Recorded location and neighborhood", "2025 requests"],
-           [(r["label"], r["value"]) for r in d["repeat_streets_2025"]])
+           [(r["label"], r["value"]) for r in d["repeat_streets_2025"]], ranked=True)
 
 page.tab("notes", "Sources")
 page.heading("Source coverage")

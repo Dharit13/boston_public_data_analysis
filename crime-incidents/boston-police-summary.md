@@ -97,11 +97,18 @@ The 2025 RMS hour field has 6,310 reports in the midnight hour. Unknown times ma
 | PROPERTY - LOST/ MISSING | 2,973 |
 | DRUGS - POSSESSION/ SALE/ MANUFACTURING/ USE | 2,653 |
 | VANDALISM | 2,474 |
+
+<details><summary>Show remaining 5 of 15 rows</summary>
+
+| Most frequent primary descriptions in 2025 | Reports |
+| --- | --- |
 | LARCENY THEFT FROM BUILDING | 1,903 |
 | M/V ACCIDENT - PROPERTY DAMAGE | 1,781 |
 | VERBAL DISPUTE | 1,744 |
 | LARCENY THEFT FROM MV - NON-ACCESSORY | 1,714 |
 | M/V ACCIDENT - OTHER | 1,705 |
+
+</details>
 
 ### Shoplifting reports by street and district
 
@@ -134,9 +141,16 @@ District labels use a familiar neighborhood for orientation. Police district bou
 | E13 Jamaica Plain | 4,996 | 104 | 2,481 | 178 |
 | A7 East Boston | 4,130 | 82 | 2,092 | 151 |
 | E18 Hyde Park | 4,084 | 103 | 1,986 | 100 |
+
+<details><summary>Show remaining 3 of 13 rows</summary>
+
+| District | 2025 reports | Selected offenses | Service and admin | Shoplifting |
+| --- | --- | --- | --- | --- |
 | E5 West Roxbury | 3,586 | 43 | 1,838 | 92 |
 | A15 Charlestown | 1,201 | 30 | 583 | 11 |
 | External | 129 | 3 | 48 | 4 |
+
+</details>
 
 Another 104 reports lack a recognized district. Shoplifting is a description flag, so the columns can overlap.
 
@@ -187,8 +201,15 @@ The separate shots-fired file covers reports of gunfire without a struck victim.
 | A7 East Boston | 39 | 1.8% | 145 |
 | A1 Downtown | 34 | 1.6% | 87 |
 | E5 West Roxbury | 31 | 1.4% | 159 |
+
+<details><summary>Show remaining 2 of 12 rows</summary>
+
+| District · 2015–2025 | Victims | Victim share | Shots-fired rows |
+| --- | --- | --- | --- |
 | D14 Brighton | 28 | 1.3% | 170 |
 | A15 Charlestown | 16 | 0.7% | 76 |
+
+</details>
 
 ### Victims in the 2015–2025 file
 

@@ -41,20 +41,20 @@
 </section>
 <section id="modes" class="tab-panel">
 <h3>Dispatch records by travel mode</h3><div class="chart-box"><canvas id="mix" role="img" aria-label="Dispatch records by travel mode"></canvas></div>
-<h3>Dispatches by mode in 2025</h3><div class="chart-box"><canvas id="modes_2025" role="img" aria-label="Dispatches by mode in 2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Dispatches</th></tr></thead><tbody>
+<h3>Dispatches by mode in 2025</h3><div class="chart-box"><canvas id="modes_2025" data-limit="10" role="img" aria-label="Dispatches by mode in 2025"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Dispatches</th></tr></thead><tbody>
 <tr><td>Motor vehicle</td><td>2,585</td></tr>
 <tr><td>Pedestrian</td><td>571</td></tr>
 <tr><td>Bicycle</td><td>256</td></tr>
 </tbody></table></div>
 <p class="callout warn">Each fatal incident counts once, regardless of how many people died. The City classified 10 of 13 fatal incidents in 2025 as pedestrian incidents (76.9%). The file excludes streets under State Police jurisdiction. The two files cover different populations, so a rate per dispatch would be misleading.</p>
-<h3>Fatal incidents by recorded mode in 2025</h3><div class="chart-box"><canvas id="fatal_modes_2025" role="img" aria-label="Fatal incidents by recorded mode in 2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Fatal incidents</th></tr></thead><tbody>
+<h3>Fatal incidents by recorded mode in 2025</h3><div class="chart-box"><canvas id="fatal_modes_2025" data-limit="10" role="img" aria-label="Fatal incidents by recorded mode in 2025"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Fatal incidents</th></tr></thead><tbody>
 <tr><td>Pedestrian</td><td>10</td></tr>
 <tr><td>Motor vehicle</td><td>3</td></tr>
 </tbody></table></div>
-<h3>Fatal incidents by recorded mode across 2015–2025</h3><div class="chart-box"><canvas id="fatal_modes" role="img" aria-label="Fatal incidents by recorded mode across 2015–2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Fatal incidents</th></tr></thead><tbody>
+<h3>Fatal incidents by recorded mode across 2015–2025</h3><div class="chart-box"><canvas id="fatal_modes" data-limit="10" role="img" aria-label="Fatal incidents by recorded mode across 2015–2025"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Fatal incidents</th></tr></thead><tbody>
 <tr><td>Pedestrian</td><td>91</td></tr>
 <tr><td>Motor vehicle</td><td>53</td></tr>
 <tr><td>Bicycle</td><td>11</td></tr>
@@ -118,14 +118,14 @@
 <section id="streets" class="tab-panel">
 <p>Interstate 93 combines 132 dispatch records in 2025, including 106 labeled Interstate 93 and 26 labeled I93. Ramps and intersections retain their own labels.</p>
 <p>Street names come from the primary field when available, then the reported cross streets. Longer or busier roads can have more dispatches. A risk comparison would need traffic volumes.</p>
-<h3>2025 dispatches by location type</h3><div class="chart-box"><canvas id="location_2025" role="img" aria-label="2025 dispatches by location type"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Dispatches</th></tr></thead><tbody>
+<h3>2025 dispatches by location type</h3><div class="chart-box"><canvas id="location_2025" data-limit="10" role="img" aria-label="2025 dispatches by location type"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Dispatches</th></tr></thead><tbody>
 <tr><td>Street</td><td>1,859</td></tr>
 <tr><td>Intersection</td><td>1,384</td></tr>
 <tr><td>Other</td><td>169</td></tr>
 </tbody></table></div>
-<h3>Most frequent street labels in 2025</h3><div class="chart-box"><canvas id="streets_2025" role="img" aria-label="Most frequent street labels in 2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Dispatches</th></tr></thead><tbody>
+<h3>Most frequent street labels in 2025</h3><div class="chart-box"><canvas id="streets_2025" data-limit="10" role="img" aria-label="Most frequent street labels in 2025"></canvas></div>
+<div style="overflow-x:auto"><table data-limit="10"><thead><tr><th>Category</th><th>Dispatches</th></tr></thead><tbody>
 <tr><td>Interstate 93</td><td>132</td></tr>
 <tr><td>Washington St</td><td>111</td></tr>
 <tr><td>Blue Hill Ave</td><td>78</td></tr>

@@ -128,11 +128,11 @@ def main():
                                      ("cWeek", "Primary incidents by weekday", DAYS, "weekday_2024"),
                                      ("cMonth", "Primary incidents by month", MONTHS, "month_2024")]:
         b.chart(key, label + " · 2024", ticks, {"Count": d[column]}, kind="bar")
-    b.table(["Frequent incident types in 2024", "Count"], ((r["label"], r["value"]) for r in d["top_types_2024"]))
+    b.table(["Frequent incident types in 2024", "Count"], ((r["label"], r["value"]) for r in d["top_types_2024"]), ranked=True)
     b.heading("ZIP areas with the most recorded false alarms")
     b.paragraph("The refreshed extract combines address fields. ZIP groups allow comparison without inferring a street from free text. "
                 "An area count cannot identify a repeatedly malfunctioning alarm or a responsible owner.")
-    b.table(["ZIP area", "2024 false alarms"], ((r["label"], r["value"]) for r in d["neighborhoods_false_2024"]))
+    b.table(["ZIP area", "2024 false alarms"], ((r["label"], r["value"]) for r in d["neighborhoods_false_2024"]), ranked=True)
     b.heading("District totals")
     districts = d["district_series_2024"]
     b.table(["District", "2024 incidents", "Fires", "Fire share", "Service calls", "False alarms"],
@@ -155,7 +155,7 @@ def main():
         b.chart(key, text + " in the five highest-count areas for 2012–2024", years, {area: a[field][area] for area in high})
     b.table(["ZIP area · 2012–2024", "Incidents", "Fires", "Building fires", "Confined cooking", "All loss"],
             ((name, n, a["fires_2012_2024"][name], a["building_2012_2024"][name], a["cooking_2012_2024"][name],
-              money(a["loss_2012_2024"][name])) for name, n in a["totals_2012_2024"].items()))
+              money(a["loss_2012_2024"][name])) for name, n in a["totals_2012_2024"].items()), ranked=True)
     b.table(["Year", "Most primary incidents", "Count", "Most fires", "Fires"],
             ((r["year"], r["top_volume"], r["top_volume_n"], r["top_fire"], r["top_fire_n"]) for r in a["yearly"] if r["year"] in years))
 

@@ -226,18 +226,77 @@ class ReleaseTests(unittest.TestCase):
             (food["n"], food["fails"], food["fail_rate"]), (12020, 5001, 41.6)
         )
 
-    def test_311_neighborhood_table_discloses_the_omitted_requests(self):
+    def test_311_neighborhood_ranking_retains_all_named_areas(self):
         project = ROOT / "311-service-requests"
         service = json.loads((project / "outputs/311_briefing_stats.json").read_text())
         counts = {r["label"]: r["value"] for r in service["neighborhoods_2025"]}
         missing = service["y2025"]["n"] - sum(counts.values())
         self.assertEqual((missing, counts.pop("Boston")), (1875, 12442))
         self.assertEqual(len(counts), 22)
-        self.assertEqual(sum(sorted(counts.values(), reverse=True)[12:]), 41352)
+        ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+        self.assertEqual(sum(n for _, n in ranked[10:]), 60466)
         for page in [project / "boston-311-summary.md", ROOT / "docs/311/index.html"]:
             text = page.read_text()
-            for phrase in ["Top 12", "22 neighborhood", "41,352", "12,442", "1,875"]:
+            for phrase in ["22 neighborhood", "60,466", "12,442", "1,875"]:
                 self.assertIn(phrase, text)
+            for name, count in ranked:
+                row = (
+                    f"| {name} | {count:,} |"
+                    if page.suffix == ".md"
+                    else f"<td>{name}</td><td>{count:,}</td>"
+                )
+                self.assertEqual(text.count(row), 1)
+
+    def test_ranking_summary_only_folds_rows_after_ten(self):
+        from scripts.briefing import Briefing
+
+        b = Briefing(ROOT, "test", "Example", "Example")
+        for n in (5, 10, 11, 85):
+            b.table(
+                ["Group", "Count"],
+                ((f"Item {i}", n - i) for i in range(n)),
+                ranked=True,
+            )
+            preview, _, extra = b.md[-1].partition("<details>")
+            self.assertEqual(preview.count("| Item "), min(n, 10))
+            self.assertEqual(extra.count("| Item "), max(0, n - 10))
+            if n > 10:
+                self.assertIn("| Group | Count |", extra)
+                self.assertIn("| Item 10 |", extra)
+                self.assertTrue(extra.endswith("</details>"))
+            else:
+                self.assertNotIn("<details>", b.md[-1])
+        b.table(["Year"], [(year,) for year in range(2012, 2026)])
+        self.assertNotIn("<details>", b.md[-1])
+        self.assertIn("| 2025 |", b.md[-1])
+
+    def test_expandable_charts_include_the_full_table_series(self):
+        earnings = json.loads(
+            (ROOT / "employee-earnings/outputs/earnings_stats.json").read_text()
+        )
+        works = json.loads((ROOT / "public-works/outputs/pw_stats.json").read_text())
+        for slug, key, source, label, value in [
+            ("earnings", "largest", earnings["departments"], "d", "gross"),
+            (
+                "public-works",
+                "cWzCat",
+                works["workzones"]["categories"],
+                "label",
+                "value",
+            ),
+            (
+                "public-works",
+                "cWzNb",
+                works["workzones"]["neighborhoods"],
+                "label",
+                "value",
+            ),
+        ]:
+            with self.subTest(key=key):
+                spec = chart(slug, key)
+                self.assertGreater(len(source), 10)
+                self.assertEqual(spec["labels"], [r[label] for r in source])
+                self.assertEqual(spec["series"][0]["data"], [r[value] for r in source])
 
     def test_public_works_reuses_311_totals(self):
         service = json.loads(
