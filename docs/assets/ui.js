@@ -113,7 +113,11 @@ function rankingControl(container, target, label, searchText, render) {
   let index = 0;
   let expanded = false;
   let texts;
-  const normalize = s => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+  // Search the text readers see, including labels with repeated source spaces
+  // and amounts pasted with or without thousands separators.
+  const normalize = s => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/\s+/g, " ").replace(/[−-]\$?(?=\d)/g, "-")
+    .replace(/(\d),(?=\d{3}\b)/g, "$1").trim();
 
   function show(requested) {
     const total = entries.length;
@@ -373,6 +377,21 @@ function displayRow(row) {
   return tr;
 }
 
+function searchableRow(row) {
+  if (Array.isArray(row)) {
+    // As in displayRow, numeric fields are payroll dollars. Keep trailing
+    // cents without constructing a locale formatter for every payment.
+    return row.map(value => typeof value === "number"
+      ? (value < 0 ? "−$" : "$") + Math.abs(value).toFixed(2)
+      : value).join(" ");
+  }
+  // Index both formats so toggling exact amounts never leaves a stale index.
+  return Array.from(row.cells, cell => {
+    const amount = cell.querySelector("data[value]");
+    return amount ? dollars(Number(amount.value)) + " " + amount.title : cell.textContent;
+  }).join(" ");
+}
+
 function bindRows(table, viewport) {
   const body = table.tBodies[0];
   if (!table.dataset.limit) {
@@ -392,9 +411,7 @@ function bindRows(table, viewport) {
     return sort;
   }
   const label = Array.from(table.tHead.rows[0].cells, cell => cell.textContent).join(", ");
-  const text = row => Array.isArray(row) ? row.join(" ") :
-    Array.from(row.cells, cell => cell.textContent).join(" ");
-  const update = rankingControl(viewport, table, label, text, rows => {
+  const update = rankingControl(viewport, table, label, searchableRow, rows => {
     body.replaceChildren(...rows.map(displayRow));
   });
   const state = rankingSources.get(table) || { rows: Array.from(body.rows) };

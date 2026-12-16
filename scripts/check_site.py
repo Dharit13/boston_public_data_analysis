@@ -326,7 +326,35 @@ def check_amounts(page, slug, key):
 
 
 def check_filters(page, slug, key):
-    if slug == "food-safety" and key == "places":
+    if slug == "311" and key == "city":
+        toggle = page.locator('#city .ranking-toggle[aria-controls="ranking-data-0"]')
+        toggle.click()
+        search = page.locator(
+            '#city input[type=search][aria-controls="ranking-data-0"]'
+        )
+        search.fill("85 Seaport Blvd (Boston)")
+        require(
+            page.locator("#ranking-data-0 tbody td:last-child").all_text_contents()
+            == ["17", "9"],
+            "Search must find both source labels without combining their counts",
+        )
+        toggle.click()
+    elif slug == "food-safety" and key == "overview":
+        toggle = page.locator('#overview .ranking-toggle[aria-controls="ranking-2"]')
+        toggle.click()
+        search = page.locator('#overview input[type=search][aria-controls="ranking-2"]')
+        for term in [
+            "Equipment Food-Contact Surfaces",
+            "  equipment   FOOD-CONTACT surfaces  ",
+        ]:
+            search.fill(term)
+            require(
+                page.locator("#reasonRows td:last-child").all_text_contents()
+                == ["543", "37"],
+                "Search must match visible spacing as well as original source spacing",
+            )
+        toggle.click()
+    elif slug == "food-safety" and key == "places":
         # Exercise all 4 time windows × 14 category choices, including the aggregate.
         seen = page.evaluate("""() => {
           const time=document.querySelector('#placeYear'), category=document.querySelector('#placeCategory');
@@ -350,6 +378,21 @@ def check_filters(page, slug, key):
           return checked;
         }""")
         require(seen == 56, "Food filter options differ from the audited snapshot")
+    elif slug == "earnings" and key == "departments":
+        toggle = page.locator('#departments .ranking-toggle[aria-controls="ranking-2"]')
+        toggle.click()
+        search = page.locator(
+            '#departments input[type=search][aria-controls="ranking-2"]'
+        )
+        for amount in ["$1.09B", "$1,094,399,696.77"]:
+            search.fill(amount)
+            require(
+                page.locator("#departments tbody td:first-child").all_text_contents()
+                == ["Education"],
+                f"Search lost {amount} when changing amount format",
+            )
+            page.locator(".amount-toggle").click()
+        toggle.click()
     elif slug == "earnings" and key == "earners":
         toggle = page.locator("#earners .ranking-toggle")
         seen = page.evaluate("""() => {
@@ -381,7 +424,27 @@ def check_filters(page, slug, key):
             "Incorrect citywide count or gross",
         )
         toggle.click()
-        page.locator("#earners input[type=search]").fill("nonexistent xyz")
+        search = page.locator("#earners input[type=search]")
+        for term, amount in [
+            ("498144.66", "$498,144.66"),
+            ("$498,144.66", "$498,144.66"),
+            ("498,144.66", "$498,144.66"),
+            ("$396,615.00", "$396,615.00"),
+        ]:
+            search.fill(term)
+            require(
+                page.locator("#earners tbody td:nth-child(4)").all_text_contents()
+                == [amount],
+                f"Payroll search did not find {term}",
+            )
+        for term in ["−$196.74", "-196.74"]:
+            search.fill(term)
+            require(
+                page.locator("#earners tbody td:nth-child(6)").all_text_contents()
+                == ["−$196.74"],
+                f"Payroll search lost the sign in {term}",
+            )
+        search.fill("nonexistent xyz")
         page.select_option("#unit", "Education")
         require(toggle.inner_text() == "Show all 12,806", "Unit did not clear search")
         page.locator("#earners th").nth(3).click()

@@ -110,6 +110,8 @@ p { margin-bottom: 12px; color: #ccc; }
 .grid-2 > *, .grid-3 > *, .stats > *, .tab-panel, .chart-box { min-width: 0; }
 .wrap { overflow-wrap: anywhere; }
 .table-scroll td { overflow-wrap: normal; }
+/* Preserve differences between recorded location labels in the large tables. */
+table[id^="ranking-data-"] td:first-child { white-space: pre-wrap; }
 .caption, .sort-hint, .stat-label, .tab-blurb, th { color: #aaa; }
 :focus-visible { outline: 2px solid #8dc6ff; outline-offset: 2px; }
 .chart-box canvas { max-width: 100%; }

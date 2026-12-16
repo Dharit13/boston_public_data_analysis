@@ -359,7 +359,7 @@ Of the 22 neighborhood labels at intake, the 12 outside the top 10 account for 6
 
 ### Location labels by 2025 request count
 
-The 73,504 distinct location labels cover 274,394 requests. The ranking uses the recorded street or address and the neighborhood when available. It excludes 1,699 requests with no street or address. A repeated address can be a shared intake location. Multiple cases can refer to one condition.
+The 73,504 distinct location labels cover 274,394 requests. The ranking uses the recorded street or address and the neighborhood when available. Spelling and spacing variants count separately. Search finds both single and repeated spaces. It excludes 1,699 requests with no street or address. A repeated address can be a shared intake location. Multiple cases can refer to one condition.
 
 | Recorded location and neighborhood | 2025 requests |
 | --- | --- |

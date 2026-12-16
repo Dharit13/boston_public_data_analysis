@@ -172,6 +172,7 @@ located = sum(r["value"] for r in locations)
 page.paragraph(
     f"The {len(locations):,} distinct location labels cover {located:,} requests. "
     "The ranking uses the recorded street or address and the neighborhood when available. "
+    "Spelling and spacing variants count separately. Search finds both single and repeated spaces. "
     f"It excludes {n - located:,} requests with no street or address. "
     "A repeated address can be a shared intake location. Multiple cases can refer to one condition."
 )
