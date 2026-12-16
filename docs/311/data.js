@@ -365,5 +365,62 @@ window.SR311 = {
       "zero": true,
       "horizontal": false
     }
+  },
+  "cCombined": {
+    "kind": "bar",
+    "labels": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "series": [
+      {
+        "label": "2025",
+        "data": [
+          7881,
+          8066,
+          9747,
+          9802,
+          9712,
+          9430,
+          8991,
+          9132,
+          10341,
+          8791,
+          7936
+        ],
+        "color": "#75b5ff"
+      },
+      {
+        "label": "2026",
+        "data": [
+          8637,
+          8936,
+          11687,
+          9454,
+          9549,
+          9436,
+          9078,
+          10554,
+          11112,
+          10451,
+          9187
+        ],
+        "color": "#f89e7e"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": false
+    }
   }
 };

@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import sys
 
+from consolidated import GUIDE
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 from briefing import Briefing, DAYS, HOURS, MONTHS, RANK_LIMIT, change, pct, ratio  # noqa: E402
@@ -15,6 +17,8 @@ d = page.load("311_briefing_stats")
 n = d["y2025"]["n"]
 sla = d["on_time_2025"]
 transition = d["transition"]
+combined = d["combined"]
+before, after = combined["periods"]
 annual = {r["year"]: r for r in d["by_year"]}
 years = d["years"]
 volume = [annual[y]["legacy"] for y in years]
@@ -30,12 +34,20 @@ eligible = sla["eligible"]
 rate = pct(sla["ontime"], eligible)
 
 page.tab("summary", "Summary")
+page.heading("Ten services across both 311 systems")
+page.paragraph(
+    f"From January through November, the selected services recorded {before['total']:,} requests in 2025 "
+    f"and {after['total']:,} in 2026 ({change(before['total'], after['total'])}). "
+    "This comparison uses one system per service each day and screens for linked cases."
+)
+page.panels.append('<p><a href="#tab=combined">Explore the combined comparison</a></p>')
+page.md.append("[Explore the combined comparison](#combined)")
 page.heading("How 311 requests moved to the new system in 2026")
 page.stats([(ytd["n"], f"Legacy cases through {ytd['last_day']}"),
             (new_ytd["n"], f"New-system cases through {new_ytd['last_day']}")])
 page.paragraph(
     "Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. "
-    "The two systems overlap and use different service definitions and identifiers. Keep the counts separate. "
+    "The two systems overlap in time and use different service definitions and identifiers. "
     "A drop in legacy records alone cannot establish a drop in citywide demand."
 )
 page.heading(f"{rate} of eligible legacy requests opened in 2025 met their deadline")
@@ -179,6 +191,75 @@ page.paragraph(
 page.table(["Recorded location and neighborhood", "2025 requests"],
            [(r["label"], r["value"]) for r in locations], ranked=True)
 
+page.tab("combined", "Combined")
+page.heading("The same ten services, January–November")
+page.stats([(before["total"], "Selected requests in 2025"), (after["total"], "Selected requests in 2026"),
+            (change(before["total"], after["total"]), "Change in recorded requests")])
+page.paragraph(
+    "Each service contributes requests from one system per Boston calendar day. We use the legacy file "
+    "before the City’s transition date for that service and the new file from that date onward. "
+    "December is partial in 2026, so both comparisons end on November 30."
+)
+page.chart("cCombined", "Selected requests by opening month across both systems",
+           MONTHS[:combined["through_month"]],
+           {str(p["year"]): p["monthly"] for p in combined["periods"]}, kind="bar")
+page.table(["Month", "2025", "2026", "Change"], [
+    (month, a, b, change(a, b)) for month, a, b in zip(
+        MONTHS[:combined["through_month"]], before["monthly"], after["monthly"], strict=True)])
+page.heading("When each service switched systems")
+page.paragraph(
+    "The City lists dates for broad services. We paired specific request labels that describe similar work. "
+    "Changes to definitions and intake can affect volumes. The comparison cannot establish "
+    "how demand changed citywide.", warn=True)
+page.table(["Selected service", "Switch date", "2025", "2026", "Change"], [
+    (s["name"], s["cutover"], *s["counts"], change(*s["counts"])) for s in combined["services"]])
+page.panels.append("<details><summary>See the exact service labels in both systems</summary><dl>")
+page.md.append("### Service labels used in the comparison")
+for pair in combined["services"]:
+    label = f"{pair['name']} ({pair['group']})"
+    mapping = f"Legacy “{pair['legacy_label']}” → New “{pair['new_label']}”"
+    page.panels.append(f"<dt><strong>{escape(label)}</strong></dt><dd>{escape(mapping)}</dd>")
+    page.md.append(f"**{label}** · {mapping}")
+page.panels.append("</dl></details>")
+page.links({"Boston’s service transition dates and field guide": GUIDE})
+page.heading("Which cases count")
+audit = combined["audit"]
+page.paragraph(
+    f"Across both periods, {audit['service_days_in_both']:,} combinations of a service and a date had records "
+    "in both systems. The date rule can leave out genuine requests, including requests filed in the old "
+    "system earlier on the switch day. On October 21, 2025 it excludes 16 light outage requests and "
+    "one downed light request in the legacy file. Both new street lighting labels first appear on October 22."
+)
+page.table(["January–November", "2025", "2026"], [
+    (label, before[key], after[key]) for label, key in [
+        ("All valid rows across both files", "input"),
+        ("Excluded · outside the ten pairs", "unmapped"),
+        ("Excluded · legacy on or after switch", "legacy_after"),
+        ("Excluded · new before switch", "new_before"),
+        ("Excluded · later linked records", "linked"),
+        ("Included · legacy", "legacy"),
+        ("Included · new", "new"),
+        ("Selected requests", "total")]])
+page.paragraph(
+    f"Before checking links, the service and date rules yielded "
+    f"{before['total'] + before['linked']:,} records in 2025 and "
+    f"{after['total'] + after['linked']:,} in 2026. The conservative comparison retains "
+    f"{before['total']:,} and {after['total']:,}, respectively."
+)
+page.paragraph(
+    f"Closure notes referenced {audit['linked_pairs']:,} distinct pairs of case IDs found in opposite files "
+    f"within the comparison windows. Another {audit['unresolved_references']:,} references had no match. "
+    f"Both cases passed the service and date rules in {audit['both_selected_links']:,} pairs. "
+    f"We withheld {before['linked'] + after['linked']:,} distinct later cases, choosing the legacy record "
+    "when opening times tied to the second. A case can appear in several pairs."
+)
+page.paragraph(
+    "In the selected pairs, the openings were more than a day apart. A reference may indicate a referral "
+    "or a resubmission. Some duplicates may have no reference. "
+    "The totals count selected requests and cannot identify unique underlying problems. "
+    "The other tabs retain each system’s original counts."
+)
+
 page.tab("notes", "Sources")
 page.heading("Source coverage")
 q = d["quality"]
@@ -207,7 +288,7 @@ else:
     )
 page.links({"City 311 data": "https://data.boston.gov/dataset/311-service-requests",
             "New-system data dictionary": "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf",
-            "City transition guide": "https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub"})
+            "City transition guide": GUIDE})
 groups = json.loads((HERE / "service_families.json").read_text())
 page.md.append("[Service groups and labels](service_families.json)")
 page.panels.append("<details><summary>Service groups and labels</summary><dl>")

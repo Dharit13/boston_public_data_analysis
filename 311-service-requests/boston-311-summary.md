@@ -6,12 +6,18 @@ Cases opened from 2016 through partial 2026. The City moved services to a new sy
 
 ## Summary
 
+### Ten services across both 311 systems
+
+From January through November, the selected services recorded 99,829 requests in 2025 and 108,081 in 2026 (+8.3%). This comparison uses one system per service each day and screens for linked cases.
+
+[Explore the combined comparison](#combined)
+
 ### How 311 requests moved to the new system in 2026
 
 - **191,730** Legacy cases through 2026-11-10
 - **106,161** New-system cases through 2026-12-16
 
-Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. The two systems overlap and use different service definitions and identifiers. Keep the counts separate. A drop in legacy records alone cannot establish a drop in citywide demand.
+Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. The two systems overlap in time and use different service definitions and identifiers. A drop in legacy records alone cannot establish a drop in citywide demand.
 
 ### 87.8% of eligible legacy requests opened in 2025 met their deadline
 
@@ -375,6 +381,92 @@ The 73,504 distinct location labels cover 274,394 requests. The ranking uses the
 | Intersection Public Alley No. 414 & Public Alley No. 415 (Back Bay) | 143 |
 
 [Search all 73,504 entries in the interactive ranking](https://dharit13.github.io/boston_public_data_analysis/311/#tab=city).
+
+## Combined
+
+### The same ten services, January–November
+
+- **99,829** Selected requests in 2025
+- **108,081** Selected requests in 2026
+- **+8.3%** Change in recorded requests
+
+Each service contributes requests from one system per Boston calendar day. We use the legacy file before the City’s transition date for that service and the new file from that date onward. December is partial in 2026, so both comparisons end on November 30.
+
+| Month | 2025 | 2026 | Change |
+| --- | --- | --- | --- |
+| Jan | 7,881 | 8,637 | +9.6% |
+| Feb | 8,066 | 8,936 | +10.8% |
+| Mar | 9,747 | 11,687 | +19.9% |
+| Apr | 9,802 | 9,454 | −3.6% |
+| May | 9,712 | 9,549 | −1.7% |
+| Jun | 9,430 | 9,436 | +0.1% |
+| Jul | 8,991 | 9,078 | +1.0% |
+| Aug | 9,132 | 10,554 | +15.6% |
+| Sep | 10,341 | 11,112 | +7.5% |
+| Oct | 8,791 | 10,451 | +18.9% |
+| Nov | 7,936 | 9,187 | +15.8% |
+
+### When each service switched systems
+
+The City lists dates for broad services. We paired specific request labels that describe similar work. Changes to definitions and intake can affect volumes. The comparison cannot establish how demand changed citywide.
+
+| Selected service | Switch date | 2025 | 2026 | Change |
+| --- | --- | --- | --- | --- |
+| Light outages | 2025-10-21 | 3,553 | 4,251 | +19.6% |
+| Downed lights | 2025-10-21 | 357 | 638 | +78.7% |
+| Potholes | 2026-06-24 | 10,730 | 11,131 | +3.7% |
+| Missed pickups | 2026-06-24 | 9,151 | 10,438 | +14.1% |
+| Needle pickup | 2026-09-09 | 11,196 | 8,970 | −19.9% |
+| Parking enforcement | 2026-10-14 | 56,427 | 61,999 | +9.9% |
+| Abandoned vehicles | 2026-10-14 | 4,326 | 5,395 | +24.7% |
+| Parking meters | 2026-10-14 | 69 | 114 | +65.2% |
+| Living conditions | 2026-11-05 | 2,217 | 2,705 | +22.0% |
+| Residential pests | 2026-11-05 | 1,803 | 2,440 | +35.3% |
+
+### Service labels used in the comparison
+
+**Light outages (Street Lighting)** · Legacy “Street Light Outages” → New “Street Light Outage”
+
+**Downed lights (Street Lighting)** · Legacy “Street Light Knock Downs” → New “Street Light Knockdown”
+
+**Potholes (Highways)** · Legacy “Request for Pothole Repair” → New “Pothole”
+
+**Missed pickups (Waste Reduction)** · Legacy “Missed Trash/Recycling/Yard Waste/Bulk Item” → New “Missed Waste Pick-up”
+
+**Needle pickup (Sharps)** · Legacy “Needle Pickup” → New “Needle Pickup”
+
+**Parking enforcement (Parking)** · Legacy “Parking Enforcement” → New “Illegal Parking”
+
+**Abandoned vehicles (Parking)** · Legacy “Abandoned Vehicles” → New “Abandoned Vehicles”
+
+**Parking meters (Parking)** · Legacy “Parking Meter Repairs” → New “Parking Meter Repairs”
+
+**Living conditions (Inspectional Services)** · Legacy “Unsatisfactory Living Conditions” → New “Unsatisfactory Living Conditions”
+
+**Residential pests (Inspectional Services)** · Legacy “Pest Infestation - Residential” → New “Pest Infestation - Residential”
+
+[Boston’s service transition dates and field guide](https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub)
+
+### Which cases count
+
+Across both periods, 14 combinations of a service and a date had records in both systems. The date rule can leave out genuine requests, including requests filed in the old system earlier on the switch day. On October 21, 2025 it excludes 16 light outage requests and one downed light request in the legacy file. Both new street lighting labels first appear on October 22.
+
+| January–November | 2025 | 2026 |
+| --- | --- | --- |
+| All valid rows across both files | 262,561 | 287,969 |
+| Excluded · outside the ten pairs | 162,713 | 179,766 |
+| Excluded · legacy on or after switch | 19 | 107 |
+| Excluded · new before switch | 0 | 7 |
+| Excluded · later linked records | 0 | 8 |
+| Included · legacy | 99,109 | 82,519 |
+| Included · new | 720 | 25,562 |
+| Selected requests | 99,829 | 108,081 |
+
+Before checking links, the service and date rules yielded 99,829 records in 2025 and 108,089 in 2026. The conservative comparison retains 99,829 and 108,081, respectively.
+
+Closure notes referenced 1,886 distinct pairs of case IDs found in opposite files within the comparison windows. Another 381 references had no match. Both cases passed the service and date rules in 9 pairs. We withheld 8 distinct later cases, choosing the legacy record when opening times tied to the second. A case can appear in several pairs.
+
+In the selected pairs, the openings were more than a day apart. A reference may indicate a referral or a resubmission. Some duplicates may have no reference. The totals count selected requests and cannot identify unique underlying problems. The other tabs retain each system’s original counts.
 
 ## Sources
 

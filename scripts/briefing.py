@@ -18,6 +18,7 @@ NAV = {
     "building-permits": "Permits",
     "food-safety": "Food",
     "public-works": "Public Works",
+    "quality": "Data quality",
 }
 COLORS = [
     "#75b5ff",

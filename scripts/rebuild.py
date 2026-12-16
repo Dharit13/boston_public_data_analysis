@@ -119,7 +119,7 @@ def main():
         compute(args.data_dir.expanduser().resolve(), env, args.check)
     for project in PIPELINES:
         run(project, "publish", env, args.check)
-    for script in ["publish_home", "publish_canvases"]:
+    for script in ["publish_home", "publish_quality", "publish_canvases"]:
         run("scripts", script, env, args.check)
     print("All eight briefings " + ("verified" if args.check else "rebuilt"))
 

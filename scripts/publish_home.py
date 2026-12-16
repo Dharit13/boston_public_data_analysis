@@ -6,7 +6,10 @@ from html import escape
 import json
 from pathlib import Path
 
-from briefing import amount_html, amount_text, money
+if __package__:
+    from .briefing import amount_html, amount_text, money
+else:
+    from briefing import amount_html, amount_text, money
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,7 +19,7 @@ QUALITY_NOTES = {
     "earnings": ("checks", "Gross pay and component differences"),
     "fire": ("notes", "How repeated incident IDs affect fire counts"),
     "crime": ("notes", "Bicycle injuries and low daily report counts"),
-    "311": ("department", "Which requests count toward the on-time rate"),
+    "311": ("combined", "How services are matched across the two systems"),
     "vision-zero": ("modes", "How the City counts fatal incidents"),
     "building-permits": (
         "values-detail",
@@ -44,6 +47,8 @@ def briefings():
     crime = load("crime-incidents", "crime_briefing_stats")
     service = load("311-service-requests", "311_briefing_stats")
     sla = service["on_time_2025"]
+    combined = service["combined"]
+    earlier, later = combined["periods"]
     vision = load("vision-zero", "vision_zero_stats")
     permits = load("building-permits", "permits_stats")
     food_data = load("food-safety", "food_stats")
@@ -76,7 +81,9 @@ def briefings():
             "311",
             "311 service requests",
             f"Legacy through {day(service['y2026_ytd']['last_day'])} · New through {day(service['new_system_2026']['last_day'])}",
-            f"Of {service['y2025']['n']:,} legacy requests opened in 2025, {sla['eligible']:,} had closed with a recorded target. {sla['ontime_pct']}% of those closed on time.",
+            f"Across {len(combined['services'])} matched services, January–November requests totaled "
+            f"{earlier['total']:,} in {earlier['year']} and {later['total']:,} in {later['year']}. "
+            f"In 2025, {sla['ontime_pct']}% of eligible legacy requests closed on time.",
         ),
         (
             "vision-zero",
@@ -146,7 +153,10 @@ def main():
 <main class="wrap">
 <h1>Boston public data analysis</h1>
 <p class="subtitle">Eight briefings from City of Boston open data · Data downloaded {day(downloaded)}</p>
-<p>Annual comparisons use full years. The dates on each card show where the files end. Each briefing explains gaps and partial periods.</p>
+<div class="quality-overview">
+<p>Annual comparisons use full years. Each card shows where its records end.</p>
+<a href="quality/">Data quality dashboard <span aria-hidden="true">→</span></a>
+</div>
 <div class="home-cards">
 {chr(10).join(cards)}
 </div>

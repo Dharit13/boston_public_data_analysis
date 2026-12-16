@@ -10,7 +10,10 @@
 <main class="wrap">
 <h1>Boston public data analysis</h1>
 <p class="subtitle">Eight briefings from City of Boston open data · Data downloaded Dec 16, 2026</p>
-<p>Annual comparisons use full years. The dates on each card show where the files end. Each briefing explains gaps and partial periods.</p>
+<div class="quality-overview">
+<p>Annual comparisons use full years. Each card shows where its records end.</p>
+<a href="quality/">Data quality dashboard <span aria-hidden="true">→</span></a>
+</div>
 <div class="home-cards">
 <a class="home-card" href="earnings/"><h2>Employee earnings</h2>
 <p>In 2025, 25,397 payroll rows totaled <data value="2455548218.85" title="$2,455,548,218.85">$2.46B</data>. Median gross pay per row was $90,581.58.</p><small>Latest annual report · 2025</small></a>
@@ -19,7 +22,7 @@
 <a class="home-card" href="crime/"><h2>Police reports</h2>
 <p>The 2025 files contain 81,225 distinct report IDs and 120 shooting victims. Report counts were unusually low on 8 days in 2024.</p><small>Reports through Dec 14, 2026</small></a>
 <a class="home-card" href="311/"><h2>311 service requests</h2>
-<p>Of 276,093 legacy requests opened in 2025, 187,544 had closed with a recorded target. 87.8% of those closed on time.</p><small>Legacy through Nov 10, 2026 · New through Dec 16, 2026</small></a>
+<p>Across 10 matched services, January–November requests totaled 99,829 in 2025 and 108,081 in 2026. In 2025, 87.8% of eligible legacy requests closed on time.</p><small>Legacy through Nov 10, 2026 · New through Dec 16, 2026</small></a>
 <a class="home-card" href="vision-zero/"><h2>Vision Zero</h2>
 <p>Boston recorded 3,412 crash dispatches and 13 fatal incidents in 2025. Each incident counts once, regardless of the number of people involved.</p><small>Dispatches through Oct 31, 2026 · Last fatal incident Sep 29, 2026</small></a>
 <a class="home-card" href="building-permits/"><h2>Building permits</h2>
@@ -35,7 +38,7 @@
 <li><a href="earnings/#tab=checks"><strong>Employee earnings</strong> Gross pay and component differences</a></li>
 <li><a href="fire/#tab=notes"><strong>Fire incidents</strong> How repeated incident IDs affect fire counts</a></li>
 <li><a href="crime/#tab=notes"><strong>Police reports</strong> Bicycle injuries and low daily report counts</a></li>
-<li><a href="311/#tab=department"><strong>311 service requests</strong> Which requests count toward the on-time rate</a></li>
+<li><a href="311/#tab=combined"><strong>311 service requests</strong> How services are matched across the two systems</a></li>
 <li><a href="vision-zero/#tab=modes"><strong>Vision Zero</strong> How the City counts fatal incidents</a></li>
 <li><a href="building-permits/#tab=values-detail"><strong>Building permits</strong> Repeated estimates and unusual permit values</a></li>
 <li><a href="food-safety/#tab=summary"><strong>Food safety</strong> How administrative events affect the failure rate</a></li>

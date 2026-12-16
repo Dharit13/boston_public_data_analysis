@@ -11,9 +11,12 @@ python3 scripts/rebuild.py --publish-only
 python3 scripts/rebuild.py --publish-only --check
 python3 -m unittest discover -v
 python3 scripts/check_site.py
+python3 scripts/check_site.py --browser webkit
 ~~~
 
 - Edit [the shared renderer](../scripts/briefing.py), project publishers and [the food template](../food-safety/briefing.html.in) to change generated content. [The home publisher](../scripts/publish_home.py) also renders the findings table in the root README.
+- [The dashboard publisher](../scripts/publish_quality.py) combines source metadata with the eight saved analyses. It runs during the normal manual rebuild. Edit the [dashboard styles](quality/quality.css) and [filter controls](quality/quality.js) directly. The source lists work without JavaScript.
+- The [combined 311 tab](311/index.html#tab=combined) compares the same ten services over January–November in both years. Verify the switch dates, service labels and excluded links against the [analysis notes](../311-service-requests/README.md) when updating the snapshot.
 - [Styles](assets/style.css) and [browser behavior](assets/ui.js) are shared. Chart.js 4.4.1 loads from jsDelivr. The earnings lookup uses [this source](../employee-earnings/lookup.js).
 - [The Canvas generator](../scripts/publish_canvases.py) builds seven standalone previews from the same chart series. The food publisher builds its own aggregate preview.
 - Use the shared money formatter for tables and prose. Pass unscaled dollar series with `currency=True` to the chart renderer. Chart axes use compact dollars, and tooltips follow the exact-amount toggle.

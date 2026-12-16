@@ -7,6 +7,7 @@ node_modules/
 *.canvas.data.json
 *.canvas.status.json
 data/raw/
+.venv/
 *.csv
 *.xlsx
 

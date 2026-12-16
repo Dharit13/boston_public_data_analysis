@@ -92,6 +92,24 @@ input, select {
 }
 .bar span { height: 100%; }
 .legend { font-size: 0.78rem; color: #999; margin-bottom: 20px; }
+.quality-overview {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 20px; color: #ccc;
+}
+.quality-overview a {
+  display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px;
+  background: #1e2a38; color: #a8d4ff; border: 1px solid #4577a7;
+  border-radius: 6px; font-size: .925rem; font-weight: 600; text-decoration: none;
+}
+.quality-overview a:hover { border-color: #a8d4ff; }
+.quality-overview p { margin: 0; }
+#combined details {
+  padding: 0 14px; margin: 12px 0; background: #222;
+  border: 1px solid #3c3c3c; border-radius: 6px;
+}
+#combined summary { padding: 12px 0; color: #a8d4ff; cursor: pointer; }
+#combined dt { border-top: 1px solid #393939; padding-top: 10px; }
+#combined dd { color: #bbb; margin: 3px 0 12px; }
 .home-cards {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px; margin-top: 20px;

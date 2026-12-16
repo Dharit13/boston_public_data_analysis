@@ -9,17 +9,20 @@
 <body>
 <!-- Generated from the saved analysis outputs by 311-service-requests/publish.py. -->
 <main class="wrap">
-<nav class="nav"><a href="../">All analyses</a> <a href="../earnings/">Earnings</a> <a href="../fire/">Fire</a> <a href="../crime/">Police</a> <a class="active" aria-current="page" href="../311/">311</a> <a href="../vision-zero/">Vision Zero</a> <a href="../building-permits/">Permits</a> <a href="../food-safety/">Food</a> <a href="../public-works/">Public Works</a></nav>
+<nav class="nav"><a href="../">All analyses</a> <a href="../earnings/">Earnings</a> <a href="../fire/">Fire</a> <a href="../crime/">Police</a> <a class="active" aria-current="page" href="../311/">311</a> <a href="../vision-zero/">Vision Zero</a> <a href="../building-permits/">Permits</a> <a href="../food-safety/">Food</a> <a href="../public-works/">Public Works</a> <a href="../quality/">Data quality</a></nav>
 <h1>Boston 311 service requests</h1>
 <p class="subtitle">Cases opened from 2016 through partial 2026. The City moved services to a new system in stages. Annual comparisons use the legacy files.</p>
-<div class="tabs"><button class="tab-btn active" data-tab="summary" aria-controls="summary">Summary</button> <button class="tab-btn" data-tab="overview" aria-controls="overview">Volume</button> <button class="tab-btn" data-tab="services" aria-controls="services">Services</button> <button class="tab-btn" data-tab="department" aria-controls="department">Timeliness</button> <button class="tab-btn" data-tab="city" aria-controls="city">Time and place</button> <button class="tab-btn" data-tab="notes" aria-controls="notes">Sources</button></div>
+<div class="tabs"><button class="tab-btn active" data-tab="summary" aria-controls="summary">Summary</button> <button class="tab-btn" data-tab="overview" aria-controls="overview">Volume</button> <button class="tab-btn" data-tab="services" aria-controls="services">Services</button> <button class="tab-btn" data-tab="department" aria-controls="department">Timeliness</button> <button class="tab-btn" data-tab="city" aria-controls="city">Time and place</button> <button class="tab-btn" data-tab="combined" aria-controls="combined">Combined</button> <button class="tab-btn" data-tab="notes" aria-controls="notes">Sources</button></div>
 <section id="summary" class="tab-panel active">
+<h2>Ten services across both 311 systems</h2>
+<p>From January through November, the selected services recorded 99,829 requests in 2025 and 108,081 in 2026 (+8.3%). This comparison uses one system per service each day and screens for linked cases.</p>
+<p><a href="#tab=combined">Explore the combined comparison</a></p>
 <h2>How 311 requests moved to the new system in 2026</h2>
 <div class="stats">
 <div class="stat"><div class="stat-val">191,730</div><div class="stat-label">Legacy cases through 2026-11-10</div></div>
 <div class="stat"><div class="stat-val">106,161</div><div class="stat-label">New-system cases through 2026-12-16</div></div>
 </div>
-<p>Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. The two systems overlap and use different service definitions and identifiers. Keep the counts separate. A drop in legacy records alone cannot establish a drop in citywide demand.</p>
+<p>Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. The two systems overlap in time and use different service definitions and identifiers. A drop in legacy records alone cannot establish a drop in citywide demand.</p>
 <h2>87.8% of eligible legacy requests opened in 2025 met their deadline</h2>
 <p>Of 276,093 legacy requests opened in 2025, 187,544 had closed with a recorded target in the September 18, 2026 file. This includes 3,905 that closed after 2025. Among all eligible requests, 164,588 closed on time and 22,956 closed late. Another 65,528 were flagged overdue and still open.</p>
 <div class="stats">
@@ -334,6 +337,71 @@
 <tr><td>544P Massachusetts Ave (Roxbury)</td><td>147</td></tr>
 <tr><td>Intersection Public Alley No. 414 &amp; Public Alley No. 415 (Back Bay)</td><td>143</td></tr>
 </tbody></table></div>
+</section>
+<section id="combined" class="tab-panel">
+<h2>The same ten services, January–November</h2>
+<div class="stats">
+<div class="stat"><div class="stat-val">99,829</div><div class="stat-label">Selected requests in 2025</div></div>
+<div class="stat"><div class="stat-val">108,081</div><div class="stat-label">Selected requests in 2026</div></div>
+<div class="stat"><div class="stat-val">+8.3%</div><div class="stat-label">Change in recorded requests</div></div>
+</div>
+<p>Each service contributes requests from one system per Boston calendar day. We use the legacy file before the City’s transition date for that service and the new file from that date onward. December is partial in 2026, so both comparisons end on November 30.</p>
+<h3>Selected requests by opening month across both systems</h3><div class="chart-box"><canvas id="cCombined" role="img" aria-label="Selected requests by opening month across both systems"></canvas></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Month</th><th>2025</th><th>2026</th><th>Change</th></tr></thead><tbody>
+<tr><td>Jan</td><td>7,881</td><td>8,637</td><td data-sort-value="9.592691282832133">+9.6%</td></tr>
+<tr><td>Feb</td><td>8,066</td><td>8,936</td><td data-sort-value="10.786015373171342">+10.8%</td></tr>
+<tr><td>Mar</td><td>9,747</td><td>11,687</td><td data-sort-value="19.903560069765057">+19.9%</td></tr>
+<tr><td>Apr</td><td>9,802</td><td>9,454</td><td data-sort-value="-3.5502958579881616">−3.6%</td></tr>
+<tr><td>May</td><td>9,712</td><td>9,549</td><td data-sort-value="-1.6783360790774249">−1.7%</td></tr>
+<tr><td>Jun</td><td>9,430</td><td>9,436</td><td data-sort-value="0.06362672322375307">+0.1%</td></tr>
+<tr><td>Jul</td><td>8,991</td><td>9,078</td><td data-sort-value="0.9676343009676236">+1.0%</td></tr>
+<tr><td>Aug</td><td>9,132</td><td>10,554</td><td data-sort-value="15.571616294349532">+15.6%</td></tr>
+<tr><td>Sep</td><td>10,341</td><td>11,112</td><td data-sort-value="7.455758630693365">+7.5%</td></tr>
+<tr><td>Oct</td><td>8,791</td><td>10,451</td><td data-sort-value="18.88294847002616">+18.9%</td></tr>
+<tr><td>Nov</td><td>7,936</td><td>9,187</td><td data-sort-value="15.763608870967749">+15.8%</td></tr>
+</tbody></table></div>
+<h2>When each service switched systems</h2>
+<p class="callout warn">The City lists dates for broad services. We paired specific request labels that describe similar work. Changes to definitions and intake can affect volumes. The comparison cannot establish how demand changed citywide.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Selected service</th><th>Switch date</th><th>2025</th><th>2026</th><th>Change</th></tr></thead><tbody>
+<tr><td>Light outages</td><td>2025-10-21</td><td>3,553</td><td>4,251</td><td data-sort-value="19.64537010976639">+19.6%</td></tr>
+<tr><td>Downed lights</td><td>2025-10-21</td><td>357</td><td>638</td><td data-sort-value="78.71148459383754">+78.7%</td></tr>
+<tr><td>Potholes</td><td>2026-06-24</td><td>10,730</td><td>11,131</td><td data-sort-value="3.7371854613234">+3.7%</td></tr>
+<tr><td>Missed pickups</td><td>2026-06-24</td><td>9,151</td><td>10,438</td><td data-sort-value="14.064036717298656">+14.1%</td></tr>
+<tr><td>Needle pickup</td><td>2026-09-09</td><td>11,196</td><td>8,970</td><td data-sort-value="-19.882100750267952">−19.9%</td></tr>
+<tr><td>Parking enforcement</td><td>2026-10-14</td><td>56,427</td><td>61,999</td><td data-sort-value="9.874705371542003">+9.9%</td></tr>
+<tr><td>Abandoned vehicles</td><td>2026-10-14</td><td>4,326</td><td>5,395</td><td data-sort-value="24.711049468331026">+24.7%</td></tr>
+<tr><td>Parking meters</td><td>2026-10-14</td><td>69</td><td>114</td><td data-sort-value="65.21739130434783">+65.2%</td></tr>
+<tr><td>Living conditions</td><td>2026-11-05</td><td>2,217</td><td>2,705</td><td data-sort-value="22.01172755976546">+22.0%</td></tr>
+<tr><td>Residential pests</td><td>2026-11-05</td><td>1,803</td><td>2,440</td><td data-sort-value="35.330005546311696">+35.3%</td></tr>
+</tbody></table></div>
+<details><summary>See the exact service labels in both systems</summary><dl>
+<dt><strong>Light outages (Street Lighting)</strong></dt><dd>Legacy “Street Light Outages” → New “Street Light Outage”</dd>
+<dt><strong>Downed lights (Street Lighting)</strong></dt><dd>Legacy “Street Light Knock Downs” → New “Street Light Knockdown”</dd>
+<dt><strong>Potholes (Highways)</strong></dt><dd>Legacy “Request for Pothole Repair” → New “Pothole”</dd>
+<dt><strong>Missed pickups (Waste Reduction)</strong></dt><dd>Legacy “Missed Trash/Recycling/Yard Waste/Bulk Item” → New “Missed Waste Pick-up”</dd>
+<dt><strong>Needle pickup (Sharps)</strong></dt><dd>Legacy “Needle Pickup” → New “Needle Pickup”</dd>
+<dt><strong>Parking enforcement (Parking)</strong></dt><dd>Legacy “Parking Enforcement” → New “Illegal Parking”</dd>
+<dt><strong>Abandoned vehicles (Parking)</strong></dt><dd>Legacy “Abandoned Vehicles” → New “Abandoned Vehicles”</dd>
+<dt><strong>Parking meters (Parking)</strong></dt><dd>Legacy “Parking Meter Repairs” → New “Parking Meter Repairs”</dd>
+<dt><strong>Living conditions (Inspectional Services)</strong></dt><dd>Legacy “Unsatisfactory Living Conditions” → New “Unsatisfactory Living Conditions”</dd>
+<dt><strong>Residential pests (Inspectional Services)</strong></dt><dd>Legacy “Pest Infestation - Residential” → New “Pest Infestation - Residential”</dd>
+</dl></details>
+<p><a href="https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub">Boston’s service transition dates and field guide</a></p>
+<h2>Which cases count</h2>
+<p>Across both periods, 14 combinations of a service and a date had records in both systems. The date rule can leave out genuine requests, including requests filed in the old system earlier on the switch day. On October 21, 2025 it excludes 16 light outage requests and one downed light request in the legacy file. Both new street lighting labels first appear on October 22.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>January–November</th><th>2025</th><th>2026</th></tr></thead><tbody>
+<tr><td>All valid rows across both files</td><td>262,561</td><td>287,969</td></tr>
+<tr><td>Excluded · outside the ten pairs</td><td>162,713</td><td>179,766</td></tr>
+<tr><td>Excluded · legacy on or after switch</td><td>19</td><td>107</td></tr>
+<tr><td>Excluded · new before switch</td><td>0</td><td>7</td></tr>
+<tr><td>Excluded · later linked records</td><td>0</td><td>8</td></tr>
+<tr><td>Included · legacy</td><td>99,109</td><td>82,519</td></tr>
+<tr><td>Included · new</td><td>720</td><td>25,562</td></tr>
+<tr><td>Selected requests</td><td>99,829</td><td>108,081</td></tr>
+</tbody></table></div>
+<p>Before checking links, the service and date rules yielded 99,829 records in 2025 and 108,089 in 2026. The conservative comparison retains 99,829 and 108,081, respectively.</p>
+<p>Closure notes referenced 1,886 distinct pairs of case IDs found in opposite files within the comparison windows. Another 381 references had no match. Both cases passed the service and date rules in 9 pairs. We withheld 8 distinct later cases, choosing the legacy record when opening times tied to the second. A case can appear in several pairs.</p>
+<p>In the selected pairs, the openings were more than a day apart. A reference may indicate a referral or a resubmission. Some duplicates may have no reference. The totals count selected requests and cannot identify unique underlying problems. The other tabs retain each system’s original counts.</p>
 </section>
 <section id="notes" class="tab-panel">
 <h2>Source coverage</h2>

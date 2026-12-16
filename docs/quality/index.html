@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data quality · Boston public data analysis</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="quality.css">
+<script defer src="quality.js"></script>
+</head>
+<body>
+<main class="wrap">
+<nav class="nav" aria-label="Analyses"><a href="../">All analyses</a> <a href="../earnings/">Earnings</a> <a href="../fire/">Fire</a> <a href="../crime/">Police</a> <a href="../311/">311</a> <a href="../vision-zero/">Vision Zero</a> <a href="../building-permits/">Permits</a> <a href="../food-safety/">Food</a> <a href="../public-works/">Public Works</a> <a class="active" aria-current="page" href="../quality/">Data quality</a></nav>
+<h1>Data quality</h1>
+<p class="subtitle">Compare the latest recorded dates and see where gaps or exclusions affect the figures.</p>
+<dl class="totals">
+<div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div>
+<div><dt>Source files</dt><dd>50</dd></div>
+<div><dt>Raw rows</dt><dd>7,552,195</dd></div>
+</dl>
+<form id="quality-controls" role="search" hidden>
+<label>Search analyses<input id="quality-search" type="search" placeholder="Analysis, source or issue"></label>
+<label>Coverage<select id="quality-filter">
+<option value="all">All coverage</option>
+<option value="partial">Partial year</option>
+<option value="gaps">Missing periods</option>
+<option value="overlap">Service overlap</option>
+<option value="annual">Annual files</option>
+</select></label>
+<button id="quality-reset" type="reset">Reset</button>
+</form>
+<p id="quality-count" role="status">8 analyses</p>
+<section aria-label="Coverage by analysis" id="quality-cards">
+<article class="quality-card" id="fire" data-tags="partial gaps" aria-labelledby="fire-title">
+<header><h2 id="fire-title"><a href="../fire/">Fire incidents</a></h2>
+<span class="badge">Missing periods</span></header>
+<dl class="observations"><div><dt>Last alarm date</dt><dd>Dec 12, 2026</dd></div><div><dt>Annual trends end</dt><dd>2024</dd></div></dl>
+<p>No records for Mar 11, 2025 – Dec 18, 2025 and Jan 1, 2026 – Mar 9, 2026. Boston changed systems on Dec 18, 2025. We leave gaps blank and exclude partial years from the annual charts.</p>
+<a class="note-link" href="../fire/#tab=recent">See the observed periods</a>
+<details>
+<summary>5 source files · 689,416 raw rows</summary>
+<ul><li><a class="source-file" href="https://data.boston.gov/dataset/fire-incident-reporting/resource/64d6aa98-a3aa-4080-a316-b6d493082091">Fire incidents · 2012</a><span>38,164 rows</span><dl><div><dt>City updated</dt><dd>Apr 20, 2017</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/fire-incident-reporting/resource/76771c63-2d95-4095-bf3d-5f22844350d8">Fire incidents · 2013</a><span>40,284 rows</span><dl><div><dt>City updated</dt><dd>Apr 20, 2017</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/fire-incident-reporting/resource/91a38b1f-8439-46df-ba47-a30c48845e06">Fire incidents · 2014 onward</a><span>610,626 rows</span><dl><div><dt>City updated</dt><dd>Dec 14, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/fire-incident-reporting/resource/29a6ef10-2e09-4e67-a4d3-9c2865c8b7ee">Incident type code list</a><span>188 rows</span><dl><div><dt>City updated</dt><dd>Jun 8, 2017</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/fire-incident-reporting/resource/e2819183-5029-42da-b9ab-2e90e044e6e3">Property use code list</a><span>154 rows</span><dl><div><dt>City updated</dt><dd>Jun 8, 2017</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li></ul>
+</details>
+</article>
+<article class="quality-card" id="311" data-tags="partial overlap" aria-labelledby="311-title">
+<header><h2 id="311-title"><a href="../311/">311 service requests</a></h2>
+<span class="badge">Service overlap</span></header>
+<dl class="observations"><div><dt>Legacy openings</dt><dd>Nov 10, 2026</dd></div><div><dt>New system openings</dt><dd>Dec 16, 2026</dd></div></dl>
+<p>Coverage overlaps from Aug 1, 2025. For 10 matched services we use one system per service per day. We exclude 8 later linked cases as possible repeats. Some may be referrals.</p>
+<a class="note-link" href="../311/#tab=combined">How services are matched across the two systems</a>
+<details>
+<summary>12 source files · 2,948,771 raw rows</summary>
+<ul><li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/b7ea6b1b-3ca4-4c5b-9713-6dc1db52379a">311 legacy 2016</a><span>210,483 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/30022137-709d-465e-baae-ca155b51927d">311 legacy 2017</a><span>245,475 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/2be28d90-3a90-4af1-a3f6-f28c1e25880a">311 legacy 2018</a><span>257,610 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/ea2e4696-4a2d-429c-9807-d02eb92e0222">311 legacy 2019</a><span>253,782 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/6ff6a6fd-3141-4440-a880-6f60a37fe789">311 legacy 2020</a><span>246,165 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/f53ebccd-bc61-49f9-83db-625f209c95f5">311 legacy 2021</a><span>269,665 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/81a7b022-f8fc-4da5-80e4-b160058ca207">311 legacy 2022</a><span>272,931 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/e6013a93-1321-4f2a-bf91-8d8a02f1e62f">311 legacy 2023</a><span>307,791 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/dff4d804-5031-443a-8409-8344efd0e5c8">311 legacy 2024</a><span>306,756 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/9d7c2214-4709-478a-a2e8-fb2020a5bb94">311 legacy 2025</a><span>276,093 rows</span><dl><div><dt>City updated</dt><dd>Sep 18, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/1a0b420d-99f1-4887-9851-990b2a5a6e17">311 legacy 2026</a><span>191,730 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/311-service-requests/resource/254adca6-64ab-4c5c-9fc0-a6da622be185">311 new system</a><span>110,290 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li></ul>
+</details>
+</article>
+<article class="quality-card" id="earnings" data-tags="annual" aria-labelledby="earnings-title">
+<header><h2 id="earnings-title"><a href="../earnings/">Employee earnings</a></h2>
+<span class="badge">Annual files</span></header>
+<dl class="observations"><div><dt>Payroll years</dt><dd>2015–2025</dd></div></dl>
+<p>257,455 payroll rows retained. In 2025, 1 of 25,397 rows had a difference over $1 between gross pay and the sum of pay components. Totals use reported gross pay.</p>
+<a class="note-link" href="../earnings/#tab=checks">Gross pay and component differences</a>
+<details>
+<summary>11 source files · 257,463 raw rows</summary>
+<ul><li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/2ff6343f-850d-46e7-98d1-aca79b619fd6">Payroll · 2015</a><span>21,902 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2017</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/8368bd3d-3633-4927-8355-2a2f9811ab4f">Payroll · 2016</a><span>22,046 rows</span><dl><div><dt>City updated</dt><dd>Feb 14, 2017</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/70129b87-bd4e-49bb-aa09-77644da73503">Payroll · 2017</a><span>22,245 rows</span><dl><div><dt>City updated</dt><dd>Feb 16, 2018</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/31358fd1-849a-48e0-8285-e813f6efbdf1">Payroll · 2018</a><span>23,605 rows</span><dl><div><dt>City updated</dt><dd>Mar 5, 2019</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/3bdfe6dc-3a81-49ce-accc-22161e2f7e74">Payroll · 2019</a><span>23,312 rows</span><dl><div><dt>City updated</dt><dd>May 5, 2020</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/e2e2c23a-6fc7-4456-8751-5321d8aa869b">Payroll · 2020</a><span>21,858 rows</span><dl><div><dt>City updated</dt><dd>Feb 19, 2021</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/ec5aaf93-1509-4641-9310-28e62e028457">Payroll · 2021</a><span>22,552 rows</span><dl><div><dt>City updated</dt><dd>Feb 23, 2022</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/63ac638b-36c4-487d-9453-1d83eb5090d2">Payroll · 2022</a><span>23,204 rows</span><dl><div><dt>City updated</dt><dd>Feb 28, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/6b3c5333-1dcb-4b3d-9cd7-6a03fb526da7">Payroll · 2023</a><span>25,812 rows</span><dl><div><dt>City updated</dt><dd>Feb 13, 2024</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/579a4be3-9ca7-4183-bc95-7d67ee715b6d">Payroll · 2024</a><span>25,530 rows</span><dl><div><dt>City updated</dt><dd>Not supplied</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/employee-earnings-report/resource/29b3544f-752a-4cb1-a6af-a1de153d20a0">Payroll · 2025</a><span>25,397 rows</span><dl><div><dt>City updated</dt><dd>Not supplied</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li></ul>
+</details>
+</article>
+<article class="quality-card" id="crime" data-tags="partial" aria-labelledby="crime-title">
+<header><h2 id="crime-title"><a href="../crime/">Police reports</a></h2>
+<span class="badge">Partial year</span></header>
+<dl class="observations"><div><dt>Police reports</dt><dd>Dec 14, 2026</dd></div><div><dt>Shooting victims</dt><dd>Nov 30, 2026</dd></div><div><dt>Shots fired</dt><dd>Dec 5, 2026</dd></div><div><dt>Recovery counts</dt><dd>Dec 13, 2026</dd></div></dl>
+<p>8 dates in 2024 had unusually few reports. The four sources have different reporting delays. Blank recovery counts are excluded.</p>
+<a class="note-link" href="../crime/#tab=notes">Bicycle injuries and low daily report counts</a>
+<details>
+<summary>12 source files · 991,521 raw rows</summary>
+<ul><li><a class="source-file" href="https://data.boston.gov/dataset/boston-police-department-firearm-recovery-counts/resource/a3d2260f-8a41-4e95-9134-d14711b0f954">Firearm recoveries</a><span>3,785 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/792031bf-b9bb-467c-b118-fe795befdf00">Police reports · 2015 (partial)</a><span>53,597 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/b6c4e2c3-7b1e-4f4a-b019-bef8c6a0e882">Police reports · 2016</a><span>99,430 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/64ad0053-842c-459b-9833-ff53d568f2e3">Police reports · 2017</a><span>101,338 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/e86f8e38-a23c-4c1a-8455-c8f94210a8f1">Police reports · 2018</a><span>98,888 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/34e0ae6b-8c94-4998-ae9e-1b51551fe9ba">Police reports · 2019</a><span>87,184 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/be047094-85fe-4104-a480-4fa3d03f9623">Police reports · 2020</a><span>70,894 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/f4495ee9-c42c-4019-82c1-d067f07e45d2">Police reports · 2021</a><span>71,721 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/313e56df-6d77-49d2-9c49-ee411f10cf58">Police reports · 2022</a><span>73,852 rows</span><dl><div><dt>City updated</dt><dd>Jan 11, 2023</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system/resource/b973d8cb-eeb2-4e7e-99da-c92938efc9c0">Police reports · 2023 onward</a><span>318,915 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/shootings/resource/73c7e069-701f-4910-986d-b950f46c91a1">Shooting victims</a><span>2,271 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/shots-fired/resource/c1e4e6ac-8a84-4b48-8a23-7b2645a32ede">Shots fired</a><span>9,646 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li></ul>
+</details>
+</article>
+<article class="quality-card" id="vision-zero" data-tags="partial" aria-labelledby="vision-zero-title">
+<header><h2 id="vision-zero-title"><a href="../vision-zero/">Vision Zero</a></h2>
+<span class="badge">Partial year</span></header>
+<dl class="observations"><div><dt>Crash dispatches</dt><dd>Oct 31, 2026</dd></div><div><dt>Fatal incidents</dt><dd>Sep 29, 2026</dd></div></dl>
+<p>Each fatal incident counts once, even when multiple people died. Jurisdictional exclusions differ, so the two files cannot establish a fatality rate per dispatch.</p>
+<a class="note-link" href="../vision-zero/#tab=modes">How the City counts fatal incidents</a>
+<details>
+<summary>2 source files · 46,022 raw rows</summary>
+<ul><li><a class="source-file" href="https://data.boston.gov/dataset/vision-zero-crash-records/resource/e4bfe397-6bfc-49c5-9367-c879fac7401d">Vision zero crashes</a><span>45,863 rows</span><dl><div><dt>City updated</dt><dd>Dec 14, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/vision-zero-fatality-records/resource/92f18923-d4ec-4c17-9405-4e0da63e1d6c">Vision zero fatalities</a><span>159 rows</span><dl><div><dt>City updated</dt><dd>Dec 14, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li></ul>
+</details>
+</article>
+<article class="quality-card" id="building-permits" data-tags="partial" aria-labelledby="building-permits-title">
+<header><h2 id="building-permits-title"><a href="../building-permits/">Building permits</a></h2>
+<span class="badge">Partial year</span></header>
+<dl class="observations"><div><dt>Permits issued</dt><dd>Dec 16, 2026</dd></div><div><dt>Zoning appeals</dt><dd>Dec 15, 2026</dd></div></dl>
+<p>13 repeated permit rows removed. 2 appeal rows lacked a usable date. Several tracker rows may refer to a single appeal.</p>
+<a class="note-link" href="../building-permits/#tab=values-detail">Repeated estimates and unusual permit values</a>
+<details>
+<summary>2 source files · 689,284 raw rows</summary>
+<ul><li><a class="source-file" href="https://data.boston.gov/dataset/approved-building-permits/resource/6ddcd912-32a0-43df-9908-63574f8c7e77">Building permits</a><span>672,631 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/zoning-board-of-appeal-tracker/resource/0f0fa8c2-87ba-45d6-a876-0d177dd02512">Zoning appeals</a><span>16,653 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li></ul>
+</details>
+</article>
+<article class="quality-card" id="food-safety" data-tags="partial" aria-labelledby="food-safety-title">
+<header><h2 id="food-safety-title"><a href="../food-safety/">Food safety</a></h2>
+<span class="badge">Partial year</span></header>
+<dl class="observations"><div><dt>Inspection results</dt><dd>Dec 15, 2026</dd></div></dl>
+<p>912,460 raw inspection rows yielded 221,612 events. Pass/fail comparisons exclude 20 events with conflicting results, as well as administrative records.</p>
+<a class="note-link" href="../food-safety/#tab=summary">How administrative events affect the failure rate</a>
+<details>
+<summary>2 source files · 915,831 raw rows</summary>
+<ul><li><a class="source-file" href="https://data.boston.gov/dataset/active-food-establishment-licenses/resource/f1e13724-284d-478c-b8bc-ef042aa5b70b">Active food licenses</a><span>3,371 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/food-establishment-inspections/resource/4582bec6-2b4f-4f9e-bc55-cbaa73117f4c">Food establishment inspections</a><span>912,460 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li></ul>
+</details>
+</article>
+<article class="quality-card" id="public-works" data-tags="partial" aria-labelledby="public-works-title">
+<header><h2 id="public-works-title"><a href="../public-works/">Public Works</a></h2>
+<span class="badge">Partial year</span></header>
+<dl class="observations"><div><dt>Tickets first recorded</dt><dd>Dec 16, 2026</dd></div></dl>
+<p>291 void tickets excluded. 6 open tickets lack a mapped ZIP. The streetlight file is a 2016 inventory. Work zones are a separate snapshot.</p>
+<a class="note-link" href="../public-works/#tab=quality">Review ticket exclusions</a>
+<details>
+<summary>4 source files · 1,013,887 raw rows</summary>
+<ul><li><a class="source-file" href="https://data.boston.gov/dataset/public-works-active-work-zones/resource/36fcf981-e414-4891-93ea-f5905cec46fc">Active work zones</a><span>726 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/public-works-violations/resource/90ed3816-5e70-443c-803d-9a71f44470be">Code enforcement violations</a><span>938,360 rows</span><dl><div><dt>City updated</dt><dd>Dec 16, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/snow-emergency-routes/resource/a7a4ca31-f0fe-451d-be73-89fcc52ea0d2">Snow emergency routes</a><span>736 rows</span><dl><div><dt>City updated</dt><dd>Dec 13, 2026</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li>
+<li><a class="source-file" href="https://data.boston.gov/dataset/streetlight-locations/resource/c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5">Streetlight locations</a><span>74,065 rows</span><dl><div><dt>City updated</dt><dd>Dec 11, 2016</dd></div><div><dt>Downloaded</dt><dd>Dec 16, 2026</dd></div></dl></li></ul>
+</details>
+</article>
+</section>
+<p class="sources">Each source list distinguishes the City’s update date from our download date. Raw counts include repeated records and reference codes. A recent download can contain older data.</p>
+</main>
+</body>
+</html>

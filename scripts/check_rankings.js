@@ -1,4 +1,4 @@
-// Executed in Chromium by check_site.py. Exercise only rendered controls and
+// Executed in the browser by check_site.py. Exercise only rendered controls and
 // values so off-page rows cannot make an incomplete view pass.
 (toggle, [column, expected]) => {
   const controls = toggle.closest(".ranking-footer");

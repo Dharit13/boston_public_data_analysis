@@ -134,7 +134,8 @@ class ReleaseTests(unittest.TestCase):
         summaries = list(ROOT.glob("*/boston-*-summary.md"))
         pages = list((ROOT / "docs").glob("*/index.html"))
         self.assertEqual(len(summaries), 8)
-        self.assertEqual(len(pages), 8)
+        self.assertEqual(len(pages), 9)
+        self.assertIn(ROOT / "docs/quality/index.html", pages)
         for path in [*summaries, *pages, ROOT / "README.md", ROOT / "docs/index.html"]:
             with self.subTest(path=path):
                 text = path.read_text()
@@ -145,6 +146,17 @@ class ReleaseTests(unittest.TestCase):
                     r"\$[\d,.]+(?:[MB]\b| (?:million|billion)\b)", text
                 ):
                     self.assertRegex(label, r"^\$[\d,]+\.\d{2}[MB]$")
+
+    def test_dashboard_is_reachable_from_every_analysis(self):
+        from scripts.briefing import NAV
+
+        docs = ROOT / "docs"
+        self.assertIn('href="quality/"', (docs / "index.html").read_text())
+        for slug in NAV:
+            if slug and slug != "quality":
+                with self.subTest(slug=slug):
+                    page = (docs / slug / "index.html").read_text()
+                    self.assertEqual(page.count('href="../quality/"'), 1)
 
     def test_shared_dorchester_zip_group(self):
         expected = {"02121", "02122", "02124", "02125"}

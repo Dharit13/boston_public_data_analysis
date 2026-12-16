@@ -12,6 +12,181 @@
     "min": "2016-01-01",
     "max": "2026-12-16"
   },
+  "combined": {
+    "through_month": 11,
+    "periods": [
+      {
+        "year": 2025,
+        "start": "2025-01-01",
+        "end": "2025-11-30",
+        "input": 262561,
+        "unmapped": 162713,
+        "legacy_after": 19,
+        "new_before": 0,
+        "linked": 0,
+        "legacy": 99109,
+        "new": 720,
+        "monthly": [
+          7881,
+          8066,
+          9747,
+          9802,
+          9712,
+          9430,
+          8991,
+          9132,
+          10341,
+          8791,
+          7936
+        ],
+        "total": 99829
+      },
+      {
+        "year": 2026,
+        "start": "2026-01-01",
+        "end": "2026-11-30",
+        "input": 287969,
+        "unmapped": 179766,
+        "legacy_after": 107,
+        "new_before": 7,
+        "linked": 8,
+        "legacy": 82519,
+        "new": 25562,
+        "monthly": [
+          8637,
+          8936,
+          11687,
+          9454,
+          9549,
+          9436,
+          9078,
+          10554,
+          11112,
+          10451,
+          9187
+        ],
+        "total": 108081
+      }
+    ],
+    "services": [
+      {
+        "name": "Light outages",
+        "group": "Street Lighting",
+        "cutover": "2025-10-21",
+        "legacy_label": "Street Light Outages",
+        "new_label": "Street Light Outage",
+        "counts": [
+          3553,
+          4251
+        ]
+      },
+      {
+        "name": "Downed lights",
+        "group": "Street Lighting",
+        "cutover": "2025-10-21",
+        "legacy_label": "Street Light Knock Downs",
+        "new_label": "Street Light Knockdown",
+        "counts": [
+          357,
+          638
+        ]
+      },
+      {
+        "name": "Potholes",
+        "group": "Highways",
+        "cutover": "2026-06-24",
+        "legacy_label": "Request for Pothole Repair",
+        "new_label": "Pothole",
+        "counts": [
+          10730,
+          11131
+        ]
+      },
+      {
+        "name": "Missed pickups",
+        "group": "Waste Reduction",
+        "cutover": "2026-06-24",
+        "legacy_label": "Missed Trash/Recycling/Yard Waste/Bulk Item",
+        "new_label": "Missed Waste Pick-up",
+        "counts": [
+          9151,
+          10438
+        ]
+      },
+      {
+        "name": "Needle pickup",
+        "group": "Sharps",
+        "cutover": "2026-09-09",
+        "legacy_label": "Needle Pickup",
+        "new_label": "Needle Pickup",
+        "counts": [
+          11196,
+          8970
+        ]
+      },
+      {
+        "name": "Parking enforcement",
+        "group": "Parking",
+        "cutover": "2026-10-14",
+        "legacy_label": "Parking Enforcement",
+        "new_label": "Illegal Parking",
+        "counts": [
+          56427,
+          61999
+        ]
+      },
+      {
+        "name": "Abandoned vehicles",
+        "group": "Parking",
+        "cutover": "2026-10-14",
+        "legacy_label": "Abandoned Vehicles",
+        "new_label": "Abandoned Vehicles",
+        "counts": [
+          4326,
+          5395
+        ]
+      },
+      {
+        "name": "Parking meters",
+        "group": "Parking",
+        "cutover": "2026-10-14",
+        "legacy_label": "Parking Meter Repairs",
+        "new_label": "Parking Meter Repairs",
+        "counts": [
+          69,
+          114
+        ]
+      },
+      {
+        "name": "Living conditions",
+        "group": "Inspectional Services",
+        "cutover": "2026-11-05",
+        "legacy_label": "Unsatisfactory Living Conditions",
+        "new_label": "Unsatisfactory Living Conditions",
+        "counts": [
+          2217,
+          2705
+        ]
+      },
+      {
+        "name": "Residential pests",
+        "group": "Inspectional Services",
+        "cutover": "2026-11-05",
+        "legacy_label": "Pest Infestation - Residential",
+        "new_label": "Pest Infestation - Residential",
+        "counts": [
+          1803,
+          2440
+        ]
+      }
+    ],
+    "audit": {
+      "linked_pairs": 1886,
+      "both_selected_links": 9,
+      "unresolved_references": 381,
+      "service_days_in_both": 14
+    }
+  },
   "transition": {
     "comparable_jan_sep": [
       {

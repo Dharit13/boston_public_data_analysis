@@ -1,11 +1,12 @@
 """Test the local or published Pages site with Playwright and Chromium.
 
-Run from any folder with python3 scripts/check_site.py after installing Playwright
-and its Chromium browser. PLAYWRIGHT_CHROMIUM_EXECUTABLE can select a local binary.
+Run python3 scripts/check_site.py after installing Playwright and Chromium.
+Use --browser webkit for WebKit. PLAYWRIGHT_CHROMIUM_EXECUTABLE selects a local Chromium.
 The HTML loads Chart.js from the same CDN used by the published site.
 """
 
 import argparse
+import json
 from collections import Counter
 from contextlib import contextmanager, nullcontext
 from functools import partial
@@ -625,6 +626,106 @@ def check_ranking_sorts(panel, slug, key):
         )
 
 
+def check_dashboard(page, label):
+    """Verify the dashboard's results, disclosure controls and empty state."""
+    cards = page.locator(".quality-card:visible")
+    search = page.locator("#quality-search")
+    coverage = page.locator("#quality-filter")
+    reset = page.locator("#quality-reset")
+
+    def visible():
+        return set(cards.evaluate_all("cards => cards.map(c => c.id)"))
+
+    require(visible() == set(PAGES), f"{label} missing analyses")
+    for value, matches in [
+        ("gaps", {"fire"}),
+        ("overlap", {"311"}),
+        ("annual", {"earnings"}),
+        ("partial", set(PAGES) - {"earnings"}),
+    ]:
+        coverage.select_option(value)
+        require(visible() == matches, f"{label} {value} coverage filter")
+    search.fill("  VISION ZERO ")
+    require(visible() == {"vision-zero"}, f"{label} search with filter")
+    search.fill("zzz-no-possible-result")
+    require(
+        not visible() and "No matches" in page.locator("#quality-count").inner_text(),
+        f"{label} empty result",
+    )
+    reset.click()
+    cards.nth(len(PAGES) - 1).wait_for(state="visible")
+    require(
+        visible() == set(PAGES)
+        and not search.input_value()
+        and coverage.input_value() == "all",
+        f"{label} reset",
+    )
+    files = json.loads((DOCS.parent / "sources.json").read_text())
+    expected = {m["resource_id"] for group in files.values() for m in group.values()}
+    links = []
+    for card in cards.all():
+        summary = card.locator("details summary")
+        summary.click()
+        sources = card.locator(".source-file:visible")
+        require(sources.count() > 0, f"{label} empty source list")
+        links.extend(sources.evaluate_all("links => links.map(a => a.href)"))
+        check_layout(page, label + " expanded sources")
+        summary.click()
+        require(sources.count() == 0, f"{label} source list did not close")
+    require(
+        len(links) == len(expected)
+        and all(any(rid in link for link in links) for rid in expected),
+        f"{label} source links differ from manifest",
+    )
+    return len(links)
+
+
+def check_combined(page, panel, label):
+    """Compare the displayed 311 monthly series and each service with the analysis."""
+    data = DOCS.parent / "311-service-requests/outputs/311_briefing_stats.json"
+    combined = json.loads(data.read_text())["combined"]
+    periods = combined["periods"]
+    chart = panel.locator("#cCombined").evaluate("""canvas => {
+        const {labels, datasets} = Chart.getChart(canvas).data;
+        return [labels, datasets.map(s => [s.label, s.data])];
+    }""")
+    require(
+        chart[1] == [[str(p["year"]), p["monthly"]] for p in periods],
+        f"{label} monthly chart differs from the 311 analysis",
+    )
+    tables = panel.locator("table").evaluate_all(
+        """tables => tables.map(t => Array.from(t.tBodies[0].rows,
+            r => Array.from(r.cells, c => c.textContent)))"""
+    )
+    months = [
+        [name, *[f"{p['monthly'][index]:,}" for p in periods]]
+        for index, name in enumerate(chart[0])
+    ]
+    require(
+        len(months) == combined["through_month"]
+        and [r[:3] for r in tables[0]] == months,
+        f"{label} monthly table differs",
+    )
+    services = [
+        [s["name"], s["cutover"], *[f"{n:,}" for n in s["counts"]]]
+        for s in combined["services"]
+    ]
+    require([r[:4] for r in tables[1]] == services, f"{label} service rows differ")
+    disclosure = panel.locator("details summary")
+    disclosure.click()
+    descriptions = panel.locator("details dd:visible").all_text_contents()
+    require(
+        len(descriptions) == len(services)
+        and all(
+            s["legacy_label"] in text and s["new_label"] in text
+            for s, text in zip(combined["services"], descriptions)
+        ),
+        f"{label} service definitions missing",
+    )
+    check_layout(page, label + " service definitions")
+    disclosure.click()
+
+
 def check_viewport(browser, base, width, height):
     counts = Counter()
     mobile = width < 600
@@ -643,7 +744,7 @@ def check_viewport(browser, base, width, height):
     page.on("requestfailed", lambda req: errors.append(f"{req.url} {req.failure}"))
     expected = {base + slug + "/" for slug in PAGES}
     notes = []
-    for slug in [""] + PAGES:
+    for slug in ["", "quality", *PAGES]:
         label = f"{width}px /{slug}"
         url = base + (slug + "/" if slug else "")
         response = page.goto(url, wait_until="load", timeout=30000)
@@ -655,14 +756,33 @@ def check_viewport(browser, base, width, height):
         links = page.locator(".nav a" if slug else ".home-card").evaluate_all(
             "links => links.map(a => a.href)"
         )
-        targets = expected | {base} if slug else expected
+        targets = expected | {base, base + "quality/"} if slug else expected
         require(
             set(links) == targets and len(links) == len(targets),
             f"{label} navigation mismatch {set(links) ^ targets}",
         )
         counts["links"] += len(links)
         check_layout(page, label)
+        if slug == "quality":
+            counts["sources"] += check_dashboard(page, label)
+            evidence = page.locator(".note-link").evaluate_all(
+                "links => links.map(a => a.href)"
+            )
+            require(
+                len(evidence) == len(expected)
+                and {url.partition("#tab=")[0] for url in evidence} == expected
+                and base + "311/#tab=combined" in evidence,
+                "Missing dashboard evidence links",
+            )
+            notes.extend(link for link in evidence if link not in notes)
+            require(not errors, f"{label} {errors}")
+            continue
         if not slug:
+            require(
+                page.locator(".quality-overview a").evaluate("a => a.href")
+                == base + "quality/",
+                "Missing dashboard link",
+            )
             notes = page.locator(".quality-links a").evaluate_all(
                 "links => links.map(a => a.href)"
             )
@@ -701,6 +821,8 @@ def check_viewport(browser, base, width, height):
             counts["rankings"] += check_rankings(page, active, where, rankings)
             check_ranking_sorts(active, slug, key)
             check_filters(page, slug, key)
+            if slug == "311" and key == "combined":
+                check_combined(page, active, where)
             check_layout(page, where)
             charts.extend(check_charts(active, where))
             if not sorted_once:
@@ -716,11 +838,17 @@ def check_viewport(browser, base, width, height):
         )
         counts["tabs"] += len(tabs)
         counts["charts"] += len(charts)
+        counts["tables"] += page.locator(".tab-panel table").count()
         counts["sorts"] += 2
     require(counts["rankings"] == 44, f"Unexpected ranking count {counts['rankings']}")
     for link in notes:
         response = page.goto(link, wait_until="load", timeout=30000)
-        require(response.ok and not errors, f"Could not open {link} {errors}")
+        # These are repeat visits. A conditional GET can reuse the verified
+        # document. Still check the active panel and the rendered chart data.
+        require(
+            (response.ok or response.status == 304) and not errors,
+            f"Could not open {link} (HTTP {response.status}) {errors}",
+        )
         target = link.partition("#tab=")[2]
         active = page.locator(".tab-panel.active")
         require(
@@ -754,13 +882,18 @@ def main():
     parser.add_argument(
         "--live", action="store_true", help="Test the deployed GitHub Pages site"
     )
+    parser.add_argument("--browser", choices=["chromium", "webkit"], default="chromium")
     args = parser.parse_args()
     site = nullcontext(LIVE) if args.live else local_site()
     with site as base, sync_playwright() as pw:
         print(f"Checking {base}", flush=True)
-        browser = pw.chromium.launch(
-            executable_path=os.getenv("PLAYWRIGHT_CHROMIUM_EXECUTABLE")
+        engine = getattr(pw, args.browser)
+        executable = (
+            os.getenv("PLAYWRIGHT_CHROMIUM_EXECUTABLE")
+            if args.browser == "chromium"
+            else None
         )
+        browser = engine.launch(executable_path=executable)
         try:
             check_mobile_charts(browser, base)
             totals = Counter()

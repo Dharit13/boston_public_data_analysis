@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
+from consolidated import Consolidation, NEW_ID, LEGACY_ID
 from common import DOWNLOADS, OUT, download_dump, download_file, parse_dt, strip_null
 
 SERVICE_GROUPS = json.loads(Path(__file__).with_name("service_families.json").read_text())
@@ -54,6 +55,7 @@ def unify_legacy(raw: dict) -> dict | None:
     return {
         "incident": inc,
         "source_system": "legacy",
+        "references": NEW_ID.findall(raw.get("closure_reason") or "") if dt.year >= 2025 else (),
         "met_target": met_target,
         "has_target": target is not None,
         "dt": dt.isoformat(timespec="seconds"),
@@ -87,6 +89,7 @@ def unify_new(raw: dict) -> dict | None:
     return {
         "incident": inc,
         "source_system": "new",
+        "references": LEGACY_ID.findall(raw.get("closure_comments") or ""),
         "dt": dt.isoformat(timespec="seconds"),
         "source_open": raw.get("open_dt") or raw.get("open_date"),
         "year": dt.year,
@@ -115,6 +118,10 @@ def load_unified(legacy_paths, new_paths, quality):
             with path.open(newline="", encoding="utf-8-sig") as handle:
                 reader = csv.DictReader(handle)
                 required = {"case_enquiry_id", "open_dt", "case_status", "closed_dt", "sla_target_dt", "on_time", "type"} if source == "legacy" else {"case_id", "open_date", "service_name"}
+                if source == "new":
+                    required.add("closure_comments")
+                elif path.name in ("311-legacy-2025.csv", "311-legacy-2026.csv"):
+                    required.add("closure_reason")
                 missing = required.difference(reader.fieldnames or [])
                 if missing:
                     raise ValueError(f"{path.name} missing columns: {sorted(missing)}")
@@ -224,7 +231,7 @@ def _sla(rows):
     }
 
 
-def briefing_from_rows(rows, quality: dict) -> dict:
+def briefing_from_rows(rows, quality: dict, *, check_coverage=False) -> dict:
     # Keep detail only for the cohort used in district and SLA calculations.
     volumes = Counter()
     families = defaultdict(Counter)
@@ -240,7 +247,9 @@ def briefing_from_rows(rows, quality: dict) -> dict:
     bulk = Counter()
     types = Counter()
     y2025 = []
+    combined = Consolidation()
     for row in rows:
+        combined.add(row)
         source, year = row["source_system"], row["year"]
         key = source, year
         day = row["dt"][:10]
@@ -267,6 +276,9 @@ def briefing_from_rows(rows, quality: dict) -> dict:
         if key == ("legacy", 2025):
             y2025.append(row)
             types[row["type"] or "Unknown"] += 1
+
+    if check_coverage:
+        combined.check_coverage()
 
     def year_slice(source, year):
         key = source, year
@@ -304,6 +316,7 @@ def briefing_from_rows(rows, quality: dict) -> dict:
         "quality": {**quality, "note": QUALITY_NOTE, "new_all": sum(n for (s, _), n in volumes.items() if s == "new"),
                     "new_2025": volumes["new", 2025]},
         "date_span": {"min": min(first_day.values(), default=""), "max": max(last_day.values(), default="")},
+        "combined": combined.results(),
         "transition": {
             "comparable_jan_sep": [
                 {"name": name, "y2024": counts[2024], "y2025": counts[2025]}
@@ -371,7 +384,7 @@ def main() -> None:
     fetch_311(NEW_IDS["new"], new_dest)
     quality = Counter()
     rows = load_unified(legacy_paths, [new_dest], quality)
-    briefing = briefing_from_rows(rows, quality)
+    briefing = briefing_from_rows(rows, quality, check_coverage=True)
     (OUT / "311_briefing_stats.json").write_text(json.dumps(briefing, indent=2))
     print(json.dumps({
         "quality": briefing["quality"],
