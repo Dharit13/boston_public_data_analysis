@@ -19,3 +19,7 @@ python3 scripts/check_site.py
 - The Playwright check exercises all tabs, charts, navigation, sorting, filters and page width at desktop and phone sizes. Install the browser using the instructions in the root README.
 
 Keep raw downloads out of this directory. Verify the source manifest and rerun the full analysis before publishing a different snapshot.
+
+## Continuous integration
+
+[The GitHub Actions template](../scripts/briefings.yml) runs the repository tests and Chromium checks with read-only repository access. It is inactive in the scripts folder. Enabling it under `.github/workflows/` requires an account with workflow write permission. The template uses saved results and synthetic fixtures. The separate release check against 50 source files runs locally.
