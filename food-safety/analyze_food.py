@@ -890,6 +890,7 @@ def load_licenses(path: Path) -> tuple[list[dict], dict]:
             zip5 = zip5_of(raw.get("zip", ""))
             rows.append({
                 "business": strip_null(raw.get("businessname", "")),
+                "address": strip_null(raw.get("address", "")),
                 "zip": zip5,
                 "neighborhood": ZIP_NEIGHBORHOOD.get(zip5, ""),
                 "status": strip_null(raw.get("licstatus", "")),
@@ -897,6 +898,11 @@ def load_licenses(path: Path) -> tuple[list[dict], dict]:
                 "descript": strip_null(raw.get("descript", "")),
             })
             quality["lic_kept"] += 1
+    # No license number is exposed in this separate dataset. Same-location
+    # records can have different issue dates, so retain each active row.
+    quality["lic_distinct_name_address_zip_category"] = len({
+        (r["business"], r["address"], r["zip"], r["licensecat"]) for r in rows
+    })
     return rows, dict(quality)
 
 

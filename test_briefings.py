@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import unittest
@@ -59,6 +60,60 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(amount_html("$90,581.58"), "$90,581.58")
         self.assertEqual(amount_html("A & B < $2.4M"), "A &amp; B &lt; $2.4M")
 
+    def test_currency_across_formats(self):
+        from scripts.briefing import amount_text, money
+
+        self.assertEqual(money(70768.985), "$70,768.99")
+        self.assertEqual(money(-900000), "−$900,000.00")
+        self.assertEqual(amount_text(money(1005000)), "$1.01M")
+
+        payroll = chart("earnings", "payroll")
+        self.assertTrue(payroll["options"]["currency"])
+        self.assertEqual(payroll["series"][0]["data"][0], 1551892383.46)
+        self.assertEqual(
+            amount_text("$1,551,892,383.46 and −$1,000,000.00"), "$1.55B and −$1.00M"
+        )
+        self.assertEqual(
+            amount_text("$999,999.99 and $183,319,196.79"), "$999,999.99 and $183.32M"
+        )
+        self.assertIn(
+            "$1.55B",
+            (ROOT / "employee-earnings/boston-earnings-summary.md").read_text(),
+        )
+
+    def test_all_currency_charts_use_dollars(self):
+        expected = {
+            "earnings": {"payroll", "mix", "median", "largest", "overtimeTrend"},
+            "fire": {"cLoss", "cCumLoss"},
+            "building-permits": {"values", "certs", "valuation_2025"},
+            "public-works": {"cFines"},
+        }
+        for slug, keys in expected.items():
+            for key in keys:
+                with self.subTest(slug=slug, key=key):
+                    spec = chart(slug, key)
+                    self.assertTrue(spec["options"]["currency"])
+                    largest = max(max(s["data"]) for s in spec["series"])
+                    self.assertGreater(largest, 10000 if key == "median" else 1_000_000)
+
+    def test_no_unshortened_millions_in_published_text(self):
+        from scripts.briefing import LARGE_DOLLARS
+
+        summaries = list(ROOT.glob("*/boston-*-summary.md"))
+        pages = list((ROOT / "docs").glob("*/index.html"))
+        self.assertEqual(len(summaries), 8)
+        self.assertEqual(len(pages), 8)
+        for path in [*summaries, *pages, ROOT / "README.md", ROOT / "docs/index.html"]:
+            with self.subTest(path=path):
+                text = path.read_text()
+                if path.suffix == ".html":
+                    text = re.sub(r"<[^>]+>", "", text)
+                self.assertIsNone(LARGE_DOLLARS.search(text))
+                for label in re.findall(
+                    r"\$[\d,.]+(?:[MB]\b| (?:million|billion)\b)", text
+                ):
+                    self.assertRegex(label, r"^\$[\d,]+\.\d{2}[MB]$")
+
     def test_discovery_and_sources(self):
         sources = json.loads((ROOT / "sources.json").read_text())
         self.assertEqual(set(sources), set(PIPELINES))
@@ -67,6 +122,10 @@ class ReleaseTests(unittest.TestCase):
         )
         self.assertEqual(len(sources), 8)
         self.assertEqual(len({f for files in sources.values() for f in files}), 50)
+        all_sources = [s for files in sources.values() for s in files.values()]
+        self.assertEqual(sum(s["raw_rows"] for s in all_sources), 7_550_700)
+        self.assertEqual({s["downloaded"] for s in all_sources}, {"2026-12-16"})
+        self.assertEqual(len({s["resource_id"] for s in all_sources}), 50)
         for files in sources.values():
             for source in files.values():
                 self.assertGreater(source["raw_rows"], 0)
@@ -78,7 +137,7 @@ class ReleaseTests(unittest.TestCase):
         for slug, key, year, total in [
             ("earnings", "rowCounts", 2025, 25397),
             ("fire", "cVol", 2024, 59890),
-            ("crime", "cVol", 2025, 81162),
+            ("crime", "cVol", 2025, 81225),
             ("311", "cVolume", 2025, 276093),
             ("building-permits", "appealCounts", 2025, 783),
             ("vision-zero", "fatalities", 2025, 13),
@@ -89,18 +148,18 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(spec["labels"][-1], year)
                 self.assertEqual(spec["series"][0]["data"][-1], total)
         self.assertEqual(
-            chart("building-permits", "appealCounts")["series"][1]["data"][-1], 906
+            chart("building-permits", "appealCounts")["series"][1]["data"][-1], 923
         )
         self.assertEqual(
             chart("311", "cOutcomes")["series"][0]["data"],
-            [164579, 22936, 18326, 70252],
+            [164588, 22956, 18327, 70222],
         )
         self.assertEqual(chart("vision-zero", "hour")["series"][0]["data"][17], 210)
         food = json.loads((ROOT / "food-safety/outputs/food_stats.json").read_text())[
             "y2025"
         ]
         self.assertEqual(
-            (food["n"], food["fails"], food["fail_rate"]), (12024, 5003, 41.6)
+            (food["n"], food["fails"], food["fail_rate"]), (12020, 5001, 41.6)
         )
 
     def test_public_works_reuses_311_totals(self):

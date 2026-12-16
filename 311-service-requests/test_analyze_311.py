@@ -38,6 +38,10 @@ class ServiceTests(unittest.TestCase):
         row = unify_new({"case_id": "BCS-1", "open_date": "2026-01-01 03:59:00+00"})
         self.assertEqual((row["year"], row["month"], row["hour"]), (2025, 12, 22))
         self.assertEqual(legacy(1)["hour"], 8)
+        # New-system timestamps in the December dump lost the previous +00 suffix.
+        self.assertEqual(unify_new({"case_id": "BCS-1", "open_date": "2026-01-01T03:59:00"})["dt"], row["dt"])
+        self.assertEqual(unify_new({"case_id": "BCS-1", "open_date": "2026-01-01T03:59:00-05:00"})["hour"], 3)
+        self.assertEqual(unify_new({"case_id": "BCS-1", "open_date": "2026-01-01"})["year"], 2026)
         self.assertEqual(unify_new({"case_id": "BCS-2", "open_date": "2026-08-30 00:26:07+00"})["dt"][:13],
                          "2026-08-29T20")
 
@@ -49,6 +53,24 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(family_of("Street", "Unknown service"), "Other")
         self.assertEqual(family_of("", "Pruning Request"), "Parks / trees")
 
+    def test_partial_months_use_each_system_own_coverage(self):
+        data = briefing_from_rows([
+            unify_legacy({"case_enquiry_id": "A", "open_dt": "2026-01-03T15:12:00"}),
+            unify_legacy({"case_enquiry_id": "B", "open_dt": "2026-03-01T02:00:00+00"}),
+            unify_new({"case_id": "A", "open_date": "2026-03-01T13:15:00"}),
+        ], {})
+        self.assertEqual(data["y2026_ytd"]["last_day"], "2026-02-28")
+        self.assertEqual(data["y2026_ytd"]["monthly"], [1, 1])
+        self.assertEqual(data["new_system_2026"]["monthly"], [0, 0, 1])
+        self.assertEqual(data["new_system_2026"]["first_day"], "2026-03-01")
+
+    def test_new_system_labels(self):
+        self.assertEqual(family_of("", "Illegal Parking"), "Parking / vehicles")
+        self.assertEqual(family_of("", "Rat Activity"), "Animals")
+        self.assertEqual(family_of("", "Traffic Signal Request"), "Lights / signs")
+        self.assertEqual(family_of("", "Building Maintenance Violations"), "Housing / ISD")
+        self.assertEqual(family_of("", "Construction Debris"), "Sanitation / streets")
+
     def test_saved_release_cohorts_and_families_reconcile(self):
         import json
         from pathlib import Path
@@ -57,9 +79,17 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(sla["eligible"] + sla["closed_no_target"] + sla["open"], data["y2025"]["n"])
         for i, row in enumerate(data["by_year"][:10]):
             self.assertEqual(sum(s["data"][i] for s in data["stacked"]["series"]), row["legacy"])
-        self.assertEqual(data["date_span"]["max"], "2026-08-29")
+        self.assertEqual(data["date_span"]["max"], "2026-12-15")
+        self.assertEqual(data["y2026_ytd"]["last_day"], "2026-11-10")
+        self.assertEqual(data["y2026_ytd"]["n"], 191730)
+        self.assertEqual(data["new_system_2026"]["n"], 105517)
+        for key in ("y2026_ytd", "new_system_2026"):
+            self.assertEqual(sum(data[key]["monthly"]), data[key]["n"])
+            self.assertEqual(sum(r["value"] for r in data[key]["families"]), data[key]["n"])
+        self.assertEqual(data["quality"]["new_all"], 109646)
+        self.assertEqual(data["quality"]["new_2025"], 4129)
         self.assertEqual(data["transition"]["new_before_october_2025"], 957)
-        self.assertEqual(sla["eligible"], 187515)
-        self.assertEqual(sla["overdue"], 22936)
+        self.assertEqual(sla["eligible"], 187544)
+        self.assertEqual(sla["overdue"], 22956)
         self.assertEqual(sla["flag_disagreements"], 0)
         self.assertEqual(data["overlap_311"]["y2025_snow_family"], 7297)

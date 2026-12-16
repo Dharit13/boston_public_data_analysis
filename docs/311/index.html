@@ -14,24 +14,41 @@
 <p class="subtitle">Cases opened from 2016 through partial 2026. The City moved services to a new system in stages. Annual comparisons use the legacy files.</p>
 <div class="tabs"><button class="tab-btn active" data-tab="summary" aria-controls="summary">Summary</button> <button class="tab-btn" data-tab="overview" aria-controls="overview">Volume</button> <button class="tab-btn" data-tab="services" aria-controls="services">Services</button> <button class="tab-btn" data-tab="department" aria-controls="department">Timeliness</button> <button class="tab-btn" data-tab="city" aria-controls="city">Time and place</button> <button class="tab-btn" data-tab="notes" aria-controls="notes">Sources</button></div>
 <section id="summary" class="tab-panel active">
-<h2>Of the closed requests with a deadline, 87.8% met it</h2>
-<p>Boston recorded 276,093 legacy requests opened in 2025. By the snapshot, 187,515 had closed with a recorded target. Of those, 164,579 closed on time and 22,936 closed late. Another 65,345 remained open past their target.</p>
+<h2>How 311 requests moved to the new system in 2026</h2>
+<div class="stats">
+<div class="stat"><div class="stat-val">191,730</div><div class="stat-label">Legacy cases through 2026-11-10</div></div>
+<div class="stat"><div class="stat-val">105,517</div><div class="stat-label">New-system cases through 2026-12-15</div></div>
+</div>
+<p>Boston moved parking requests to the new system on October 14 and the remaining services on November 5. The two files have different service definitions and identifiers. Their separate counts show the change in coverage, so a drop in legacy records alone cannot establish a drop in citywide demand.</p>
+<h2>In 2025, 87.8% of eligible legacy requests closed on time</h2>
+<p>Boston recorded 276,093 legacy requests opened in 2025. In the September 18, 2026 version of that file, 187,544 had closed with a recorded target. Of those, 164,588 closed on time and 22,956 closed late. Another 65,528 were flagged overdue and still open.</p>
 <div class="stats">
 <div class="stat"><div class="stat-val">276,093</div><div class="stat-label">Legacy requests opened in 2025</div></div>
 <div class="stat"><div class="stat-val">87.8%</div><div class="stat-label">On time among closed cases with targets</div></div>
-<div class="stat"><div class="stat-val">70,252</div><div class="stat-label">Still open in the snapshot</div></div>
-<div class="stat"><div class="stat-val">4,132</div><div class="stat-label">New-system requests opened in 2025</div></div>
+<div class="stat"><div class="stat-val">70,222</div><div class="stat-label">Still open in the 2025 file</div></div>
+<div class="stat"><div class="stat-val">4,129</div><div class="stat-label">New-system requests opened in 2025</div></div>
 </div>
-<h3>2025 legacy cases by status at the snapshot</h3><div class="chart-box"><canvas id="cOutcomes" role="img" aria-label="2025 legacy cases by status at the snapshot"></canvas></div>
+<h3>2025 legacy cases by status in the September 2026 file</h3><div class="chart-box"><canvas id="cOutcomes" role="img" aria-label="2025 legacy cases by status in the September 2026 file"></canvas></div>
 <p class="callout warn">The legacy file recorded +8.8% compared with 2019 and −10.0% compared with 2024. Changes in service coverage make it impossible to tell from these totals alone how demand changed across Boston.</p>
-<h2>What the two systems cover</h2>
-<div style="overflow-x:auto"><table><thead><tr><th>Period</th><th>Legacy cases</th><th>New-system cases</th></tr></thead><tbody>
-<tr><td>2025</td><td>276,093</td><td>4,132</td></tr>
-<tr><td>Through 2026-08-29</td><td>172,886</td><td>42,304</td></tr>
-</tbody></table></div>
-<p>Each system uses its own identifiers and service names. The totals have not been reconciled across systems. The last day in the extract may be incomplete.</p>
 </section>
 <section id="overview" class="tab-panel">
+<h2>Monthly openings during the 2026 transition</h2>
+<h3>2026 openings in months fully covered by both files</h3><div class="chart-box"><canvas id="cTransition" role="img" aria-label="2026 openings in months fully covered by both files"></canvas></div>
+<p>The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-15. The chart omits the final, partial months. The table includes them. A dash means the month is outside the recorded date range.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Month in 2026</th><th>Legacy cases</th><th>New-system cases</th></tr></thead><tbody>
+<tr><td>Jan</td><td>28,927</td><td>1,074</td></tr>
+<tr><td>Feb</td><td>30,589</td><td>899</td></tr>
+<tr><td>Mar</td><td>26,872</td><td>1,784</td></tr>
+<tr><td>Apr</td><td>21,285</td><td>1,885</td></tr>
+<tr><td>May</td><td>22,811</td><td>3,212</td></tr>
+<tr><td>Jun</td><td>20,304</td><td>6,073</td></tr>
+<tr><td>Jul</td><td>10,728</td><td>13,311</td></tr>
+<tr><td>Aug</td><td>12,254</td><td>15,402</td></tr>
+<tr><td>Sep</td><td>11,820</td><td>15,561</td></tr>
+<tr><td>Oct</td><td>5,772</td><td>17,518</td></tr>
+<tr><td>Nov</td><td>368</td><td>19,525</td></tr>
+<tr><td>Dec</td><td>—</td><td>9,273</td></tr>
+</tbody></table></div>
 <h2>The legacy series peaked in 2023</h2>
 <p>The legacy series reached 307,791 requests in 2023. From 2024 to 2025 the count fell by 30,663. January through September accounted for 21,884 of that difference, or 71.4%.</p>
 <h3>Legacy requests opened per year</h3><div class="chart-box"><canvas id="cVolume" role="img" aria-label="Legacy requests opened per year"></canvas></div>
@@ -58,18 +75,18 @@
 <p class="callout warn">Three bulk-item and mattress pickup labels accounted for 27,772 legacy records in 2024 and 0 in 2025. Their disappearance from this file tells us nothing about how often residents needed a pickup.</p>
 </section>
 <section id="services" class="tab-panel">
-<h2>Sanitation and parking accounted for 60.1% of 2025 legacy requests</h2>
+<h2>Sanitation and parking accounted for 60.5% of 2025 legacy requests</h2>
 <p>The same service list applies across years. Unshoveled sidewalks count as snow requests. Road defects include roadway, sidewalk and pothole repairs. Fire hydrant requests are in Other.</p>
 <h3>Share of all legacy requests by year (%)</h3><div class="chart-box"><canvas id="cMix" role="img" aria-label="Share of all legacy requests by year (%)"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Legacy service group</th><th>2019</th><th>2025</th><th>Share of 2025</th></tr></thead><tbody>
-<tr><td>Sanitation / streets</td><td>93,761</td><td>100,342</td><td>36.3%</td></tr>
-<tr><td>Parking / vehicles</td><td>47,211</td><td>65,615</td><td>23.8%</td></tr>
-<tr><td>Other</td><td>24,978</td><td>28,477</td><td>10.3%</td></tr>
+<tr><td>Sanitation / streets</td><td>93,980</td><td>100,528</td><td>36.4%</td></tr>
+<tr><td>Parking / vehicles</td><td>48,738</td><td>66,528</td><td>24.1%</td></tr>
+<tr><td>Other</td><td>20,555</td><td>25,472</td><td>9.2%</td></tr>
 <tr><td>Road defects</td><td>23,958</td><td>19,111</td><td>6.9%</td></tr>
 <tr><td>Lights / signs</td><td>23,323</td><td>17,336</td><td>6.3%</td></tr>
 <tr><td>Animals</td><td>9,598</td><td>15,463</td><td>5.6%</td></tr>
 <tr><td>Parks / trees</td><td>15,871</td><td>14,766</td><td>5.3%</td></tr>
-<tr><td>Housing / ISD</td><td>6,384</td><td>7,656</td><td>2.8%</td></tr>
+<tr><td>Housing / ISD</td><td>9,061</td><td>9,562</td><td>3.5%</td></tr>
 <tr><td>Snow</td><td>8,602</td><td>7,297</td><td>2.6%</td></tr>
 <tr><td>Fire / CO</td><td>96</td><td>30</td><td>0.0%</td></tr>
 </tbody></table></div>
@@ -91,36 +108,36 @@
 <tr><td>Tree Maintenance Requests</td><td>4,713</td></tr>
 <tr><td>Abandoned Vehicles</td><td>4,706</td></tr>
 </tbody></table></div>
-<h3>New-system requests by group through 2026-08-29</h3><div class="chart-box"><canvas id="cNew" role="img" aria-label="New-system requests by group through 2026-08-29"></canvas></div>
-<p>The new system recorded 42,304 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.</p>
+<h3>New-system requests by group through 2026-12-15</h3><div class="chart-box"><canvas id="cNew" role="img" aria-label="New-system requests by group through 2026-12-15"></canvas></div>
+<p>The new system recorded 105,517 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.</p>
 </section>
 <section id="department" class="tab-panel">
 <h2>How the deadline calculation works</h2>
 <p>For each legacy request opened in 2025, compare the closing timestamp with the recorded deadline. Closing exactly at the deadline counts as on time. Cases that remain open and closed cases without a target are shown separately. The results describe this snapshot and can change as more cases close.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Status</th><th>Cases</th><th>In closure rate</th></tr></thead><tbody>
-<tr><td>Closed on or before target</td><td>164,579</td><td>Yes</td></tr>
-<tr><td>Closed after target</td><td>22,936</td><td>Yes</td></tr>
-<tr><td>Closed without a target</td><td>18,326</td><td>No</td></tr>
-<tr><td>Open and flagged overdue</td><td>65,345</td><td>No</td></tr>
-<tr><td>Other open cases</td><td>4,907</td><td>No</td></tr>
+<tr><td>Closed on or before target</td><td>164,588</td><td>Yes</td></tr>
+<tr><td>Closed after target</td><td>22,956</td><td>Yes</td></tr>
+<tr><td>Closed without a target</td><td>18,327</td><td>No</td></tr>
+<tr><td>Open and flagged overdue</td><td>65,528</td><td>No</td></tr>
+<tr><td>Other open cases</td><td>4,694</td><td>No</td></tr>
 <tr><td>Other or incomplete status</td><td>0</td><td>No</td></tr>
 </tbody></table></div>
-<p>The timestamp comparison disagreed with the published on-time flag for 0 of 187,515 eligible closures.</p>
+<p>The timestamp comparison disagreed with the published on-time flag for 0 of 187,544 eligible closures.</p>
 <h2>How deadlines varied across police districts</h2>
 <p>E18 Hyde Park had the highest late share among eligible closures (20.9%). Differences in case mix, unresolved cases and target coverage limit comparisons between districts.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>District</th><th>All cases</th><th>Closed with target</th><th>Closed late</th><th>Late share</th><th>Open overdue</th></tr></thead><tbody>
-<tr><td>D4 South End</td><td>52,999</td><td>32,525</td><td>3,023</td><td>9.3%</td><td>10,907</td></tr>
-<tr><td>A1 Downtown</td><td>33,507</td><td>22,678</td><td>2,068</td><td>9.1%</td><td>8,660</td></tr>
-<tr><td>C6 South Boston</td><td>28,804</td><td>16,887</td><td>1,613</td><td>9.6%</td><td>9,886</td></tr>
-<tr><td>D14 Brighton</td><td>25,379</td><td>18,542</td><td>2,084</td><td>11.2%</td><td>5,943</td></tr>
-<tr><td>C11 Dorchester</td><td>25,306</td><td>18,189</td><td>2,275</td><td>12.5%</td><td>5,596</td></tr>
-<tr><td>B2 Roxbury</td><td>23,537</td><td>16,845</td><td>2,125</td><td>12.6%</td><td>4,611</td></tr>
-<tr><td>A7 East Boston</td><td>17,484</td><td>12,143</td><td>1,102</td><td>9.1%</td><td>4,788</td></tr>
-<tr><td>E13 Jamaica Plain</td><td>16,683</td><td>11,604</td><td>2,077</td><td>17.9%</td><td>3,687</td></tr>
-<tr><td>E5 West Roxbury</td><td>16,212</td><td>11,570</td><td>2,112</td><td>18.3%</td><td>3,629</td></tr>
-<tr><td>B3 Mattapan</td><td>14,973</td><td>11,185</td><td>1,544</td><td>13.8%</td><td>2,887</td></tr>
-<tr><td>E18 Hyde Park</td><td>11,697</td><td>9,178</td><td>1,917</td><td>20.9%</td><td>1,923</td></tr>
-<tr><td>A15 Charlestown</td><td>7,721</td><td>4,727</td><td>810</td><td>17.1%</td><td>2,627</td></tr>
+<tr><td>D4 South End</td><td>52,999</td><td>32,532</td><td>3,027</td><td>9.3%</td><td>10,922</td></tr>
+<tr><td>A1 Downtown</td><td>33,507</td><td>22,680</td><td>2,070</td><td>9.1%</td><td>8,668</td></tr>
+<tr><td>C6 South Boston</td><td>28,804</td><td>16,895</td><td>1,614</td><td>9.6%</td><td>9,907</td></tr>
+<tr><td>D14 Brighton</td><td>25,379</td><td>18,545</td><td>2,087</td><td>11.3%</td><td>5,960</td></tr>
+<tr><td>C11 Dorchester</td><td>25,306</td><td>18,190</td><td>2,276</td><td>12.5%</td><td>5,615</td></tr>
+<tr><td>B2 Roxbury</td><td>23,537</td><td>16,847</td><td>2,127</td><td>12.6%</td><td>4,627</td></tr>
+<tr><td>A7 East Boston</td><td>17,484</td><td>12,146</td><td>1,105</td><td>9.1%</td><td>4,793</td></tr>
+<tr><td>E13 Jamaica Plain</td><td>16,683</td><td>11,605</td><td>2,078</td><td>17.9%</td><td>3,701</td></tr>
+<tr><td>E5 West Roxbury</td><td>16,212</td><td>11,570</td><td>2,112</td><td>18.3%</td><td>3,663</td></tr>
+<tr><td>B3 Mattapan</td><td>14,973</td><td>11,186</td><td>1,546</td><td>13.8%</td><td>2,896</td></tr>
+<tr><td>E18 Hyde Park</td><td>11,697</td><td>9,178</td><td>1,917</td><td>20.9%</td><td>1,930</td></tr>
+<tr><td>A15 Charlestown</td><td>7,721</td><td>4,728</td><td>811</td><td>17.2%</td><td>2,645</td></tr>
 <tr><td>Unknown</td><td>1,791</td><td>1,442</td><td>186</td><td>12.9%</td><td>201</td></tr>
 </tbody></table></div>
 </section>
@@ -165,13 +182,14 @@
 </section>
 <section id="notes" class="tab-panel">
 <h2>Source coverage</h2>
-<p>The saved release uses the August 31, 2026 extracts. The recorded opening dates span 2016-01-01 to 2026-08-29 in Boston. The 2026 counts are partial.</p>
+<p>The files were retrieved December 16, 2026. The City last updated the 2016–2025 legacy files on September 18, 2026 and both current files on December 15. The opening dates span 2016-01-01 to 2026-12-15 in Boston. The 2026 counts are partial.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Files</th><th>Raw rows</th><th>Rows with ID and date</th></tr></thead><tbody>
-<tr><td>Legacy annual files</td><td>2,819,637</td><td>2,819,637</td></tr>
-<tr><td>New system</td><td>46,436</td><td>46,436</td></tr>
+<tr><td>Legacy annual files</td><td>2,838,481</td><td>2,838,481</td></tr>
+<tr><td>New system</td><td>109,646</td><td>109,646</td></tr>
 </tbody></table></div>
-<p>The analysis checks for repeated identifiers separately within each system. It preserves legacy wall times and converts timestamps with explicit offsets to America/New_York before grouping them. Service groups are analyst-defined. Unmapped types are included in Other.</p>
-<p><a href="https://data.boston.gov/dataset/311-service-requests">City 311 data</a> · <a href="https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub">City transition guide</a> · <a href="https://github.com/Dharit13/boston_public_data_analysis/blob/main/311-service-requests/service_families.json">Service mapping</a></p>
+<p>The analysis checks IDs within each system and assigns groups by service name. Unmapped labels go to Other. It keeps offset-free legacy times as supplied and converts explicit time zones to Boston time.</p>
+<p>The December new-system export omits the time zone. We assume UTC before converting to Boston time. The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained the same UTC clock value to the second. This assumption can change which month a case falls in near midnight.</p>
+<p><a href="https://data.boston.gov/dataset/311-service-requests">City 311 data</a> · <a href="https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf">New-system data dictionary</a> · <a href="https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub">City transition guide</a> · <a href="https://github.com/Dharit13/boston_public_data_analysis/blob/main/311-service-requests/service_families.json">Service mapping</a></p>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

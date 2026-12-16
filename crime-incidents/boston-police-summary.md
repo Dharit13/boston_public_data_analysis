@@ -1,21 +1,44 @@
 # Boston police reports and shooting victims
 
-Reports from 2016–2025 and shooting records from 2015–2025 · August 28, 2026 snapshot
+Annual trends and partial 2026 records · City files retrieved December 16, 2026
 
 [Interactive charts](https://dharit13.github.io/boston_public_data_analysis/crime/) · [Reproduction instructions](README.md)
 
 ## Summary
 
-- **81,162** Distinct police report IDs in 2025
+- **81,225** Distinct police report IDs in 2025
 - **120** Shooting victims in 2025
 - **70.0%** Victims in B2, B3 and C11 in 2025
 - **4,340** Reports mentioning shoplifting in 2025
 
-The public police file contains 81,162 reports in 2025, a change of −6.9% from 2019. The separate shooting file recorded 190 victims in 2019 and 120 in 2025 (−36.8%). One shooting can injure several people. These two measures describe different events.
+The public police file contains 81,225 reports in 2025, a change of −6.8% from 2019. The separate shooting file recorded 190 victims in 2019 and 120 in 2025 (−36.8%). One shooting can injure several people. These two measures describe different events.
+
+From January through November, the report count rose from 74,987 in 2025 to 77,622 in 2026 (+3.5%). Recorded shooting victims fell from 114 to 107. The latest dates differ across files, so the comparison ends in November.
 
 Possible gap in the police records. March 8–13, 2024 has just 89 reports, compared with 1,267 on March 1–6 and 1,424 on March 15–20. The analysis keeps the reported values. Changes involving 2024 may reflect missing records.
 
-In 2025, D4 South End recorded the most reports (12,762). B3 recorded the most shooting victims (37). District totals reflect reporting patterns and activity. Population, visitors and time spent in each area also affect comparisons.
+In 2025, D4 South End recorded the most reports (12,771). B3 recorded the most shooting victims (37). District totals reflect reporting patterns and activity. Population, visitors and time spent in each area also affect comparisons.
+
+## 2026 so far
+
+### The same months in 2025 and 2026
+
+The first half of 2026 had 41,440 published report IDs, +6.4% from the first half of 2025. The change narrowed to +3.5% over January–November. These windows overlap. The public files can be revised after publication.
+
+| Measure | Jan–Jun 2025 | Jan–Jun 2026 | Jan–Nov 2025 | Jan–Nov 2026 | Jan–Nov change |
+| --- | --- | --- | --- | --- | --- |
+| RMS report IDs | 38,962 | 41,440 | 74,987 | 77,622 | +3.5% |
+| Selected offenses | 1,006 | 1,069 | 2,089 | 2,064 | −1.2% |
+| Sick or medical descriptions | 4,671 | 6,016 | 8,921 | 10,762 | +20.6% |
+| Shoplifting descriptions | 2,039 | 2,237 | 3,992 | 3,960 | −0.8% |
+| Shooting victims | 58 | 55 | 114 | 107 | −6.1% |
+| Fatal shooting victims | 12 | 5 | 18 | 18 | +0.0% |
+| Shots-fired rows | 297 | 214 | 561 | 383 | −31.7% |
+| Distinct shots-fired IDs | 296 | 214 | 560 | 383 | −31.6% |
+
+Selected offenses use the custom rule under Report trends. Victims and shots-fired IDs come from separate files. These measures cannot be added together or used to infer the number of unreported incidents.
+
+The last recorded RMS date, 2026-12-13, has only 12 reports. December is partial and excluded from these comparisons. Boston Police publishes shooting and shots-fired records with a seven-day delay. The last observed event can precede the reporting cutoff.
 
 ## Report trends
 
@@ -30,9 +53,9 @@ These are public records management system (RMS) reports. The City excludes some
 | 2020 | 70,894 | 2,634 | 28,133 | 2,025 | 8,236 | 5,122 |
 | 2021 | 71,721 | 2,287 | 30,319 | 2,316 | 8,129 | 6,841 |
 | 2022 | 73,852 | 2,336 | 32,937 | 2,234 | 7,919 | 8,070 |
-| 2023 | 78,055 | 2,396 | 33,293 | 2,893 | 9,043 | 7,006 |
-| 2024 | 79,124 | 2,463 | 34,226 | 3,755 | 8,833 | 7,705 |
-| 2025 | 81,162 | 2,213 | 36,851 | 4,340 | 9,718 | 8,935 |
+| 2023 | 78,065 | 2,396 | 33,294 | 2,893 | 9,043 | 7,007 |
+| 2024 | 79,148 | 2,463 | 34,235 | 3,755 | 8,833 | 7,707 |
+| 2025 | 81,225 | 2,213 | 36,876 | 4,340 | 9,717 | 8,946 |
 
 ### What the selected offense count measures
 
@@ -44,38 +67,38 @@ From January 1 through December 13, 2025, the public extract yielded 0 reports c
 
 | 2025 report group | Reports | Share of reports |
 | --- | --- | --- |
-| Service and administrative | 36,851 | 45.4% |
-| Property crime | 17,584 | 21.7% |
-| Motor vehicle | 13,138 | 16.2% |
-| Selected offenses, assaults and threats | 8,101 | 10.0% |
+| Service and administrative | 36,876 | 45.4% |
+| Property crime | 17,611 | 21.7% |
+| Motor vehicle | 13,139 | 16.2% |
+| Selected offenses, assaults and threats | 8,110 | 10.0% |
 | Drugs | 2,688 | 3.3% |
-| Other crime and enforcement | 2,054 | 2.5% |
+| Other crime and enforcement | 2,055 | 2.5% |
 | Other | 746 | 0.9% |
 
 Service and administrative reports include investigations, medical assistance, verbal disputes and other service records. Warrants and trespassing fall under enforcement. The broader assault group also includes threats and harassment.
 
-In 2025, 18,653 reports mentioned a sick or medical assist or an investigation of a person. The 9,718 sick or medical flags include 334 police medical records. These counts cannot establish how many assignments another agency could handle.
+In 2025, 18,663 reports mentioned a sick or medical assist or an investigation of a person. The 9,717 sick or medical flags include 334 police medical records. These counts cannot establish how many assignments another agency could handle.
 
 ## Timing and types
 
-The 2025 RMS hour field has 6,271 reports in the midnight hour. Unknown times may contribute to that spike. Excluding midnight, all reports peak in the hour beginning 17:00 and the broader assault and threat group peaks at 16:00. The clock records occurrence hours as supplied by BPD. Officer dispatch and work duration are unavailable.
+The 2025 RMS hour field has 6,310 reports in the midnight hour. Unknown times may contribute to that spike. Excluding midnight, all reports peak in the hour beginning 17:00 and the broader assault and threat group peaks at 16:00. The clock records occurrence hours as supplied by BPD. Officer dispatch and work duration are unavailable.
 
 | Most frequent primary descriptions in 2025 | Reports |
 | --- | --- |
-| INVESTIGATE PERSON | 8,935 |
-| SICK ASSIST | 7,706 |
+| INVESTIGATE PERSON | 8,946 |
+| SICK ASSIST | 7,705 |
 | M/V - LEAVING SCENE - PROPERTY DAMAGE | 4,680 |
 | LARCENY SHOPLIFTING | 4,340 |
 | TOWED MOTOR VEHICLE | 3,771 |
-| INVESTIGATE PROPERTY | 3,515 |
-| ASSAULT - SIMPLE | 3,161 |
-| PROPERTY - LOST/ MISSING | 2,965 |
+| INVESTIGATE PROPERTY | 3,518 |
+| ASSAULT - SIMPLE | 3,162 |
+| PROPERTY - LOST/ MISSING | 2,973 |
 | DRUGS - POSSESSION/ SALE/ MANUFACTURING/ USE | 2,653 |
 | VANDALISM | 2,474 |
 | LARCENY THEFT FROM BUILDING | 1,903 |
-| M/V ACCIDENT - PROPERTY DAMAGE | 1,782 |
-| VERBAL DISPUTE | 1,743 |
-| LARCENY THEFT FROM MV - NON-ACCESSORY | 1,713 |
+| M/V ACCIDENT - PROPERTY DAMAGE | 1,781 |
+| VERBAL DISPUTE | 1,744 |
+| LARCENY THEFT FROM MV - NON-ACCESSORY | 1,714 |
 | M/V ACCIDENT - OTHER | 1,705 |
 
 ### Shoplifting reports by street and district
@@ -99,18 +122,18 @@ District labels use a familiar neighborhood for orientation. Police district bou
 
 | District | 2025 reports | Selected offenses | Service and admin | Shoplifting |
 | --- | --- | --- | --- | --- |
-| D4 South End | 12,762 | 315 | 5,547 | 1,559 |
-| B2 Roxbury | 10,845 | 351 | 4,878 | 307 |
-| C11 Dorchester | 9,825 | 287 | 4,144 | 531 |
-| A1 Downtown | 9,158 | 314 | 3,873 | 770 |
-| B3 Mattapan | 8,107 | 311 | 3,927 | 142 |
-| C6 South Boston | 6,849 | 175 | 2,875 | 368 |
-| D14 Brighton | 5,398 | 93 | 2,539 | 124 |
-| E13 Jamaica Plain | 4,994 | 104 | 2,479 | 178 |
-| A7 East Boston | 4,126 | 82 | 2,092 | 151 |
-| E18 Hyde Park | 4,081 | 103 | 1,983 | 100 |
-| E5 West Roxbury | 3,584 | 43 | 1,838 | 92 |
-| A15 Charlestown | 1,200 | 30 | 583 | 11 |
+| D4 South End | 12,771 | 315 | 5,551 | 1,559 |
+| B2 Roxbury | 10,855 | 352 | 4,883 | 307 |
+| C11 Dorchester | 9,837 | 287 | 4,149 | 531 |
+| A1 Downtown | 9,166 | 314 | 3,875 | 770 |
+| B3 Mattapan | 8,109 | 311 | 3,928 | 142 |
+| C6 South Boston | 6,854 | 175 | 2,876 | 368 |
+| D14 Brighton | 5,403 | 92 | 2,541 | 124 |
+| E13 Jamaica Plain | 4,996 | 104 | 2,481 | 178 |
+| A7 East Boston | 4,130 | 82 | 2,092 | 151 |
+| E18 Hyde Park | 4,084 | 103 | 1,986 | 100 |
+| E5 West Roxbury | 3,586 | 43 | 1,838 | 92 |
+| A15 Charlestown | 1,201 | 30 | 583 | 11 |
 | External | 129 | 3 | 48 | 4 |
 
 Another 104 reports lack a recognized district. Shoplifting is a description flag, so the columns can overlap.
@@ -124,9 +147,9 @@ Another 104 reports lack a recognized district. Shoplifting is a description fla
 | 2020 | B2 Roxbury | 10,442 | B2 | 78 |
 | 2021 | B2 Roxbury | 9,929 | B2 | 61 |
 | 2022 | B2 Roxbury | 10,031 | B3 | 47 |
-| 2023 | D4 South End | 10,408 | B3 | 43 |
-| 2024 | D4 South End | 11,319 | B2 | 35 |
-| 2025 | D4 South End | 12,762 | B3 | 37 |
+| 2023 | D4 South End | 10,409 | B3 | 43 |
+| 2024 | D4 South End | 11,320 | B2 | 35 |
+| 2025 | D4 South End | 12,771 | B3 | 37 |
 
 B3 led in shooting victims in 2022, 2023 and 2025. District counts alone cannot determine staffing levels or response times.
 
@@ -152,9 +175,9 @@ The separate shots-fired file covers reports of gunfire without a struck victim.
 
 | District · 2015–2025 | Victims | Victim share | Shots-fired rows |
 | --- | --- | --- | --- |
-| B2 Roxbury | 642 | 29.7% | 2,635 |
-| B3 Mattapan | 553 | 25.6% | 2,414 |
-| C11 Dorchester | 371 | 17.1% | 1,870 |
+| B2 Roxbury | 642 | 29.7% | 2,638 |
+| B3 Mattapan | 553 | 25.6% | 2,415 |
+| C11 Dorchester | 371 | 17.1% | 1,866 |
 | E13 Jamaica Plain | 169 | 7.8% | 549 |
 | E18 Hyde Park | 112 | 5.2% | 457 |
 | D4 South End | 96 | 4.4% | 399 |
@@ -182,7 +205,7 @@ The separate shots-fired file covers reports of gunfire without a struck victim.
 
 The multi-victim flag appears on 656 victim rows. Each table includes unknown values. These are descriptive counts. Risk comparisons require appropriate population and exposure measures.
 
-Recovery totals come from a separate daily file. They cannot establish the prevalence of firearms or the cause of a change in shootings.
+The recovery file has 237–259 dated rows per year in 2016–2020 and 365 per year in 2021–2025. February 8, 2024 is absent. The totals sum reported counts. A missing date or blank field cannot establish zero recoveries. The series cannot establish firearm prevalence or explain changes in shootings.
 
 ## Sources and coverage
 
@@ -190,19 +213,19 @@ Recovery totals come from a separate daily file. They cannot establish the preva
 
 | Measure | Last recorded date | Count |
 | --- | --- | --- |
-| RMS reports | 2026-08-15 | 51,789 |
-| Shooting victims | 2026-08-17 | 86 |
-| Shots-fired rows | 2026-08-18 | 278 |
-| Crime firearm recoveries | 2026-08-28 | 362 |
+| RMS reports | 2026-12-13 | 80,298 |
+| Shooting victims | 2026-11-30 | 107 |
+| Shots-fired rows | 2026-12-05 | 391 |
+| Crime firearm recoveries | 2026-12-13 | 521 |
 
-The last observed dates differ by source. All four series exclude 2026 from annual comparisons.
+The final recovery file row is dated 2026-12-15. The last two rows have no reported counts. The table uses the last date with data in each file. All four series exclude 2026 from annual comparisons.
 
 ### How reports were counted
 
-The RMS extracts contained 947,034 rows and 904,961 distinct report IDs, including partial 2015 and 2026. Of these, 31,269 IDs had more than one offense row. The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.
+The RMS extracts contained 975,640 rows and 933,567 distinct report IDs, including partial 2015 and 2026. Of these, 31,269 IDs had more than one offense row. The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.
 
 Possible gap in the police records. March 8–13, 2024 has just 89 reports, compared with 1,267 on March 1–6 and 1,424 on March 15–20. The analysis keeps the reported values. Changes involving 2024 may reflect missing records.
 
 Reports and victims cannot establish staffing needs or quantify hours saved by redirecting calls. That requires dispatch records, assignment durations, eligibility rules and outcomes. Payroll is analyzed separately.
 
-[City RMS metadata and exclusions](https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system) · [BPD definitions and dashboards](https://www.boston.gov/departments/analytics-team/data-boston-police-department) · [Employee earnings](https://dharit13.github.io/boston_public_data_analysis/earnings/)
+[City RMS metadata and exclusions](https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system) · [Shooting victim reports and publication delay](https://data.boston.gov/dataset/shootings) · [Shots-fired reports and publication delay](https://data.boston.gov/dataset/shots-fired) · [Daily recovery counts](https://data.boston.gov/dataset/boston-police-department-firearm-recovery-counts) · [BPD definitions and dashboards](https://www.boston.gov/departments/analytics-team/data-boston-police-department) · [Employee earnings](https://dharit13.github.io/boston_public_data_analysis/earnings/)

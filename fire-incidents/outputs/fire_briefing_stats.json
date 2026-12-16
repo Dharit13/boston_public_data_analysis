@@ -1,4 +1,275 @@
 {
+  "recent_periods": [
+    {
+      "first": "2025-01-01",
+      "last": "2025-03-10",
+      "days": 69,
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "coding": "legacy",
+      "source": 10033,
+      "n": 9776,
+      "fires": 698,
+      "loss": 6460070.0,
+      "largest_loss": 1200000.0,
+      "largest_date": "2025-02-01"
+    },
+    {
+      "first": "2025-12-19",
+      "last": "2025-12-31",
+      "days": 13,
+      "months": [
+        12
+      ],
+      "coding": "transition",
+      "source": 1736,
+      "n": 1709,
+      "fires": 103,
+      "loss": 1685850.0,
+      "largest_loss": 975000.0,
+      "largest_date": "2025-12-25"
+    },
+    {
+      "first": "2026-03-10",
+      "last": "2026-12-12",
+      "days": 278,
+      "months": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "coding": "category",
+      "source": 45723,
+      "n": 44803,
+      "fires": 2334,
+      "loss": 145357986.0,
+      "largest_loss": 110000000.0,
+      "largest_date": "2026-06-14"
+    }
+  ],
+  "recent_months": [
+    {
+      "first": "2025-01-01",
+      "last": "2025-01-31",
+      "days": 31,
+      "months": [
+        1
+      ],
+      "coding": "legacy",
+      "source": 4842,
+      "n": 4722,
+      "fires": 290,
+      "loss": 1428746.0,
+      "largest_loss": 250000.0,
+      "largest_date": "2025-01-09"
+    },
+    {
+      "first": "2025-02-01",
+      "last": "2025-02-28",
+      "days": 28,
+      "months": [
+        2
+      ],
+      "coding": "legacy",
+      "source": 3916,
+      "n": 3799,
+      "fires": 311,
+      "loss": 4497782.0,
+      "largest_loss": 1200000.0,
+      "largest_date": "2025-02-01"
+    },
+    {
+      "first": "2025-03-01",
+      "last": "2025-03-10",
+      "days": 10,
+      "months": [
+        3
+      ],
+      "coding": "legacy",
+      "source": 1275,
+      "n": 1255,
+      "fires": 97,
+      "loss": 533542.0,
+      "largest_loss": 255000.0,
+      "largest_date": "2025-03-07"
+    },
+    {
+      "first": "2025-12-19",
+      "last": "2025-12-31",
+      "days": 13,
+      "months": [
+        12
+      ],
+      "coding": "transition",
+      "source": 1736,
+      "n": 1709,
+      "fires": 103,
+      "loss": 1685850.0,
+      "largest_loss": 975000.0,
+      "largest_date": "2025-12-25"
+    },
+    {
+      "first": "2026-03-10",
+      "last": "2026-03-31",
+      "days": 22,
+      "months": [
+        3
+      ],
+      "coding": "category",
+      "source": 3137,
+      "n": 3096,
+      "fires": 184,
+      "loss": 3961320.0,
+      "largest_loss": 1050000.0,
+      "largest_date": "2026-03-25"
+    },
+    {
+      "first": "2026-04-01",
+      "last": "2026-04-30",
+      "days": 30,
+      "months": [
+        4
+      ],
+      "coding": "category",
+      "source": 4053,
+      "n": 4002,
+      "fires": 256,
+      "loss": 2406379.0,
+      "largest_loss": 500000.0,
+      "largest_date": "2026-04-21"
+    },
+    {
+      "first": "2026-05-01",
+      "last": "2026-05-31",
+      "days": 31,
+      "months": [
+        5
+      ],
+      "coding": "category",
+      "source": 4940,
+      "n": 4890,
+      "fires": 331,
+      "loss": 5422545.0,
+      "largest_loss": 770000.0,
+      "largest_date": "2026-05-17"
+    },
+    {
+      "first": "2026-06-01",
+      "last": "2026-06-30",
+      "days": 30,
+      "months": [
+        6
+      ],
+      "coding": "category",
+      "source": 5108,
+      "n": 4852,
+      "fires": 264,
+      "loss": 111903039.0,
+      "largest_loss": 110000000.0,
+      "largest_date": "2026-06-14"
+    },
+    {
+      "first": "2026-07-01",
+      "last": "2026-07-31",
+      "days": 31,
+      "months": [
+        7
+      ],
+      "coding": "category",
+      "source": 5756,
+      "n": 5555,
+      "fires": 306,
+      "loss": 4906952.0,
+      "largest_loss": 1010000.0,
+      "largest_date": "2026-07-05"
+    },
+    {
+      "first": "2026-08-01",
+      "last": "2026-08-31",
+      "days": 31,
+      "months": [
+        8
+      ],
+      "coding": "category",
+      "source": 5327,
+      "n": 5259,
+      "fires": 240,
+      "loss": 4049325.0,
+      "largest_loss": 1000000.0,
+      "largest_date": "2026-08-31"
+    },
+    {
+      "first": "2026-09-01",
+      "last": "2026-09-30",
+      "days": 30,
+      "months": [
+        9
+      ],
+      "coding": "category",
+      "source": 5458,
+      "n": 5377,
+      "fires": 223,
+      "loss": 4107010.0,
+      "largest_loss": 2046000.0,
+      "largest_date": "2026-09-28"
+    },
+    {
+      "first": "2026-10-01",
+      "last": "2026-10-31",
+      "days": 31,
+      "months": [
+        10
+      ],
+      "coding": "category",
+      "source": 5270,
+      "n": 5189,
+      "fires": 226,
+      "loss": 3747764.0,
+      "largest_loss": 1250000.0,
+      "largest_date": "2026-10-31"
+    },
+    {
+      "first": "2026-11-01",
+      "last": "2026-11-30",
+      "days": 30,
+      "months": [
+        11
+      ],
+      "coding": "category",
+      "source": 4765,
+      "n": 4698,
+      "fires": 215,
+      "loss": 2878375.0,
+      "largest_loss": 1510000.0,
+      "largest_date": "2026-11-21"
+    },
+    {
+      "first": "2026-12-01",
+      "last": "2026-12-12",
+      "days": 12,
+      "months": [
+        12
+      ],
+      "coding": "category",
+      "source": 1909,
+      "n": 1885,
+      "fires": 89,
+      "loss": 1975277.0,
+      "largest_loss": 550000.0,
+      "largest_date": "2026-12-09"
+    }
+  ],
+  "system_change": "2025-12-18",
   "jan_feb": {
     "2024": {
       "n": 8661,
@@ -16,20 +287,21 @@
     }
   },
   "quality": {
-    "raw": 641615,
+    "raw": 689074,
+    "legacy_raw": 641615,
     "kept": 631890,
     "unmapped_zip_primaries": 5338,
     "drop_bad_incident_type": 9706,
     "kept_exposures": 305,
     "drop_duplicate": 19
   },
-  "raw_total": 641615,
+  "raw_total": 689074,
   "kept_total": 631890,
   "primaries": 631585,
   "boston_primaries": 626247,
-  "dropped": 9725,
-  "drop_rate": 1.52,
-  "date_span": {
+  "legacy_dropped": 9725,
+  "legacy_drop_rate": 1.52,
+  "legacy_span": {
     "min": "2012-01-01",
     "max": "2025-03-10"
   },
@@ -1397,48 +1669,6 @@
     {
       "label": "Street or road in commercial area",
       "value": 67
-    }
-  ],
-  "repeat_false": [
-    {
-      "label": "Commonwealth (02215)",
-      "value": 215
-    },
-    {
-      "label": "Broadway (02127)",
-      "value": 195
-    },
-    {
-      "label": "Huntington (02115)",
-      "value": 191
-    },
-    {
-      "label": "Boylston (02116)",
-      "value": 184
-    },
-    {
-      "label": "Centre (02130)",
-      "value": 181
-    },
-    {
-      "label": "Harrison (02118)",
-      "value": 181
-    },
-    {
-      "label": "River (02126)",
-      "value": 168
-    },
-    {
-      "label": "Washington (02135)",
-      "value": 167
-    },
-    {
-      "label": "Newbury (02116)",
-      "value": 157
-    },
-    {
-      "label": "Commonwealth (02135)",
-      "value": 156
     }
   ],
   "top_loss": [

@@ -175,7 +175,7 @@ def top(rows):
             t=r["title"],
             u=r["unit"],
             **{
-                k: round(r[v] / 100)
+                k: r[v] / 100
                 for k, v in [
                     ("tot", "gross"),
                     ("rg", "regular"),

@@ -6,11 +6,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, change, pct  # noqa: E402
-
-
-def money(n):
-    return f"${n:,.2f}"
+from briefing import Briefing, change, money, pct  # noqa: E402
 
 
 def rate(value):
@@ -29,8 +25,8 @@ def main():
     years = [r["year"] for r in annual]
     y = annual[-1]
 
-    def series(key, div=1):
-        return [round(r[key] / div, 3) for r in annual]
+    def series(key):
+        return [r[key] for r in annual]
 
     def searchable(key, label):
         b.panels.append(
@@ -52,9 +48,10 @@ def main():
     )
     b.chart(
         "payroll",
-        "Annual payroll in billions of dollars",
+        "Annual payroll",
         years,
-        {"Nominal": series("gross", 1e9), "2024 dollars": series("real", 1e9)},
+        {"Nominal": series("gross"), "2024 dollars": series("real")},
+        currency=True,
     )
     b.paragraph(
         f"The 2025 payroll equals {money(y['real'])} in 2024 dollars. Real growth since 2015 was {(y['real'] / annual[0]['real'] - 1) * 100:.2f}%, compared with {change(annual[0]['gross'], y['gross'])} nominal growth."
@@ -85,11 +82,12 @@ def main():
     }
     b.chart(
         "mix",
-        "Pay components in millions of dollars",
+        "Annual payroll by component",
         years,
-        {v: series(k, 1e6) for k, v in components.items()},
+        {v: series(k) for k, v in components.items()},
         kind="bar",
         stacked=True,
+        currency=True,
     )
     b.table(
         ["2025 component", "Amount", "Share of gross"],
@@ -100,6 +98,7 @@ def main():
         "Median gross per payroll row in nominal dollars",
         years,
         {"Median": series("median")},
+        currency=True,
     )
     c = d["concentration"]
     b.paragraph(
@@ -114,10 +113,11 @@ def main():
     )
     b.chart(
         "largest",
-        "Largest groups by gross pay in 2025, millions of dollars",
+        "Largest groups by gross pay in 2025",
         [r["d"] for r in groups[:10]],
-        {"Gross": [round(r["gross"] / 1e6, 3) for r in groups[:10]]},
+        {"Gross": [r["gross"] for r in groups[:10]]},
         kind="horizontal",
+        currency=True,
     )
     searchable("department", "Find a department")
     b.table(
@@ -141,12 +141,13 @@ def main():
     )
     b.chart(
         "overtimeTrend",
-        "Overtime in millions of dollars",
+        "Annual overtime pay",
         years,
         {
-            "Citywide": series("ot", 1e6),
-            "Police": [round(r["police"]["ot"] / 1e6, 3) for r in annual],
+            "Citywide": series("ot"),
+            "Police": [r["police"]["ot"] for r in annual],
         },
+        currency=True,
     )
     b.chart(
         "policeRows",
@@ -168,7 +169,7 @@ def main():
     city = d["top20"]["Citywide"]
     n = sum(r["u"] == "Boston Police Department" for r in city)
     b.paragraph(
-        f"{n} of the {len(city)} largest gross payments in 2025 were in the Police Department. Select any reporting unit, the Education group or the citywide list. Amounts in this table are rounded to whole dollars. Gross includes pay components beyond those shown."
+        f"{n} of the {len(city)} largest gross payments in 2025 were in the Police Department. Select any reporting unit, the Education group or the citywide list. Amounts include the cents reported by the City. Gross includes pay components beyond those shown."
     )
     b.panels.append(
         '<label for="unit">Reporting unit</label><select id="unit"></select>'
@@ -295,7 +296,7 @@ def main():
             "Repeated headers",
             "Differences over $1",
             "Overtime above regular",
-            "At least $200k",
+            "At least $200,000",
         ],
         [
             (

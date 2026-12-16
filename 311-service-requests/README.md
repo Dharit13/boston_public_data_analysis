@@ -2,21 +2,25 @@
 
 [Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/311/) · [Written findings](boston-311-summary.md) · [City data and transition notice](https://data.boston.gov/dataset/311-service-requests)
 
-The briefing follows requests opened in the legacy system from 2016 through 2025. It shows partial 2026 separately. The saved August 31, 2026 extracts contain openings through August 29 in Boston time. The new file starts August 1, 2025. Its service coverage changed in stages, as the [City's transition guide](https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub) explains.
+The annual comparison covers legacy requests opened in 2016–2025. In the [December 16, 2026 downloads](../sources.json), the latest 2026 openings were November 10 in the legacy system (191,730 cases) and December 15 in the new system (105,517 cases). The transition chart compares January–October, the complete months shared by both files. The monthly table also includes the remaining records from each system.
+
+The new file starts August 1, 2025. Boston moved parking services on October 14, 2026 and the remaining services on November 5, according to the [City’s transition guide](https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub). The two systems have different service categories and overlapping coverage. A fall in legacy cases alone cannot establish a change in citywide demand.
 
 ## Definitions
 
 - The unit is one request ID within one system. A repeat ID stops the run for investigation. Rows missing an ID or parseable opening date are counted as exclusions. The two systems are reported separately.
-- Timestamps with an offset are converted to America/New_York before extracting the date, year or hour. Legacy timestamps without offsets retain their supplied clock times. A partial year uses the inclusive span from January 1 through the final local date in its own system.
-- The on-time rate uses requests opened in 2025 that were closed by the snapshot with both a closing timestamp and a recorded target. The numerator counts closing times at or before the target. The analysis checks the timestamps against the City's flag. Open overdue requests use the published flag and stay outside this rate. District figures use the same definitions.
+- Use Boston time for dates, years and hours. Convert explicit offsets to `America/New_York` and preserve offset-free legacy clock times. The December new-system file omits the UTC offset. We treat its timestamps as UTC because all 46,344 case IDs shared with the August file kept the same opening time to the second after the `+00` suffix disappeared. This assumption can affect counts near midnight. Leave date-only fields unchanged.
+- For partial 2026, divide each system’s case count by the number of days from January 1 through its last local opening date, inclusive.
+- The City last revised the 2025 legacy file on September 18, 2026. Of 276,093 requests, 187,544 were closed with both a closing timestamp and a recorded target in that version. These form the denominator for the on-time rate. The numerator counts closing times at or before the target. The analysis checks the timestamps against the City's flag. Open overdue requests use the published flag and stay outside this rate. District figures use the same definitions.
 - [Service groups](service_families.json) are analyst-defined. The program matches exact service labels after case and whitespace normalization. The legacy field is type, falling back to reason. The new system uses service name. Unmatched labels go to Other. This map assigns unshoveled sidewalks to Snow, roadway repairs to Road defects, and bulk pickups and illegal dumping to Sanitation / streets. Changes in category coverage can affect annual comparisons.
 - Counts by place use the intake geography. A repeated location can be an administrative address. No population or workload adjustment is applied.
 
 ## Reproduce
 
-Run from this directory with Python 3.11 or newer and an installed IANA time-zone database. The analysis reads the 11 files named `311-legacy-{year}.csv` for 2016 through 2026 and `311-new-system.csv`. Resource IDs are in [analyze_311.py](analyze_311.py). The default source directory is `~/Downloads`. Set `BOSTON_DATA_DIR` to use another directory. Missing files are downloaded from Analyze Boston. The City revises past years, so reproducing the published totals requires the same extracts.
+Run from this directory with Python 3.11 or newer and an installed IANA time-zone database. The analysis reads the 11 files named `311-legacy-{year}.csv` for 2016 through 2026 and `311-new-system.csv`. Resource IDs are in [analyze_311.py](analyze_311.py). The commands below use the repository’s verified extracts. Without `BOSTON_DATA_DIR`, the project script uses `~/Downloads`. It retrieves missing files from Analyze Boston and reuses existing ones. The City revises past years, so reproducing the published totals requires the [same extracts](../sources.json).
 
 ```sh
+export BOSTON_DATA_DIR="$PWD/../data/raw"
 python3 analyze_311.py
 python3 publish.py
 python3 -m unittest discover -v

@@ -1,16 +1,16 @@
 {
   "quality": {
-    "legacy_raw": 2819637,
-    "legacy_kept": 2819637,
-    "new_raw": 46436,
-    "new_kept": 46436,
-    "note": "Coverage changed by service during migration. Report legacy and new-system volumes separately. Times with offsets are converted to Boston time. Legacy wall times are unchanged.",
-    "new_all": 46436,
-    "new_2025": 4132
+    "legacy_raw": 2838481,
+    "legacy_kept": 2838481,
+    "new_raw": 109646,
+    "new_kept": 109646,
+    "note": "Coverage changed by service during migration. Report legacy and new-system volumes separately. Convert offset-aware timestamps to Boston time. Treat offset-free new-system timestamps as UTC and preserve legacy wall times.",
+    "new_all": 109646,
+    "new_2025": 4129
   },
   "date_span": {
     "min": "2016-01-01",
-    "max": "2026-08-29"
+    "max": "2026-12-15"
   },
   "transition": {
     "comparable_jan_sep": [
@@ -113,13 +113,13 @@
       "year": 2025,
       "incidents": 276093,
       "legacy": 276093,
-      "new": 4132
+      "new": 4129
     },
     {
       "year": 2026,
-      "incidents": 172886,
-      "legacy": 172886,
-      "new": 42304
+      "incidents": 191730,
+      "legacy": 191730,
+      "new": 105517
     }
   ],
   "stacked": {
@@ -139,46 +139,46 @@
       {
         "name": "Parking / vehicles",
         "data": [
-          30151,
-          41648,
-          44855,
-          47211,
-          43366,
-          62682,
-          62739,
-          61630,
-          68212,
-          65615
+          30971,
+          42729,
+          46225,
+          48738,
+          44375,
+          63630,
+          63795,
+          62948,
+          69139,
+          66528
         ]
       },
       {
         "name": "Sanitation / streets",
         "data": [
-          74931,
-          85403,
-          92606,
-          93761,
-          106679,
-          104194,
-          102015,
-          141262,
-          128121,
-          100342
+          75143,
+          85595,
+          92795,
+          93980,
+          106884,
+          104371,
+          102165,
+          141474,
+          128313,
+          100528
         ]
       },
       {
         "name": "Housing / ISD",
         "data": [
-          7617,
-          7475,
-          6975,
-          6384,
-          7385,
-          7330,
-          7405,
-          7745,
-          7558,
-          7656
+          13381,
+          11835,
+          9813,
+          9061,
+          10767,
+          10325,
+          9829,
+          9788,
+          9716,
+          9562
         ]
       },
       {
@@ -274,16 +274,16 @@
       {
         "name": "Other",
         "data": [
-          28624,
-          27480,
-          26287,
-          24978,
-          25178,
-          26743,
-          24143,
-          26658,
-          26525,
-          28477
+          21828,
+          21847,
+          21890,
+          20555,
+          20582,
+          22623,
+          20513,
+          23085,
+          23248,
+          25472
         ]
       }
     ]
@@ -291,21 +291,32 @@
   "y2019": {
     "n": 253782,
     "per_day": 695.3,
+    "first_day": "2019-01-01",
     "last_day": "2019-12-31",
+    "monthly": [
+      18910,
+      16508,
+      24068,
+      19983,
+      22072,
+      23034,
+      23807,
+      25968,
+      24507,
+      20782,
+      16458,
+      17685
+    ],
     "peak_hour": 9,
     "quiet_hour": 3,
     "families": [
       {
         "label": "Sanitation / streets",
-        "value": 93761
+        "value": 93980
       },
       {
         "label": "Parking / vehicles",
-        "value": 47211
-      },
-      {
-        "label": "Other",
-        "value": 24978
+        "value": 48738
       },
       {
         "label": "Road defects",
@@ -316,6 +327,10 @@
         "value": 23323
       },
       {
+        "label": "Other",
+        "value": 20555
+      },
+      {
         "label": "Parks / trees",
         "value": 15871
       },
@@ -324,12 +339,12 @@
         "value": 9598
       },
       {
-        "label": "Snow",
-        "value": 8602
+        "label": "Housing / ISD",
+        "value": 9061
       },
       {
-        "label": "Housing / ISD",
-        "value": 6384
+        "label": "Snow",
+        "value": 8602
       },
       {
         "label": "Fire / CO",
@@ -340,21 +355,36 @@
   "y2020": {
     "n": 246165,
     "per_day": 672.6,
+    "first_day": "2020-01-01",
     "last_day": "2020-12-31",
+    "monthly": [
+      21932,
+      17827,
+      15664,
+      13844,
+      18920,
+      22433,
+      23058,
+      25866,
+      26223,
+      21974,
+      18327,
+      20097
+    ],
     "peak_hour": 9,
     "quiet_hour": 3,
     "families": [
       {
         "label": "Sanitation / streets",
-        "value": 106679
+        "value": 106884
       },
       {
         "label": "Parking / vehicles",
-        "value": 43366
+        "value": 44375
       },
       {
         "label": "Other",
-        "value": 25178
+        "value": 20582
       },
       {
         "label": "Lights / signs",
@@ -374,7 +404,7 @@
       },
       {
         "label": "Housing / ISD",
-        "value": 7385
+        "value": 10767
       },
       {
         "label": "Snow",
@@ -389,21 +419,36 @@
   "y2025": {
     "n": 276093,
     "per_day": 756.4,
+    "first_day": "2025-01-01",
     "last_day": "2025-12-31",
+    "monthly": [
+      19285,
+      21510,
+      22803,
+      22441,
+      24106,
+      25047,
+      25435,
+      28933,
+      28847,
+      22634,
+      18478,
+      16574
+    ],
     "peak_hour": 8,
     "quiet_hour": 4,
     "families": [
       {
         "label": "Sanitation / streets",
-        "value": 100342
+        "value": 100528
       },
       {
         "label": "Parking / vehicles",
-        "value": 65615
+        "value": 66528
       },
       {
         "label": "Other",
-        "value": 28477
+        "value": 25472
       },
       {
         "label": "Road defects",
@@ -423,7 +468,7 @@
       },
       {
         "label": "Housing / ISD",
-        "value": 7656
+        "value": 9562
       },
       {
         "label": "Snow",
@@ -436,19 +481,33 @@
     ]
   },
   "y2026_ytd": {
-    "n": 172886,
-    "per_day": 717.4,
-    "last_day": "2026-08-29",
+    "n": 191730,
+    "per_day": 610.6,
+    "first_day": "2026-01-01",
+    "last_day": "2026-11-10",
+    "monthly": [
+      28927,
+      30589,
+      26872,
+      21285,
+      22811,
+      20304,
+      10728,
+      12254,
+      11820,
+      5772,
+      368
+    ],
     "peak_hour": 8,
-    "quiet_hour": 4,
+    "quiet_hour": 3,
     "families": [
       {
-        "label": "Sanitation / streets",
-        "value": 49192
+        "label": "Parking / vehicles",
+        "value": 58475
       },
       {
-        "label": "Parking / vehicles",
-        "value": 46546
+        "label": "Sanitation / streets",
+        "value": 49687
       },
       {
         "label": "Snow",
@@ -456,23 +515,23 @@
       },
       {
         "label": "Other",
-        "value": 16268
+        "value": 15537
       },
       {
         "label": "Road defects",
-        "value": 12437
+        "value": 12438
       },
       {
         "label": "Lights / signs",
-        "value": 9603
-      },
-      {
-        "label": "Animals",
-        "value": 7186
+        "value": 10926
       },
       {
         "label": "Housing / ISD",
-        "value": 5996
+        "value": 10113
+      },
+      {
+        "label": "Animals",
+        "value": 8886
       },
       {
         "label": "Parks / trees",
@@ -480,7 +539,7 @@
       },
       {
         "label": "Fire / CO",
-        "value": 56
+        "value": 66
       }
     ]
   },
@@ -598,15 +657,15 @@
   "families_2025": [
     {
       "label": "Sanitation / streets",
-      "value": 100342
+      "value": 100528
     },
     {
       "label": "Parking / vehicles",
-      "value": 65615
+      "value": 66528
     },
     {
       "label": "Other",
-      "value": 28477
+      "value": 25472
     },
     {
       "label": "Road defects",
@@ -626,7 +685,7 @@
     },
     {
       "label": "Housing / ISD",
-      "value": 7656
+      "value": 9562
     },
     {
       "label": "Snow",
@@ -700,14 +759,14 @@
     }
   ],
   "on_time_2025": {
-    "ontime": 164579,
-    "overdue": 22936,
-    "open": 70252,
-    "open_overdue": 65345,
-    "closed_no_target": 18326,
+    "ontime": 164588,
+    "overdue": 22956,
+    "open": 70222,
+    "open_overdue": 65528,
+    "closed_no_target": 18327,
     "unscored": 0,
     "flag_disagreements": 0,
-    "eligible": 187515,
+    "eligible": 187544,
     "ontime_pct": 87.8,
     "overdue_pct": 12.2
   },
@@ -716,15 +775,15 @@
       "district": "D4 South End",
       "code": "D4",
       "incidents": 52999,
-      "sanitation": 27180,
-      "ontime": 29502,
-      "overdue": 3023,
-      "open": 12017,
-      "open_overdue": 10907,
-      "closed_no_target": 8457,
+      "sanitation": 27202,
+      "ontime": 29505,
+      "overdue": 3027,
+      "open": 12009,
+      "open_overdue": 10922,
+      "closed_no_target": 8458,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 32525,
+      "eligible": 32532,
       "ontime_pct": 90.7,
       "overdue_pct": 9.3
     },
@@ -732,15 +791,15 @@
       "district": "A1 Downtown",
       "code": "A1",
       "incidents": 33507,
-      "sanitation": 15245,
+      "sanitation": 15260,
       "ontime": 20610,
-      "overdue": 2068,
-      "open": 9179,
-      "open_overdue": 8660,
+      "overdue": 2070,
+      "open": 9177,
+      "open_overdue": 8668,
       "closed_no_target": 1650,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 22678,
+      "eligible": 22680,
       "ontime_pct": 90.9,
       "overdue_pct": 9.1
     },
@@ -748,15 +807,15 @@
       "district": "C6 South Boston",
       "code": "C6",
       "incidents": 28804,
-      "sanitation": 7069,
-      "ontime": 15274,
-      "overdue": 1613,
-      "open": 10299,
-      "open_overdue": 9886,
+      "sanitation": 7100,
+      "ontime": 15281,
+      "overdue": 1614,
+      "open": 10291,
+      "open_overdue": 9907,
       "closed_no_target": 1618,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 16887,
+      "eligible": 16895,
       "ontime_pct": 90.4,
       "overdue_pct": 9.6
     },
@@ -764,31 +823,31 @@
       "district": "D14 Brighton",
       "code": "D14",
       "incidents": 25379,
-      "sanitation": 7553,
+      "sanitation": 7574,
       "ontime": 16458,
-      "overdue": 2084,
-      "open": 6281,
-      "open_overdue": 5943,
+      "overdue": 2087,
+      "open": 6278,
+      "open_overdue": 5960,
       "closed_no_target": 556,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 18542,
-      "ontime_pct": 88.8,
-      "overdue_pct": 11.2
+      "eligible": 18545,
+      "ontime_pct": 88.7,
+      "overdue_pct": 11.3
     },
     {
       "district": "C11 Dorchester",
       "code": "C11",
       "incidents": 25306,
-      "sanitation": 8075,
+      "sanitation": 8095,
       "ontime": 15914,
-      "overdue": 2275,
-      "open": 6025,
-      "open_overdue": 5596,
+      "overdue": 2276,
+      "open": 6024,
+      "open_overdue": 5615,
       "closed_no_target": 1092,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 18189,
+      "eligible": 18190,
       "ontime_pct": 87.5,
       "overdue_pct": 12.5
     },
@@ -796,15 +855,15 @@
       "district": "B2 Roxbury",
       "code": "B2",
       "incidents": 23537,
-      "sanitation": 8444,
+      "sanitation": 8456,
       "ontime": 14720,
-      "overdue": 2125,
-      "open": 5076,
-      "open_overdue": 4611,
+      "overdue": 2127,
+      "open": 5074,
+      "open_overdue": 4627,
       "closed_no_target": 1616,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 16845,
+      "eligible": 16847,
       "ontime_pct": 87.4,
       "overdue_pct": 12.6
     },
@@ -812,15 +871,15 @@
       "district": "A7 East Boston",
       "code": "A7",
       "incidents": 17484,
-      "sanitation": 6107,
+      "sanitation": 6120,
       "ontime": 11041,
-      "overdue": 1102,
-      "open": 5002,
-      "open_overdue": 4788,
+      "overdue": 1105,
+      "open": 4999,
+      "open_overdue": 4793,
       "closed_no_target": 339,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 12143,
+      "eligible": 12146,
       "ontime_pct": 90.9,
       "overdue_pct": 9.1
     },
@@ -828,15 +887,15 @@
       "district": "E13 Jamaica Plain",
       "code": "E13",
       "incidents": 16683,
-      "sanitation": 5082,
+      "sanitation": 5090,
       "ontime": 9527,
-      "overdue": 2077,
-      "open": 4046,
-      "open_overdue": 3687,
+      "overdue": 2078,
+      "open": 4045,
+      "open_overdue": 3701,
       "closed_no_target": 1033,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 11604,
+      "eligible": 11605,
       "ontime_pct": 82.1,
       "overdue_pct": 17.9
     },
@@ -844,11 +903,11 @@
       "district": "E5 West Roxbury",
       "code": "E5",
       "incidents": 16212,
-      "sanitation": 4076,
+      "sanitation": 4089,
       "ontime": 9458,
       "overdue": 2112,
       "open": 4029,
-      "open_overdue": 3629,
+      "open_overdue": 3663,
       "closed_no_target": 613,
       "unscored": 0,
       "flag_disagreements": 0,
@@ -860,15 +919,15 @@
       "district": "B3 Mattapan",
       "code": "B3",
       "incidents": 14973,
-      "sanitation": 5026,
-      "ontime": 9641,
-      "overdue": 1544,
-      "open": 3206,
-      "open_overdue": 2887,
+      "sanitation": 5033,
+      "ontime": 9640,
+      "overdue": 1546,
+      "open": 3205,
+      "open_overdue": 2896,
       "closed_no_target": 582,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 11185,
+      "eligible": 11186,
       "ontime_pct": 86.2,
       "overdue_pct": 13.8
     },
@@ -876,11 +935,11 @@
       "district": "E18 Hyde Park",
       "code": "E18",
       "incidents": 11697,
-      "sanitation": 4481,
+      "sanitation": 4488,
       "ontime": 7261,
       "overdue": 1917,
       "open": 2093,
-      "open_overdue": 1923,
+      "open_overdue": 1930,
       "closed_no_target": 426,
       "unscored": 0,
       "flag_disagreements": 0,
@@ -892,23 +951,23 @@
       "district": "A15 Charlestown",
       "code": "A15",
       "incidents": 7721,
-      "sanitation": 1933,
+      "sanitation": 1948,
       "ontime": 3917,
-      "overdue": 810,
-      "open": 2782,
-      "open_overdue": 2627,
+      "overdue": 811,
+      "open": 2781,
+      "open_overdue": 2645,
       "closed_no_target": 212,
       "unscored": 0,
       "flag_disagreements": 0,
-      "eligible": 4727,
-      "ontime_pct": 82.9,
-      "overdue_pct": 17.1
+      "eligible": 4728,
+      "ontime_pct": 82.8,
+      "overdue_pct": 17.2
     },
     {
       "district": "Unknown",
       "code": "",
       "incidents": 1791,
-      "sanitation": 71,
+      "sanitation": 73,
       "ontime": 1256,
       "overdue": 186,
       "open": 217,
@@ -972,43 +1031,66 @@
     }
   ],
   "new_system_2026": {
-    "n": 42304,
-    "per_day": 175.5,
-    "last_day": "2026-08-29",
-    "peak_hour": 5,
+    "n": 105517,
+    "per_day": 302.3,
+    "first_day": "2026-01-01",
+    "last_day": "2026-12-15",
+    "monthly": [
+      1074,
+      899,
+      1784,
+      1885,
+      3212,
+      6073,
+      13311,
+      15402,
+      15561,
+      17518,
+      19525,
+      9273
+    ],
+    "peak_hour": 4,
     "quiet_hour": 23,
     "families": [
       {
         "label": "Sanitation / streets",
-        "value": 15407
-      },
-      {
-        "label": "Parks / trees",
-        "value": 8449
-      },
-      {
-        "label": "Animals",
-        "value": 6794
-      },
-      {
-        "label": "Other",
-        "value": 4645
-      },
-      {
-        "label": "Lights / signs",
-        "value": 3867
-      },
-      {
-        "label": "Road defects",
-        "value": 3095
+        "value": 43797
       },
       {
         "label": "Parking / vehicles",
-        "value": 44
+        "value": 13389
+      },
+      {
+        "label": "Animals",
+        "value": 12140
+      },
+      {
+        "label": "Parks / trees",
+        "value": 11934
+      },
+      {
+        "label": "Lights / signs",
+        "value": 9850
+      },
+      {
+        "label": "Other",
+        "value": 6559
+      },
+      {
+        "label": "Road defects",
+        "value": 6378
+      },
+      {
+        "label": "Housing / ISD",
+        "value": 1465
+      },
+      {
+        "label": "Fire / CO",
+        "value": 3
       },
       {
         "label": "Snow",
-        "value": 3
+        "value": 2
       }
     ]
   },

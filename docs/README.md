@@ -16,7 +16,8 @@ python3 scripts/check_site.py
 - Edit [the shared renderer](../scripts/briefing.py), project publishers and [the food template](../food-safety/briefing.html.in) to change generated content. [The home publisher](../scripts/publish_home.py) also renders the findings table in the root README.
 - [Styles](assets/style.css) and [browser behavior](assets/ui.js) are shared. Chart.js 4.4.1 loads from jsDelivr. The earnings lookup uses [this source](../employee-earnings/lookup.js).
 - [The Canvas generator](../scripts/publish_canvases.py) builds seven standalone previews from the same chart series. The food publisher builds its own aggregate preview.
-- The Playwright check exercises all tabs, charts, navigation, sorting, filters and page width at desktop and phone sizes. Install the browser using the instructions in the root README.
+- Use the shared money formatter for tables and prose. Pass unscaled dollar series with `currency=True` to the chart renderer. Chart axes use compact dollars, and tooltips follow the exact-amount toggle.
+- The Playwright check exercises all tabs, charts, dollar labels in both modes, navigation, sorting, filters and page width at desktop and phone sizes. Install the browser using the instructions in the root README.
 
 Keep raw downloads out of this directory. Verify the source manifest and rerun the full analysis before publishing a different snapshot.
 

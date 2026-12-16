@@ -9,7 +9,7 @@ from briefing import Briefing, DAYS, HOURS, MONTHS, change, pct  # noqa: E402
 
 def main():
     b = Briefing(HERE, "crime", "Boston police reports and shooting victims",
-                 "Reports from 2016–2025 and shooting records from 2015–2025 · August 28, 2026 snapshot")
+                 "Annual trends and partial 2026 records · City files retrieved December 16, 2026")
     data = b.load("crime_briefing_stats")
     y, q, partial = data["y2025"], data["quality"], data["y2026_ytd"]
     s, shots = data["shootings"], data["shots_fired"]
@@ -25,6 +25,8 @@ def main():
                f"compared with {before:,} on March 1–6 and {after:,} on March 15–20. "
                "The analysis keeps the reported values. Changes involving 2024 may reflect missing records.")
 
+    half_25, half_26 = data["matched_periods"]["jan_jun"]
+    nov_25, nov_26 = data["matched_periods"]["jan_nov"]
     b.tab("summary", "Summary")
     b.stats([(y["n"], "Distinct police report IDs in 2025"), (last["n"], "Shooting victims in 2025"),
              (pct(last["core"], last["n"]), "Victims in B2, B3 and C11 in 2025"),
@@ -33,6 +35,10 @@ def main():
                 f"{change(data['volume'][3], y['n'])} from 2019. The separate shooting file recorded "
                 f"{totals[2019]} victims in 2019 and {totals[2025]} in 2025 ({change(totals[2019], totals[2025])}). "
                 "One shooting can injure several people. These two measures describe different events.")
+    b.paragraph(f"From January through November, the report count rose from {nov_25['reports']:,} in 2025 "
+                f"to {nov_26['reports']:,} in 2026 ({change(nov_25['reports'], nov_26['reports'])}). "
+                f"Recorded shooting victims fell from {nov_25['victims']} to {nov_26['victims']}. "
+                "The latest dates differ across files, so the comparison ends in November.")
     b.paragraph(warning, warn=True)
     b.chart("cVol", "Police report IDs by year · possible gap in 2024", years, {"Reports": data["volume"]})
     b.chart("cShootStack", "Shooting victims by outcome", victim_years,
@@ -41,6 +47,27 @@ def main():
     b.paragraph(f"In 2025, {districts[0]['district']} recorded the most reports ({districts[0]['incidents']:,}). "
                 f"{lead[2025]['district']} recorded the most shooting victims ({lead[2025]['n']}). "
                 "District totals reflect reporting patterns and activity. Population, visitors and time spent in each area also affect comparisons.")
+
+    b.tab("recent", "2026 so far")
+    b.heading("The same months in 2025 and 2026")
+    b.paragraph(f"The first half of 2026 had {half_26['reports']:,} published report IDs, "
+                f"{change(half_25['reports'], half_26['reports'])} from the first half of 2025. "
+                f"The change narrowed to {change(nov_25['reports'], nov_26['reports'])} over January–November. "
+                "These windows overlap. The public files can be revised after publication.")
+    b.chart("cRecent", "Police reports by month · January–November", MONTHS[:11],
+            {"2025": data["month_2025"][:11], "2026": data["month_2026"][:11]}, kind="bar")
+    measures = [("reports", "RMS report IDs"), ("selected", "Selected offenses"),
+                ("sick", "Sick or medical descriptions"), ("shop", "Shoplifting descriptions"),
+                ("victims", "Shooting victims"), ("fatal", "Fatal shooting victims"),
+                ("shots_rows", "Shots-fired rows"), ("shots_ids", "Distinct shots-fired IDs")]
+    b.table(["Measure", "Jan–Jun 2025", "Jan–Jun 2026", "Jan–Nov 2025", "Jan–Nov 2026", "Jan–Nov change"],
+            ((label, half_25[key], half_26[key], nov_25[key], nov_26[key], change(nov_25[key], nov_26[key]))
+             for key, label in measures))
+    b.paragraph("Selected offenses use the custom rule under Report trends. Victims and shots-fired IDs come from "
+                "separate files. These measures cannot be added together or used to infer the number of unreported incidents.")
+    b.paragraph(f"The last recorded RMS date, {partial['through']}, has only {partial['last_day_reports']} reports. "
+                "December is partial and excluded from these comparisons. Boston Police publishes shooting and "
+                "shots-fired records with a seven-day delay. The last observed event can precede the reporting cutoff.", warn=True)
 
     b.tab("overview", "Report trends")
     b.paragraph("These are public records management system (RMS) reports. The City excludes some incidents and reporting practices changed. "
@@ -131,7 +158,9 @@ def main():
     b.chart("cGuns", "Citywide firearm recoveries by reported category", years,
             {name: [guns[str(year)][key] for year in years] for key, name in
              [("crime", "Crime"), ("safeguard", "Safeguard"), ("buyback", "Buyback")]}, kind="bar", stacked=True)
-    b.paragraph("Recovery totals come from a separate daily file. They cannot establish the prevalence of firearms or the cause of a change in shootings.")
+    b.paragraph("The recovery file has 237–259 dated rows per year in 2016–2020 and 365 per year in 2021–2025. "
+                "February 8, 2024 is absent. The totals sum reported counts. A missing date or blank field cannot establish zero recoveries. "
+                "The series cannot establish firearm prevalence or explain changes in shootings.")
 
     b.tab("notes", "Sources and coverage")
     b.heading("Partial 2026 extracts")
@@ -139,7 +168,8 @@ def main():
             [("RMS reports", partial["through"], partial["n"]), ("Shooting victims", partial["victims_through"], partial["victims"]),
              ("Shots-fired rows", partial["shots_through"], partial["shots_rows"]),
              ("Crime firearm recoveries", data["guns"]["span"]["max"], guns["2026"]["crime"])])
-    b.paragraph("The last observed dates differ by source. All four series exclude 2026 from annual comparisons.")
+    b.paragraph(f"The final recovery file row is dated {data['guns']['last_row']}. The last two rows have no reported counts. "
+                "The table uses the last date with data in each file. All four series exclude 2026 from annual comparisons.")
     b.heading("How reports were counted")
     b.paragraph(f"The RMS extracts contained {q['raw']:,} rows and {q['unique_incidents']:,} distinct report IDs, including partial 2015 and 2026. "
                 f"Of these, {q['multi_offense_incidents']:,} IDs had more than one offense row. "
@@ -149,6 +179,9 @@ def main():
     b.paragraph("Reports and victims cannot establish staffing needs or quantify hours saved by redirecting calls. "
                 "That requires dispatch records, assignment durations, eligibility rules and outcomes. Payroll is analyzed separately.")
     b.links({"City RMS metadata and exclusions": "https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system",
+             "Shooting victim reports and publication delay": "https://data.boston.gov/dataset/shootings",
+             "Shots-fired reports and publication delay": "https://data.boston.gov/dataset/shots-fired",
+             "Daily recovery counts": "https://data.boston.gov/dataset/boston-police-department-firearm-recovery-counts",
              "BPD definitions and dashboards": "https://www.boston.gov/departments/analytics-team/data-boston-police-department",
              "Employee earnings": "https://dharit13.github.io/boston_public_data_analysis/earnings/"})
     b.write("boston-police-summary.md")

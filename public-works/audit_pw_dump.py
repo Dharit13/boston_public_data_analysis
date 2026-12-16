@@ -43,7 +43,7 @@ def _norm_cat(raw: str) -> str:
     text = strip_null(raw).upper()
     text = re.sub(r"\s+", " ", text)
     text = text.replace("AND / OR", "AND/OR")
-    return text
+    return "DRILLING" if text == "DRILILNG" else text
 
 
 def audit_citations(path: Path) -> dict:

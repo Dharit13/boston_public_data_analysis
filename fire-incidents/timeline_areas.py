@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Neighborhood timeline 2012-2025: persistent hotspots and issue mix."""
+"""Legacy ZIP-area timeline, 2012–2024 and early 2025 separately."""
 
 from __future__ import annotations
 
@@ -185,7 +185,7 @@ def main() -> None:
         "leader_stacked": leader_stacked,
         "fenway_series": dict(fenway_series.most_common()),
         "downtown_series": dict(dt_series.most_common()),
-        "y2025": {
+        "legacy_2025": {
             "n": sum(by_year_area[2025].values()),
             "top_volume": rank_incidents[2025][:5],
             "top_fire": rank_fires[2025][:5],
@@ -214,7 +214,7 @@ def main() -> None:
     print("leader prop fire", leader_prop_fire)
     print("fenway", fenway_series)
     print("downtown", dt_series)
-    print("2025", out["y2025"])
+    print("2025", out["legacy_2025"])
 
 
 if __name__ == "__main__":

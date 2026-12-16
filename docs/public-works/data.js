@@ -1,4 +1,61 @@
 window.PW = {
+  "cMatched": {
+    "kind": "line",
+    "labels": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "series": [
+      {
+        "label": "2025",
+        "data": [
+          4946,
+          5910,
+          4821,
+          5112,
+          4407,
+          5625,
+          5045,
+          6475,
+          5966,
+          5057,
+          4471
+        ],
+        "color": "#75b5ff"
+      },
+      {
+        "label": "2026",
+        "data": [
+          5600,
+          6183,
+          5317,
+          5200,
+          5451,
+          5281,
+          4771,
+          6871,
+          6152,
+          4785,
+          4532
+        ],
+        "color": "#f89e7e"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": false
+    }
+  },
   "cVolume": {
     "kind": "bar",
     "labels": [
@@ -117,6 +174,7 @@ window.PW = {
     ],
     "options": {
       "stacked": false,
+      "currency": true,
       "zero": true,
       "horizontal": true
     }
@@ -341,20 +399,20 @@ window.PW = {
       "Back Bay / Bay Village",
       "Mission Hill / Roxbury",
       "Mattapan",
-      "Roxbury"
+      "East Boston"
     ],
     "series": [
       {
         "label": "Open tickets",
         "data": [
-          21012,
-          8206,
-          7873,
-          7362,
-          7263,
-          6686,
-          6188,
-          5827
+          21986,
+          8131,
+          7778,
+          7622,
+          7272,
+          6818,
+          6261,
+          6235
         ],
         "color": "#75b5ff"
       }
@@ -508,27 +566,27 @@ window.PW = {
   "cWzCat": {
     "kind": "bar",
     "labels": [
-      "EMERGENCY",
       "MAINTENANCE",
       "NEW CONDUIT AND/OR MAIN",
+      "EMERGENCY",
       "Unspecified",
       "SERVICE",
       "CAPITAL",
       "SINKHOLE",
-      "POINT REPAIR"
+      "TEST PITS"
     ],
     "series": [
       {
         "label": "Report rows",
         "data": [
-          283,
-          233,
-          163,
-          104,
-          87,
-          18,
-          8,
-          3
+          193,
+          153,
+          152,
+          103,
+          99,
+          12,
+          6,
+          4
         ],
         "color": "#75b5ff"
       }
@@ -544,25 +602,25 @@ window.PW = {
     "labels": [
       "ALLSTON/BRIGHTON",
       "SOUTH DORCHESTER/MATTAPAN",
-      "SOUTH END/BACK BAY",
-      "ROXBURY",
       "NORTH DORCHESTER",
       "WEST ROXBURY/ROSLINDALE",
       "SOUTH BOSTON",
-      "MISSION HILL/FENWAY"
+      "SOUTH END/BACK BAY",
+      "EAST BOSTON",
+      "ROXBURY"
     ],
     "series": [
       {
         "label": "Report rows",
         "data": [
-          110,
-          92,
-          92,
-          91,
-          80,
-          78,
-          67,
-          66
+          77,
+          71,
+          69,
+          65,
+          62,
+          61,
+          59,
+          56
         ],
         "color": "#75b5ff"
       }

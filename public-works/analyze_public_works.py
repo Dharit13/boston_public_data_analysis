@@ -215,7 +215,8 @@ def load_citations(path: Path) -> tuple[list[dict], list[dict], dict]:
 
 # The frozen retrieval date is pinned to the exact bytes verified in the release.
 WORKZONE_SNAPSHOT = {
-    "10affaf38833ddb484587b24ea0ad05889142af34519371b0d9b6211c8d12913": "2026-09-01",
+    "10affaf38833ddb484587b24ea0ad05889142af34519371b0d9b6211c8d12913": ("2026-09-01", None),
+    "b896a60c4bd4c7be6cb45e545094605f07ca2f75ee9ec098ae2ae477f2f25be2": ("2026-12-16", "2026-12-15"),
 }
 
 
@@ -233,14 +234,14 @@ def load_workzones(path: Path) -> tuple[list[dict], dict]:
             if permit:
                 categories[permit].add(cat)
                 neighborhoods[permit].add(nb)
-                if re.fullmatch(r"SINKHOLE|STATE PERMIT|EMER-0*", permit, re.IGNORECASE):
+                if re.fullmatch(r"SINKHOLE|STATE PERMIT|(?:EMER|EXCA)-0*", permit, re.IGNORECASE):
                     placeholders += 1
             else:
                 blanks += 1
             rows.append({"permit": permit, "category": cat, "neighborhood": nb,
                          "street": strip_null(raw.get("Street"))})
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    as_of = WORKZONE_SNAPSHOT.get(digest)
+    as_of, modified = WORKZONE_SNAPSHOT.get(digest, (None, None))
     sidecar = path.with_suffix(".retrieval.json")
     if as_of is None and sidecar.is_file():
         meta = json.loads(sidecar.read_text())
@@ -251,7 +252,7 @@ def load_workzones(path: Path) -> tuple[list[dict], dict]:
         "workzone_blank_rows": blanks, "workzone_placeholder_rows": placeholders,
         "workzone_multiple_categories": sum(len(v) > 1 for v in categories.values()),
         "workzone_multiple_neighborhoods": sum(len(v) > 1 for v in neighborhoods.values()),
-        "workzone_as_of": as_of, "workzone_sha256": digest,
+        "workzone_as_of": as_of, "workzone_source_modified": modified, "workzone_sha256": digest,
     }
 
 
@@ -307,6 +308,18 @@ def briefing_from_rows(
     y2020 = [r for r in tickets if r["year"] == 2020]
     y2025 = [r for r in tickets if r["year"] == 2025]
     y2026 = [r for r in tickets if r["year"] == 2026]
+    # Leave the partially observed month out of the like-for-like comparison.
+    through_month = date.fromisoformat(last).month - 1 if last.startswith("2026-") else 0
+
+    def matched(rows):
+        selected = [r for r in rows if r["month"] <= through_month]
+        months = Counter(r["month"] for r in selected)
+        return {
+            "n": len(selected),
+            "fines": round(sum(r["fine"] for r in selected), 2),
+            "monthly": [months[m] for m in range(1, through_month + 1)],
+        }
+
     year_n = Counter(r["year"] for r in tickets)
     by_year = [{"year": y, "n": year_n[y]} for y in COMPLETE_YEARS]
 
@@ -370,6 +383,7 @@ def briefing_from_rows(
         "y2020": _year_slice(y2020, 2020, last),
         "y2025": _year_slice(y2025, 2025, last),
         "y2026_ytd": _year_slice(y2026, 2026, last),
+        "matched_months": {"through_month": through_month, "y2025": matched(y2025), "y2026": matched(y2026)},
         "hour_2025": [Counter(r["hour"] for r in y2025).get(h, 0) for h in range(24)],
         "weekday_2025": [Counter(r["weekday"] for r in y2025).get(d, 0) for d in range(7)],
         "month_2025": [Counter(r["month"] for r in y2025).get(m, 0) for m in range(1, 13)],
@@ -400,6 +414,7 @@ def briefing_from_rows(
             "multiple_categories": quality.get("workzone_multiple_categories", 0),
             "multiple_neighborhoods": quality.get("workzone_multiple_neighborhoods", 0),
             "as_of": quality.get("workzone_as_of"),
+            "source_modified": quality.get("workzone_source_modified"),
             "categories": breakdown(wz_cat),
             "neighborhoods": breakdown(wz_nb),
         },
@@ -407,13 +422,13 @@ def briefing_from_rows(
             "n": light_n,
             "vintage_caption": (
                 "Streetlight Locations last modified 2016-12-11. City-owned "
-                "inventory points, not outages. Outages are 311."
+                "inventory points. Outages are reported separately through 311."
             ),
         },
         "snow_routes": {
             "n": snow_n,
             "street_names": quality.get("snow_street_names") or 0,
-            "grain": "Named snow-emergency route segment, not a plow run.",
+            "grain": "One row per snow-emergency route segment.",
         },
         "overlap_311": _overlap_311(),
         "vs_2019": {

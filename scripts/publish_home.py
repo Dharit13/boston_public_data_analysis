@@ -1,9 +1,12 @@
 """Render the site index and the summary table in the repository README."""
 
 import argparse
+from datetime import date
 from html import escape
 import json
 from pathlib import Path
+
+from briefing import amount_html, amount_text, money
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,71 +15,79 @@ def load(project, filename):
     return json.loads((ROOT / project / "outputs" / (filename + ".json")).read_text())
 
 
+def day(iso):
+    value = date.fromisoformat(iso)
+    return f"{value:%b} {value.day}, {value.year}"
+
+
 def briefings():
     pay = load("employee-earnings", "earnings_stats")["annual"][-1]
-    fire = load("fire-incidents", "fire_briefing_stats")["y2024"]
+    fire_data = load("fire-incidents", "fire_briefing_stats")
+    fire = fire_data["y2024"]
+    recent_fire = fire_data["recent_periods"][-1]
     crime = load("crime-incidents", "crime_briefing_stats")
     service = load("311-service-requests", "311_briefing_stats")
     sla = service["on_time_2025"]
     vision = load("vision-zero", "vision_zero_stats")
     permits = load("building-permits", "permits_stats")
-    food = load("food-safety", "food_stats")["y2025"]
+    food_data = load("food-safety", "food_stats")
+    food = food_data["y2025"]
     pw = load("public-works", "pw_stats")
     return [
         (
             "employee-earnings",
             "earnings",
             "Employee earnings",
-            "City reports verified in December 2026",
-            f"In 2025, {pay['rows']:,} payroll rows totaled ${pay['gross'] / 1e9:.3f} billion. Median gross pay per row was ${pay['median']:,.2f}.",
+            f"Latest annual report · {pay['year']}",
+            f"In 2025, {pay['rows']:,} payroll rows totaled {money(pay['gross'])}. Median gross pay per row was {money(pay['median'])}.",
         ),
         (
             "fire-incidents",
             "fire",
             "Fire incidents",
-            "Boston ZIP codes · 2012–2024",
-            f"In 2024, {fire['fires']:,} of {fire['n']:,} primary incidents were fires. The 2025 extract is incomplete.",
+            f"Latest partial period · {day(recent_fire['first'])} – {day(recent_fire['last'])}",
+            f"In 2024, {fire['fires']:,} of {fire['n']:,} primary incidents were fires. The 2025 and 2026 files have gaps.",
         ),
         (
             "crime-incidents",
             "crime",
             "Police reports",
-            "August 28, 2026 snapshot",
+            f"Reports through {day(crime['y2026_ytd']['through'])}",
             f"The 2025 files contain {crime['y2025']['n']:,} distinct report IDs and {crime['shootings']['by_year'][-1]['n']:,} shooting victims. A possible gap affects the March 2024 data.",
         ),
         (
             "311-service-requests",
             "311",
             "311 service requests",
-            "August 31, 2026 snapshot",
+            f"Legacy through {day(service['y2026_ytd']['last_day'])} · New through {day(service['new_system_2026']['last_day'])}",
             f"Of {service['y2025']['n']:,} legacy requests opened in 2025, {sla['eligible']:,} had closed with a recorded target. {sla['ontime_pct']}% of those closed on time.",
         ),
         (
             "vision-zero",
             "vision-zero",
             "Vision Zero",
-            "December 14, 2026 releases",
+            f"Dispatches through {day(vision['date_span']['crashes']['max'])} · Last death recorded {day(vision['date_span']['fatalities']['max'])}",
             f"Boston recorded {vision['y2025']['n']:,} crash dispatches and {vision['deaths_2025']} traffic deaths in 2025. The two files cover different populations.",
         ),
         (
             "building-permits",
             "building-permits",
             "Building permits",
-            "August 2026 extracts",
+            f"Permits through {day(permits['quality']['permit_max'])} · Appeals through {day(permits['quality']['zba_max'])}",
             f"Boston issued {permits['y2025']['n']:,} permits in 2025. The zoning tracker separately records {permits['zba_2025']['n']:,} appeal IDs on {permits['zba_2025']['tracker_rows']:,} rows.",
         ),
         (
             "food-safety",
             "food-safety",
             "Food safety",
-            "August 31, 2026 snapshot",
+            f"Inspections through {day(food_data['quality']['insp_max'])}",
             f"In 2025, {food['fails']:,} of {food['n']:,} pass/fail outcomes were failures ({food['fail_rate']}%). Administrative events are excluded.",
         ),
         (
             "public-works",
             "public-works",
             "Public Works",
-            "September 1, 2026 snapshot",
+            f"Ticket records through {day(pw['quality']['citation_max'])}",
             f"The earliest status date places {pw['y2025']['n']:,} non-void tickets in 2025. Across all years, {pw['open_caseload']['n']:,} tickets were open at extraction.",
         ),
     ]
@@ -88,15 +99,20 @@ def main():
     args = parser.parse_args()
     cards = []
     rows = []
-    for project, slug, title, date, text in briefings():
+    for project, slug, title, coverage, text in briefings():
         cards.append(
             f'<a class="home-card" href="{slug}/"><h2>{escape(title)}</h2>\n'
-            f"<p>{escape(text)}</p><small>{escape(date)}</small></a>"
+            f"<p>{amount_html(text)}</p><small>{escape(coverage)}</small></a>"
         )
         (summary,) = (ROOT / project).glob("boston-*-summary.md")
         rows.append(
-            f"| [{title}]({project}/) | {text} | [Summary]({summary.relative_to(ROOT).as_posix()}) |"
+            f"| [{title}]({project}/) | {amount_text(text)} | [Summary]({summary.relative_to(ROOT).as_posix()}) |"
         )
+    sources = json.loads((ROOT / "sources.json").read_text())
+    dates = {
+        entry["downloaded"] for files in sources.values() for entry in files.values()
+    }
+    (downloaded,) = dates
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,8 +124,8 @@ def main():
 <body>
 <main class="wrap">
 <h1>Boston public data analysis</h1>
-<p class="subtitle">Eight briefings from City of Boston open data · Reviewed December 16, 2026</p>
-<p>Each briefing explains which records it counts, what changed over time and where the source has gaps. The dates below identify the snapshots or years covered.</p>
+<p class="subtitle">Eight briefings from City of Boston open data · Data downloaded {day(downloaded)}</p>
+<p>The findings use full years. Each card shows the latest records available. The briefings show partial 2026 figures separately.</p>
 <div class="home-cards">
 {chr(10).join(cards)}
 </div>

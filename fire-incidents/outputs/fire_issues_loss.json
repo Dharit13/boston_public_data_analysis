@@ -561,8 +561,8 @@
       "building": 41353745
     }
   ],
-  "loss_2025_ytd": 6460070,
-  "fires_2025_ytd": 698,
+  "legacy_2025_loss": 6460070,
+  "legacy_2025_fires": 698,
   "total_loss_2012_2024": 572292551,
   "total_prop": 482676924,
   "total_cont": 89615627,

@@ -1,7 +1,7 @@
 """Render Boston analysis results into Pages, charts and Markdown."""
 
 import argparse
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 import json
 import os
@@ -40,24 +40,40 @@ def fmt(value):
     return f"{value:,}" if isinstance(value, int) else str(value)
 
 
+def money(value):
+    """Render USD to cents using the same tie rule as Intl.NumberFormat."""
+    dollars = Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return f"{'−' if dollars < 0 else ''}${abs(dollars):,.2f}"
+
+
 # Match full dollar amounts of at least one million in generated prose and tables.
 # Currency strings that already specify a unit (e.g. "$2.10B") stay untouched.
 LARGE_DOLLARS = re.compile(r"([−-]?)\$([1-9]\d{0,2}(?:,\d{3}){2,}(?:\.\d{2})?)(?!\w)")
 
 
-def amount_html(text):
-    """Keep exact dollars for sorting, hover and the full-amount view."""
-
+def _format_amounts(text, *, html):
     def compact(match):
         sign, digits = match.groups()
         value = Decimal(digits.replace(",", ""))
-        if sign:
-            value = -value
-        scale, unit = (10**9, "B") if abs(value) >= 10**9 else (10**6, "M")
-        short = f"{sign}${abs(value) / scale:.2f}{unit}"
-        return f'<data value="{value}" title="{match[0]}">{short}</data>'
+        scale, unit = (10**9, "B") if value >= 10**9 else (10**6, "M")
+        rounded = (value / scale).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        short = f"{'−' if sign else ''}${rounded}{unit}"
+        if not html:
+            return short
+        number = -value if sign else value
+        return f'<data value="{number}" title="{match[0]}">{short}</data>'
 
-    return LARGE_DOLLARS.sub(compact, escape(text))
+    return LARGE_DOLLARS.sub(compact, text)
+
+
+def amount_html(text):
+    """Keep exact dollars for sorting, hover and the full-amount view."""
+    return _format_amounts(escape(text), html=True)
+
+
+def amount_text(text):
+    """Use the same rounded dollar labels in Markdown and index cards."""
+    return _format_amounts(text, html=False)
 
 
 def pct(n, total):
@@ -99,13 +115,13 @@ class Briefing:
         self.md.append(f"## {label}")
 
     def paragraph(self, text, *, warn=False):
-        self.md.append(text)
+        self.md.append(amount_text(text))
         cls = ' class="callout warn"' if warn else ""
         self.panels.append(f"<p{cls}>{amount_html(text)}</p>")
 
     def heading(self, text):
-        self.md.append(f"### {text}")
-        self.panels.append(f"<h2>{escape(text)}</h2>")
+        self.md.append(f"### {amount_text(text)}")
+        self.panels.append(f"<h2>{amount_html(text)}</h2>")
 
     def links(self, links):
         self.md.append(" · ".join(f"[{name}]({url})" for name, url in links.items()))
@@ -123,10 +139,15 @@ class Briefing:
         for value, label in pairs:
             self.panels.append(
                 f'<div class="stat"><div class="stat-val">{amount_html(fmt(value))}</div>'
-                f'<div class="stat-label">{escape(label)}</div></div>'
+                f'<div class="stat-label">{amount_html(label)}</div></div>'
             )
         self.panels.append("</div>")
-        self.md.append("\n".join(f"- **{fmt(v)}** {label}" for v, label in pairs))
+        self.md.append(
+            "\n".join(
+                f"- **{amount_text(fmt(v))}** {amount_text(label)}"
+                for v, label in pairs
+            )
+        )
 
     def table(self, headers, rows):
         def cells(row, tag):
@@ -139,7 +160,11 @@ class Briefing:
             )
 
         def markdown(row):
-            return "| " + " | ".join(fmt(c).replace("|", r"\|") for c in row) + " |"
+            return (
+                "| "
+                + " | ".join(amount_text(fmt(c)).replace("|", r"\|") for c in row)
+                + " |"
+            )
 
         lines = [markdown(headers), markdown(["---"] * len(headers))]
         self.panels.append(
@@ -165,6 +190,7 @@ class Briefing:
         kind="line",
         stacked=False,
         percent_stack=False,
+        currency=False,
     ):
         if (
             key in self.charts
@@ -182,14 +208,16 @@ class Briefing:
             ],
             "options": {
                 "stacked": stacked,
+                **({"currency": True} if currency else {}),
                 **({"max": 100} if percent_stack else {}),
                 "zero": True,
                 "horizontal": kind == "horizontal",
             },
         }
+        unit = ' data-currency="USD"' if currency else ""
         self.panels.append(
             f'<h3>{escape(title)}</h3><div class="chart-box">'
-            f'<canvas id="{key}" role="img" aria-label="{escape(title)}"></canvas></div>'
+            f'<canvas id="{key}"{unit} role="img" aria-label="{escape(title)}"></canvas></div>'
         )
 
     def write(self, summary_name):

@@ -2,13 +2,13 @@
 
 [Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/food-safety/) · [Reproduction instructions](README.md) · [City result dictionary](https://data.boston.gov/api/3/action/datastore_search?resource_id=a1d30fd7-6b66-485a-8c05-00318634c012)
 
-**In 2025, Boston recorded 12,024 pass/fail outcomes. Of these, 5,003 failed (41.6%), compared with 3,738 of 9,800 (38.1%) in 2019.** The volume of pass/fail outcomes rose 22.7% and the failure share rose 3.5 percentage points. A business can have several inspections, including follow-ups. These numbers describe recorded outcomes and cannot establish the share of businesses that are unsafe.
+**In 2025, Boston recorded 12,020 pass/fail outcomes. Of these, 5,001 failed (41.6%), compared with 3,740 of 9,805 (38.1%) in 2019.** The volume of pass/fail outcomes rose 22.6% and the failure share rose 3.5 percentage points. A business can have several inspections, including follow-ups. These numbers describe recorded outcomes and cannot establish the share of businesses that are unsafe.
 
 ## Why the denominator matters
 
-The City recorded 12,414 result events in 2025. There were 7,021 passes, including 830 passes with minor violations. The remaining 390 events outside the pass/fail calculation include hearings, closures and records where no inspection was required.
+The City recorded 12,409 result events in 2025. There were 7,019 passes, including 830 passes with minor violations. The 389 events outside the pass/fail calculation include hearings, closures and records where no inspection was required.
 
-In 2022, 7,401 of 19,648 events required no inspection. The pass/fail series contains 11,904 outcomes that year. Mixing the two populations would make the rise in volume and fall in the failure share look much larger.
+In 2022, 7,402 of 19,653 events required no inspection. The pass/fail series contains 11,908 outcomes that year. Mixing the two populations would make the rise in volume and fall in the failure share look much larger.
 
 | Year | All events | No inspection required | Other events | Pass/fail outcomes | Pass | Fail | Failure share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -17,17 +17,17 @@ In 2022, 7,401 of 19,648 events required no inspection. The pass/fail series con
 | 2014 | 9,202 | 51 | 331 | 8,820 | 5,384 | 3,436 | 39.0% |
 | 2015 | 10,038 | 67 | 388 | 9,583 | 5,727 | 3,856 | 40.2% |
 | 2016 | 11,090 | 30 | 418 | 10,642 | 6,148 | 4,494 | 42.2% |
-| 2017 | 10,199 | 166 | 308 | 9,725 | 6,164 | 3,561 | 36.6% |
-| 2018 | 10,817 | 20 | 376 | 10,421 | 6,387 | 4,034 | 38.7% |
-| 2019 | 10,116 | 24 | 292 | 9,800 | 6,062 | 3,738 | 38.1% |
-| 2020 | 7,932 | 392 | 230 | 7,310 | 4,587 | 2,723 | 37.3% |
-| 2021 | 11,318 | 145 | 272 | 10,901 | 6,737 | 4,164 | 38.2% |
-| 2022 | 19,648 | 7,401 | 343 | 11,904 | 7,018 | 4,886 | 41.0% |
-| 2023 | 13,381 | 2,601 | 207 | 10,573 | 6,442 | 4,131 | 39.1% |
-| 2024 | 14,576 | 3,114 | 301 | 11,161 | 6,423 | 4,738 | 42.5% |
-| 2025 | 12,414 | 30 | 360 | 12,024 | 7,021 | 5,003 | 41.6% |
+| 2017 | 10,200 | 166 | 308 | 9,726 | 6,165 | 3,561 | 36.6% |
+| 2018 | 10,820 | 20 | 376 | 10,424 | 6,389 | 4,035 | 38.7% |
+| 2019 | 10,121 | 24 | 292 | 9,805 | 6,065 | 3,740 | 38.1% |
+| 2020 | 7,935 | 392 | 230 | 7,313 | 4,589 | 2,724 | 37.2% |
+| 2021 | 11,322 | 145 | 272 | 10,905 | 6,739 | 4,166 | 38.2% |
+| 2022 | 19,653 | 7,402 | 343 | 11,908 | 7,019 | 4,889 | 41.1% |
+| 2023 | 13,383 | 2,602 | 207 | 10,574 | 6,443 | 4,131 | 39.1% |
+| 2024 | 14,577 | 3,114 | 301 | 11,162 | 6,424 | 4,738 | 42.4% |
+| 2025 | 12,409 | 30 | 359 | 12,020 | 7,019 | 5,001 | 41.6% |
 
-Through **28 August 2026**, the partial 2026 extract includes 8,894 events, 8,564 pass/fail outcomes and 3,925 failures. The complete-year series ends in 2025.
+Through **14 December 2026**, the partial 2026 extract includes 12,569 events, 12,066 pass/fail outcomes and 5,314 failures. The complete-year series ends in 2025.
 
 ## What the 2025 result codes mean
 
@@ -35,12 +35,12 @@ Passes include `HE_Pass` and `HE_Filed`. Failures include `HE_Fail`, `HE_FailExt
 
 | Code | Events |
 | --- | ---: |
-| `HE_Pass` | 6,191 |
-| `HE_Fail` | 3,867 |
+| `HE_Pass` | 6,189 |
+| `HE_Fail` | 3,865 |
 | `HE_FailExt` | 1,134 |
 | `HE_Filed` | 830 |
 | `HE_Hearing` | 199 |
-| `HE_VolClos` | 108 |
+| `HE_VolClos` | 107 |
 | `HE_OutBus` | 32 |
 | `HE_NotReq` | 30 |
 | `HE_TSOP` | 17 |
@@ -50,7 +50,7 @@ Passes include `HE_Pass` and `HE_Filed`. Failures include `HE_Fail`, `HE_FailExt
 
 ## Failed checks within failed outcomes
 
-Of 5,003 failed outcomes, **3,631 (72.6%)** had a two- or three-star check marked `Fail`. Another 1,273 had only one-star failed checks among those with a star level, and 99 had no failed starred check. Counting every high-star check regardless of status would give 4,035. The snapshot cannot establish whether a check's status changed after inspection. This classification is an analytical description, not an official City grade.
+Of 5,001 failed outcomes, **3,628 (72.5%)** had a two- or three-star check marked `Fail`. Another 1,274 had only one-star failed checks among those with a star level, and 99 had no failed starred check. Counting every high-star check regardless of status would give 4,032. The snapshot cannot establish whether a check's status changed after inspection. This classification is an analytical description, not an official City grade.
 
 ## Time and geography
 
@@ -60,13 +60,13 @@ The table shows the eight highest-volume ZIP codes with at least 80 pass/fail ou
 
 | ZIP | Approximate area | Outcomes | Failures | Failure share |
 | --- | --- | ---: | ---: | ---: |
-| 02128 | East Boston | 995 | 310 | 31.2% |
-| 02215 | Fenway / Kenmore | 906 | 345 | 38.1% |
+| 02128 | East Boston | 994 | 310 | 31.2% |
+| 02215 | Fenway / Kenmore | 904 | 344 | 38.1% |
 | 02116 | Back Bay / Bay Village | 837 | 334 | 39.9% |
 | 02210 | Seaport / Fort Point | 676 | 240 | 35.5% |
 | 02115 | Fenway / Longwood | 589 | 257 | 43.6% |
 | 02118 | South End | 521 | 272 | 52.2% |
-| 02111 | Chinatown / Leather District | 518 | 245 | 47.3% |
+| 02111 | Chinatown / Leather District | 520 | 246 | 47.3% |
 | 02125 | Dorchester | 499 | 270 | 54.1% |
 
 ## License histories without business rankings
@@ -75,13 +75,13 @@ These counts cover licenses marked active in the inspection file at extraction w
 
 | Window | Active with outcomes | Two or more passes only | Two or more failures with a failed two- or three-star check |
 | --- | ---: | ---: | ---: |
-| 2019 | 2,108 | 296 | 354 |
-| 2024 | 3,244 | 447 | 768 |
-| 2025 | 3,604 | 688 | 877 |
-| 2026 YTD | 3,629 | 220 | 556 |
+| 2019 | 2,074 | 294 | 344 |
+| 2024 | 3,183 | 434 | 749 |
+| 2025 | 3,529 | 679 | 856 |
+| 2026 YTD | 3,951 | 490 | 937 |
 
-The pass-only group requires at least two affirmative passes. A failure, closure, suspension, hearing or other unresolved result disqualifies the license. We ignore no-inspection-required records for this rule. The two groups do not exhaust the population. The separate license snapshot contains 3,347 active FS and FT records. It has a different scope from the inspection histories, which also cover retail and mobile food.
+The pass-only group requires at least two affirmative passes. A failure, closure, suspension, hearing or other unresolved result disqualifies the license. We ignore no-inspection-required records for this rule. The two groups do not exhaust the population. The separate license snapshot contains 3,368 active FS and FT rows and 3,365 distinct combinations of business name, address, ZIP and category. Rows sharing those fields can have different license dates. The snapshot lacks a license ID, so these counts do not establish the number of unique businesses. The inspection histories also cover retail and mobile food.
 
 ## Data quality
 
-The inspection extract contains 900,574 rows. We excluded 6,398 rows without a usable in-range result timestamp, leaving 894,176. Grouping by license and result timestamp to the second yields 217,847 events from 2006-04-04 through 2026-08-28. Of these, 58,497 have no recorded violation code. We flag 20 groups with inconsistent result codes and keep them outside the pass/fail calculation. Source timestamps with offsets are converted to America/New_York before grouping. Offset-free timestamps retain the supplied clock.
+The City can revise earlier records. All years in this edition use the same inspection extract. It contains 912,218 rows. We excluded 6,398 rows without a usable in-range result timestamp, leaving 905,820. Grouping by license and result timestamp to the second yields 221,541 events from 2006-04-04 through 2026-12-14. Of these, 59,350 have no recorded violation code. We flag 20 groups with inconsistent result codes and keep them outside the pass/fail calculation. Source timestamps with offsets are converted to America/New_York before grouping. Offset-free timestamps retain the supplied clock.

@@ -4,16 +4,12 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, DAYS, HOURS, MONTHS, change, pct  # noqa: E402
-
-
-def millions(n):
-    return f"${n / 1_000_000:,.2f}M"
+from briefing import Briefing, DAYS, HOURS, MONTHS, change, money, pct  # noqa: E402
 
 
 def main():
     b = Briefing(HERE, "fire", "Boston fire incidents and estimated losses",
-                 "Primary incidents in mapped Boston ZIP codes · 2012–2024 · August 27, 2026 snapshot")
+                 "Annual trends for 2012–2024 and partial 2025–2026 records · City files retrieved December 16, 2026")
     d, a, loss = (b.load(name) for name in ["fire_briefing_stats", "timeline_areas", "fire_issues_loss"])
     years = list(range(2012, 2025))
     volumes = [r["incidents"] for r in d["by_year"] if r["year"] in years]
@@ -28,10 +24,16 @@ def main():
     series = {r["name"]: [v for yr, v in zip(d["stacked"]["years"], r["data"], strict=True) if yr in years]
               for r in d["stacked"]["series"]}
     family = "Confined / contained fire (mostly cooking)"
-    span = d["y2025_span"]
+    periods = d["recent_periods"]
+    if [r["coding"] for r in periods] != ["legacy", "transition", "category"]:
+        raise ValueError("Check the fire reporting periods and coding before publication.")
+    start_25, end_25, current = periods
+    if (a["legacy_2025"]["n"] != start_25["n"] or loss["legacy_2025_loss"] != start_25["loss"]
+            or loss["legacy_2025_fires"] != start_25["fires"]):
+        raise ValueError("Early 2025 totals disagree across the fire outputs.")
     b.tab("summary", "Summary")
     b.stats([(y["n"], "Primary incidents in 2024"), (y["fires"], "Fires in 2024"),
-             (y["building_fires"], "Building fires in 2024"), (millions(y["loss"]), "2024 estimated loss, all incidents")])
+             (y["building_fires"], "Building fires in 2024"), (money(y["loss"]), "2024 estimated loss, all incidents")])
     b.paragraph(f"Boston Fire recorded {start['n']:,} primary incidents in 2012 and {y['n']:,} in 2024 "
                 f"({change(start['n'], y['n'])}). Fires changed from {fires[0]:,} to {fires[-1]:,} ({change(fires[0], fires[-1])}). "
                 f"Building fires fell from {buildings[0]:,} to {buildings[-1]:,} ({change(buildings[0], buildings[-1])}).")
@@ -40,8 +42,37 @@ def main():
                 "which can involve multiple crews or vehicles.")
     b.chart("cVol", "Primary incidents by year", years, {"Primary incidents": volumes})
     b.chart("cFire", "Fires and the building-fire subset", years, {"All fires": fires, "Building fires (111)": buildings})
-    b.paragraph(f"All charts use the same ZIP rule. The saved file contains {span['n']:,} mapped primary incidents "
-                f"from {span['min']} through {span['max']}. Annual charts stop at 2024.", warn=True)
+    b.paragraph(f"The latest file contains {current['n']:,} distinct IDs in mapped Boston ZIP codes from "
+                f"{current['first']} to {current['last']}, including {current['fires']:,} in the Fire category. "
+                "The file has gaps in 2025 and 2026, and the reporting system changed. Annual comparisons stop at 2024.", warn=True)
+
+    b.tab("recent", "2025 and 2026")
+    b.heading("Three separate periods appear in the file")
+    b.paragraph("There are no records from March 11 through December 18, 2025 or from January 1 through March 9, 2026. "
+                "The table counts observed dates. A date with records can still be incomplete. "
+                "Missing periods are left blank in the analysis and never treated as months with zero incidents.", warn=True)
+    labels = {"legacy": "Legacy 1xx", "transition": "Transition 1xx", "category": "Fire category"}
+    b.table(["First date", "Last date", "Days present", "Source rows", "Mapped IDs", "Fire measure", "Flagged IDs", "Estimated loss"],
+            ((r["first"], r["last"], r["days"], r["source"], r["n"], labels[r["coding"]], r["fires"], money(r["loss"]))
+             for r in periods))
+    b.paragraph(f"The City changed systems on {d['system_change']}. The first period uses the legacy primary-incident rules. "
+                f"The {end_25['n']:,} mapped December IDs have no category field values, so the {end_25['fires']} flagged IDs "
+                "only count codes beginning with 1. Descriptions changed, and a code can now cover different events. "
+                "The 2026 reports use the Fire category directly and have blank exposure numbers. "
+                "The three measures are shown separately because the definitions differ.")
+    b.paragraph(f"Across mapped 2026 reports, one estimate dated {current['largest_date']} contributes "
+                f"{money(current['largest_loss'])} of {money(current['loss'])} in reported loss "
+                f"({pct(current['largest_loss'], current['loss'])}). Excluding this one entry leaves "
+                f"{money(current['loss'] - current['largest_loss'])}. The published total retains the estimate.")
+    months = [r for r in d["recent_months"] if r["coding"] == "category" and 4 <= r["months"][0] <= 11]
+    b.chart("cRecent", "Mapped incident IDs · April–November 2026", MONTHS[3:11],
+            {"Incident IDs": [r["n"] for r in months]}, kind="bar")
+    b.heading("Observed months and partial months")
+    b.table(["First date", "Last date", "Source rows", "Mapped IDs", "Fire measure", "Flagged IDs", "Estimated loss"],
+            ((r["first"], r["last"], r["source"], r["n"], labels[r["coding"]], r["fires"], money(r["loss"]))
+             for r in d["recent_months"]))
+    b.paragraph("All loss amounts cover mapped records of every type. The 2026 chart includes only months with records on every date. "
+                "March and December appear in the table with their observed dates.")
 
     b.tab("overview", "Incident trends")
     b.chart("cMix", "Incident counts by NFIRS group", years, series, kind="bar", stacked=True)
@@ -68,9 +99,10 @@ def main():
                                      ("cMonth", "Primary incidents by month", MONTHS, "month_2024")]:
         b.chart(key, label + " · 2024", ticks, {"Count": d[column]}, kind="bar")
     b.table(["Frequent incident types in 2024", "Count"], ((r["label"], r["value"]) for r in d["top_types_2024"]))
-    b.heading("False alarms by street and ZIP")
-    b.paragraph("A street and ZIP can contain many buildings. These counts cannot identify a repeatedly malfunctioning alarm or a responsible owner.")
-    b.table(["Street and ZIP", "2024 false alarms"], ((r["label"], r["value"]) for r in d["repeat_false"]))
+    b.heading("ZIP areas with the most recorded false alarms")
+    b.paragraph("The refreshed extract combines address fields. ZIP groups allow comparison without inferring a street from free text. "
+                "An area count cannot identify a repeatedly malfunctioning alarm or a responsible owner.")
+    b.table(["ZIP area", "2024 false alarms"], ((r["label"], r["value"]) for r in d["neighborhoods_false_2024"]))
     b.heading("District totals")
     districts = d["district_series_2024"]
     b.table(["District", "2024 incidents", "Fires", "Fire share", "Service calls", "False alarms"],
@@ -92,17 +124,17 @@ def main():
         b.chart(key, text + " in the five highest-count areas for 2012–2024", years, {area: a[field][area] for area in high})
     b.table(["ZIP area · 2012–2024", "Incidents", "Fires", "Building fires", "Confined cooking", "All loss"],
             ((name, n, a["fires_2012_2024"][name], a["building_2012_2024"][name], a["cooking_2012_2024"][name],
-              millions(a["loss_2012_2024"][name])) for name, n in a["totals_2012_2024"].items()))
+              money(a["loss_2012_2024"][name])) for name, n in a["totals_2012_2024"].items()))
     b.table(["Year", "Most primary incidents", "Count", "Most fires", "Fires"],
             ((r["year"], r["top_volume"], r["top_volume_n"], r["top_fire"], r["top_fire_n"]) for r in a["yearly"] if r["year"] in years))
 
     b.tab("loss", "Fire types and loss")
-    b.stats([(millions(all_loss), "All estimated loss, 2012–2024"), (millions(fire_loss), "Loss on fire incidents"),
-             (millions(loss["total_bldg_loss"]), "Building fires (111)"), (millions(loss["total_cooking_loss"]), "Confined cooking (113)")])
+    b.stats([(money(all_loss), "All estimated loss, 2012–2024"), (money(fire_loss), "Loss on fire incidents"),
+             (money(loss["total_bldg_loss"]), "Building fires (111)"), (money(loss["total_cooking_loss"]), "Confined cooking (113)")])
     b.paragraph(f"Confined cooking fires (113) accounted for {sum(cooking):,} of {sum(fires):,} fires "
-                f"({pct(sum(cooking), sum(fires))}) and {millions(loss['total_cooking_loss'])} in estimated loss. "
+                f"({pct(sum(cooking), sum(fires))}) and {money(loss['total_cooking_loss'])} in estimated loss. "
                 f"The larger confined group (113–118) includes {dict(loss['family_tot'])[family]:,} fires and "
-                f"{millions(loss['family_loss'][family])} in loss. The table below uses that larger group.")
+                f"{money(loss['family_loss'][family])} in loss. The table below uses that larger group.")
     b.paragraph(f"Of {y['cooking']:,} confined cooking fires in 2024, {y['cooking_mf']:,} were in multifamily dwellings. "
                 f"Across all 13 years, {sum(buildings):,} building fires (111) accounted for "
                 f"{pct(loss['total_bldg_loss'], all_loss)} of all estimated loss. The broader structure group also includes codes 110 and 112.")
@@ -110,32 +142,35 @@ def main():
             {"Confined cooking (113)": cooking, "Building (111)": buildings})
     b.chart("cFamily", "Fires by broader group", years, loss["family_year"], kind="bar", stacked=True)
     b.table(["Fire group · 2012–2024", "Fires", "Fire share", "Estimated loss"],
-            ((name, count, pct(count, sum(fires)), millions(loss["family_loss"][name])) for name, count in loss["family_tot"]))
+            ((name, count, pct(count, sum(fires)), money(loss["family_loss"][name])) for name, count in loss["family_tot"]))
     b.paragraph(f"Estimated loss combines reported property and contents damage in nominal dollars. "
                 f"{loss['total_loss_events']:,} incidents recorded positive amounts. Estimates may be incomplete and differ from insurance payments.")
-    b.chart("cLoss", "Estimated loss by year · millions of nominal dollars", years,
-            {label: [round(r[key]/1e6, 3) for r in loss["loss_year"]] for key, label in
-             [("dollars", "All incidents"), ("building", "Building fires")]}, kind="bar")
-    b.chart("cCumLoss", "Cumulative estimated loss · millions of nominal dollars", years,
-            {"All incidents": [round(n/1e6, 3) for n in loss["cum"]]})
+    b.chart("cLoss", "Estimated loss by year · nominal dollars", years,
+            {label: [r[key] for r in loss["loss_year"]] for key, label in
+             [("dollars", "All incidents"), ("building", "Building fires")]}, kind="bar", currency=True)
+    b.chart("cCumLoss", "Cumulative estimated loss · nominal dollars", years,
+            {"All incidents": loss["cum"]}, currency=True)
     b.table(["Year", "Positive loss records", "All loss", "Fire loss", "Building fire loss"],
-            ((r["year"], r["events"], millions(r["dollars"]), millions(r["fire"]), millions(r["building"])) for r in loss["loss_year"]))
+            ((r["year"], r["events"], money(r["dollars"]), money(r["fire"]), money(r["building"])) for r in loss["loss_year"]))
 
     b.tab("notes", "Sources and coverage")
     b.heading("Which records enter the analysis")
     q = d["quality"]
     b.table(["Cleaning step", "Records"], [
-        ("Source incident rows", q["raw"]), ("Excluded without a three-digit numeric incident code", q["drop_bad_incident_type"]),
+        ("All incident rows from the three source files", q["raw"]),
+        ("After the system change, analyzed separately", end_25["source"] + current["source"]),
+        ("Legacy rows through March 10, 2025", q["legacy_raw"]),
+        ("Excluded without a three-digit numeric incident code", q["drop_bad_incident_type"]),
         ("Duplicate incident and exposure pairs removed", q["drop_duplicate"]), ("Retained before exposure filter", q["kept"]),
         ("Secondary exposures excluded", q["kept_exposures"]), ("Primary incidents", d["primaries"]),
         ("Unmapped or missing ZIP excluded", q["unmapped_zip_primaries"]), ("Mapped primaries through March 10, 2025", d["boston_primaries"]),
         ("Mapped primaries in 2012–2024", sum(volumes))])
-    b.paragraph("The analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, "
+    b.paragraph("The legacy analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, "
                 "including drills and other activities. Those records fall outside the selected code format. "
                 "A primary has exposure number zero. Only ZIP codes in the published mapping qualify, even if a city section is present.")
-    b.paragraph(f"The saved 2025 extract ends on {span['max']} with {loss['fires_2025_ytd']:,} fires and "
-                f"{millions(loss['loss_2025_ytd'])} in estimated loss across all mapped incidents. "
-                "The City documents a coding change in December 2025. Later extracts must be checked separately before combining periods.", warn=True)
+    b.paragraph("After the system change, each incident ID occurs once. We include every ID in a mapped ZIP, "
+                "even when the numeric type is missing. The filing gaps and coding change prevent a full-year comparison. "
+                "Loss totals retain nonnegative reported amounts, including unusually large estimates.")
     b.heading("Decisions that need more evidence")
     b.paragraph("The incident file has limited EMS coverage. Evaluating staffing, dispatch changes or overtime savings requires crew assignments, "
                 "durations, simultaneous calls, safety outcomes and labor costs. Employee earnings are a separate series.")

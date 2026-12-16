@@ -8,15 +8,16 @@ import json
 import os
 import re
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
-from itertools import chain
+from itertools import chain, groupby
 from math import isfinite
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("BOSTON_ANALYSIS_OUT", HERE / "outputs"))
 DOWNLOADS = Path(os.environ.get("BOSTON_DATA_DIR", Path.home() / "Downloads"))
 OUT.mkdir(parents=True, exist_ok=True)
+SYSTEM_CHANGE = date(2025, 12, 18)
 
 ZIP_NEIGHBORHOOD = {
     "02108": "Beacon Hill / Downtown",
@@ -176,7 +177,7 @@ def parse_money(raw: str) -> float | None:
         value = float(raw)
     except ValueError:
         return None
-    if not isfinite(value) or value < 0 or value > 50_000_000:
+    if not isfinite(value) or value < 0:
         return None
     return value
 
@@ -245,7 +246,6 @@ def load_legacy(path: Path):
                 "zip": strip_null(raw.get("Zip")),
                 "property_use": strip_null(raw.get("Property Use")),
                 "property_description": strip_null(raw.get("Property Description")),
-                "street_name": strip_null(raw.get("Street Name")),
             }
 
 
@@ -255,7 +255,7 @@ def load_modern(path: Path):
         for raw in reader:
             yield {
                 "incident_number": strip_null(raw.get("incident_number")),
-                "exposure_number": strip_null(raw.get("exposure_number")) or "0",
+                "exposure_number": strip_null(raw.get("exposure_number")),
                 "alarm_date": strip_null(raw.get("alarm_date")),
                 "alarm_time": strip_null(raw.get("alarm_time")),
                 "incident_type": strip_null(raw.get("incident_type")),
@@ -268,8 +268,35 @@ def load_modern(path: Path):
                 "zip": strip_null(raw.get("zip")),
                 "property_use": strip_null(raw.get("property_use")),
                 "property_description": strip_null(raw.get("property_description")),
-                "street_name": strip_null(raw.get("street_name")),
+                "incident_category": strip_null(raw.get("incident_category")),
             }
+
+
+def recent_coverage(source, mapped, coding):
+    """Keep separate spans across raw-date gaps and changes in the source fields."""
+    def summarize(days):
+        rows = [(day, loss, fire) for day in days for loss, fire in mapped[day]]
+        largest, when = max(((loss, day) for day, loss, _ in rows), default=(0, None))
+        return {
+            "first": days[0].isoformat(), "last": days[-1].isoformat(),
+            "days": len(days), "months": sorted({day.month for day in days}),
+            "coding": coding[days[0]], "source": sum(source[d] for d in days),
+            "n": len(rows), "fires": sum(fire for _, _, fire in rows),
+            "loss": round(sum(amount for _, amount, _ in rows), 2),
+            "largest_loss": largest, "largest_date": when.isoformat() if when else None,
+        }
+
+    spans = []
+    for day in sorted(source):
+        if (not spans or day != spans[-1][-1] + timedelta(days=1)
+                or coding[day] != coding[spans[-1][-1]] or day.year != spans[-1][-1].year):
+            spans.append([])
+        spans[-1].append(day)
+    return {
+        "recent_periods": [summarize(days) for days in spans],
+        "recent_months": [summarize(list(group)) for days in spans
+                          for _, group in groupby(days, key=lambda d: d.month)],
+    }
 
 
 def load_primaries():
@@ -286,6 +313,8 @@ def load_primaries():
     quality = Counter()
     seen_keys: set[tuple[str, int]] = set()
     primaries = []
+    recent_source, recent_mapped, coding = Counter(), defaultdict(list), {}
+    new_ids = set()
 
     for row in raw_rows:
         quality["raw"] += 1
@@ -294,9 +323,32 @@ def load_primaries():
             quality["drop_no_incident_number"] += 1
             continue
         dt = parse_date(row["alarm_date"])
-        if dt is None or not (2012 <= dt.year <= 2025):
-            quality["drop_bad_date"] += 1
+        if dt is None or not (2012 <= dt.year <= 2026):
+            raise ValueError(f"Unexpected fire date {row['alarm_date']!r}")
+        day = dt.date()
+        if dt.year >= 2025:
+            recent_source[day] += 1
+            system = ("legacy" if day < SYSTEM_CHANGE else
+                      "category" if row["incident_category"] else "transition")
+            if coding.setdefault(day, system) != system:
+                raise ValueError(f"Mixed fire coding for {day}")
+        if day >= SYSTEM_CHANGE:
+            # The new extract has one row per ID. Blank exposure fields are not
+            # evidence of a primary, so these IDs stay out of the legacy series.
+            if inc in new_ids or row["exposure_number"] not in {"", "0"}:
+                raise ValueError(f"Reconcile post-transition incident {inc}")
+            new_ids.add(inc)
+            if not area_for_zip(parse_zip(row["zip"])):
+                continue
+            amounts = [parse_money(row[k]) for k in ("estimated_property_loss", "estimated_content_loss")]
+            if None in amounts:
+                raise ValueError(f"Unexpected loss on {inc}")
+            fire = (row["incident_category"] == "Fire" if system == "category"
+                    else parse_code(row["incident_type"]).startswith("1"))
+            recent_mapped[day].append((sum(amounts), fire))
             continue
+
+        quality["legacy_raw"] += 1
         code = parse_code(row["incident_type"])
         if not code:
             quality["drop_bad_incident_type"] += 1
@@ -325,6 +377,8 @@ def load_primaries():
         area = area_for_zip(zip5)
         if not area:
             quality["unmapped_zip_primaries"] += 1
+        elif dt.year >= 2025:
+            recent_mapped[day].append((prop_loss + cont_loss, code.startswith("1")))
         cleaned = {
             "incident_number": inc,
             "exposure": int(exp),
@@ -346,19 +400,18 @@ def load_primaries():
             "city_section": strip_null(row["city_section"]).upper(),
             "zip": zip5,
             "neighborhood": area,
-            "street_name": strip_null(row["street_name"]).title(),
         }
         primaries.append(cleaned)
-    return primaries, quality
+    return primaries, quality, recent_coverage(recent_source, recent_mapped, coding)
 
 
 def mapped_primaries():
-    rows, _ = load_primaries()
+    rows, _, _ = load_primaries()
     return [r for r in rows if r["neighborhood"]]
 
 
 def main() -> None:
-    primaries, quality = load_primaries()
+    primaries, quality, recent = load_primaries()
     boston = [r for r in primaries if r["neighborhood"]]
     complete_years = [r for r in boston if r["year"] < 2025]
     y2024 = [r for r in boston if r["year"] == 2024]
@@ -451,12 +504,6 @@ def main() -> None:
     loss_events_2024 = [r for r in y2024 if r["total_loss"] > 0]
     top_loss = sorted(y2024, key=lambda r: r["total_loss"], reverse=True)[:8]
 
-    # Repeat-alarm addresses: street + zip for false alarms
-    repeat_false = Counter()
-    for r in false_2024:
-        if r["street_name"] and r["zip"]:
-            repeat_false[f"{r['street_name']} ({r['zip']})"] += 1
-
     # 2012 vs 2024 mix shares
     def shares(counter, total):
         return {k: round(100.0 * v / total, 1) for k, v in counter.items()} if total else {}
@@ -517,15 +564,17 @@ def main() -> None:
             "false": sum(r["series"] == "False alarm / false call" for r in subset),
         }
     briefing = {
+        **recent,
+        "system_change": SYSTEM_CHANGE.isoformat(),
         "jan_feb": jan_feb,
         "quality": dict(quality),
         "raw_total": quality["raw"],
         "kept_total": quality["kept"],
         "primaries": len(primaries),
         "boston_primaries": len(boston),
-        "dropped": quality["raw"] - quality["kept"],
-        "drop_rate": round(100 * (quality["raw"] - quality["kept"]) / quality["raw"], 2),
-        "date_span": {"min": min(r["date"] for r in boston), "max": max(r["date"] for r in boston)},
+        "legacy_dropped": quality["legacy_raw"] - quality["kept"],
+        "legacy_drop_rate": round(100 * (quality["legacy_raw"] - quality["kept"]) / quality["legacy_raw"], 2),
+        "legacy_span": {"min": min(r["date"] for r in boston), "max": max(r["date"] for r in boston)},
         "y2025_span": {"min": min_2025, "max": max_2025, "n": len(y2025)},
         "by_year": [{"year": y, "incidents": by_year[y]} for y in years_sorted],
         "stacked": stacked,
@@ -582,7 +631,6 @@ def main() -> None:
         "property_2024": top(prop_2024, 10),
         "property_fire_2024": top(prop_fire, 10),
         "property_desc_fire": top(prop_desc_fire, 10),
-        "repeat_false": top(repeat_false, 10),
         "top_loss": [
             {
                 "date": r["date"],
@@ -614,8 +662,8 @@ def main() -> None:
 
     (OUT / "fire_briefing_stats.json").write_text(json.dumps(briefing, indent=2))
     print(json.dumps({k: briefing[k] for k in [
-        "quality", "primaries", "boston_primaries", "dropped", "drop_rate",
-        "date_span", "y2025_span", "y2024", "y2012", "share_2024", "share_2012",
+        "quality", "primaries", "boston_primaries", "legacy_dropped", "legacy_drop_rate",
+        "legacy_span", "recent_periods", "y2025_span", "y2024", "y2012", "share_2024", "share_2012",
         "geo_coverage",
     ]}, indent=2))
     print("\nby_year", briefing["by_year"])
@@ -623,7 +671,6 @@ def main() -> None:
     print("\nneighborhoods", briefing["neighborhoods_2024"][:8])
     print("\nfire neighborhoods", briefing["neighborhoods_fire_2024"][:8])
     print("\ntop loss", briefing["top_loss"][:5])
-    print("\nrepeat false", briefing["repeat_false"][:8])
     print("\nproperty fire", briefing["property_fire_2024"])
     print("\nfocus", briefing["focus_codes_2024"])
     print("\nyear fires", briefing["year_fires"])

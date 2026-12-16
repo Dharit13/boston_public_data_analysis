@@ -36,4 +36,4 @@ class EarningsTest(unittest.TestCase):
         )
         self.assertEqual(sum(r["rows"] for r in d["departments"]), 25397)
         self.assertEqual(len(d["top20"]), 230)
-        self.assertEqual(d["top20"]["Citywide"][0]["tot"], 498145)
+        self.assertEqual(d["top20"]["Citywide"][0]["tot"], 498144.66)

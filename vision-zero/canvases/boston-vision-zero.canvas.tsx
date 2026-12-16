@@ -1,5 +1,5 @@
 // Generated from docs/vision-zero by scripts/publish_canvases.py.
-const page = {"title":"Boston crash dispatches and traffic deaths","subtitle":"2015–2025 · Boston local time · December 14, 2026 City releases downloaded December 16","link":"https://dharit13.github.io/boston_public_data_analysis/vision-zero/"};
+const page = {"title":"Boston crash dispatches and traffic deaths","subtitle":"2015–2025 and partial 2026 · Boston local time · December 14, 2026 City releases downloaded December 16","link":"https://dharit13.github.io/boston_public_data_analysis/vision-zero/"};
 const charts: Chart[] = [
   {"title":"911 crash dispatch records by year","kind":"line","labels":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"series":[{"label":"Dispatches","data":[4103,4360,4531,4369,4350,3348,3911,3301,3539,3455,3412],"color":"#75b5ff"}],"stacked":false},
   {"title":"Traffic deaths recorded separately by year","kind":"bar","labels":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"series":[{"label":"Deaths","data":[20,21,14,10,11,14,15,10,11,16,13],"color":"#75b5ff"}],"stacked":false},
@@ -20,11 +20,21 @@ type Chart = {
   labels: (string | number)[];
   series: { label: string; color: string; data: number[] }[];
   stacked: boolean;
+  currency?: boolean;
 };
-const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 8 });
+function amount(n: number, exact = false) {
+  const scale = exact ? 1 : n >= 1e9 ? 1e9 : n >= 1e6 ? 1e6 : 1;
+  const suffix = scale === 1e9 ? "B" : scale === 1e6 ? "M" : "";
+  const digits = n === 0 && !exact ? 0 : 2;
+  return "$" + (n / scale).toLocaleString("en-US", {
+    minimumFractionDigits: digits, maximumFractionDigits: digits
+  }) + suffix;
+}
 
 function Plot({ chart }: { chart: Chart }) {
   const { labels, series, title, stacked } = chart;
+  const format = (n: number, exact = false) => chart.currency
+    ? amount(n, exact) : n.toLocaleString("en-US", { maximumFractionDigits: 8 });
   const max = Math.max(1, ...labels.map((_, i) => stacked
     ? series.reduce((sum, s) => sum + s.data[i], 0)
     : Math.max(...series.map(s => s.data[i]))));
@@ -38,9 +48,9 @@ function Plot({ chart }: { chart: Chart }) {
       <svg viewBox="0 0 520 204" role="img" aria-label={title} style={{ width: "100%", maxWidth: 760 }}>
         {[0, max / 2, max].map(v => <g key={v}>
           <line x1={91} x2={487} y1={y(v)} y2={y(v)} stroke="#455667" />
-          <text x={82} y={y(v)+5} textAnchor="end" fill="#d3e0ed" fontSize={15}>{format(v)}</text>
+          <text x={85} y={y(v)+5} textAnchor="end" fill="#d3e0ed" fontSize={15}>{format(v)}</text>
         </g>)}
-        {labels.map((label, i) => i % Math.ceil(labels.length / 6) === 0 || i === labels.length - 1
+        {labels.map((label, i) => i === 0 || i === labels.length - 1 || (i < labels.length - 2 && i % Math.ceil(labels.length / 6) === 0)
           ? <text key={i} x={x(i)} y={193} textAnchor="middle" fill="#d3e0ed" fontSize={15}>{label}</text> : null)}
         {series.map((s, k) => <g key={k} fill={s.color}>
           <polyline points={s.data.map((v,i) => [x(i),y(v)].join(",")).join(" ")} stroke={s.color} strokeWidth={2} fill="none" />
@@ -66,7 +76,7 @@ function Plot({ chart }: { chart: Chart }) {
           <caption>{title}</caption>
           <thead><tr><th scope="col">Category</th>{series.map((s, k) => <th scope="col" key={k}>{s.label}</th>)}</tr></thead>
           <tbody>{labels.map((label, i) => <tr key={i}><th scope="row">{label}</th>
-            {series.map((s,k) => <td key={k}>{format(s.data[i])}</td>)}
+            {series.map((s,k) => <td key={k}>{format(s.data[i], true)}</td>)}
           </tr>)}</tbody>
         </table>
       </div>

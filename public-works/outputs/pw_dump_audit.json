@@ -1,12 +1,12 @@
 {
   "citations": {
-    "raw_rows": 916375,
-    "unique_tickets": 807528,
-    "multi_code_tickets": 100993,
-    "exact_dup_rows": 377,
-    "void_tickets": 246,
+    "raw_rows": 938064,
+    "unique_tickets": 825677,
+    "multi_code_tickets": 104198,
+    "exact_dup_rows": 387,
+    "void_tickets": 290,
     "null_ticket_rows": 72,
-    "closed_and_open_tickets": 41,
+    "closed_and_open_tickets": 40,
     "year_histogram_raw": {
       "2008": 16552,
       "2009": 36598,
@@ -26,38 +26,43 @@
       "2023": 64880,
       "2024": 72460,
       "2025": 73219,
-      "2026": 51825
+      "2026": 73514
     },
     "top_code_desc": [
       {
         "code": "1",
         "description": "Improper storage trash: res",
-        "n": 525057
+        "n": 538255
       },
       {
         "code": "3",
         "description": "Overfilling of barrel/dumpster",
-        "n": 106749
+        "n": 110553
       },
       {
         "code": "24",
         "description": "Overgrown Weeds On Property",
-        "n": 87678
+        "n": 89049
       },
       {
         "code": "2",
         "description": "Improper storage trash: com",
-        "n": 51768
+        "n": 52726
       },
       {
         "code": "17a",
         "description": "Failure clear sidewalk - snow",
-        "n": 45782
+        "n": 45783
       },
       {
         "code": "9a",
         "description": "Illegal dumping < 1 cubic yd",
-        "n": 25852
+        "n": 26638
+      },
+      {
+        "code": "27a",
+        "description": "Occupying City prop wo permit",
+        "n": 10789
       },
       {
         "code": "17c",
@@ -65,44 +70,44 @@
         "n": 10526
       },
       {
-        "code": "27a",
-        "description": "Occupying City prop wo permit",
-        "n": 10230
-      },
-      {
         "code": "21b",
         "description": "illegal parking prop owner 2",
-        "n": 7534
+        "n": 7669
       },
       {
         "code": "21a",
         "description": "illegal parking prop owner 1",
-        "n": 7321
+        "n": 7378
       },
       {
         "code": "22b",
         "description": "Unregistered motor vehicles- 2",
-        "n": 5741
+        "n": 5866
       },
       {
         "code": "22a",
         "description": "Unregistered motor vehicles-1",
-        "n": 2993
+        "n": 3018
       },
       {
         "code": "27c",
         "description": "Occupying City prop wo permit",
-        "n": 2402
-      },
-      {
-        "code": "9b",
-        "description": "Illegal dumping 1-5 cubic yd.:",
-        "n": 2354
+        "n": 2633
       },
       {
         "code": "4",
         "description": "Maint a dumpster wopermit",
-        "n": 2331
+        "n": 2436
+      },
+      {
+        "code": "9b",
+        "description": "Illegal dumping 1-5 cubic yd.:",
+        "n": 2369
+      },
+      {
+        "code": "19a",
+        "description": "Site Cleanliness license \u2013 WAR",
+        "n": 2100
       },
       {
         "code": "17b",
@@ -110,14 +115,9 @@
         "n": 2093
       },
       {
-        "code": "19a",
-        "description": "Site Cleanliness license \u2013 WAR",
-        "n": 2022
-      },
-      {
         "code": "8",
         "description": "Trash illegally dump container",
-        "n": 1559
+        "n": 1645
       },
       {
         "code": "15a",
@@ -127,7 +127,12 @@
       {
         "code": "25",
         "description": "No Number On A Building",
-        "n": 1300
+        "n": 1321
+      },
+      {
+        "code": "27b",
+        "description": "Occupying City prop wo permit",
+        "n": 1292
       },
       {
         "code": "44",
@@ -140,14 +145,9 @@
         "n": 1242
       },
       {
-        "code": "27b",
-        "description": "Occupying City prop wo permit",
-        "n": 1220
-      },
-      {
         "code": "33a",
         "description": "Graffiti on building- 1",
-        "n": 1097
+        "n": 1098
       },
       {
         "code": "40",
@@ -162,7 +162,7 @@
       {
         "code": "23a",
         "description": "Shopping Cart - 1",
-        "n": 879
+        "n": 880
       },
       {
         "code": "16b",
@@ -172,22 +172,22 @@
       {
         "code": "19b",
         "description": "Site Cleanliness license \u2013 VIO",
-        "n": 674
+        "n": 695
       },
       {
         "code": "18",
         "description": "Posting signs wo authority",
-        "n": 600
-      },
-      {
-        "code": "29",
-        "description": "Illegal Vending",
-        "n": 398
+        "n": 606
       },
       {
         "code": "26",
         "description": "Non-Emergency Auto Repair",
-        "n": 398
+        "n": 409
+      },
+      {
+        "code": "29",
+        "description": "Illegal Vending",
+        "n": 400
       },
       {
         "code": "9c",
@@ -202,7 +202,7 @@
       {
         "code": "7",
         "description": "Failure clean sidewalk com",
-        "n": 270
+        "n": 273
       },
       {
         "code": "41",
@@ -232,22 +232,20 @@
     ]
   },
   "workzones": {
-    "raw_rows": 907,
-    "unique_permits": 810,
+    "raw_rows": 726,
+    "unique_permits": 649,
     "categories": {
-      "SERVICE": 87,
-      "NEW CONDUIT AND/OR MAIN": 163,
-      "EMERGENCY": 283,
-      "MAINTENANCE": 233,
-      "": 104,
-      "CUT AND CAP WATER LINE": 1,
-      "CAPITAL": 18,
-      "SINKHOLE": 8,
-      "NEW WATER LINE SERVICE CONNECTION": 1,
-      "NEW SEWER LINE SERVICE CONNECTION": 2,
-      "DRILLING": 2,
-      "NEW FIRE PROTECTION SERVICE CONNECTION": 2,
-      "POINT REPAIR": 3
+      "CAPITAL": 12,
+      "EMERGENCY": 152,
+      "TEST PITS": 4,
+      "": 103,
+      "MAINTENANCE": 193,
+      "SERVICE": 99,
+      "NEW CONDUIT AND/OR MAIN": 153,
+      "NEW SEWER LINE SERVICE CONNECTION": 1,
+      "SINKHOLE": 6,
+      "NEW DRAIN LINE SERVICE CONNECTION": 1,
+      "DRILLING": 2
     }
   },
   "streetlights": {

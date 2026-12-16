@@ -1,14 +1,31 @@
-function dollars(n) {
-  if (n == null) return "—";
-  return "$" + Math.round(n).toLocaleString("en-US");
+// Chart series always contain dollars. Scale only the display, never the values.
+function dollars(value, exact = false, axis = false) {
+  if (value == null) return "—";
+  const sign = value < 0 ? "−" : "";
+  const n = Math.abs(value);
+  const scale = exact ? 1 : n >= 1e9 ? 1e9 : n >= 1e6 ? 1e6 : 1;
+  const suffix = scale === 1e9 ? "B" : scale === 1e6 ? "M" : "";
+  const digits = axis && !suffix && Number.isInteger(n) ? 0 : 2;
+  return sign + "$" + (n / scale).toLocaleString("en-US", {
+    minimumFractionDigits: digits, maximumFractionDigits: digits,
+  }) + suffix;
 }
-function moneyM(n) {
-  if (n == null) return "—";
-  if (Math.abs(n) >= 1000) return "$" + (n / 1000).toFixed(2) + "B";
-  if (Math.abs(n) >= 10) return "$" + n.toFixed(1) + "M";
-  if (n === 0) return "$0";
-  return "$" + n.toFixed(2) + "M";
+
+function chartPlugins(series, opts) {
+  const plugins = { legend: { display: series.length > 1 } };
+  if (opts?.currency) {
+    plugins.tooltip = { callbacks: {
+      label: item => item.dataset.label + " · " +
+        dollars(item.raw, document.body.classList.contains("exact-amounts")),
+    } };
+  }
+  return plugins;
 }
+
+function valueTicks(opts) {
+  return opts?.currency ? { callback: n => dollars(n, false, true) } : {};
+}
+
 function num(n) {
   if (n == null) return "—";
   return Number(n).toLocaleString("en-US");
@@ -41,9 +58,9 @@ function lineChart(id, labels, series, opts) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: series.length > 1 } },
+      plugins: chartPlugins(series, opts),
       scales: {
-        y: { beginAtZero: !!(opts && opts.zero) },
+        y: { beginAtZero: !!opts?.zero, ticks: valueTicks(opts) },
       },
     },
   });
@@ -101,10 +118,10 @@ function barChart(id, labels, series, opts) {
       indexAxis: opts && opts.horizontal ? "y" : "x",
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: series.length > 1 } },
+      plugins: chartPlugins(series, opts),
       scales: {
-        x: { stacked: !!(opts && opts.stacked), beginAtZero: true },
-        y: { stacked: !!opts?.stacked, beginAtZero: true, ticks, max: opts?.max },
+        x: { stacked: !!opts?.stacked, beginAtZero: true, ticks: horizontal ? valueTicks(opts) : {} },
+        y: { stacked: !!opts?.stacked, beginAtZero: true, ticks: horizontal ? ticks : valueTicks(opts), max: opts?.max },
       },
     },
   });

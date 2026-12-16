@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Citywide common fire issues and total loss, 2012-2025."""
+"""Mapped legacy fire types and loss, 2012–2024 and early 2025 separately."""
 
 from __future__ import annotations
 
@@ -166,8 +166,8 @@ def main() -> None:
             }
             for y in years
         ],
-        "loss_2025_ytd": round(loss_2025),
-        "fires_2025_ytd": fire_2025,
+        "legacy_2025_loss": round(loss_2025),
+        "legacy_2025_fires": fire_2025,
         "total_loss_2012_2024": round(total_loss),
         "total_prop": round(total_prop),
         "total_cont": round(total_cont),
@@ -196,7 +196,7 @@ def main() -> None:
     print("TOTAL LOSS", f"${total_loss:,.0f}", "events", total_events)
     print("  property", total_prop, "content", total_cont)
     print("  fire loss", total_fire_loss, "building", total_bldg_loss)
-    print("  2025 ytd", loss_2025)
+    print("  Early 2025 legacy loss", loss_2025)
     print("loss by year")
     for row in out["loss_year"]:
         print(" ", row["year"], f"${row['dollars']:,}", "bldg", f"${row['building']:,}")

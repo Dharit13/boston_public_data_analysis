@@ -113,6 +113,12 @@ def check_charts(panel, label):
             }
             ctx.restore();
         }
+        if (canvas.dataset.currency === "USD") {
+            const axis = chart.scales[chart.options.indexAxis === "y" ? "x" : "y"];
+            if (!axis.ticks.length || axis.ticks.some(t => t.label !== dollars(t.value, false, true))) {
+                error("unformatted currency axis");
+            }
+        }
         for (const series of datasets) {
             if (series.data.length !== labels.length) error("labels and series differ in length");
             if (!series.data.some(Number.isFinite) || series.data.some(v => v !== null && !Number.isFinite(v))) {
@@ -125,8 +131,52 @@ def check_charts(panel, label):
     )
 
 
+def check_currency_modes(page, label):
+    """Check every amount against its raw value, including charts on inactive tabs."""
+    if not page.locator("canvas[data-currency]").count():
+        return
+    for exact in (False, True):
+        page.evaluate(
+            """exact => {
+            const amounts = document.querySelectorAll(".tab-panel data[value]");
+            if (!amounts.length) throw Error("Missing monetary summary");
+            for (const amount of amounts) {
+                const raw = Number(amount.value);
+                if (amount.textContent !== dollars(raw, exact) || amount.title !== dollars(raw, true)) {
+                    throw Error("Inconsistent amount for " + raw + ": " + amount.textContent);
+                }
+            }
+            for (const canvas of document.querySelectorAll("canvas[data-currency]")) {
+                const chart = Chart.getChart(canvas);
+                const tooltip = chart.options.plugins.tooltip.callbacks.label;
+                for (const dataset of chart.data.datasets) {
+                    for (const raw of dataset.data) {
+                        const text = tooltip({dataset, raw});
+                        if (!text.endsWith(" · " + dollars(raw, exact))) {
+                            throw Error(canvas.id + " tooltip mismatch for " + raw);
+                        }
+                    }
+                }
+            }
+        }""",
+            exact,
+        )
+        check_layout(page, label)
+        target = "Show compact amounts" if exact else "Show exact amounts"
+        page.get_by_role("button", name=target).click()
+
+
 def check_amounts(page, slug, key):
     if slug == "earnings" and key == "summary":
+
+        def first_tooltip():
+            return page.evaluate("""() => {
+                const chart = Chart.getChart("payroll");
+                const dataset = chart.data.datasets[0];
+                return chart.options.plugins.tooltip.callbacks.label({dataset, raw:dataset.data[0]});
+            }""")
+
+        require(first_tooltip().endswith("$1.55B"), "Compact payroll tooltip failed")
         cell = page.locator('#summary data[value="1551892383.46"]')
         require(cell.inner_text() == "$1.55B", "2015 gross should be in billions")
         require(
@@ -135,8 +185,13 @@ def check_amounts(page, slug, key):
         page.get_by_role("button", name="Show exact amounts").click()
         require(cell.inner_text() == "$1,551,892,383.46", "Exact amount changed")
         require(
-            page.locator("#summary .stat-val").first.inner_text() == "$2,455,548,218.85",
+            page.locator("#summary .stat-val").first.inner_text()
+            == "$2,455,548,218.85",
             "The summary and table must use the same dollar display",
+        )
+        require(
+            first_tooltip().endswith("$1,551,892,383.46"),
+            "Exact payroll tooltip failed",
         )
         check_layout(page, "full dollar amounts")
         page.get_by_role("button", name="Show compact amounts").click()
@@ -202,6 +257,11 @@ def check_filters(page, slug, key):
           }
           return unit.options.length;
         }""")
+        require(
+            page.evaluate("dollars(window.earningsLookup.Citywide[0].tot)")
+            == "$498,144.66",
+            "Payroll cents lost",
+        )
         require(seen == 230, "Earnings unit count differs from the audited snapshot")
         page.locator("#earners th").nth(3).click()
         page.select_option("#unit", "Citywide")
@@ -250,7 +310,12 @@ def check_viewport(browser, base, width, height):
         counts["links"] += len(links)
         check_layout(page, label)
         if not slug:
+            require(
+                page.locator(".home-card data").first.inner_text() == "$2.46B",
+                "Index dollar display changed",
+            )
             continue
+        check_currency_modes(page, label)
         tabs = page.locator(".tab-btn").all()
         require(
             len(tabs) == page.locator(".tab-panel").count() > 0,

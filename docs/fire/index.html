@@ -11,20 +11,50 @@
 <main class="wrap">
 <nav class="nav"><a href="../">All analyses</a> <a href="../earnings/">Earnings</a> <a class="active" aria-current="page" href="../fire/">Fire</a> <a href="../crime/">Police</a> <a href="../311/">311</a> <a href="../vision-zero/">Vision Zero</a> <a href="../building-permits/">Permits</a> <a href="../food-safety/">Food</a> <a href="../public-works/">Public Works</a></nav>
 <h1>Boston fire incidents and estimated losses</h1>
-<p class="subtitle">Primary incidents in mapped Boston ZIP codes · 2012–2024 · August 27, 2026 snapshot</p>
-<div class="tabs"><button class="tab-btn active" data-tab="summary" aria-controls="summary">Summary</button> <button class="tab-btn" data-tab="overview" aria-controls="overview">Incident trends</button> <button class="tab-btn" data-tab="department" aria-controls="department">Timing and types</button> <button class="tab-btn" data-tab="city" aria-controls="city">ZIP areas</button> <button class="tab-btn" data-tab="loss" aria-controls="loss">Fire types and loss</button> <button class="tab-btn" data-tab="notes" aria-controls="notes">Sources and coverage</button></div>
+<p class="subtitle">Annual trends for 2012–2024 and partial 2025–2026 records · City files retrieved December 16, 2026</p>
+<div class="tabs"><button class="tab-btn active" data-tab="summary" aria-controls="summary">Summary</button> <button class="tab-btn" data-tab="recent" aria-controls="recent">2025 and 2026</button> <button class="tab-btn" data-tab="overview" aria-controls="overview">Incident trends</button> <button class="tab-btn" data-tab="department" aria-controls="department">Timing and types</button> <button class="tab-btn" data-tab="city" aria-controls="city">ZIP areas</button> <button class="tab-btn" data-tab="loss" aria-controls="loss">Fire types and loss</button> <button class="tab-btn" data-tab="notes" aria-controls="notes">Sources and coverage</button></div>
 <section id="summary" class="tab-panel active">
 <div class="stats">
 <div class="stat"><div class="stat-val">59,890</div><div class="stat-label">Primary incidents in 2024</div></div>
 <div class="stat"><div class="stat-val">3,697</div><div class="stat-label">Fires in 2024</div></div>
 <div class="stat"><div class="stat-val">352</div><div class="stat-label">Building fires in 2024</div></div>
-<div class="stat"><div class="stat-val">$44.88M</div><div class="stat-label">2024 estimated loss, all incidents</div></div>
+<div class="stat"><div class="stat-val"><data value="44875092.00" title="$44,875,092.00">$44.88M</data></div><div class="stat-label">2024 estimated loss, all incidents</div></div>
 </div>
 <p>Boston Fire recorded 37,290 primary incidents in 2012 and 59,890 in 2024 (+60.6%). Fires changed from 5,609 to 3,697 (−34.1%). Building fires fell from 491 to 352 (−28.3%).</p>
 <p>Service calls and false alarms made up 79.4% of 2024 incidents. Fires accounted for 6.2%. These figures describe recorded incidents, which can involve multiple crews or vehicles.</p>
 <h3>Primary incidents by year</h3><div class="chart-box"><canvas id="cVol" role="img" aria-label="Primary incidents by year"></canvas></div>
 <h3>Fires and the building-fire subset</h3><div class="chart-box"><canvas id="cFire" role="img" aria-label="Fires and the building-fire subset"></canvas></div>
-<p class="callout warn">All charts use the same ZIP rule. The saved file contains 9,776 mapped primary incidents from 2025-01-01 through 2025-03-10. Annual charts stop at 2024.</p>
+<p class="callout warn">The latest file contains 44,803 distinct IDs in mapped Boston ZIP codes from 2026-03-10 to 2026-12-12, including 2,334 in the Fire category. The file has gaps in 2025 and 2026, and the reporting system changed. Annual comparisons stop at 2024.</p>
+</section>
+<section id="recent" class="tab-panel">
+<h2>Three separate periods appear in the file</h2>
+<p class="callout warn">There are no records from March 11 through December 18, 2025 or from January 1 through March 9, 2026. The table counts observed dates. A date with records can still be incomplete. Missing periods are left blank in the analysis and never treated as months with zero incidents.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>First date</th><th>Last date</th><th>Days present</th><th>Source rows</th><th>Mapped IDs</th><th>Fire measure</th><th>Flagged IDs</th><th>Estimated loss</th></tr></thead><tbody>
+<tr><td>2025-01-01</td><td>2025-03-10</td><td>69</td><td>10,033</td><td>9,776</td><td>Legacy 1xx</td><td>698</td><td><data value="6460070.00" title="$6,460,070.00">$6.46M</data></td></tr>
+<tr><td>2025-12-19</td><td>2025-12-31</td><td>13</td><td>1,736</td><td>1,709</td><td>Transition 1xx</td><td>103</td><td><data value="1685850.00" title="$1,685,850.00">$1.69M</data></td></tr>
+<tr><td>2026-03-10</td><td>2026-12-12</td><td>278</td><td>45,723</td><td>44,803</td><td>Fire category</td><td>2,334</td><td><data value="145357986.00" title="$145,357,986.00">$145.36M</data></td></tr>
+</tbody></table></div>
+<p>The City changed systems on 2025-12-18. The first period uses the legacy primary-incident rules. The 1,709 mapped December IDs have no category field values, so the 103 flagged IDs only count codes beginning with 1. Descriptions changed, and a code can now cover different events. The 2026 reports use the Fire category directly and have blank exposure numbers. The three measures are shown separately because the definitions differ.</p>
+<p>Across mapped 2026 reports, one estimate dated 2026-06-14 contributes <data value="110000000.00" title="$110,000,000.00">$110.00M</data> of <data value="145357986.00" title="$145,357,986.00">$145.36M</data> in reported loss (75.7%). Excluding this one entry leaves <data value="35357986.00" title="$35,357,986.00">$35.36M</data>. The published total retains the estimate.</p>
+<h3>Mapped incident IDs · April–November 2026</h3><div class="chart-box"><canvas id="cRecent" role="img" aria-label="Mapped incident IDs · April–November 2026"></canvas></div>
+<h2>Observed months and partial months</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>First date</th><th>Last date</th><th>Source rows</th><th>Mapped IDs</th><th>Fire measure</th><th>Flagged IDs</th><th>Estimated loss</th></tr></thead><tbody>
+<tr><td>2025-01-01</td><td>2025-01-31</td><td>4,842</td><td>4,722</td><td>Legacy 1xx</td><td>290</td><td><data value="1428746.00" title="$1,428,746.00">$1.43M</data></td></tr>
+<tr><td>2025-02-01</td><td>2025-02-28</td><td>3,916</td><td>3,799</td><td>Legacy 1xx</td><td>311</td><td><data value="4497782.00" title="$4,497,782.00">$4.50M</data></td></tr>
+<tr><td>2025-03-01</td><td>2025-03-10</td><td>1,275</td><td>1,255</td><td>Legacy 1xx</td><td>97</td><td>$533,542.00</td></tr>
+<tr><td>2025-12-19</td><td>2025-12-31</td><td>1,736</td><td>1,709</td><td>Transition 1xx</td><td>103</td><td><data value="1685850.00" title="$1,685,850.00">$1.69M</data></td></tr>
+<tr><td>2026-03-10</td><td>2026-03-31</td><td>3,137</td><td>3,096</td><td>Fire category</td><td>184</td><td><data value="3961320.00" title="$3,961,320.00">$3.96M</data></td></tr>
+<tr><td>2026-04-01</td><td>2026-04-30</td><td>4,053</td><td>4,002</td><td>Fire category</td><td>256</td><td><data value="2406379.00" title="$2,406,379.00">$2.41M</data></td></tr>
+<tr><td>2026-05-01</td><td>2026-05-31</td><td>4,940</td><td>4,890</td><td>Fire category</td><td>331</td><td><data value="5422545.00" title="$5,422,545.00">$5.42M</data></td></tr>
+<tr><td>2026-06-01</td><td>2026-06-30</td><td>5,108</td><td>4,852</td><td>Fire category</td><td>264</td><td><data value="111903039.00" title="$111,903,039.00">$111.90M</data></td></tr>
+<tr><td>2026-07-01</td><td>2026-07-31</td><td>5,756</td><td>5,555</td><td>Fire category</td><td>306</td><td><data value="4906952.00" title="$4,906,952.00">$4.91M</data></td></tr>
+<tr><td>2026-08-01</td><td>2026-08-31</td><td>5,327</td><td>5,259</td><td>Fire category</td><td>240</td><td><data value="4049325.00" title="$4,049,325.00">$4.05M</data></td></tr>
+<tr><td>2026-09-01</td><td>2026-09-30</td><td>5,458</td><td>5,377</td><td>Fire category</td><td>223</td><td><data value="4107010.00" title="$4,107,010.00">$4.11M</data></td></tr>
+<tr><td>2026-10-01</td><td>2026-10-31</td><td>5,270</td><td>5,189</td><td>Fire category</td><td>226</td><td><data value="3747764.00" title="$3,747,764.00">$3.75M</data></td></tr>
+<tr><td>2026-11-01</td><td>2026-11-30</td><td>4,765</td><td>4,698</td><td>Fire category</td><td>215</td><td><data value="2878375.00" title="$2,878,375.00">$2.88M</data></td></tr>
+<tr><td>2026-12-01</td><td>2026-12-12</td><td>1,909</td><td>1,885</td><td>Fire category</td><td>89</td><td><data value="1975277.00" title="$1,975,277.00">$1.98M</data></td></tr>
+</tbody></table></div>
+<p>All loss amounts cover mapped records of every type. The 2026 chart includes only months with records on every date. March and December appear in the table with their observed dates.</p>
 </section>
 <section id="overview" class="tab-panel">
 <h3>Incident counts by NFIRS group</h3><div class="chart-box"><canvas id="cMix" role="img" aria-label="Incident counts by NFIRS group"></canvas></div>
@@ -84,19 +114,21 @@
 <tr><td>522 Water or steam leak</td><td>941</td></tr>
 <tr><td>715 Local alarm system, malicious false alarm</td><td>928</td></tr>
 </tbody></table></div>
-<h2>False alarms by street and ZIP</h2>
-<p>A street and ZIP can contain many buildings. These counts cannot identify a repeatedly malfunctioning alarm or a responsible owner.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Street and ZIP</th><th>2024 false alarms</th></tr></thead><tbody>
-<tr><td>Commonwealth (02215)</td><td>215</td></tr>
-<tr><td>Broadway (02127)</td><td>195</td></tr>
-<tr><td>Huntington (02115)</td><td>191</td></tr>
-<tr><td>Boylston (02116)</td><td>184</td></tr>
-<tr><td>Centre (02130)</td><td>181</td></tr>
-<tr><td>Harrison (02118)</td><td>181</td></tr>
-<tr><td>River (02126)</td><td>168</td></tr>
-<tr><td>Washington (02135)</td><td>167</td></tr>
-<tr><td>Newbury (02116)</td><td>157</td></tr>
-<tr><td>Commonwealth (02135)</td><td>156</td></tr>
+<h2>ZIP areas with the most recorded false alarms</h2>
+<p>The refreshed extract combines address fields. ZIP groups allow comparison without inferring a street from free text. An area count cannot identify a repeatedly malfunctioning alarm or a responsible owner.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>ZIP area</th><th>2024 false alarms</th></tr></thead><tbody>
+<tr><td>Dorchester</td><td>3,835</td></tr>
+<tr><td>Downtown core</td><td>2,562</td></tr>
+<tr><td>Allston-Brighton</td><td>2,058</td></tr>
+<tr><td>Fenway / Longwood / Kenmore</td><td>2,026</td></tr>
+<tr><td>Roxbury</td><td>1,964</td></tr>
+<tr><td>Back Bay / Bay Village</td><td>1,472</td></tr>
+<tr><td>South End</td><td>1,374</td></tr>
+<tr><td>Jamaica Plain</td><td>1,154</td></tr>
+<tr><td>South Boston</td><td>1,077</td></tr>
+<tr><td>East Boston</td><td>986</td></tr>
+<tr><td>Mattapan</td><td>800</td></tr>
+<tr><td>Charlestown</td><td>563</td></tr>
 </tbody></table></div>
 <h2>District totals</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>District</th><th>2024 incidents</th><th>Fires</th><th>Fire share</th><th>Service calls</th><th>False alarms</th></tr></thead><tbody>
@@ -119,22 +151,22 @@
 <h3>Primary incidents in the five highest-count areas for 2012–2024</h3><div class="chart-box"><canvas id="cAreaVol" role="img" aria-label="Primary incidents in the five highest-count areas for 2012–2024"></canvas></div>
 <h3>Building fires in the five highest-count areas for 2012–2024</h3><div class="chart-box"><canvas id="cBldgArea" role="img" aria-label="Building fires in the five highest-count areas for 2012–2024"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>ZIP area · 2012–2024</th><th>Incidents</th><th>Fires</th><th>Building fires</th><th>Confined cooking</th><th>All loss</th></tr></thead><tbody>
-<tr><td>Dorchester</td><td>112,703</td><td>14,566</td><td>1,519</td><td>8,570</td><td>$172.49M</td></tr>
-<tr><td>Downtown core</td><td>74,878</td><td>4,533</td><td>336</td><td>2,604</td><td>$34.22M</td></tr>
-<tr><td>Roxbury</td><td>53,828</td><td>6,222</td><td>509</td><td>3,876</td><td>$39.32M</td></tr>
-<tr><td>Fenway / Longwood / Kenmore</td><td>51,756</td><td>6,620</td><td>271</td><td>4,834</td><td>$43.66M</td></tr>
-<tr><td>Allston-Brighton</td><td>48,119</td><td>5,957</td><td>407</td><td>3,621</td><td>$43.75M</td></tr>
-<tr><td>South End</td><td>46,618</td><td>3,876</td><td>205</td><td>2,758</td><td>$13.30M</td></tr>
-<tr><td>Back Bay / Bay Village</td><td>36,042</td><td>2,783</td><td>149</td><td>1,841</td><td>$33.89M</td></tr>
-<tr><td>Jamaica Plain</td><td>32,450</td><td>3,356</td><td>348</td><td>1,788</td><td>$16.61M</td></tr>
-<tr><td>South Boston</td><td>30,764</td><td>2,561</td><td>217</td><td>1,475</td><td>$20.76M</td></tr>
-<tr><td>East Boston</td><td>28,625</td><td>2,704</td><td>289</td><td>1,305</td><td>$52.51M</td></tr>
-<tr><td>Mattapan</td><td>22,546</td><td>3,025</td><td>261</td><td>1,998</td><td>$26.69M</td></tr>
-<tr><td>West Roxbury</td><td>18,167</td><td>1,668</td><td>137</td><td>837</td><td>$13.69M</td></tr>
-<tr><td>Hyde Park</td><td>18,138</td><td>2,318</td><td>223</td><td>1,266</td><td>$21.86M</td></tr>
-<tr><td>Roslindale</td><td>16,717</td><td>1,688</td><td>194</td><td>760</td><td>$18.98M</td></tr>
-<tr><td>Charlestown</td><td>15,742</td><td>1,337</td><td>100</td><td>477</td><td>$13.65M</td></tr>
-<tr><td>Seaport / Fort Point</td><td>9,378</td><td>616</td><td>45</td><td>227</td><td>$6.90M</td></tr>
+<tr><td>Dorchester</td><td>112,703</td><td>14,566</td><td>1,519</td><td>8,570</td><td><data value="172487953.00" title="$172,487,953.00">$172.49M</data></td></tr>
+<tr><td>Downtown core</td><td>74,878</td><td>4,533</td><td>336</td><td>2,604</td><td><data value="34218321.00" title="$34,218,321.00">$34.22M</data></td></tr>
+<tr><td>Roxbury</td><td>53,828</td><td>6,222</td><td>509</td><td>3,876</td><td><data value="39318347.00" title="$39,318,347.00">$39.32M</data></td></tr>
+<tr><td>Fenway / Longwood / Kenmore</td><td>51,756</td><td>6,620</td><td>271</td><td>4,834</td><td><data value="43655862.00" title="$43,655,862.00">$43.66M</data></td></tr>
+<tr><td>Allston-Brighton</td><td>48,119</td><td>5,957</td><td>407</td><td>3,621</td><td><data value="43752905.00" title="$43,752,905.00">$43.75M</data></td></tr>
+<tr><td>South End</td><td>46,618</td><td>3,876</td><td>205</td><td>2,758</td><td><data value="13302605.00" title="$13,302,605.00">$13.30M</data></td></tr>
+<tr><td>Back Bay / Bay Village</td><td>36,042</td><td>2,783</td><td>149</td><td>1,841</td><td><data value="33894568.00" title="$33,894,568.00">$33.89M</data></td></tr>
+<tr><td>Jamaica Plain</td><td>32,450</td><td>3,356</td><td>348</td><td>1,788</td><td><data value="16614659.00" title="$16,614,659.00">$16.61M</data></td></tr>
+<tr><td>South Boston</td><td>30,764</td><td>2,561</td><td>217</td><td>1,475</td><td><data value="20762785.00" title="$20,762,785.00">$20.76M</data></td></tr>
+<tr><td>East Boston</td><td>28,625</td><td>2,704</td><td>289</td><td>1,305</td><td><data value="52513604.00" title="$52,513,604.00">$52.51M</data></td></tr>
+<tr><td>Mattapan</td><td>22,546</td><td>3,025</td><td>261</td><td>1,998</td><td><data value="26693878.00" title="$26,693,878.00">$26.69M</data></td></tr>
+<tr><td>West Roxbury</td><td>18,167</td><td>1,668</td><td>137</td><td>837</td><td><data value="13690282.00" title="$13,690,282.00">$13.69M</data></td></tr>
+<tr><td>Hyde Park</td><td>18,138</td><td>2,318</td><td>223</td><td>1,266</td><td><data value="21856698.00" title="$21,856,698.00">$21.86M</data></td></tr>
+<tr><td>Roslindale</td><td>16,717</td><td>1,688</td><td>194</td><td>760</td><td><data value="18983894.00" title="$18,983,894.00">$18.98M</data></td></tr>
+<tr><td>Charlestown</td><td>15,742</td><td>1,337</td><td>100</td><td>477</td><td><data value="13650825.00" title="$13,650,825.00">$13.65M</data></td></tr>
+<tr><td>Seaport / Fort Point</td><td>9,378</td><td>616</td><td>45</td><td>227</td><td><data value="6895365.00" title="$6,895,365.00">$6.90M</data></td></tr>
 </tbody></table></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Most primary incidents</th><th>Count</th><th>Most fires</th><th>Fires</th></tr></thead><tbody>
 <tr><td>2012</td><td>Dorchester</td><td>6,750</td><td>Dorchester</td><td>1,178</td></tr>
@@ -154,47 +186,49 @@
 </section>
 <section id="loss" class="tab-panel">
 <div class="stats">
-<div class="stat"><div class="stat-val">$572.29M</div><div class="stat-label">All estimated loss, 2012–2024</div></div>
-<div class="stat"><div class="stat-val">$559.81M</div><div class="stat-label">Loss on fire incidents</div></div>
-<div class="stat"><div class="stat-val">$513.94M</div><div class="stat-label">Building fires (111)</div></div>
-<div class="stat"><div class="stat-val">$5.15M</div><div class="stat-label">Confined cooking (113)</div></div>
+<div class="stat"><div class="stat-val"><data value="572292551.00" title="$572,292,551.00">$572.29M</data></div><div class="stat-label">All estimated loss, 2012–2024</div></div>
+<div class="stat"><div class="stat-val"><data value="559808633.00" title="$559,808,633.00">$559.81M</data></div><div class="stat-label">Loss on fire incidents</div></div>
+<div class="stat"><div class="stat-val"><data value="513940576.00" title="$513,940,576.00">$513.94M</data></div><div class="stat-label">Building fires (111)</div></div>
+<div class="stat"><div class="stat-val"><data value="5145569.00" title="$5,145,569.00">$5.15M</data></div><div class="stat-label">Confined cooking (113)</div></div>
 </div>
-<p>Confined cooking fires (113) accounted for 38,237 of 63,830 fires (59.9%) and $5.15M in estimated loss. The larger confined group (113–118) includes 40,841 fires and $6.29M in loss. The table below uses that larger group.</p>
+<p>Confined cooking fires (113) accounted for 38,237 of 63,830 fires (59.9%) and <data value="5145569.00" title="$5,145,569.00">$5.15M</data> in estimated loss. The larger confined group (113–118) includes 40,841 fires and <data value="6290511.00" title="$6,290,511.00">$6.29M</data> in loss. The table below uses that larger group.</p>
 <p>Of 2,174 confined cooking fires in 2024, 1,029 were in multifamily dwellings. Across all 13 years, 5,210 building fires (111) accounted for 89.8% of all estimated loss. The broader structure group also includes codes 110 and 112.</p>
 <h3>Confined cooking and building fires by individual code</h3><div class="chart-box"><canvas id="cCookBldg" role="img" aria-label="Confined cooking and building fires by individual code"></canvas></div>
 <h3>Fires by broader group</h3><div class="chart-box"><canvas id="cFamily" role="img" aria-label="Fires by broader group"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Fire group · 2012–2024</th><th>Fires</th><th>Fire share</th><th>Estimated loss</th></tr></thead><tbody>
-<tr><td>Confined / contained fire (mostly cooking)</td><td>40,841</td><td>64.0%</td><td>$6.29M</td></tr>
-<tr><td>Building / structure fire</td><td>5,548</td><td>8.7%</td><td>$516.04M</td></tr>
-<tr><td>Outside trash / dumpster</td><td>6,474</td><td>10.1%</td><td>$0.55M</td></tr>
-<tr><td>Vegetation / brush / grass</td><td>6,136</td><td>9.6%</td><td>$1.21M</td></tr>
-<tr><td>Vehicle fire</td><td>2,936</td><td>4.6%</td><td>$33.39M</td></tr>
-<tr><td>Other outside fire</td><td>1,039</td><td>1.6%</td><td>$0.89M</td></tr>
-<tr><td>Other fire</td><td>856</td><td>1.3%</td><td>$1.44M</td></tr>
+<tr><td>Confined / contained fire (mostly cooking)</td><td>40,841</td><td>64.0%</td><td><data value="6290511.00" title="$6,290,511.00">$6.29M</data></td></tr>
+<tr><td>Building / structure fire</td><td>5,548</td><td>8.7%</td><td><data value="516040458.00" title="$516,040,458.00">$516.04M</data></td></tr>
+<tr><td>Outside trash / dumpster</td><td>6,474</td><td>10.1%</td><td>$548,540.00</td></tr>
+<tr><td>Vegetation / brush / grass</td><td>6,136</td><td>9.6%</td><td><data value="1209953.00" title="$1,209,953.00">$1.21M</data></td></tr>
+<tr><td>Vehicle fire</td><td>2,936</td><td>4.6%</td><td><data value="33391446.00" title="$33,391,446.00">$33.39M</data></td></tr>
+<tr><td>Other outside fire</td><td>1,039</td><td>1.6%</td><td>$885,005.00</td></tr>
+<tr><td>Other fire</td><td>856</td><td>1.3%</td><td><data value="1442720.00" title="$1,442,720.00">$1.44M</data></td></tr>
 </tbody></table></div>
 <p>Estimated loss combines reported property and contents damage in nominal dollars. 18,380 incidents recorded positive amounts. Estimates may be incomplete and differ from insurance payments.</p>
-<h3>Estimated loss by year · millions of nominal dollars</h3><div class="chart-box"><canvas id="cLoss" role="img" aria-label="Estimated loss by year · millions of nominal dollars"></canvas></div>
-<h3>Cumulative estimated loss · millions of nominal dollars</h3><div class="chart-box"><canvas id="cCumLoss" role="img" aria-label="Cumulative estimated loss · millions of nominal dollars"></canvas></div>
+<h3>Estimated loss by year · nominal dollars</h3><div class="chart-box"><canvas id="cLoss" data-currency="USD" role="img" aria-label="Estimated loss by year · nominal dollars"></canvas></div>
+<h3>Cumulative estimated loss · nominal dollars</h3><div class="chart-box"><canvas id="cCumLoss" data-currency="USD" role="img" aria-label="Cumulative estimated loss · nominal dollars"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Positive loss records</th><th>All loss</th><th>Fire loss</th><th>Building fire loss</th></tr></thead><tbody>
-<tr><td>2012</td><td>2,409</td><td>$53.28M</td><td>$53.12M</td><td>$49.65M</td></tr>
-<tr><td>2013</td><td>2,185</td><td>$48.03M</td><td>$36.79M</td><td>$33.69M</td></tr>
-<tr><td>2014</td><td>2,033</td><td>$38.57M</td><td>$38.44M</td><td>$34.63M</td></tr>
-<tr><td>2015</td><td>1,934</td><td>$28.64M</td><td>$28.48M</td><td>$25.03M</td></tr>
-<tr><td>2016</td><td>1,745</td><td>$47.78M</td><td>$47.65M</td><td>$43.36M</td></tr>
-<tr><td>2017</td><td>1,393</td><td>$74.68M</td><td>$74.31M</td><td>$71.04M</td></tr>
-<tr><td>2018</td><td>1,165</td><td>$35.73M</td><td>$35.71M</td><td>$32.81M</td></tr>
-<tr><td>2019</td><td>1,059</td><td>$51.23M</td><td>$51.18M</td><td>$46.80M</td></tr>
-<tr><td>2020</td><td>991</td><td>$34.76M</td><td>$34.75M</td><td>$32.56M</td></tr>
-<tr><td>2021</td><td>917</td><td>$38.68M</td><td>$38.62M</td><td>$35.85M</td></tr>
-<tr><td>2022</td><td>985</td><td>$41.10M</td><td>$41.03M</td><td>$37.20M</td></tr>
-<tr><td>2023</td><td>785</td><td>$34.95M</td><td>$34.89M</td><td>$29.96M</td></tr>
-<tr><td>2024</td><td>779</td><td>$44.88M</td><td>$44.83M</td><td>$41.35M</td></tr>
+<tr><td>2012</td><td>2,409</td><td><data value="53279010.00" title="$53,279,010.00">$53.28M</data></td><td><data value="53115460.00" title="$53,115,460.00">$53.12M</data></td><td><data value="49648847.00" title="$49,648,847.00">$49.65M</data></td></tr>
+<tr><td>2013</td><td>2,185</td><td><data value="48029760.00" title="$48,029,760.00">$48.03M</data></td><td><data value="36786840.00" title="$36,786,840.00">$36.79M</data></td><td><data value="33689901.00" title="$33,689,901.00">$33.69M</data></td></tr>
+<tr><td>2014</td><td>2,033</td><td><data value="38568995.00" title="$38,568,995.00">$38.57M</data></td><td><data value="38439280.00" title="$38,439,280.00">$38.44M</data></td><td><data value="34627377.00" title="$34,627,377.00">$34.63M</data></td></tr>
+<tr><td>2015</td><td>1,934</td><td><data value="28637490.00" title="$28,637,490.00">$28.64M</data></td><td><data value="28483435.00" title="$28,483,435.00">$28.48M</data></td><td><data value="25028722.00" title="$25,028,722.00">$25.03M</data></td></tr>
+<tr><td>2016</td><td>1,745</td><td><data value="47781692.00" title="$47,781,692.00">$47.78M</data></td><td><data value="47654690.00" title="$47,654,690.00">$47.65M</data></td><td><data value="43360600.00" title="$43,360,600.00">$43.36M</data></td></tr>
+<tr><td>2017</td><td>1,393</td><td><data value="74681726.00" title="$74,681,726.00">$74.68M</data></td><td><data value="74311756.00" title="$74,311,756.00">$74.31M</data></td><td><data value="71038590.00" title="$71,038,590.00">$71.04M</data></td></tr>
+<tr><td>2018</td><td>1,165</td><td><data value="35728559.00" title="$35,728,559.00">$35.73M</data></td><td><data value="35712599.00" title="$35,712,599.00">$35.71M</data></td><td><data value="32811501.00" title="$32,811,501.00">$32.81M</data></td></tr>
+<tr><td>2019</td><td>1,059</td><td><data value="51228849.00" title="$51,228,849.00">$51.23M</data></td><td><data value="51182249.00" title="$51,182,249.00">$51.18M</data></td><td><data value="46802816.00" title="$46,802,816.00">$46.80M</data></td></tr>
+<tr><td>2020</td><td>991</td><td><data value="34758722.00" title="$34,758,722.00">$34.76M</data></td><td><data value="34748447.00" title="$34,748,447.00">$34.75M</data></td><td><data value="32563991.00" title="$32,563,991.00">$32.56M</data></td></tr>
+<tr><td>2021</td><td>917</td><td><data value="38677838.00" title="$38,677,838.00">$38.68M</data></td><td><data value="38622388.00" title="$38,622,388.00">$38.62M</data></td><td><data value="35848201.00" title="$35,848,201.00">$35.85M</data></td></tr>
+<tr><td>2022</td><td>985</td><td><data value="41095470.00" title="$41,095,470.00">$41.10M</data></td><td><data value="41026649.00" title="$41,026,649.00">$41.03M</data></td><td><data value="37201465.00" title="$37,201,465.00">$37.20M</data></td></tr>
+<tr><td>2023</td><td>785</td><td><data value="34949348.00" title="$34,949,348.00">$34.95M</data></td><td><data value="34890348.00" title="$34,890,348.00">$34.89M</data></td><td><data value="29964820.00" title="$29,964,820.00">$29.96M</data></td></tr>
+<tr><td>2024</td><td>779</td><td><data value="44875092.00" title="$44,875,092.00">$44.88M</data></td><td><data value="44834492.00" title="$44,834,492.00">$44.83M</data></td><td><data value="41353745.00" title="$41,353,745.00">$41.35M</data></td></tr>
 </tbody></table></div>
 </section>
 <section id="notes" class="tab-panel">
 <h2>Which records enter the analysis</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>Cleaning step</th><th>Records</th></tr></thead><tbody>
-<tr><td>Source incident rows</td><td>641,615</td></tr>
+<tr><td>All incident rows from the three source files</td><td>689,074</td></tr>
+<tr><td>After the system change, analyzed separately</td><td>47,459</td></tr>
+<tr><td>Legacy rows through March 10, 2025</td><td>641,615</td></tr>
 <tr><td>Excluded without a three-digit numeric incident code</td><td>9,706</td></tr>
 <tr><td>Duplicate incident and exposure pairs removed</td><td>19</td></tr>
 <tr><td>Retained before exposure filter</td><td>631,890</td></tr>
@@ -204,8 +238,8 @@
 <tr><td>Mapped primaries through March 10, 2025</td><td>626,247</td></tr>
 <tr><td>Mapped primaries in 2012–2024</td><td>616,471</td></tr>
 </tbody></table></div>
-<p>The analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, including drills and other activities. Those records fall outside the selected code format. A primary has exposure number zero. Only ZIP codes in the published mapping qualify, even if a city section is present.</p>
-<p class="callout warn">The saved 2025 extract ends on 2025-03-10 with 698 fires and $6.46M in estimated loss across all mapped incidents. The City documents a coding change in December 2025. Later extracts must be checked separately before combining periods.</p>
+<p>The legacy analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, including drills and other activities. Those records fall outside the selected code format. A primary has exposure number zero. Only ZIP codes in the published mapping qualify, even if a city section is present.</p>
+<p>After the system change, each incident ID occurs once. We include every ID in a mapped ZIP, even when the numeric type is missing. The filing gaps and coding change prevent a full-year comparison. Loss totals retain nonnegative reported amounts, including unusually large estimates.</p>
 <h2>Decisions that need more evidence</h2>
 <p>The incident file has limited EMS coverage. Evaluating staffing, dispatch changes or overtime savings requires crew assignments, durations, simultaneous calls, safety outcomes and labor costs. Employee earnings are a separate series.</p>
 <p><a href="https://data.boston.gov/dataset/fire-incident-reporting">City fire incident data and code lists</a> · <a href="https://data.boston.gov/api/3/action/package_show?id=fire-incident-reporting">City release metadata</a> · <a href="https://dharit13.github.io/boston_public_data_analysis/earnings/">Employee earnings</a></p>

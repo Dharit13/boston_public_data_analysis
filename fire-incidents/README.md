@@ -2,17 +2,28 @@
 
 [Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/fire/) · [Written analysis](boston-fire-summary.md) · [Derived data](outputs/)
 
-The August 27, 2026 extract contains **59,890 primary incidents in mapped Boston ZIP codes in 2024**. Of these, 3,697 were fires, including 352 building fires. Dorchester’s ZIP group recorded the most fires in all 13 years from 2012 through 2024.
+The City files retrieved December 16, 2026 contain **59,890 mapped primary incidents in 2024**, including 3,697 fires and 352 building fires. Total estimated loss in 2024 was $44.88M. Dorchester’s ZIP group had the most fires in each year from 2012 through 2024.
+
+## Why the annual charts stop at 2024
+
+The [City’s release notes](https://data.boston.gov/api/3/action/package_show?id=fire-incident-reporting) date the reporting-system change to December 18, 2025. The file has no rows from March 11 through December 18, 2025 or from January 1 through March 9, 2026. The three observed periods use different fields.
+
+| Dates in the file | Source rows | Mapped IDs | Fire measure | Estimated loss on all mapped IDs |
+| --- | --- | --- | --- | --- |
+| Jan 1–Mar 10, 2025 | 10,033 | 9,776 | 698 legacy fire codes | $6.46M |
+| Dec 19–31, 2025 | 1,736 | 1,709 | 103 codes beginning with 1 | $1.69M |
+| Mar 10–Dec 12, 2026 | 45,723 | 44,803 | 2,334 in the Fire category | $145.36M |
+
+In December 2025 the descriptions changed while numeric codes still appeared. In 2026 the extract has text categories and blank exposure numbers. Each ID occurs once after the change. The analysis counts these IDs separately from legacy primary incidents and retains all mapped IDs regardless of whether a numeric code exists.
+
+One June 14, 2026 entry reports $100.00M in property loss and $10.00M in contents loss. It accounts for 75.7% of the mapped 2026 loss. The total excluding this entry is $35.36M. The published total retains it. Dates with records can still be incomplete. The briefing shows monthly counts and limits the 2026 chart to April–November.
 
 ## What the analysis includes
 
-Every output uses the same cleaning and [ZIP mapping](analyze_fire.py). The scripts retain one row per incident number and exposure number, with a valid date, a three-digit numeric incident type, and property and contents amounts of $0–$50 million each. Blank loss fields contribute zero reported dollars. The code excludes secondary exposures and unmapped ZIPs. A city section alone cannot qualify a record.
-
-The larger geographic filter used in an earlier briefing admitted 206 additional 2024 records. The ZIP rule keeps neighborhood totals, annual counts and loss on a common basis. ZIPs approximate neighborhood boundaries, and the absolute counts do not measure residents’ risk.
-
-- Fire types follow the incident-code lookup. Code 111 identifies a building fire. Codes 110–112 form the broader structure group. Confined cooking (113) accounts for $5.15M in recorded loss during 2012–2024. The wider group of confined fires (113–118) accounts for $6.29M.
-- The 2025 snapshot contains **9,776 mapped primaries through March 10**. January and February provide the only matched monthly window. The [City’s release notes](https://data.boston.gov/api/3/action/package_show?id=fire-incident-reporting) describe a December 2025 coding change. Later releases are outside this analysis.
-- Incident counts omit activities outside the selected code format and have limited EMS coverage. Staffing or dispatch decisions would also require crew assignments and durations, concurrent calls, outcomes and costs.
+- All periods use the [same ZIP mapping](analyze_fire.py). ZIPs approximate neighborhood boundaries. Counts describe recorded volume, and comparing risk would require a population or building denominator.
+- The legacy series keeps one row per incident number and exposure number with a valid date, a three-digit numeric incident type and nonnegative property and contents loss. It excludes secondary exposures and unmapped ZIPs. Blank loss fields contribute zero to reported dollars. January and February are the only months used for a matched 2024–2025 comparison.
+- In the legacy files, code 111 identifies a building fire. Codes 110–112 form the broader structure group. Confined cooking (113) accounts for $5.15M in estimated loss during 2012–2024. The wider group of confined fires (113–118) accounts for $6.29M.
+- The current extract supplies combined addresses. The false-alarm table groups ZIP areas because street names are no longer separate fields. The incident records have limited EMS coverage. Staffing or dispatch decisions would also require crew assignments, durations, concurrent calls, outcomes and costs.
 
 ## Reproduce
 
@@ -22,7 +33,7 @@ Run from this folder with Python 3.11 or later and the standard library. Use the
 | --- | --- |
 | `2012-bostonfireincidentopendata.csv` | 2012 incidents |
 | `2013-bostonfireincidentopendata.csv` | 2013 incidents |
-| `tmpm7euesbm.csv` | 2014 through March 10, 2025 |
+| `tmpm7euesbm.csv` | 2014–2026 master extract, including the gaps above |
 | `incident-type-code-list.csv` | Legacy incident code descriptions |
 | `property-use-code-list.csv` | Property use descriptions |
 

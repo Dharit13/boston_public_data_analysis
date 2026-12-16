@@ -13,7 +13,7 @@ def main():
         HERE,
         "vision-zero",
         "Boston crash dispatches and traffic deaths",
-        "2015–2025 · Boston local time · December 14, 2026 City releases downloaded December 16",
+        "2015–2025 and partial 2026 · Boston local time · December 14, 2026 City releases downloaded December 16",
     )
     d = b.load("vision_zero_stats")
     y = d["y2025"]
@@ -43,6 +43,9 @@ def main():
     b.paragraph(
         f"Boston recorded {d['y2019']['n']:,} crash dispatches in 2019 and {y['n']:,} in 2025. Boston EMS changed how it identified motor vehicle cases in June 2024. That break limits what the decline can tell us about road safety.",
         warn=True,
+    )
+    b.paragraph(
+        f"The 2026 files contain {d['y2026_ytd']['n']:,} dispatches through {d['date_span']['crashes']['max']} and {d['deaths_2026_ytd']} traffic deaths. The latest recorded death was on {d['date_span']['fatalities']['max']}. Annual comparisons end in 2025."
     )
     b.chart(
         "dispatches",

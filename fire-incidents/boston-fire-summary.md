@@ -1,6 +1,6 @@
 # Boston fire incidents and estimated losses
 
-Primary incidents in mapped Boston ZIP codes · 2012–2024 · August 27, 2026 snapshot
+Annual trends for 2012–2024 and partial 2025–2026 records · City files retrieved December 16, 2026
 
 [Interactive charts](https://dharit13.github.io/boston_public_data_analysis/fire/) · [Reproduction instructions](README.md)
 
@@ -15,7 +15,44 @@ Boston Fire recorded 37,290 primary incidents in 2012 and 59,890 in 2024 (+60.6%
 
 Service calls and false alarms made up 79.4% of 2024 incidents. Fires accounted for 6.2%. These figures describe recorded incidents, which can involve multiple crews or vehicles.
 
-All charts use the same ZIP rule. The saved file contains 9,776 mapped primary incidents from 2025-01-01 through 2025-03-10. Annual charts stop at 2024.
+The latest file contains 44,803 distinct IDs in mapped Boston ZIP codes from 2026-03-10 to 2026-12-12, including 2,334 in the Fire category. The file has gaps in 2025 and 2026, and the reporting system changed. Annual comparisons stop at 2024.
+
+## 2025 and 2026
+
+### Three separate periods appear in the file
+
+There are no records from March 11 through December 18, 2025 or from January 1 through March 9, 2026. The table counts observed dates. A date with records can still be incomplete. Missing periods are left blank in the analysis and never treated as months with zero incidents.
+
+| First date | Last date | Days present | Source rows | Mapped IDs | Fire measure | Flagged IDs | Estimated loss |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2025-01-01 | 2025-03-10 | 69 | 10,033 | 9,776 | Legacy 1xx | 698 | $6.46M |
+| 2025-12-19 | 2025-12-31 | 13 | 1,736 | 1,709 | Transition 1xx | 103 | $1.69M |
+| 2026-03-10 | 2026-12-12 | 278 | 45,723 | 44,803 | Fire category | 2,334 | $145.36M |
+
+The City changed systems on 2025-12-18. The first period uses the legacy primary-incident rules. The 1,709 mapped December IDs have no category field values, so the 103 flagged IDs only count codes beginning with 1. Descriptions changed, and a code can now cover different events. The 2026 reports use the Fire category directly and have blank exposure numbers. The three measures are shown separately because the definitions differ.
+
+Across mapped 2026 reports, one estimate dated 2026-06-14 contributes $110.00M of $145.36M in reported loss (75.7%). Excluding this one entry leaves $35.36M. The published total retains the estimate.
+
+### Observed months and partial months
+
+| First date | Last date | Source rows | Mapped IDs | Fire measure | Flagged IDs | Estimated loss |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2025-01-01 | 2025-01-31 | 4,842 | 4,722 | Legacy 1xx | 290 | $1.43M |
+| 2025-02-01 | 2025-02-28 | 3,916 | 3,799 | Legacy 1xx | 311 | $4.50M |
+| 2025-03-01 | 2025-03-10 | 1,275 | 1,255 | Legacy 1xx | 97 | $533,542.00 |
+| 2025-12-19 | 2025-12-31 | 1,736 | 1,709 | Transition 1xx | 103 | $1.69M |
+| 2026-03-10 | 2026-03-31 | 3,137 | 3,096 | Fire category | 184 | $3.96M |
+| 2026-04-01 | 2026-04-30 | 4,053 | 4,002 | Fire category | 256 | $2.41M |
+| 2026-05-01 | 2026-05-31 | 4,940 | 4,890 | Fire category | 331 | $5.42M |
+| 2026-06-01 | 2026-06-30 | 5,108 | 4,852 | Fire category | 264 | $111.90M |
+| 2026-07-01 | 2026-07-31 | 5,756 | 5,555 | Fire category | 306 | $4.91M |
+| 2026-08-01 | 2026-08-31 | 5,327 | 5,259 | Fire category | 240 | $4.05M |
+| 2026-09-01 | 2026-09-30 | 5,458 | 5,377 | Fire category | 223 | $4.11M |
+| 2026-10-01 | 2026-10-31 | 5,270 | 5,189 | Fire category | 226 | $3.75M |
+| 2026-11-01 | 2026-11-30 | 4,765 | 4,698 | Fire category | 215 | $2.88M |
+| 2026-12-01 | 2026-12-12 | 1,909 | 1,885 | Fire category | 89 | $1.98M |
+
+All loss amounts cover mapped records of every type. The 2026 chart includes only months with records on every date. March and December appear in the table with their observed dates.
 
 ## Incident trends
 
@@ -79,22 +116,24 @@ In 2024, the most common alarm hour began at 11:00. Among fires it began at 18:0
 | 522 Water or steam leak | 941 |
 | 715 Local alarm system, malicious false alarm | 928 |
 
-### False alarms by street and ZIP
+### ZIP areas with the most recorded false alarms
 
-A street and ZIP can contain many buildings. These counts cannot identify a repeatedly malfunctioning alarm or a responsible owner.
+The refreshed extract combines address fields. ZIP groups allow comparison without inferring a street from free text. An area count cannot identify a repeatedly malfunctioning alarm or a responsible owner.
 
-| Street and ZIP | 2024 false alarms |
+| ZIP area | 2024 false alarms |
 | --- | --- |
-| Commonwealth (02215) | 215 |
-| Broadway (02127) | 195 |
-| Huntington (02115) | 191 |
-| Boylston (02116) | 184 |
-| Centre (02130) | 181 |
-| Harrison (02118) | 181 |
-| River (02126) | 168 |
-| Washington (02135) | 167 |
-| Newbury (02116) | 157 |
-| Commonwealth (02135) | 156 |
+| Dorchester | 3,835 |
+| Downtown core | 2,562 |
+| Allston-Brighton | 2,058 |
+| Fenway / Longwood / Kenmore | 2,026 |
+| Roxbury | 1,964 |
+| Back Bay / Bay Village | 1,472 |
+| South End | 1,374 |
+| Jamaica Plain | 1,154 |
+| South Boston | 1,077 |
+| East Boston | 986 |
+| Mattapan | 800 |
+| Charlestown | 563 |
 
 ### District totals
 
@@ -167,10 +206,10 @@ Of 2,174 confined cooking fires in 2024, 1,029 were in multifamily dwellings. Ac
 | --- | --- | --- | --- |
 | Confined / contained fire (mostly cooking) | 40,841 | 64.0% | $6.29M |
 | Building / structure fire | 5,548 | 8.7% | $516.04M |
-| Outside trash / dumpster | 6,474 | 10.1% | $0.55M |
+| Outside trash / dumpster | 6,474 | 10.1% | $548,540.00 |
 | Vegetation / brush / grass | 6,136 | 9.6% | $1.21M |
 | Vehicle fire | 2,936 | 4.6% | $33.39M |
-| Other outside fire | 1,039 | 1.6% | $0.89M |
+| Other outside fire | 1,039 | 1.6% | $885,005.00 |
 | Other fire | 856 | 1.3% | $1.44M |
 
 Estimated loss combines reported property and contents damage in nominal dollars. 18,380 incidents recorded positive amounts. Estimates may be incomplete and differ from insurance payments.
@@ -197,7 +236,9 @@ Estimated loss combines reported property and contents damage in nominal dollars
 
 | Cleaning step | Records |
 | --- | --- |
-| Source incident rows | 641,615 |
+| All incident rows from the three source files | 689,074 |
+| After the system change, analyzed separately | 47,459 |
+| Legacy rows through March 10, 2025 | 641,615 |
 | Excluded without a three-digit numeric incident code | 9,706 |
 | Duplicate incident and exposure pairs removed | 19 |
 | Retained before exposure filter | 631,890 |
@@ -207,9 +248,9 @@ Estimated loss combines reported property and contents damage in nominal dollars
 | Mapped primaries through March 10, 2025 | 626,247 |
 | Mapped primaries in 2012–2024 | 616,471 |
 
-The analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, including drills and other activities. Those records fall outside the selected code format. A primary has exposure number zero. Only ZIP codes in the published mapping qualify, even if a city section is present.
+The legacy analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, including drills and other activities. Those records fall outside the selected code format. A primary has exposure number zero. Only ZIP codes in the published mapping qualify, even if a city section is present.
 
-The saved 2025 extract ends on 2025-03-10 with 698 fires and $6.46M in estimated loss across all mapped incidents. The City documents a coding change in December 2025. Later extracts must be checked separately before combining periods.
+After the system change, each incident ID occurs once. We include every ID in a mapped ZIP, even when the numeric type is missing. The filing gaps and coding change prevent a full-year comparison. Loss totals retain nonnegative reported amounts, including unusually large estimates.
 
 ### Decisions that need more evidence
 

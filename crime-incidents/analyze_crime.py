@@ -456,11 +456,17 @@ def load_shots() -> list[dict]:
 
 def load_guns() -> dict:
     by_year = defaultdict(lambda: {"crime": 0, "safeguard": 0, "buyback": 0, "days": 0})
-    dmin = dmax = None
+    dmin = dmax = last_row = None
     with (DOWNLOADS / "tmp2o7bnkk5.csv").open(newline="", encoding="utf-8", errors="replace") as handle:
         for raw in csv.DictReader(handle):
             dt = strip_null(raw.get("collection_date"))[:10]
             if len(dt) < 4:
+                continue
+            last_row = max(last_row or dt, dt)
+            if not any(strip_null(raw.get(k)) for k in (
+                "crime_guns_recovered", "guns_recovered_safeguard", "buyback_guns_recovered"
+            )):
+                # Trailing placeholder dates do not represent observed zeroes.
                 continue
             y = int(dt[:4])
             by_year[y]["crime"] += int(raw.get("crime_guns_recovered") or 0)
@@ -471,7 +477,29 @@ def load_guns() -> dict:
                 dmin = dt
             if dmax is None or dt > dmax:
                 dmax = dt
-    return {"span": {"min": dmin, "max": dmax}, "by_year": {str(y): v for y, v in sorted(by_year.items())}}
+    return {"span": {"min": dmin, "max": dmax}, "last_row": last_row, "by_year": {str(y): v for y, v in sorted(by_year.items())}}
+
+
+def period_counts(reports, victims, shots, year, end_month):
+    """Count like calendar windows in three sources without joining different units."""
+    start = f"{year}-01-01"
+    end = f"{year}-{end_month + 1:02d}-01"
+
+    def subset(rows):
+        return [r for r in rows if start <= r["date"] < end]
+
+    reports, victims, shots = map(subset, (reports, victims, shots))
+    return {
+        "year": year,
+        "reports": len(reports),
+        "selected": sum(r["family"] in SELECTED_OFFENSES for r in reports),
+        "sick": sum(r["sick"] for r in reports),
+        "shop": sum(r["shoplifting"] for r in reports),
+        "victims": len(victims),
+        "fatal": sum(r["type"] == "Fatal" for r in victims),
+        "shots_rows": len(shots),
+        "shots_ids": len({r["incident"] for r in shots if r["incident"]}),
+    }
 
 
 def count_by(rows, keyfn) -> Counter:
@@ -765,7 +793,17 @@ def main() -> None:
 
     # 2026 YTD
     y2026 = [r for r in incidents if r["year"] == 2026]
-
+    month_2026 = Counter(r["month"] for r in y2026)
+    last_report = max(r["date"] for r in y2026)
+    matched_periods = {
+        label: [period_counts(rows, all_victims, all_shots, year, month)
+                for year, rows in [(2025, y2025), (2026, y2026)]]
+        for label, month in [("jan_jun", 6), ("jan_nov", 11)]
+    }
+    # A saved August file would understate November without raising a parsing error.
+    for source in (y2026, victims_ytd, shots_ytd):
+        if max(r["date"] for r in source) < "2026-11-30":
+            raise ValueError("The December 2026 analysis requires police extracts through November.")
 
     b2b3c11_2024 = sum(dist_2024[d] for d in ("B2", "B3", "C11"))
     b2b3c11_viol = sum(dist_viol[d] for d in ("B2", "B3", "C11"))
@@ -902,10 +940,13 @@ def main() -> None:
             "workload": top(workload_2025, 10),
             "top_desc": top(desc_2025, 15),
         },
+        "matched_periods": matched_periods,
+        "month_2026": [month_2026[m] for m in range(1, date_max_2026 + 1)],
         "y2026_ytd": {
             "n": len(y2026),
+            "last_day_reports": sum(r["date"] == last_report for r in y2026),
             "through_month": date_max_2026,
-            "through": max((r["date"] for r in y2026), default=None),
+            "through": last_report,
             "victims": len(victims_ytd),
             "victims_fatal": sum(r["type"] == "Fatal" for r in victims_ytd),
             "victims_through": max((r["date"] for r in victims_ytd), default=None),

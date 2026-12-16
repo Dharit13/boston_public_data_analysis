@@ -72,7 +72,7 @@ def summary(s):
 
 ## Why the denominator matters
 
-The City recorded {y['events']:,} result events in 2025. There were {y['passes']:,} passes, including {y['results']['HE_Filed']:,} passes with minor violations. The remaining {y['events'] - y['n']:,} events outside the pass/fail calculation include hearings, closures and records where no inspection was required.
+The City recorded {y['events']:,} result events in 2025. There were {y['passes']:,} passes, including {y['results']['HE_Filed']:,} passes with minor violations. The {y['events'] - y['n']:,} events outside the pass/fail calculation include hearings, closures and records where no inspection was required.
 
 In 2022, {spike['not_required']:,} of {spike['events']:,} events required no inspection. The pass/fail series contains {spike['n']:,} outcomes that year. Mixing the two populations would make the rise in volume and fall in the failure share look much larger.
 
@@ -112,11 +112,11 @@ These counts cover licenses marked active in the inspection file at extraction w
 | --- | ---: | ---: | ---: |
 {patterns}
 
-The pass-only group requires at least two affirmative passes. A failure, closure, suspension, hearing or other unresolved result disqualifies the license. We ignore no-inspection-required records for this rule. The two groups do not exhaust the population. The separate license snapshot contains {s['active_licenses']:,} active FS and FT records. It has a different scope from the inspection histories, which also cover retail and mobile food.
+The pass-only group requires at least two affirmative passes. A failure, closure, suspension, hearing or other unresolved result disqualifies the license. We ignore no-inspection-required records for this rule. The two groups do not exhaust the population. The separate license snapshot contains {s['active_licenses']:,} active FS and FT rows and {q['lic_distinct_name_address_zip_category']:,} distinct combinations of business name, address, ZIP and category. Rows sharing those fields can have different license dates. The snapshot lacks a license ID, so these counts do not establish the number of unique businesses. The inspection histories also cover retail and mobile food.
 
 ## Data quality
 
-The inspection extract contains {q['insp_raw']:,} rows. We excluded {q['insp_drop']:,} rows without a usable in-range result timestamp, leaving {q['insp_kept_rows']:,}. Grouping by license and result timestamp to the second yields {q['insp_kept']:,} events from {q['insp_min']} through {q['insp_max']}. Of these, {q['events_without_violation']:,} have no recorded violation code. We flag {q['conflicting_results']:,} groups with inconsistent result codes and keep them outside the pass/fail calculation. Source timestamps with offsets are converted to America/New_York before grouping. Offset-free timestamps retain the supplied clock.
+The City can revise earlier records. All years in this edition use the same inspection extract. It contains {q['insp_raw']:,} rows. We excluded {q['insp_drop']:,} rows without a usable in-range result timestamp, leaving {q['insp_kept_rows']:,}. Grouping by license and result timestamp to the second yields {q['insp_kept']:,} events from {q['insp_min']} through {q['insp_max']}. Of these, {q['events_without_violation']:,} have no recorded violation code. We flag {q['conflicting_results']:,} groups with inconsistent result codes and keep them outside the pass/fail calculation. Source timestamps with offsets are converted to America/New_York before grouping. Offset-free timestamps retain the supplied clock.
 """
 
 

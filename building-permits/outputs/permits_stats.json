@@ -1,10 +1,11 @@
 {
   "quality": {
-    "permit_raw": 661589,
-    "permit_kept": 661576,
+    "permit_raw": 672509,
+    "permit_kept": 672496,
     "billion_plus_valuations": 3,
     "negative_valuations": 5,
     "permit_duplicates": 13,
+    "repeated_permit_ids": 10,
     "review_values": [
       {
         "id": "A1530627",
@@ -56,13 +57,13 @@
       }
     ],
     "permit_min": "2006-09-26",
-    "permit_max": "2026-08-29",
-    "zba_raw": 16394,
-    "zba_kept": 16392,
+    "permit_max": "2026-12-15",
+    "zba_raw": 16645,
+    "zba_kept": 16643,
     "zba_drop": 2,
-    "zba_appeals": 11695,
+    "zba_appeals": 11850,
     "zba_min": "2013-01-31",
-    "zba_max": "2026-08-28",
+    "zba_max": "2026-12-10",
     "note": "Count permit numbers and appeal IDs separately. One appeal may relate to several parent applications. Values are nominal and can repeat across project documents. Timestamps follow the offset-free issue fields as recorded. 2026 is partial."
   },
   "years": [
@@ -84,93 +85,108 @@
   "by_year": [
     {
       "year": 2012,
-      "permits": 38477,
-      "valuation": 5468288515.64,
-      "without_certificates": 4900780743.39
+      "permits": 38467,
+      "valuation": 5468218165.64,
+      "certificates": 567507772.25,
+      "without_certificates": 4900710393.39
     },
     {
       "year": 2013,
-      "permits": 40670,
-      "valuation": 5895963309.3,
-      "without_certificates": 3662787923.1
+      "permits": 40663,
+      "valuation": 5895945955.3,
+      "certificates": 2233175386.2,
+      "without_certificates": 3662770569.1
     },
     {
       "year": 2014,
-      "permits": 43758,
-      "valuation": 6892694613.14,
-      "without_certificates": 4337736247.98
+      "permits": 43744,
+      "valuation": 6892594942.14,
+      "certificates": 2554958365.16,
+      "without_certificates": 4337636576.98
     },
     {
       "year": 2015,
-      "permits": 43533,
-      "valuation": 8615385337.84,
-      "without_certificates": 5365588830.63
+      "permits": 43519,
+      "valuation": 8615235347.84,
+      "certificates": 3249796507.21,
+      "without_certificates": 5365438840.63
     },
     {
       "year": 2016,
-      "permits": 44703,
-      "valuation": 8822482303.92,
-      "without_certificates": 4769733852.83
+      "permits": 44689,
+      "valuation": 8822435139.92,
+      "certificates": 4052748451.09,
+      "without_certificates": 4769686688.83
     },
     {
       "year": 2017,
-      "permits": 45029,
-      "valuation": 10869288451.81,
-      "without_certificates": 6523428815.44
+      "permits": 45019,
+      "valuation": 10869255026.81,
+      "certificates": 4345859636.37,
+      "without_certificates": 6523395390.44
     },
     {
       "year": 2018,
-      "permits": 43919,
-      "valuation": 10066294377.04,
-      "without_certificates": 5131444247.91
+      "permits": 43912,
+      "valuation": 10066262877.04,
+      "certificates": 4934850129.13,
+      "without_certificates": 5131412747.91
     },
     {
       "year": 2019,
-      "permits": 45291,
-      "valuation": 11090742465.67,
-      "without_certificates": 7480423475.6
+      "permits": 45284,
+      "valuation": 11090712205.67,
+      "certificates": 3610318990.07,
+      "without_certificates": 7480393215.6
     },
     {
       "year": 2020,
-      "permits": 32112,
-      "valuation": 8559637172.71,
-      "without_certificates": 5709168450.8
+      "permits": 32098,
+      "valuation": 8559577890.71,
+      "certificates": 2850468721.91,
+      "without_certificates": 5709109168.8
     },
     {
       "year": 2021,
-      "permits": 37897,
-      "valuation": 11795342754.91,
-      "without_certificates": 5180975370.96
+      "permits": 37883,
+      "valuation": 11795178982.91,
+      "certificates": 6614367383.95,
+      "without_certificates": 5180811598.96
     },
     {
       "year": 2022,
-      "permits": 39918,
-      "valuation": 16631986638.86,
-      "without_certificates": 9535814441.08
+      "permits": 39910,
+      "valuation": 16631939203.86,
+      "certificates": 7096172197.78,
+      "without_certificates": 9535767006.08
     },
     {
       "year": 2023,
-      "permits": 38546,
-      "valuation": 17663308331.13,
-      "without_certificates": 9563555599.54
+      "permits": 38514,
+      "valuation": 17662926266.12,
+      "certificates": 8099752731.59,
+      "without_certificates": 9563173534.53
     },
     {
       "year": 2024,
-      "permits": 37345,
-      "valuation": 13101493873.62,
-      "without_certificates": 5728500953.54
+      "permits": 37309,
+      "valuation": 13101039623.14,
+      "certificates": 7372992920.08,
+      "without_certificates": 5728046703.06
     },
     {
       "year": 2025,
-      "permits": 36801,
-      "valuation": 12463006183.74,
-      "without_certificates": 5667713366.43
+      "permits": 36774,
+      "valuation": 12467275466.46,
+      "certificates": 6794192817.31,
+      "without_certificates": 5673082649.15
     },
     {
       "year": 2026,
-      "permits": 24086,
-      "valuation": 8924219474.44,
-      "without_certificates": 3629866098.32
+      "permits": 35230,
+      "valuation": 13513200435.28,
+      "certificates": 7365700713.48,
+      "without_certificates": 6147499721.8
     }
   ],
   "zba_by_year": [
@@ -207,13 +223,13 @@
     {
       "year": 2018,
       "n": 1178,
-      "tracker_rows": 1787,
+      "tracker_rows": 1789,
       "missing_parent": 5
     },
     {
       "year": 2019,
       "n": 1094,
-      "tracker_rows": 1616,
+      "tracker_rows": 1620,
       "missing_parent": 4
     },
     {
@@ -225,38 +241,38 @@
     {
       "year": 2021,
       "n": 861,
-      "tracker_rows": 1189,
+      "tracker_rows": 1197,
       "missing_parent": 35
     },
     {
       "year": 2022,
       "n": 1139,
-      "tracker_rows": 1447,
+      "tracker_rows": 1460,
       "missing_parent": 35
     },
     {
       "year": 2023,
       "n": 797,
-      "tracker_rows": 1086,
+      "tracker_rows": 1100,
       "missing_parent": 39
     },
     {
       "year": 2024,
       "n": 704,
-      "tracker_rows": 883,
+      "tracker_rows": 911,
       "missing_parent": 19
     },
     {
       "year": 2025,
       "n": 783,
-      "tracker_rows": 906,
+      "tracker_rows": 923,
       "missing_parent": 31
     },
     {
       "year": 2026,
-      "n": 412,
-      "tracker_rows": 425,
-      "missing_parent": 23
+      "n": 567,
+      "tracker_rows": 590,
+      "missing_parent": 28
     }
   ],
   "stacked": {
@@ -280,58 +296,58 @@
       {
         "name": "Short Form Bldg Permit",
         "data": [
-          10657,
-          11298,
+          10656,
+          11297,
           11719,
-          12536,
-          12235,
+          12535,
+          12234,
           12192,
-          12096,
+          12095,
           12372,
-          8979,
+          8978,
           12075,
           11819,
-          11670,
-          11714,
-          11442
+          11667,
+          11711,
+          11437
         ]
       },
       {
         "name": "Electrical Permit",
         "data": [
-          7667,
-          8162,
-          8915,
-          8881,
-          9136,
-          9071,
-          9580,
-          9782,
-          7084,
-          8731,
-          9365,
-          9057,
-          9096,
-          8615
+          7663,
+          8159,
+          8908,
+          8874,
+          9129,
+          9067,
+          9579,
+          9779,
+          7080,
+          8719,
+          9362,
+          9046,
+          9083,
+          8603
         ]
       },
       {
         "name": "Plumbing Permit",
         "data": [
-          5457,
+          5454,
           5659,
-          6144,
+          6143,
           5663,
           5969,
-          6367,
-          5901,
+          6366,
+          5900,
           6352,
           4334,
           4987,
           5447,
-          5261,
-          5081,
-          4995
+          5260,
+          5077,
+          4990
         ]
       },
       {
@@ -341,34 +357,34 @@
           4300,
           4839,
           4266,
-          4422,
+          4421,
           4807,
           4329,
-          4759,
+          4758,
           3242,
-          3519,
+          3520,
           3730,
-          3375,
-          3056,
-          2943
+          3374,
+          3051,
+          2942
         ]
       },
       {
         "name": "Electrical Low Voltage",
         "data": [
-          3430,
-          3596,
-          4012,
-          3917,
-          4098,
-          3683,
-          3229,
-          3386,
-          2403,
-          2190,
-          2382,
-          2148,
-          2081,
+          3429,
+          3594,
+          4009,
+          3914,
+          4094,
+          3682,
+          3228,
+          3385,
+          2396,
+          2188,
+          2380,
+          2138,
+          2075,
           1967
         ]
       },
@@ -384,29 +400,29 @@
           3021,
           3021,
           2217,
-          2426,
+          2425,
           2718,
           2808,
           2383,
-          2889
+          2888
         ]
       },
       {
         "name": "Electrical Fire Alarms",
         "data": [
           1993,
-          2177,
-          2415,
-          2344,
-          2669,
+          2176,
+          2412,
+          2342,
+          2668,
           2773,
-          2714,
-          2663,
-          1859,
+          2712,
+          2661,
+          1857,
           1745,
-          1898,
-          1785,
-          1755,
+          1896,
+          1780,
+          1751,
           1665
         ]
       },
@@ -416,7 +432,7 @@
           1414,
           1339,
           1485,
-          1521,
+          1520,
           1734,
           1838,
           1669,
@@ -426,120 +442,120 @@
           1395,
           1323,
           1215,
-          1199
+          1198
         ]
       }
     ]
   },
   "y2019": {
-    "n": 45291,
+    "n": 45284,
     "per_day": 124.1,
     "peak_hour": 15,
     "quiet_hour": 6,
-    "valuation": 11090742465.67,
+    "valuation": 11090712205.67,
     "certificates": 3610318990.07,
-    "without_certificates": 7480423475.6,
-    "fees": 70133641.62
+    "without_certificates": 7480393215.6,
+    "fees": 70133176.12
   },
   "y2020": {
-    "n": 32112,
+    "n": 32098,
     "per_day": 87.7,
     "peak_hour": 14,
     "quiet_hour": 6,
-    "valuation": 8559637172.71,
+    "valuation": 8559577890.71,
     "certificates": 2850468721.91,
-    "without_certificates": 5709168450.8,
-    "fees": 56872916.22
+    "without_certificates": 5709109168.8,
+    "fees": 56872022.22
   },
   "y2025": {
-    "n": 36801,
+    "n": 36774,
     "per_day": 100.8,
     "peak_hour": 15,
     "quiet_hour": 7,
-    "valuation": 12463006183.74,
-    "certificates": 6795292817.31,
-    "without_certificates": 5667713366.43,
-    "fees": 53225265.94
+    "valuation": 12467275466.46,
+    "certificates": 6794192817.31,
+    "without_certificates": 5673082649.15,
+    "fees": 53405833.94
   },
   "y2026_ytd": {
-    "n": 24086,
-    "per_day": 99.9,
-    "peak_hour": 13,
+    "n": 35230,
+    "per_day": 100.9,
+    "peak_hour": 15,
     "quiet_hour": 6,
-    "valuation": 8924219474.44,
-    "certificates": 5294353376.12,
-    "without_certificates": 3629866098.32,
-    "fees": 30394496.61
+    "valuation": 13513200435.28,
+    "certificates": 7365700713.48,
+    "without_certificates": 6147499721.8,
+    "fees": 56290099.11
   },
   "hour_2025": [
-    282,
+    281,
     259,
     145,
     97,
     131,
-    92,
+    91,
     33,
     28,
     76,
     177,
     407,
     1014,
-    3212,
-    4273,
-    4492,
-    4577,
-    4190,
-    3388,
-    3400,
-    3079,
-    1733,
-    871,
-    547,
+    3210,
+    4270,
+    4486,
+    4575,
+    4187,
+    3385,
+    3398,
+    3078,
+    1732,
+    870,
+    546,
     298
   ],
   "weekday_2025": [
-    6781,
-    8115,
-    7720,
-    7315,
-    6387,
+    6777,
+    8109,
+    7716,
+    7306,
+    6383,
     309,
     174
   ],
   "month_2025": [
-    2993,
-    2415,
-    2975,
+    2989,
+    2414,
+    2971,
     2824,
-    3016,
+    3014,
     2932,
-    3513,
-    3453,
-    3224,
-    3879,
-    2795,
+    3510,
+    3449,
+    3220,
+    3875,
+    2794,
     2782
   ],
   "types_2025": [
     {
       "label": "Short Form Bldg Permit",
-      "value": 11442
+      "value": 11437
     },
     {
       "label": "Electrical Permit",
-      "value": 8615
+      "value": 8603
     },
     {
       "label": "Plumbing Permit",
-      "value": 4995
+      "value": 4990
     },
     {
       "label": "Gas Permit",
-      "value": 2943
+      "value": 2942
     },
     {
       "label": "Long Form/Alteration Permit",
-      "value": 2889
+      "value": 2888
     },
     {
       "label": "Electrical Low Voltage",
@@ -551,7 +567,7 @@
     },
     {
       "label": "Certificate of Occupancy",
-      "value": 1199
+      "value": 1198
     },
     {
       "label": "Electrical Temporary Service",
@@ -567,71 +583,79 @@
     },
     {
       "label": "Use of Premises",
-      "value": 50
+      "value": 48
     }
   ],
   "occupancy_2025": [
     {
       "label": "1\u20132 family",
-      "value": 14501
+      "value": 14489
     },
     {
       "label": "Commercial",
-      "value": 9924
+      "value": 9920
     },
     {
       "label": "Multifamily",
-      "value": 4480
+      "value": 4476
     },
     {
       "label": "1\u20133 family",
-      "value": 3693
+      "value": 3690
     },
     {
       "label": "Mixed",
-      "value": 1511
+      "value": 1510
     },
     {
       "label": "Other",
-      "value": 1284
+      "value": 1270
     },
     {
       "label": "1\u20134 family",
-      "value": 1181
+      "value": 1180
     },
     {
       "label": "Vacant land",
       "value": 227
+    },
+    {
+      "label": "Unreported",
+      "value": 12
     }
   ],
   "valuation_2025": [
     {
       "label": "Commercial",
-      "value": 6084858077.32
+      "value": 6084122677.32
     },
     {
       "label": "Mixed",
-      "value": 2469198482.82
+      "value": 2474852663.73
     },
     {
       "label": "Multifamily",
-      "value": 1719971550.91
+      "value": 1719100995.72
     },
     {
       "label": "Other",
-      "value": 1080898137.38
+      "value": 956921620.38
     },
     {
       "label": "1\u20132 family",
-      "value": 797415980.95
+      "value": 797299987.95
     },
     {
       "label": "1\u20133 family",
-      "value": 207761350.98
+      "value": 208166550.98
+    },
+    {
+      "label": "Unreported",
+      "value": 123908517.0
     },
     {
       "label": "1\u20134 family",
-      "value": 90648795.3
+      "value": 90648645.3
     },
     {
       "label": "Vacant land",
@@ -641,11 +665,11 @@
   "neighborhoods_2025": [
     {
       "label": "Dorchester",
-      "value": 4779
+      "value": 4776
     },
     {
       "label": "Back Bay / Bay Village",
-      "value": 2694
+      "value": 2692
     },
     {
       "label": "Jamaica Plain",
@@ -653,7 +677,7 @@
     },
     {
       "label": "Hyde Park",
-      "value": 2263
+      "value": 2261
     },
     {
       "label": "West Roxbury",
@@ -661,15 +685,15 @@
     },
     {
       "label": "Roslindale",
-      "value": 1995
+      "value": 1994
     },
     {
       "label": "South Boston",
-      "value": 1851
+      "value": 1850
     },
     {
       "label": "East Boston",
-      "value": 1741
+      "value": 1736
     },
     {
       "label": "Brighton",
@@ -681,54 +705,54 @@
     },
     {
       "label": "Fenway / Longwood",
-      "value": 1461
+      "value": 1460
     },
     {
       "label": "Financial District / Waterfront",
-      "value": 1321
+      "value": 1320
     }
   ],
   "status_2025": [
     {
       "label": "Closed",
-      "value": 19251
+      "value": 19967
     },
     {
       "label": "Open",
-      "value": 17550
+      "value": 16807
     }
   ],
   "zba_2019": {
     "n": 1094,
-    "tracker_rows": 1616,
+    "tracker_rows": 1620,
     "missing_parent": 4
   },
   "zba_2025": {
     "n": 783,
-    "tracker_rows": 906,
+    "tracker_rows": 923,
     "missing_parent": 31
   },
   "zba_2026_ytd": {
-    "n": 412,
-    "tracker_rows": 425,
-    "missing_parent": 23
+    "n": 567,
+    "tracker_rows": 590,
+    "missing_parent": 28
   },
   "zba_decisions": [
     {
       "label": "Approved",
-      "value": 8741
+      "value": 8851
     },
     {
       "label": "No decision recorded",
-      "value": 1350
+      "value": 1382
     },
     {
       "label": "Denied",
-      "value": 1240
+      "value": 1243
     },
     {
       "label": "Withdrawn",
-      "value": 356
+      "value": 366
     },
     {
       "label": "Void",
@@ -770,10 +794,10 @@
     }
   ],
   "vs_2019": {
-    "permits_pct": -18.7,
+    "permits_pct": -18.8,
     "valuation_pct": 12.4,
     "without_certificates_pct": -24.2,
-    "n2019": 45291,
-    "n2025": 36801
+    "n2019": 45284,
+    "n2025": 36774
   }
 }

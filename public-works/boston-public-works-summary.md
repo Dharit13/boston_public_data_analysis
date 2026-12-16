@@ -6,14 +6,26 @@ Code Enforcement tickets by first observed status, 2008 through partial 2026. Th
 
 ## Summary
 
+### Tickets and assessed fines through 2026-12-15
+
+- **62,789** Tickets first observed in 2026
+- **$4.19M** Assessed on those tickets
+- **118,982** Open across all years at the snapshot
+- **726** Work-zone report rows
+
+Comparing Jan–Nov in both years, the number of tickets changed by +4.0% and assessed fines by +7.1%. The comparison leaves out the partial final month. The records do not show how much the City collected.
+
+| Period | Tickets | Assessed fines |
+| --- | --- | --- |
+| Jan–Nov 2025 | 57,835 | $3.72M |
+| Jan–Nov 2026 | 60,143 | $3.99M |
+
 ### Trash storage appears on 80.0% of the 2025 tickets
 
-The City recorded 63,226 distinct non-void ticket identifiers with their earliest observed status in 2025. Of those, 50,587 included a trash-storage code. The recorded fines across all 2025 codes totaled $4,050,220. The data do not show how much the City collected.
+The City recorded 63,226 distinct non-void ticket identifiers with their earliest observed status in 2025. Of those, 50,587 included a trash-storage code. The recorded fines across all 2025 codes totaled $4.05M.
 
 - **63,226** Tickets first observed in 2025
 - **+36.8%** Change from 46,214 in 2019
-- **116,431** Open across all years at the snapshot
-- **907** Work-zone report rows
 
 The file records status timestamps. The first timestamp observed for a ticket is a proxy for when it was issued. A ticket may have several codes, and it may still be open. Keep the open count separate from annual totals.
 
@@ -23,8 +35,8 @@ The file records status timestamps. The first timestamp observed for a ticket is
 | --- | --- | --- |
 | Code Enforcement tickets | 63,226 | First observed in 2025 |
 | 311 requests | 276,093 | Opened in the legacy system in 2025 |
-| Work-zone permit strings | 810 | Distinct nonblank values on 2026-09-01 |
-| Work-zone rows | 907 | All entries on 2026-09-01 |
+| Work-zone permit strings | 649 | Distinct nonblank values in the 2026-12-15 report |
+| Work-zone rows | 726 | All entries in the 2026-12-15 report |
 
 A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.
 
@@ -32,7 +44,7 @@ A request, citation and work-zone entry can refer to related activity. They cann
 
 ### Annual counts
 
-Counting each ticket identifier once reduced 73,219 raw 2025 status rows to a first-observed group of 63,226 tickets after exclusions and year assignment. Partial 2026 contains 44,684 tickets through 2026-09-01 and is excluded from the annual chart.
+Counting each ticket identifier once reduced 73,219 raw 2025 status rows to a first-observed group of 63,226 tickets after exclusions and year assignment. Partial 2026 contains 62,789 tickets through 2026-12-15 and is excluded from the annual chart.
 
 | Year | Tickets |
 | --- | --- |
@@ -57,16 +69,16 @@ A ticket contributes once to each family present. This produced 67,859 ticket-an
 
 | Code family | Tickets | Assessed fines |
 | --- | --- | --- |
-| Trash storage | 50,587 | $2,424,075 |
-| Snow / ice sidewalk | 6,039 | $470,500 |
-| Overgrown weeds | 6,001 | $90,015 |
-| Illegal dumping | 2,303 | $587,800 |
-| Occupying city property | 1,638 | $123,100 |
-| Illegal parking on property | 745 | $192,300 |
-| Site cleanliness / admin | 458 | $145,150 |
-| Signs / vending / graffiti | 65 | $12,530 |
-| Other | 18 | $4,500 |
-| Sidewalk cleanliness | 5 | $250 |
+| Trash storage | 50,587 | $2.42M |
+| Snow / ice sidewalk | 6,039 | $470,500.00 |
+| Overgrown weeds | 6,001 | $90,015.00 |
+| Illegal dumping | 2,303 | $587,800.00 |
+| Occupying city property | 1,638 | $123,100.00 |
+| Illegal parking on property | 745 | $192,300.00 |
+| Site cleanliness / admin | 458 | $145,150.00 |
+| Signs / vending / graffiti | 65 | $12,530.00 |
+| Other | 18 | $4,500.00 |
+| Sidewalk cleanliness | 5 | $250.00 |
 
 ### Most common codes in 2025
 
@@ -108,7 +120,7 @@ Dorchester had the largest mapped total with 10,541 tickets. The analysis groups
 
 ### Open cases include older tickets
 
-116,431 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025.
+118,982 ticket identifiers had a latest status of Open across all years. This snapshot includes some of the 63,226 tickets first observed in 2025.
 
 ## Time
 
@@ -124,48 +136,46 @@ The peak month in 2025 was Aug (6,475 tickets).
 
 ## Work zones and assets
 
-### Work-zone report from 2026-09-01
+### Work-zone report updated 2026-12-15
 
-The file contains 907 entries and 810 distinct nonblank permit strings. 9 rows have no permit and 34 contain apparent placeholders such as SINKHOLE or EMER-0000000. The number of distinct jobs cannot be established from these strings.
+The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows have no permit and 26 contain apparent placeholders such as SINKHOLE or EXCA-. The number of distinct jobs cannot be established from these strings.
 
-19 strings have more than one category and 14 span multiple neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. Rows can repeat a location. The breakdowns cover every entry, including rows without a usable permit.
+30 strings have more than one category and 9 span multiple neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. Rows can repeat a location. The breakdowns cover every entry, including rows without a usable permit.
 
 | Project category | Report rows |
 | --- | --- |
-| EMERGENCY | 283 |
-| MAINTENANCE | 233 |
-| NEW CONDUIT AND/OR MAIN | 163 |
-| Unspecified | 104 |
-| SERVICE | 87 |
-| CAPITAL | 18 |
-| SINKHOLE | 8 |
-| POINT REPAIR | 3 |
+| MAINTENANCE | 193 |
+| NEW CONDUIT AND/OR MAIN | 153 |
+| EMERGENCY | 152 |
+| Unspecified | 103 |
+| SERVICE | 99 |
+| CAPITAL | 12 |
+| SINKHOLE | 6 |
+| TEST PITS | 4 |
 | DRILLING | 2 |
-| NEW FIRE PROTECTION SERVICE CONNECTION | 2 |
-| NEW SEWER LINE SERVICE CONNECTION | 2 |
-| CUT AND CAP WATER LINE | 1 |
-| NEW WATER LINE SERVICE CONNECTION | 1 |
+| NEW DRAIN LINE SERVICE CONNECTION | 1 |
+| NEW SEWER LINE SERVICE CONNECTION | 1 |
 
 | Neighborhood | Report rows |
 | --- | --- |
-| ALLSTON/BRIGHTON | 110 |
-| SOUTH DORCHESTER/MATTAPAN | 92 |
-| SOUTH END/BACK BAY | 92 |
-| ROXBURY | 91 |
-| NORTH DORCHESTER | 80 |
-| WEST ROXBURY/ROSLINDALE | 78 |
-| SOUTH BOSTON | 67 |
-| MISSION HILL/FENWAY | 66 |
-| BOSTON PROPER | 61 |
-| EAST BOSTON | 57 |
+| ALLSTON/BRIGHTON | 77 |
+| SOUTH DORCHESTER/MATTAPAN | 71 |
+| NORTH DORCHESTER | 69 |
+| WEST ROXBURY/ROSLINDALE | 65 |
+| SOUTH BOSTON | 62 |
+| SOUTH END/BACK BAY | 61 |
+| EAST BOSTON | 59 |
+| ROXBURY | 56 |
+| MISSION HILL/FENWAY | 51 |
 | JAMAICA PLAIN | 44 |
-| NORTH END/BEACON HILL | 40 |
-| HYDE PARK | 15 |
-| CHARLESTOWN | 14 |
+| BOSTON PROPER | 40 |
+| NORTH END/BEACON HILL | 26 |
+| HYDE PARK | 25 |
+| CHARLESTOWN | 20 |
 
 ### Streetlights and snow routes
 
-The 2016 streetlight inventory includes 74,065 points with coordinates. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.
+All 74,065 records in the December 2016 streetlight inventory have coordinates. The count covers inventory points, including entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.
 
 ## Methods and 311
 
@@ -173,19 +183,19 @@ The 2016 streetlight inventory includes 74,065 points with coordinates. The snow
 
 The analysis uses ticket number, falling back to case number if needed. It drops repeated combinations of ticket identity, case number, code, status, timestamp and amount. If any row is void, the identifier is excluded. The earliest status sets the year and address. Open takes precedence when the latest statuses tie.
 
-146 identifiers link to multiple case numbers, and 17 retained identifiers span multiple years. The analysis keeps each such identifier together, which can undercount distinct citations if numbers were reused. For a repeated code it uses the first observed amount.
+155 identifiers link to multiple case numbers, and 17 retained identifiers span multiple years. The analysis keeps each such identifier together, which can undercount distinct citations if numbers were reused. For a repeated code it uses the first observed amount.
 
 | Check | Count |
 | --- | --- |
-| Source rows | 916,375 |
+| Source rows | 938,064 |
 | Rows using case number as fallback | 72 |
-| Repeated keys dropped | 377 |
-| Distinct identifiers before exclusions | 807,528 |
-| Void identifiers excluded | 246 |
-| Retained identifiers | 807,282 |
+| Repeated keys dropped | 387 |
+| Distinct identifiers before exclusions | 825,677 |
+| Void identifiers excluded | 290 |
+| Retained identifiers | 825,387 |
 | Before 2012 and omitted from annual series | 98,711 |
-| Multiple codes before exclusions | 100,993 |
-| Both open and closed status rows | 41 |
+| Multiple codes before exclusions | 104,198 |
+| Both open and closed status rows | 40 |
 
 ### Related 311 services
 
@@ -200,6 +210,6 @@ The 311 counts are legacy requests opened in 2025. Keep them separate from citat
 | Lights and signs | 17,336 |
 | Snow, including unshoveled sidewalks | 7,297 |
 
-The saved Public Works release was retrieved September 1, 2026. Status times span 2008-06-14 to 2026-09-01. The 311 comparison uses the August 31 release.
+The City updated the citations and work-zone files on 2026-12-15. We retrieved the Public Works and 311 files on 2026-12-16. The earliest recorded status dates for retained tickets span 2008-06-14 to 2026-12-15. The last day may be incomplete.
 
-[Public Works violations](https://data.boston.gov/dataset/public-works-violations) · [Active work zones](https://data.boston.gov/dataset/public-works-active-work-zones) · [311 briefing](https://dharit13.github.io/boston_public_data_analysis/311/)
+[Public Works violations](https://data.boston.gov/dataset/public-works-violations) · [Active work zones](https://data.boston.gov/dataset/public-works-active-work-zones) · [Streetlight inventory](https://data.boston.gov/dataset/streetlight-locations) · [Snow routes](https://data.boston.gov/dataset/snow-emergency-routes) · [311 briefing](https://dharit13.github.io/boston_public_data_analysis/311/)

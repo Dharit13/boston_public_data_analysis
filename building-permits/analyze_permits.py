@@ -81,7 +81,8 @@ def zip5_of(raw: str) -> str:
 
 
 def occupancy_group(raw: str) -> str:
-    return OCC_LABEL.get(strip_null(raw), "Other")
+    code = strip_null(raw)
+    return OCC_LABEL.get(code, "Unmapped") if code else "Unreported"
 
 
 def zba_decision_of(raw: str) -> str:
@@ -98,6 +99,7 @@ def _in_span(dt) -> bool:
 def load_permits(path: Path) -> tuple[list[dict], dict]:
     quality = Counter()
     seen = {}
+    repeated = set()
     first = last = None
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
         for raw in csv.DictReader(handle):
@@ -107,9 +109,7 @@ def load_permits(path: Path) -> tuple[list[dict], dict]:
                 quality["permit_drop"] += 1
                 continue
             value = parse_money(raw.get("declared_valuation", ""))
-
             fees = parse_money(raw.get("total_fees", ""))
-
             zip5 = zip5_of(raw.get("zip", ""))
             number = strip_null(raw.get("permitnumber"))
             if not number:
@@ -136,6 +136,7 @@ def load_permits(path: Path) -> tuple[list[dict], dict]:
             if number in seen:
                 if seen[number] != item:
                     raise ValueError(f"Conflicting permit records for {number}")
+                repeated.add(number)
                 quality["permit_duplicates"] += 1
                 continue
             seen[number] = item
@@ -145,6 +146,7 @@ def load_permits(path: Path) -> tuple[list[dict], dict]:
             if value >= 100_000_000_000:
                 quality["billion_plus_valuations"] += 1
     out = dict(quality)
+    out["repeated_permit_ids"] = len(repeated)
     out["review_values"] = [
         dict(
             id=number,
@@ -267,6 +269,7 @@ def briefing_from_rows(permits: list[dict], zba: list[dict], quality: dict) -> d
             "year": y,
             "permits": r["n"],
             "valuation": r["valuation"],
+            "certificates": r["certificates"],
             "without_certificates": r["without_certificates"],
         }
         for y, r in slices.items()

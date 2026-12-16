@@ -48,7 +48,41 @@ class FireAudit(unittest.TestCase):
                          {"min": "2025-01-01", "max": "2025-03-10", "n": 9776})
         self.assertEqual(self.stats["jan_feb"]["2024"]["n"], 8661)
         self.assertEqual(self.stats["jan_feb"]["2025"]["n"], 8521)
-        self.assertEqual(self.loss["loss_2025_ytd"], 6460070)
+        self.assertEqual(self.loss["legacy_2025_loss"], 6460070)
+
+    def test_coding_transition_and_missing_periods(self):
+        periods = self.stats["recent_periods"]
+        self.assertEqual([(r["first"], r["last"], r["source"], r["n"], r["fires"]) for r in periods], [
+            ("2025-01-01", "2025-03-10", 10033, 9776, 698),
+            ("2025-12-19", "2025-12-31", 1736, 1709, 103),
+            ("2026-03-10", "2026-12-12", 45723, 44803, 2334),
+        ])
+        self.assertEqual([r["months"] for r in periods], [[1, 2, 3], [12], list(range(3, 13))])
+        self.assertEqual([r["days"] for r in periods], [69, 13, 278])
+        self.assertEqual(periods[0]["loss"], self.loss["legacy_2025_loss"])
+        self.assertEqual(self.area["legacy_2025"]["n"], periods[0]["n"])
+        q = self.stats["quality"]
+        self.assertEqual(q["legacy_raw"] + sum(r["source"] for r in periods[1:]), q["raw"])
+        self.assertEqual(q["raw"], 689074)
+        self.assertEqual(self.stats["y2025_span"]["n"], periods[0]["n"])
+        self.assertEqual(sum(r["n"] for r in self.stats["recent_months"]), sum(r["n"] for r in periods))
+
+    def test_large_estimate_retained_and_disclosed(self):
+        self.assertEqual(fire.parse_money("$100,000,000"), 100000000)
+        current = self.stats["recent_periods"][-1]
+        self.assertEqual(current["loss"], 145357986)
+        self.assertEqual(current["largest_loss"], 110000000)
+        self.assertEqual(current["largest_date"], "2026-06-14")
+        self.assertEqual(current["loss"] - current["largest_loss"], 35357986)
+
+    def test_dollar_charts_retain_exact_values(self):
+        data = (HERE.parent / "docs/fire/data.js").read_text()
+        charts = json.loads(data.split(" = ", 1)[1].strip().removesuffix(";"))
+        for key, values in [("cLoss", [r["dollars"] for r in self.loss["loss_year"]]),
+                            ("cCumLoss", self.loss["cum"])]:
+            self.assertTrue(charts[key]["options"]["currency"])
+            self.assertEqual(charts[key]["series"][0]["data"], values)
+        self.assertEqual(charts["cLoss"]["series"][0]["data"][-1], 44875092)
 
     def test_labels_and_filter_boundaries(self):
         self.assertTrue(any("unintentional" in row["label"] for row in self.stats["top_types_2024"]))

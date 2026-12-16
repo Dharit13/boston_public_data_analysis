@@ -1,6 +1,6 @@
 # Boston crash dispatches and traffic deaths
 
-2015–2025 · Boston local time · December 14, 2026 City releases downloaded December 16
+2015–2025 and partial 2026 · Boston local time · December 14, 2026 City releases downloaded December 16
 
 [Interactive charts](https://dharit13.github.io/boston_public_data_analysis/vision-zero/) · [Reproduction instructions](README.md)
 
@@ -12,6 +12,8 @@
 - **−21.6%** dispatch change since 2019
 
 Boston recorded 4,350 crash dispatches in 2019 and 3,412 in 2025. Boston EMS changed how it identified motor vehicle cases in June 2024. That break limits what the decline can tell us about road safety.
+
+The 2026 files contain 3,184 dispatches through 2026-10-31 and 4 traffic deaths. The latest recorded death was on 2026-09-29. Annual comparisons end in 2025.
 
 | Year | Dispatches | Traffic deaths |
 | --- | --- | --- |

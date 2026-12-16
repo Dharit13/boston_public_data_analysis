@@ -1,8 +1,8 @@
 {
   "quality": {
-    "raw": 947034,
-    "kept_offense": 947034,
-    "unique_incidents": 904961,
+    "raw": 975640,
+    "kept_offense": 975640,
+    "unique_incidents": 933567,
     "multi_offense_incidents": 31269,
     "march_2024_windows": [
       1267,
@@ -15,8 +15,8 @@
     "min_year": 2015,
     "max_year": 2026,
     "y2015_partial": true,
-    "y2026_months": 8,
-    "y2026_n": 51789
+    "y2026_months": 12,
+    "y2026_n": 80298
   },
   "years": [
     2016,
@@ -73,23 +73,23 @@
     },
     {
       "year": 2023,
-      "incidents": 78055,
-      "offenses": 78055
+      "incidents": 78065,
+      "offenses": 78065
     },
     {
       "year": 2024,
-      "incidents": 79124,
-      "offenses": 79124
+      "incidents": 79148,
+      "offenses": 79148
     },
     {
       "year": 2025,
-      "incidents": 81162,
-      "offenses": 81162
+      "incidents": 81225,
+      "offenses": 81225
     },
     {
       "year": 2026,
-      "incidents": 51789,
-      "offenses": 51789
+      "incidents": 80298,
+      "offenses": 80298
     }
   ],
   "stacked": {
@@ -116,9 +116,9 @@
           28133,
           30319,
           32937,
-          33293,
-          34226,
-          36851
+          33294,
+          34235,
+          36876
         ]
       },
       {
@@ -131,9 +131,9 @@
           10314,
           12395,
           12348,
-          12569,
-          13069,
-          13138
+          12570,
+          13068,
+          13139
         ]
       },
       {
@@ -146,9 +146,9 @@
           20464,
           17197,
           16709,
-          18875,
-          18403,
-          17584
+          18882,
+          18415,
+          17611
         ]
       },
       {
@@ -161,9 +161,9 @@
           8155,
           7904,
           8008,
-          8951,
-          8794,
-          8101
+          8952,
+          8797,
+          8110
         ]
       },
       {
@@ -192,8 +192,8 @@
           1667,
           1722,
           1680,
-          1799,
-          2054
+          1800,
+          2055
         ]
       },
       {
@@ -221,9 +221,9 @@
     8155,
     7904,
     8008,
-    8951,
-    8794,
-    8101
+    8952,
+    8797,
+    8110
   ],
   "year_serious": [
     3756,
@@ -245,9 +245,9 @@
     28133,
     30319,
     32937,
-    33293,
-    34226,
-    36851
+    33294,
+    34235,
+    36876
   ],
   "year_property": [
     22805,
@@ -257,9 +257,9 @@
     20464,
     17197,
     16709,
-    18875,
-    18403,
-    17584
+    18882,
+    18415,
+    17611
   ],
   "year_larceny": [
     10340,
@@ -269,9 +269,9 @@
     8958,
     8071,
     7791,
-    9412,
-    10230,
-    10244
+    9413,
+    10231,
+    10246
   ],
   "year_shop": [
     2453,
@@ -293,9 +293,9 @@
     5122,
     6841,
     8070,
-    7006,
-    7705,
-    8935
+    7007,
+    7707,
+    8946
   ],
   "year_invest_property": [
     3356,
@@ -306,8 +306,8 @@
     3531,
     3539,
     3481,
-    3467,
-    3515
+    3471,
+    3518
   ],
   "year_sick": [
     6568,
@@ -319,7 +319,7 @@
     7919,
     9043,
     8833,
-    9718
+    9717
   ],
   "year_towed": [
     3225,
@@ -343,7 +343,7 @@
     1841,
     1862,
     2221,
-    1743
+    1744
   ],
   "year_drugs": [
     3293,
@@ -377,9 +377,9 @@
     70894,
     71721,
     73852,
-    78055,
-    79124,
-    81162
+    78065,
+    79148,
+    81225
   ],
   "leaders": [
     {
@@ -457,7 +457,7 @@
     {
       "year": 2023,
       "volume_district": "D4 South End",
-      "volume": 10408,
+      "volume": 10409,
       "violence_district": "B2 Roxbury",
       "violence": 1328,
       "serious_district": "D4 South End",
@@ -466,7 +466,7 @@
     {
       "year": 2024,
       "volume_district": "D4 South End",
-      "volume": 11319,
+      "volume": 11320,
       "violence_district": "B2 Roxbury",
       "violence": 1266,
       "serious_district": "A1 Downtown",
@@ -475,20 +475,20 @@
     {
       "year": 2025,
       "volume_district": "D4 South End",
-      "volume": 12762,
+      "volume": 12771,
       "violence_district": "B2 Roxbury",
-      "violence": 1288,
+      "violence": 1290,
       "serious_district": "B2 Roxbury",
-      "serious": 351
+      "serious": 352
     },
     {
       "year": 2026,
       "volume_district": "D4 South End",
-      "volume": 7743,
+      "volume": 11981,
       "violence_district": "B2 Roxbury",
-      "violence": 830,
+      "violence": 1278,
       "serious_district": "B2 Roxbury",
-      "serious": 243
+      "serious": 358
     }
   ],
   "y2016": {
@@ -592,16 +592,16 @@
     "service": 28133
   },
   "y2024": {
-    "n": 79124,
-    "per_day": 216.2,
-    "violence": 8794,
+    "n": 79148,
+    "per_day": 216.3,
+    "violence": 8797,
     "serious": 2463,
-    "service": 34226,
-    "property": 18403,
-    "larceny": 10230,
+    "service": 34235,
+    "property": 18415,
+    "larceny": 10231,
     "shop": 3755,
-    "invest_person": 7705,
-    "invest_property": 3467,
+    "invest_person": 7707,
+    "invest_property": 3471,
     "sick": 8833,
     "towed": 3492,
     "verbal": 2221,
@@ -612,9 +612,9 @@
     "share_serious": 3.1,
     "share_property": 23.3,
     "share_drugs": 2.5,
-    "b2_b3_c11": 27940,
+    "b2_b3_c11": 27951,
     "b2_b3_c11_share": 35.3,
-    "b2_b3_c11_violence": 3367,
+    "b2_b3_c11_violence": 3368,
     "b2_b3_c11_violence_share": 38.3,
     "b2_b3_c11_serious": 986,
     "b2_b3_c11_serious_share": 40.0,
@@ -624,31 +624,31 @@
     "families": [
       {
         "label": "MV crash / traffic",
-        "value": 13069
+        "value": 13068
       },
       {
         "label": "Other service",
-        "value": 11455
+        "value": 11452
       },
       {
         "label": "Investigate",
-        "value": 11172
+        "value": 11178
       },
       {
         "label": "Larceny",
-        "value": 10230
+        "value": 10231
       },
       {
         "label": "Medical / sick assist",
-        "value": 9378
+        "value": 9384
       },
       {
         "label": "Simple assault, threats or harassment",
-        "value": 6331
+        "value": 6334
       },
       {
         "label": "Vandalism / fraud",
-        "value": 5447
+        "value": 5455
       },
       {
         "label": "Verbal dispute",
@@ -660,7 +660,7 @@
       },
       {
         "label": "Auto theft",
-        "value": 1710
+        "value": 1712
       },
       {
         "label": "Aggravated assault",
@@ -674,19 +674,19 @@
     "workload": [
       {
         "label": "Service and administrative",
-        "value": 34226
+        "value": 34235
       },
       {
         "label": "Property crime",
-        "value": 18403
+        "value": 18415
       },
       {
         "label": "Motor vehicle",
-        "value": 13069
+        "value": 13068
       },
       {
         "label": "Selected offenses, assaults and threats",
-        "value": 8794
+        "value": 8797
       },
       {
         "label": "Drugs",
@@ -694,7 +694,7 @@
       },
       {
         "label": "Other crime and enforcement",
-        "value": 1799
+        "value": 1800
       },
       {
         "label": "Other",
@@ -704,7 +704,7 @@
     "top_desc": [
       {
         "label": "INVESTIGATE PERSON",
-        "value": 7705
+        "value": 7707
       },
       {
         "label": "SICK ASSIST",
@@ -712,7 +712,7 @@
       },
       {
         "label": "M/V - LEAVING SCENE - PROPERTY DAMAGE",
-        "value": 4687
+        "value": 4686
       },
       {
         "label": "LARCENY SHOPLIFTING",
@@ -724,7 +724,7 @@
       },
       {
         "label": "INVESTIGATE PROPERTY",
-        "value": 3467
+        "value": 3471
       },
       {
         "label": "ASSAULT - SIMPLE",
@@ -736,7 +736,7 @@
       },
       {
         "label": "PROPERTY - LOST/ MISSING",
-        "value": 2796
+        "value": 2799
       },
       {
         "label": "VERBAL DISPUTE",
@@ -752,7 +752,7 @@
       },
       {
         "label": "LARCENY THEFT FROM BUILDING",
-        "value": 1943
+        "value": 1944
       },
       {
         "label": "M/V ACCIDENT - PROPERTY DAMAGE",
@@ -760,12 +760,12 @@
       },
       {
         "label": "THREATS TO DO BODILY HARM",
-        "value": 1827
+        "value": 1829
       }
     ]
   },
   "y2025": {
-    "n": 81162,
+    "n": 81225,
     "through_dec13": {
       "Aggravated assault": 1460,
       "Homicide": 25,
@@ -773,20 +773,20 @@
       "Robbery": 653,
       "Sex offense": 0
     },
-    "per_day": 222.4,
-    "violence": 8101,
+    "per_day": 222.5,
+    "violence": 8110,
     "serious": 2213,
-    "service": 36851,
-    "property": 17584,
-    "larceny": 10244,
+    "service": 36876,
+    "property": 17611,
+    "larceny": 10246,
     "shop": 4340,
-    "invest_person": 8935,
-    "invest_property": 3515,
-    "sick": 9718,
+    "invest_person": 8946,
+    "invest_property": 3518,
+    "sick": 9717,
     "sick_police": 334,
-    "sick_or_investigate": 18653,
+    "sick_or_investigate": 18663,
     "towed": 3771,
-    "verbal": 1743,
+    "verbal": 1744,
     "drugs": 2688,
     "rms_shooting": 535,
     "share_service": 45.4,
@@ -794,57 +794,57 @@
     "share_serious": 2.7,
     "share_property": 21.7,
     "share_drugs": 3.3,
-    "b2_b3_c11": 28777,
+    "b2_b3_c11": 28801,
     "b2_b3_c11_share": 35.5,
-    "b2_b3_c11_violence": 3265,
+    "b2_b3_c11_violence": 3268,
     "b2_b3_c11_violence_share": 40.3,
-    "b2_b3_c11_serious": 949,
+    "b2_b3_c11_serious": 950,
     "b2_b3_c11_serious_share": 42.9,
     "peak_hour": 17,
     "quiet_hour": 4,
     "violence_peak_hour": 16,
     "month": [
-      6235,
-      5633,
-      6723,
-      6448,
-      7164,
-      6740,
-      7155,
-      7358,
-      7375,
-      7420,
-      6681,
-      6230
+      6239,
+      5637,
+      6724,
+      6449,
+      7168,
+      6745,
+      7158,
+      7365,
+      7380,
+      7429,
+      6693,
+      6238
     ],
     "families": [
       {
         "label": "MV crash / traffic",
-        "value": 13138
+        "value": 13139
       },
       {
         "label": "Investigate",
-        "value": 12450
+        "value": 12464
       },
       {
         "label": "Other service",
-        "value": 12345
+        "value": 12335
       },
       {
         "label": "Medical / sick assist",
-        "value": 10313
+        "value": 10333
       },
       {
         "label": "Larceny",
-        "value": 10244
+        "value": 10246
       },
       {
         "label": "Simple assault, threats or harassment",
-        "value": 5888
+        "value": 5897
       },
       {
         "label": "Vandalism / fraud",
-        "value": 4719
+        "value": 4740
       },
       {
         "label": "Drugs",
@@ -852,11 +852,11 @@
       },
       {
         "label": "Verbal dispute",
-        "value": 1743
+        "value": 1744
       },
       {
         "label": "Auto theft",
-        "value": 1677
+        "value": 1682
       },
       {
         "label": "Aggravated assault",
@@ -864,25 +864,25 @@
       },
       {
         "label": "Enforcement / warrants",
-        "value": 1346
+        "value": 1347
       }
     ],
     "workload": [
       {
         "label": "Service and administrative",
-        "value": 36851
+        "value": 36876
       },
       {
         "label": "Property crime",
-        "value": 17584
+        "value": 17611
       },
       {
         "label": "Motor vehicle",
-        "value": 13138
+        "value": 13139
       },
       {
         "label": "Selected offenses, assaults and threats",
-        "value": 8101
+        "value": 8110
       },
       {
         "label": "Drugs",
@@ -890,7 +890,7 @@
       },
       {
         "label": "Other crime and enforcement",
-        "value": 2054
+        "value": 2055
       },
       {
         "label": "Other",
@@ -900,11 +900,11 @@
     "top_desc": [
       {
         "label": "INVESTIGATE PERSON",
-        "value": 8935
+        "value": 8946
       },
       {
         "label": "SICK ASSIST",
-        "value": 7706
+        "value": 7705
       },
       {
         "label": "M/V - LEAVING SCENE - PROPERTY DAMAGE",
@@ -920,15 +920,15 @@
       },
       {
         "label": "INVESTIGATE PROPERTY",
-        "value": 3515
+        "value": 3518
       },
       {
         "label": "ASSAULT - SIMPLE",
-        "value": 3161
+        "value": 3162
       },
       {
         "label": "PROPERTY - LOST/ MISSING",
-        "value": 2965
+        "value": 2973
       },
       {
         "label": "DRUGS - POSSESSION/ SALE/ MANUFACTURING/ USE",
@@ -944,15 +944,15 @@
       },
       {
         "label": "M/V ACCIDENT - PROPERTY DAMAGE",
-        "value": 1782
+        "value": 1781
       },
       {
         "label": "VERBAL DISPUTE",
-        "value": 1743
+        "value": 1744
       },
       {
         "label": "LARCENY THEFT FROM MV - NON-ACCESSORY",
-        "value": 1713
+        "value": 1714
       },
       {
         "label": "M/V ACCIDENT - OTHER",
@@ -960,24 +960,89 @@
       }
     ]
   },
+  "matched_periods": {
+    "jan_jun": [
+      {
+        "year": 2025,
+        "reports": 38962,
+        "selected": 1006,
+        "sick": 4671,
+        "shop": 2039,
+        "victims": 58,
+        "fatal": 12,
+        "shots_rows": 297,
+        "shots_ids": 296
+      },
+      {
+        "year": 2026,
+        "reports": 41440,
+        "selected": 1069,
+        "sick": 6016,
+        "shop": 2237,
+        "victims": 55,
+        "fatal": 5,
+        "shots_rows": 214,
+        "shots_ids": 214
+      }
+    ],
+    "jan_nov": [
+      {
+        "year": 2025,
+        "reports": 74987,
+        "selected": 2089,
+        "sick": 8921,
+        "shop": 3992,
+        "victims": 114,
+        "fatal": 18,
+        "shots_rows": 561,
+        "shots_ids": 560
+      },
+      {
+        "year": 2026,
+        "reports": 77622,
+        "selected": 2064,
+        "sick": 10762,
+        "shop": 3960,
+        "victims": 107,
+        "fatal": 18,
+        "shots_rows": 383,
+        "shots_ids": 383
+      }
+    ]
+  },
+  "month_2026": [
+    6503,
+    6341,
+    7057,
+    6901,
+    7294,
+    7344,
+    7430,
+    7549,
+    7254,
+    7244,
+    6705,
+    2676
+  ],
   "y2026_ytd": {
-    "n": 51789,
-    "through_month": 8,
-    "through": "2026-08-15",
-    "victims": 86,
-    "victims_fatal": 13,
-    "victims_through": "2026-08-17",
-    "shots_rows": 278,
-    "shots_through": "2026-08-18",
-    "violence": 4994,
-    "serious": 1388,
-    "service": 24826,
-    "shop": 2752,
-    "sick": 7459,
-    "invest_person": 5684
+    "n": 80298,
+    "last_day_reports": 12,
+    "through_month": 12,
+    "through": "2026-12-13",
+    "victims": 107,
+    "victims_fatal": 18,
+    "victims_through": "2026-11-30",
+    "shots_rows": 391,
+    "shots_through": "2026-12-05",
+    "violence": 7768,
+    "serious": 2119,
+    "service": 38170,
+    "shop": 4088,
+    "sick": 11155,
+    "invest_person": 8746
   },
   "hour_2024": [
-    6605,
+    6625,
     1818,
     1700,
     1092,
@@ -985,12 +1050,12 @@
     851,
     1211,
     2121,
-    3211,
+    3213,
     3614,
     4102,
     4263,
-    4896,
-    4151,
+    4897,
+    4152,
     4198,
     3996,
     5036,
@@ -1003,7 +1068,7 @@
     2067
   ],
   "hour_violence_2024": [
-    768,
+    770,
     257,
     274,
     128,
@@ -1011,7 +1076,7 @@
     75,
     92,
     156,
-    278,
+    279,
     298,
     392,
     420,
@@ -1029,37 +1094,37 @@
     304
   ],
   "hour_2025": [
-    6271,
-    1838,
+    6310,
+    1839,
     1587,
-    1015,
+    1016,
     828,
     890,
     1241,
     2358,
-    3388,
-    4002,
-    4481,
+    3389,
+    4003,
+    4483,
     4521,
-    4937,
-    4278,
-    4403,
+    4947,
+    4279,
+    4406,
     4043,
-    5125,
-    5292,
+    5127,
+    5293,
     4837,
     4072,
     3736,
-    3206,
+    3207,
     2763,
     2050
   ],
   "hour_violence_2025": [
-    700,
+    704,
     259,
     258,
-    119,
-    77,
+    120,
+    78,
     75,
     114,
     179,
@@ -1067,7 +1132,7 @@
     305,
     333,
     366,
-    446,
+    449,
     375,
     441,
     445,
@@ -1081,56 +1146,56 @@
     245
   ],
   "weekday_2024": [
-    11559,
-    11845,
-    11588,
-    11467,
-    12085,
-    10821,
-    9759
+    11564,
+    11849,
+    11589,
+    11473,
+    12088,
+    10822,
+    9763
   ],
   "weekday_2025": [
-    12109,
-    11943,
-    12112,
-    11547,
-    12408,
-    11034,
-    10009
+    12118,
+    11948,
+    12132,
+    11555,
+    12416,
+    11043,
+    10013
   ],
   "month_2024": [
-    6144,
-    5838,
+    6147,
+    5839,
     5304,
     6468,
-    7172,
-    6851,
-    7035,
-    7113,
-    7060,
-    6829,
-    6539,
-    6771
+    7173,
+    6852,
+    7038,
+    7115,
+    7063,
+    6834,
+    6540,
+    6775
   ],
   "month_2025": [
-    6235,
-    5633,
-    6723,
-    6448,
-    7164,
-    6740,
-    7155,
-    7358,
-    7375,
-    7420,
-    6681,
-    6230
+    6239,
+    5637,
+    6724,
+    6449,
+    7168,
+    6745,
+    7158,
+    7365,
+    7380,
+    7429,
+    6693,
+    6238
   ],
   "district_profile_2024": [
     {
       "district": "D4 South End",
       "code": "D4",
-      "incidents": 11319,
+      "incidents": 11320,
       "violence": 1231,
       "serious": 329,
       "service": 4778,
@@ -1141,7 +1206,7 @@
     {
       "district": "B2 Roxbury",
       "code": "B2",
-      "incidents": 10540,
+      "incidents": 10541,
       "violence": 1266,
       "serious": 371,
       "service": 4547,
@@ -1152,10 +1217,10 @@
     {
       "district": "A1 Downtown",
       "code": "A1",
-      "incidents": 9342,
+      "incidents": 9345,
       "violence": 1198,
       "serious": 378,
-      "service": 3871,
+      "service": 3872,
       "shoplifting": 692,
       "violence_pct": 12.8,
       "service_pct": 41.4
@@ -1163,10 +1228,10 @@
     {
       "district": "C11 Dorchester",
       "code": "C11",
-      "incidents": 9276,
-      "violence": 1091,
+      "incidents": 9283,
+      "violence": 1092,
       "serious": 324,
-      "service": 3527,
+      "service": 3530,
       "shoplifting": 509,
       "violence_pct": 11.8,
       "service_pct": 38.0
@@ -1174,7 +1239,7 @@
     {
       "district": "B3 Mattapan",
       "code": "B3",
-      "incidents": 8124,
+      "incidents": 8127,
       "violence": 1010,
       "serious": 291,
       "service": 3875,
@@ -1185,10 +1250,10 @@
     {
       "district": "C6 South Boston",
       "code": "C6",
-      "incidents": 6486,
+      "incidents": 6489,
       "violence": 655,
       "serious": 194,
-      "service": 2550,
+      "service": 2552,
       "shoplifting": 334,
       "violence_pct": 10.1,
       "service_pct": 39.3
@@ -1207,10 +1272,10 @@
     {
       "district": "E13 Jamaica Plain",
       "code": "E13",
-      "incidents": 4746,
-      "violence": 475,
+      "incidents": 4750,
+      "violence": 476,
       "serious": 116,
-      "service": 2149,
+      "service": 2151,
       "shoplifting": 165,
       "violence_pct": 10.0,
       "service_pct": 45.3
@@ -1229,10 +1294,10 @@
     {
       "district": "E18 Hyde Park",
       "code": "E18",
-      "incidents": 4143,
+      "incidents": 4144,
       "violence": 427,
       "serious": 100,
-      "service": 1967,
+      "service": 1968,
       "shoplifting": 103,
       "violence_pct": 10.3,
       "service_pct": 47.5
@@ -1240,8 +1305,8 @@
     {
       "district": "E5 West Roxbury",
       "code": "E5",
-      "incidents": 3738,
-      "violence": 371,
+      "incidents": 3739,
+      "violence": 372,
       "serious": 68,
       "service": 1749,
       "shoplifting": 134,
@@ -1275,10 +1340,10 @@
     {
       "district": "D4 South End",
       "code": "D4",
-      "incidents": 12762,
-      "violence": 1179,
+      "incidents": 12771,
+      "violence": 1181,
       "serious": 315,
-      "service": 5547,
+      "service": 5551,
       "shoplifting": 1559,
       "violence_pct": 9.2,
       "service_pct": 43.5
@@ -1286,10 +1351,10 @@
     {
       "district": "B2 Roxbury",
       "code": "B2",
-      "incidents": 10845,
-      "violence": 1288,
-      "serious": 351,
-      "service": 4878,
+      "incidents": 10855,
+      "violence": 1290,
+      "serious": 352,
+      "service": 4883,
       "shoplifting": 307,
       "violence_pct": 11.9,
       "service_pct": 45.0
@@ -1297,10 +1362,10 @@
     {
       "district": "C11 Dorchester",
       "code": "C11",
-      "incidents": 9825,
-      "violence": 1003,
+      "incidents": 9837,
+      "violence": 1004,
       "serious": 287,
-      "service": 4144,
+      "service": 4149,
       "shoplifting": 531,
       "violence_pct": 10.2,
       "service_pct": 42.2
@@ -1308,21 +1373,21 @@
     {
       "district": "A1 Downtown",
       "code": "A1",
-      "incidents": 9158,
-      "violence": 1048,
+      "incidents": 9166,
+      "violence": 1050,
       "serious": 314,
-      "service": 3873,
+      "service": 3875,
       "shoplifting": 770,
-      "violence_pct": 11.4,
+      "violence_pct": 11.5,
       "service_pct": 42.3
     },
     {
       "district": "B3 Mattapan",
       "code": "B3",
-      "incidents": 8107,
+      "incidents": 8109,
       "violence": 974,
       "serious": 311,
-      "service": 3927,
+      "service": 3928,
       "shoplifting": 142,
       "violence_pct": 12.0,
       "service_pct": 48.4
@@ -1330,10 +1395,10 @@
     {
       "district": "C6 South Boston",
       "code": "C6",
-      "incidents": 6849,
-      "violence": 653,
+      "incidents": 6854,
+      "violence": 654,
       "serious": 175,
-      "service": 2875,
+      "service": 2876,
       "shoplifting": 368,
       "violence_pct": 9.5,
       "service_pct": 42.0
@@ -1341,10 +1406,10 @@
     {
       "district": "D14 Brighton",
       "code": "D14",
-      "incidents": 5398,
+      "incidents": 5403,
       "violence": 406,
-      "serious": 93,
-      "service": 2539,
+      "serious": 92,
+      "service": 2541,
       "shoplifting": 124,
       "violence_pct": 7.5,
       "service_pct": 47.0
@@ -1352,18 +1417,18 @@
     {
       "district": "E13 Jamaica Plain",
       "code": "E13",
-      "incidents": 4994,
+      "incidents": 4996,
       "violence": 439,
       "serious": 104,
-      "service": 2479,
+      "service": 2481,
       "shoplifting": 178,
       "violence_pct": 8.8,
-      "service_pct": 49.6
+      "service_pct": 49.7
     },
     {
       "district": "A7 East Boston",
       "code": "A7",
-      "incidents": 4126,
+      "incidents": 4130,
       "violence": 335,
       "serious": 82,
       "service": 2092,
@@ -1374,18 +1439,18 @@
     {
       "district": "E18 Hyde Park",
       "code": "E18",
-      "incidents": 4081,
+      "incidents": 4084,
       "violence": 390,
       "serious": 103,
-      "service": 1983,
+      "service": 1986,
       "shoplifting": 100,
-      "violence_pct": 9.6,
+      "violence_pct": 9.5,
       "service_pct": 48.6
     },
     {
       "district": "E5 West Roxbury",
       "code": "E5",
-      "incidents": 3584,
+      "incidents": 3586,
       "violence": 280,
       "serious": 43,
       "service": 1838,
@@ -1396,13 +1461,13 @@
     {
       "district": "A15 Charlestown",
       "code": "A15",
-      "incidents": 1200,
-      "violence": 87,
+      "incidents": 1201,
+      "violence": 88,
       "serious": 30,
       "service": 583,
       "shoplifting": 11,
-      "violence_pct": 7.2,
-      "service_pct": 48.6
+      "violence_pct": 7.3,
+      "service_pct": 48.5
     },
     {
       "district": "External",
@@ -1425,9 +1490,9 @@
       10442,
       9929,
       10031,
-      10337,
-      10540,
-      10845
+      10338,
+      10541,
+      10855
     ],
     "C11 Dorchester": [
       12038,
@@ -1437,9 +1502,9 @@
       8992,
       9119,
       9136,
-      9073,
-      9276,
-      9825
+      9076,
+      9283,
+      9837
     ],
     "D4 South End": [
       11562,
@@ -1449,9 +1514,9 @@
       9283,
       9245,
       9592,
-      10408,
-      11319,
-      12762
+      10409,
+      11320,
+      12771
     ],
     "B3 Mattapan": [
       9779,
@@ -1462,8 +1527,8 @@
       7422,
       7316,
       7903,
-      8124,
-      8107
+      8127,
+      8109
     ],
     "A1 Downtown": [
       9338,
@@ -1473,9 +1538,9 @@
       7013,
       8085,
       8520,
-      9557,
-      9342,
-      9158
+      9559,
+      9345,
+      9166
     ],
     "C6 South Boston": [
       6304,
@@ -1485,9 +1550,9 @@
       5440,
       6020,
       6097,
-      6660,
-      6486,
-      6849
+      6661,
+      6489,
+      6854
     ],
     "D14 Brighton": [
       5879,
@@ -1499,7 +1564,7 @@
       5654,
       5672,
       5428,
-      5398
+      5403
     ],
     "E13 Jamaica Plain": [
       5001,
@@ -1510,8 +1575,8 @@
       3802,
       4295,
       4716,
-      4746,
-      4994
+      4750,
+      4996
     ],
     "E18 Hyde Park": [
       4750,
@@ -1521,9 +1586,9 @@
       4177,
       3995,
       4109,
-      4234,
-      4143,
-      4081
+      4235,
+      4144,
+      4084
     ],
     "A7 East Boston": [
       3706,
@@ -1535,7 +1600,7 @@
       3719,
       4102,
       4289,
-      4126
+      4130
     ],
     "E5 West Roxbury": [
       3733,
@@ -1545,9 +1610,9 @@
       3595,
       3326,
       3682,
-      3749,
-      3738,
-      3584
+      3750,
+      3739,
+      3586
     ],
     "A15 Charlestown": [
       1823,
@@ -1559,7 +1624,7 @@
       1461,
       1367,
       1392,
-      1200
+      1201
     ]
   },
   "area_violence": {
@@ -1573,7 +1638,7 @@
       1084,
       1328,
       1266,
-      1288
+      1290
     ],
     "C11 Dorchester": [
       1705,
@@ -1584,8 +1649,8 @@
       1041,
       975,
       1042,
-      1091,
-      1003
+      1092,
+      1004
     ],
     "D4 South End": [
       1436,
@@ -1597,7 +1662,7 @@
       992,
       1198,
       1231,
-      1179
+      1181
     ],
     "B3 Mattapan": [
       1548,
@@ -1619,9 +1684,9 @@
       918,
       1086,
       1132,
-      1159,
+      1160,
       1198,
-      1048
+      1050
     ],
     "C6 South Boston": [
       769,
@@ -1633,7 +1698,7 @@
       745,
       794,
       655,
-      653
+      654
     ],
     "D14 Brighton": [
       619,
@@ -1656,7 +1721,7 @@
       402,
       443,
       522,
-      475,
+      476,
       439
     ],
     "E18 Hyde Park": [
@@ -1692,7 +1757,7 @@
       321,
       365,
       401,
-      371,
+      372,
       280
     ],
     "A15 Charlestown": [
@@ -1705,7 +1770,7 @@
       124,
       118,
       129,
-      87
+      88
     ]
   },
   "area_serious": {
@@ -1719,7 +1784,7 @@
       343,
       357,
       371,
-      351
+      352
     ],
     "C11 Dorchester": [
       515,
@@ -1791,7 +1856,7 @@
       119,
       110,
       114,
-      93
+      92
     ],
     "E13 Jamaica Plain": [
       184,
@@ -1865,7 +1930,7 @@
       4448,
       4503,
       4547,
-      4878
+      4883
     ],
     "Motor vehicle": [
       2387,
@@ -1887,9 +1952,9 @@
       2438,
       2039,
       1904,
-      1879,
-      2047,
-      2122
+      1880,
+      2048,
+      2124
     ],
     "Selected offenses, assaults and threats": [
       2262,
@@ -1901,7 +1966,7 @@
       1084,
       1328,
       1266,
-      1288
+      1290
     ],
     "Drugs": [
       502,
@@ -1925,7 +1990,7 @@
       363,
       321,
       360,
-      366
+      367
     ],
     "Other": [
       320,
@@ -1943,15 +2008,15 @@
   "repeat_streets_2024": [
     {
       "label": "HARRISON AVE (D4)",
-      "value": 2813
+      "value": 2814
     },
     {
       "label": "GIBSON ST (C11)",
-      "value": 2766
+      "value": 2771
     },
     {
       "label": "BLUE HILL AVE (B3)",
-      "value": 2615
+      "value": 2618
     },
     {
       "label": "WASHINGTON ST (B2)",
@@ -1963,23 +2028,23 @@
     },
     {
       "label": "W BROADWAY (C6)",
-      "value": 1674
+      "value": 1676
     },
     {
       "label": "HYDE PARK AVE (E18)",
-      "value": 1526
+      "value": 1527
     },
     {
       "label": "WASHINGTON ST (E13)",
-      "value": 1514
+      "value": 1518
     },
     {
       "label": "CENTRE ST (E5)",
-      "value": 1393
+      "value": 1394
     },
     {
       "label": "SUDBURY ST (A1)",
-      "value": 1367
+      "value": 1368
     },
     {
       "label": "BOYLSTON ST (D4)",
@@ -1993,27 +2058,27 @@
   "repeat_streets_2025": [
     {
       "label": "HARRISON AVE (D4)",
-      "value": 3123
+      "value": 3131
     },
     {
       "label": "GIBSON ST (C11)",
-      "value": 2691
+      "value": 2701
     },
     {
       "label": "BLUE HILL AVE (B3)",
-      "value": 2379
+      "value": 2380
     },
     {
       "label": "WASHINGTON ST (E13)",
-      "value": 1727
+      "value": 1729
     },
     {
       "label": "WASHINGTON ST (D14)",
-      "value": 1691
+      "value": 1696
     },
     {
       "label": "W BROADWAY (C6)",
-      "value": 1687
+      "value": 1692
     },
     {
       "label": "BOYLSTON ST (D4)",
@@ -2021,23 +2086,23 @@
     },
     {
       "label": "WASHINGTON ST (B2)",
-      "value": 1432
+      "value": 1434
     },
     {
       "label": "SUDBURY ST (A1)",
-      "value": 1417
+      "value": 1424
     },
     {
       "label": "HYDE PARK AVE (E18)",
-      "value": 1359
+      "value": 1362
     },
     {
       "label": "CENTRE ST (E5)",
-      "value": 1329
+      "value": 1331
     },
     {
       "label": "E EAGLE ST (A7)",
-      "value": 865
+      "value": 869
     }
   ],
   "repeat_violence_streets": [
@@ -2047,11 +2112,11 @@
     },
     {
       "label": "GIBSON ST (C11)",
-      "value": 285
+      "value": 286
     },
     {
       "label": "HARRISON AVE (D4)",
-      "value": 276
+      "value": 278
     },
     {
       "label": "WASHINGTON ST (B2)",
@@ -2063,19 +2128,19 @@
     },
     {
       "label": "W BROADWAY (C6)",
-      "value": 144
+      "value": 145
     },
     {
       "label": "HYDE PARK AVE (E18)",
       "value": 132
     },
     {
-      "label": "BOYLSTON ST (D4)",
-      "value": 124
+      "label": "SUDBURY ST (A1)",
+      "value": 125
     },
     {
-      "label": "SUDBURY ST (A1)",
-      "value": 123
+      "label": "BOYLSTON ST (D4)",
+      "value": 124
     },
     {
       "label": "WASHINGTON ST (D14)",
@@ -2119,7 +2184,7 @@
   "repeat_service_streets": [
     {
       "label": "HARRISON AVE (D4)",
-      "value": 1308
+      "value": 1311
     },
     {
       "label": "BLUE HILL AVE (B3)",
@@ -2127,23 +2192,23 @@
     },
     {
       "label": "GIBSON ST (C11)",
-      "value": 833
+      "value": 837
     },
     {
       "label": "WASHINGTON ST (E13)",
-      "value": 669
+      "value": 671
     },
     {
       "label": "HYDE PARK AVE (E18)",
-      "value": 584
+      "value": 587
     },
     {
       "label": "WASHINGTON ST (D14)",
-      "value": 551
+      "value": 553
     },
     {
       "label": "SUDBURY ST (A1)",
-      "value": 548
+      "value": 550
     },
     {
       "label": "CENTRE ST (E5)",
@@ -2585,15 +2650,15 @@
     "districts": [
       {
         "label": "B2 Roxbury",
-        "value": 2635
+        "value": 2638
       },
       {
         "label": "B3 Mattapan",
-        "value": 2414
+        "value": 2415
       },
       {
         "label": "C11 Dorchester",
-        "value": 1870
+        "value": 1866
       },
       {
         "label": "E13 Jamaica Plain",
@@ -2636,8 +2701,9 @@
   "guns": {
     "span": {
       "min": "2014-08-20",
-      "max": "2026-08-28"
+      "max": "2026-12-13"
     },
+    "last_row": "2026-12-15",
     "by_year": {
       "2014": {
         "crime": 146,
@@ -2712,10 +2778,10 @@
         "days": 365
       },
       "2026": {
-        "crime": 362,
-        "safeguard": 219,
+        "crime": 521,
+        "safeguard": 327,
         "buyback": 0,
-        "days": 240
+        "days": 347
       }
     }
   }

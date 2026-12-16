@@ -6,17 +6,17 @@ export default function BostonFoodSafetyBriefing() {
   return (
     <Stack gap={16}>
       <H1>Boston food inspection outcomes</H1>
-      <Text>In 2025, Boston recorded 12,024 pass/fail outcomes. Of these, 5,003 failed (41.6%), compared with 3,738 of 9,800 (38.1%) in 2019.</Text>
+      <Text>In 2025, Boston recorded 12,020 pass/fail outcomes. Of these, 5,001 failed (41.6%), compared with 3,740 of 9,805 (38.1%) in 2019.</Text>
       <H3>Pass/fail outcomes by calendar year</H3>
       <LineChart categories={years} height={220}
-        series={[{ name: "Outcomes", data: [9848, 8880, 8820, 9583, 10642, 9725, 10421, 9800, 7310, 10901, 11904, 10573, 11161, 12024], tone: "info" }]} />
+        series={[{ name: "Outcomes", data: [9848, 8880, 8820, 9583, 10642, 9726, 10424, 9805, 7313, 10905, 11908, 10574, 11162, 12020], tone: "info" }]} />
       <H3>Failure share of pass/fail outcomes</H3>
       <LineChart categories={years} height={220} valueSuffix="%"
-        series={[{ name: "Failure share", data: [37.7, 37.0, 39.0, 40.2, 42.2, 36.6, 38.7, 38.1, 37.3, 38.2, 41.0, 39.1, 42.5, 41.6], tone: "warning" }]} />
+        series={[{ name: "Failure share", data: [37.7, 37.0, 39.0, 40.2, 42.2, 36.6, 38.7, 38.1, 37.2, 38.2, 41.1, 39.1, 42.4, 41.6], tone: "warning" }]} />
       <Text>HE_Filed counts as passing with minor violations. Administrative results are separate.
         Repeated visits can contribute multiple outcomes per license.</Text>
-      <Text>The busiest hour for recording results began at 11 a.m. Boston time (2,656 events). The clock covers all 12,414 recorded events in 2025.</Text>
-      <Text>The 2026 extract ends on 2026-08-28. The charts show complete years only.</Text>
+      <Text>The busiest hour for recording results began at 11 a.m. Boston time (2,656 events). The clock covers all 12,409 recorded events in 2025.</Text>
+      <Text>The 2026 extract ends on 2026-12-14. The charts show complete years only.</Text>
       <Text>Explore the aggregate filters and methodology at https://dharit13.github.io/boston_public_data_analysis/food-safety/</Text>
     </Stack>
   );

@@ -39,13 +39,13 @@
 
   <div id="summary" class="tab-panel active">
 <h2>Food inspection outcomes in 2025</h2>
-<p>In 2025, Boston recorded 12,024 pass/fail outcomes. Of these, 5,003 failed (41.6%), compared with 3,738 of 9,800 (38.1%) in 2019.</p>
-<div class="stats"><div class="stat"><div class="stat-val">12,024</div><div class="stat-label">Pass/fail outcomes</div></div>
-<div class="stat"><div class="stat-val">7,021</div><div class="stat-label">Passes, including minor violations</div></div>
-<div class="stat"><div class="stat-val">5,003</div><div class="stat-label">Failures</div></div>
+<p>In 2025, Boston recorded 12,020 pass/fail outcomes. Of these, 5,001 failed (41.6%), compared with 3,740 of 9,805 (38.1%) in 2019.</p>
+<div class="stats"><div class="stat"><div class="stat-val">12,020</div><div class="stat-label">Pass/fail outcomes</div></div>
+<div class="stat"><div class="stat-val">7,019</div><div class="stat-label">Passes, including minor violations</div></div>
+<div class="stat"><div class="stat-val">5,001</div><div class="stat-label">Failures</div></div>
 <div class="stat"><div class="stat-val">41.6%</div><div class="stat-label">Failure share</div></div></div>
-<p>The full file contains 12,414 result events for 2025. We report the
-390 records without a pass or failure separately.
+<p>The full file contains 12,409 result events for 2025. We report the
+389 records without a pass or failure separately.
 The busiest hour for recording results began at 11 a.m. Boston time (2,656 events).</p>
     <div class="grid-2">
       <div>
@@ -163,7 +163,7 @@ The busiest hour for recording results began at 11 a.m. Boston time (2,656 event
   <div id="notes" class="tab-panel">
     <h2>How to read these figures</h2>
     <p id="quality"></p>
-    <p>Records with the same license number and result timestamp to the second count once. When a license number is missing, the script falls back to the business name. The source can include multiple violation rows or no violation code for a single result. Conflicting result codes remain in all-event totals only.</p>
+    <p>The City can revise historical records. This edition uses one inspection extract for all reported years. Records with the same license number and result timestamp to the second count once. When a license number is missing, the script falls back to the business name. The source can include multiple violation rows or no violation code for a single result. Conflicting result codes remain in all-event totals only.</p>
     <p>We convert timestamps carrying offsets to America/New_York before grouping. Offset-free values keep their supplied time. The calendar-year comparison ends in 2025. Rates are rounded to one decimal place after aggregation.</p>
     <p>Passes include HE_Pass and HE_Filed. Failures include HE_Fail, HE_FailExt, HE_FAILNOR, Fail and Failed. HE_NotReq means the inspection was not required. We keep hearings, closures, suspensions, out-of-business and miscellaneous records separate. The higher-star calculation requires a failed result and a row marked Fail in the <code>viol_status</code> field with two or three stars in <code>viol_level</code>.</p>
     <p>We use the City’s FS, FT, RF and MFW license codes for the annual mix. The license filters combine these codes with business name matching, including public lists of grocery, ice cream and variety stores. These inferred categories can misclassify businesses. No name matching changes the citywide outcome counts.</p>
@@ -260,9 +260,10 @@ function selectPattern() {
 time.addEventListener("change", selectPattern);
 category.addEventListener("change", selectPattern);
 selectPattern();
-put("licenseSnapshot", "The separate snapshot contains " + num(S.active_licenses) + " active licenses (" +
+put("licenseSnapshot", "The separate snapshot contains " + num(S.active_licenses) + " active license rows (" +
     S.license_cats.map(r => r.label + " " + num(r.value)).join(", ") +
-    "). It covers eating and drinking establishments and take-out. The inspection histories also cover retail and mobile food.");
+    "). They represent " + num(q.lic_distinct_name_address_zip_category) +
+    " distinct combinations of business name, address, ZIP and category. Rows sharing those fields can have different license dates. The file lacks a license ID, so the number of unique businesses is unknown. The inspection histories also cover retail and mobile food.");
 put("quality", "The City extract spans " + q.insp_min + " through " + q.insp_max +
     ". We retained " + num(q.insp_kept_rows) + " of " + num(q.insp_raw) + " rows and excluded " +
     num(q.insp_drop) + " rows without an in-range result date. The retained rows represent " + num(q.insp_kept) +

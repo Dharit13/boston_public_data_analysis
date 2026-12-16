@@ -1,357 +1,502 @@
 {
   "311-service-requests": {
     "311-legacy-2016.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:22:47.703662",
       "raw_rows": 210483,
       "resource_id": "b7ea6b1b-3ca4-4c5b-9713-6dc1db52379a",
-      "sha256": "a4376441789c6193cad9cec5b5f82427a3564ce40e697969c4689c2f4df31177",
-      "size": 116160833,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=b7ea6b1b-3ca4-4c5b-9713-6dc1db52379a"
+      "sha256": "3fb2cd1472bbc4537d511a428c97ea081d41af7e69af7d5adbc8e102a558f9eb",
+      "size": 114129461,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2017.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:24:36.096038",
       "raw_rows": 245475,
       "resource_id": "30022137-709d-465e-baae-ca155b51927d",
-      "sha256": "2582e0f7413a2c09824e6a8fbac194e83d6c39a6cd3a53379faa30446ef33000",
-      "size": 137274517,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=30022137-709d-465e-baae-ca155b51927d"
+      "sha256": "d67e9a840fbeafba045412db12e43a3eb7f9b402109810722abefbf670858318",
+      "size": 134864651,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2018.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:25:25.994009",
       "raw_rows": 257610,
       "resource_id": "2be28d90-3a90-4af1-a3f6-f28c1e25880a",
-      "sha256": "5bd7c58474628bc83be6a573a36817c482f84156c777ffd5ff36b4fe94428ef0",
-      "size": 143081632,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=2be28d90-3a90-4af1-a3f6-f28c1e25880a"
+      "sha256": "b296b455684dddcfdcd26272b4e4cc6168b3d9355eaa873c7141ff771be735d6",
+      "size": 140484730,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2019.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:25:43.558288",
       "raw_rows": 253782,
       "resource_id": "ea2e4696-4a2d-429c-9807-d02eb92e0222",
-      "sha256": "744a2d9feec72fd7b16af607bdfaf8d7cdf0d1d81813516e1bcb7bb01ddc8a72",
-      "size": 139757052,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=ea2e4696-4a2d-429c-9807-d02eb92e0222"
+      "sha256": "12ce25aba8799c1ff9b63320e9ecdc216578fe9b880a6541444c024d93d4e268",
+      "size": 137264465,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2020.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:25:57.862781",
       "raw_rows": 246165,
       "resource_id": "6ff6a6fd-3141-4440-a880-6f60a37fe789",
-      "sha256": "f7463f8744473929e4c782b4ad59987515bc4fd771ea87ac1cbe75fae9dd1686",
-      "size": 137504469,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=6ff6a6fd-3141-4440-a880-6f60a37fe789"
+      "sha256": "56f26a0ad25c88221f1d02f9230af96cc84ba63839057d802768f5c443f26b87",
+      "size": 135116538,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2021.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:26:42.607675",
       "raw_rows": 269665,
       "resource_id": "f53ebccd-bc61-49f9-83db-625f209c95f5",
-      "sha256": "2ba7c6c74aea26611c5a87eb65bfb0ea7257897f84247c9db43efa880f691c42",
-      "size": 160127412,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=f53ebccd-bc61-49f9-83db-625f209c95f5"
+      "sha256": "cfe64d02506f5d83a7b8c2b3f609fa259de485c337558fba7df5c52fc2b9adbf",
+      "size": 157572084,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2022.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:26:58.130913",
       "raw_rows": 272931,
       "resource_id": "81a7b022-f8fc-4da5-80e4-b160058ca207",
-      "sha256": "6007da310cff412a41ac8512dd26499f1d1e7762daa75067e3bc741bc61dbaf2",
-      "size": 162142542,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=81a7b022-f8fc-4da5-80e4-b160058ca207"
+      "sha256": "32bb9785b6f14721230d305969a8778b28a32aced37b58732cdfc75a451f3994",
+      "size": 159498499,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2023.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:27:26.805931",
       "raw_rows": 307791,
       "resource_id": "e6013a93-1321-4f2a-bf91-8d8a02f1e62f",
-      "sha256": "5e35a52e01d90563d4568fea6cf6ab922704cb922c322e5861960b76bfcd959f",
-      "size": 189012931,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=e6013a93-1321-4f2a-bf91-8d8a02f1e62f"
+      "sha256": "1ceb3d99569e3ad49418ec6c0bad7baa582512d8db07b90264e488b17045578b",
+      "size": 185865591,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2024.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:27:27.630670",
       "raw_rows": 306756,
       "resource_id": "dff4d804-5031-443a-8409-8344efd0e5c8",
-      "sha256": "0dec3636bc1ddc55c5c431975bce793ca6f7515faa09980f28d6f2c3840b9fd8",
-      "size": 186840797,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=dff4d804-5031-443a-8409-8344efd0e5c8"
+      "sha256": "8d623c7eb67e0477e54114031a8ba04234b127d623a233e04657ad72f5fca1b8",
+      "size": 183876752,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2025.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-09-18T01:27:22.633344",
       "raw_rows": 276093,
       "resource_id": "9d7c2214-4709-478a-a2e8-fb2020a5bb94",
-      "sha256": "87022a5aa0ce7494200bf5f20ec9effa4e275c2c63e1f6fd1d27e520afc7f494",
-      "size": 163523201,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=9d7c2214-4709-478a-a2e8-fb2020a5bb94"
+      "sha256": "ff68dc059782e5663a768d6987a1dc18b048a3c9bab1a87d00a04dbd2531611b",
+      "size": 161010700,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-legacy-2026.csv": {
-      "raw_rows": 172886,
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:30:20.951569",
+      "raw_rows": 191730,
       "resource_id": "1a0b420d-99f1-4887-9851-990b2a5a6e17",
-      "sha256": "58b3de946a78f5891b552d6153fac9cccaeded6325359ef85da70a7ce8438b6f",
-      "size": 99673506,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=1a0b420d-99f1-4887-9851-990b2a5a6e17"
+      "sha256": "e8d6e359ca96737b96a8dd9d870a3bf683b1fa13e8f6bab0f739c840978f5349",
+      "size": 107959504,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     },
     "311-new-system.csv": {
-      "raw_rows": 46436,
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:27:16.518823",
+      "raw_rows": 109646,
       "resource_id": "254adca6-64ab-4c5c-9fc0-a6da622be185",
-      "sha256": "80750f7a758b0b79111d66ade115903ba7d747a740230b19dc72c44099689557",
-      "size": 16421787,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=254adca6-64ab-4c5c-9fc0-a6da622be185"
+      "sha256": "7dfe88c7476f3ae36a0505643fc22e628b036d033b5cae327024f6dc9561d488",
+      "size": 37181255,
+      "source": "https://data.boston.gov/dataset/311-service-requests"
     }
   },
   "building-permits": {
     "building-permits.csv": {
-      "raw_rows": 661589,
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:28:50.642335",
+      "raw_rows": 672509,
       "resource_id": "6ddcd912-32a0-43df-9908-63574f8c7e77",
-      "sha256": "2b676b72745c5c5b5aace07b99600193f66f316a5d9c64c9f19f76afc1ae7478",
-      "size": 238094838,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=6ddcd912-32a0-43df-9908-63574f8c7e77"
+      "sha256": "8804214992d6aac2918618ba8c61203b02d2e0fc7b80bf462c2c5798ff882f34",
+      "size": 242248784,
+      "source": "https://data.boston.gov/dataset/approved-building-permits"
     },
     "zba-tracker.csv": {
-      "raw_rows": 16394,
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:28:01.938527",
+      "raw_rows": 16645,
       "resource_id": "0f0fa8c2-87ba-45d6-a876-0d177dd02512",
-      "sha256": "813c10cb571e66c59a5bc8d3222fb974ca4c9e5db61b8587d4698000c2987ae5",
-      "size": 6338150,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=0f0fa8c2-87ba-45d6-a876-0d177dd02512"
+      "sha256": "fc06ac7fcb7ad19c67b9c7ab10abe335b00f68eedb99925af3c7e44daf1499dc",
+      "size": 6457014,
+      "source": "https://data.boston.gov/dataset/zoning-board-of-appeal-tracker"
     }
   },
   "crime-incidents": {
     "tmp2o7bnkk5.csv": {
-      "raw_rows": 3675,
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:30:02.264019",
+      "raw_rows": 3784,
       "resource_id": "a3d2260f-8a41-4e95-9134-d14711b0f954",
-      "sha256": "e63b6da78e444812e0e510ed8a7e20de793510bd4e0fe4a0c8121d65b02ae8c4",
-      "size": 62646,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=a3d2260f-8a41-4e95-9134-d14711b0f954"
+      "sha256": "d432a4dc12773627328d350ccf02ad6c04c3cf85e48e55f3f8487dfa6f73cfc2",
+      "size": 64500,
+      "source": "https://data.boston.gov/dataset/boston-police-department-firearm-recovery-counts"
     },
     "tmp3apxsafn.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-01-11T07:07:58.952183",
       "raw_rows": 101338,
       "resource_id": "64ad0053-842c-459b-9833-ff53d568f2e3",
       "sha256": "739edaacd43c8b87e8b7f4e693f57f97334fd4ad570759653675f27ae2918ba2",
       "size": 18056131,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=64ad0053-842c-459b-9833-ff53d568f2e3"
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmp3ochjtdc.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-01-11T07:05:33.212172",
       "raw_rows": 99430,
       "resource_id": "b6c4e2c3-7b1e-4f4a-b019-bef8c6a0e882",
       "sha256": "0eaa3d216c6642b41754b32c4bf81d6e99c3a58b0796bc143bc54147e6f5a568",
       "size": 17704002,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=b6c4e2c3-7b1e-4f4a-b019-bef8c6a0e882"
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmp6w6ts2d7.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-01-11T07:11:35.630482",
       "raw_rows": 87184,
       "resource_id": "34e0ae6b-8c94-4998-ae9e-1b51551fe9ba",
       "sha256": "78ca9758785b5200f61cafebc8c381651dfa6645879bfc4fd3d13539b31aa2fc",
       "size": 14055279,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=34e0ae6b-8c94-4998-ae9e-1b51551fe9ba"
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmpdfeo3qy2.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-01-11T07:16:12.699142",
       "raw_rows": 73852,
       "resource_id": "313e56df-6d77-49d2-9c49-ee411f10cf58",
       "sha256": "7027effcee653265154d6758b1a5867f69659e34b8301549fe718ba389e41bd6",
       "size": 13201623,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=313e56df-6d77-49d2-9c49-ee411f10cf58"
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmpf_uzkqpk.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-01-11T07:09:56.743489",
       "raw_rows": 98888,
       "resource_id": "e86f8e38-a23c-4c1a-8455-c8f94210a8f1",
       "sha256": "dcfe8337c736b38eb6b6e3bba63b78de1352eddada467dac98c16d774c966658",
       "size": 17694727,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=e86f8e38-a23c-4c1a-8455-c8f94210a8f1"
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmpfap3hfze.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-01-11T07:14:46.097414",
       "raw_rows": 71721,
       "resource_id": "f4495ee9-c42c-4019-82c1-d067f07e45d2",
       "sha256": "04b50b4876d746d49683ab22e8c35e9241839d12268fdb0405597094d3e0d8ed",
       "size": 12941444,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=f4495ee9-c42c-4019-82c1-d067f07e45d2"
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmpk63d1583.csv": {
-      "raw_rows": 9533,
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:30:45.535502",
+      "raw_rows": 9646,
       "resource_id": "c1e4e6ac-8a84-4b48-8a23-7b2645a32ede",
-      "sha256": "9e1eae6b406454bead2401fc653abf549603c1c966c22f0f001345bec263320c",
-      "size": 370538,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=c1e4e6ac-8a84-4b48-8a23-7b2645a32ede"
+      "sha256": "9121a15d6cea4faa3c774fc565716f1f809b7dde7ce1403235eb40298ede2a7f",
+      "size": 374861,
+      "source": "https://data.boston.gov/dataset/shots-fired"
     },
     "tmpkd_w64k_.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-01-11T07:13:05.304465",
       "raw_rows": 70894,
       "resource_id": "be047094-85fe-4104-a480-4fa3d03f9623",
       "sha256": "25a54ca00b8513f526e02e97c5b05ce7db0638603d2d77cbcb9b3757aa0abac4",
       "size": 12626067,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=be047094-85fe-4104-a480-4fa3d03f9623"
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmptxprphg5.csv": {
-      "raw_rows": 2250,
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:30:44.497936",
+      "raw_rows": 2271,
       "resource_id": "73c7e069-701f-4910-986d-b950f46c91a1",
-      "sha256": "7ace3d40dfc6037be36bab27c094de88c033a51550072bc9bdffc5c2c0b7c992",
-      "size": 215196,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=73c7e069-701f-4910-986d-b950f46c91a1"
+      "sha256": "2df86584eeb40a934ec50deb05ed2f07b15f8c115687a600ddcf44b525d43881",
+      "size": 217616,
+      "source": "https://data.boston.gov/dataset/shootings"
     },
     "tmpxjuw4lyi.csv": {
-      "raw_rows": 290130,
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:30:51.040822",
+      "raw_rows": 318736,
       "resource_id": "b973d8cb-eeb2-4e7e-99da-c92938efc9c0",
-      "sha256": "87079cf798724ce022a7afefd41a50cdd810601861106a77c979aa50a5cda615",
-      "size": 53551563,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=b973d8cb-eeb2-4e7e-99da-c92938efc9c0"
+      "sha256": "062f2df871a12adf446ea3932ba039ffb70751ef0a29d67afc368c8d348870b7",
+      "size": 58033315,
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     },
     "tmpzr3l5bxw.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-01-11T07:02:33.096391",
       "raw_rows": 53597,
       "resource_id": "792031bf-b9bb-467c-b118-fe795befdf00",
       "sha256": "b36176fb45195df2d488d5b311e67e0e9f90e81cdca76e3178a8c3fb5b5a090c",
       "size": 9677368,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=792031bf-b9bb-467c-b118-fe795befdf00"
+      "source": "https://data.boston.gov/dataset/crime-incident-reports-august-2015-to-date-source-new-system"
     }
   },
   "employee-earnings": {
     "allemployeescy2019_feb19_20final-all.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2020-05-05T20:30:47.715574",
       "raw_rows": 23312,
       "resource_id": "3bdfe6dc-3a81-49ce-accc-22161e2f7e74",
       "sha256": "000a494be16d422eef3f594c258aa29ce6514ba991b5fd1ca230515fee33eee6",
       "size": 3372412,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=3bdfe6dc-3a81-49ce-accc-22161e2f7e74"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "city-of-boston-calendar-year-2020-earnings.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2021-02-19T18:56:10.354440",
       "raw_rows": 21858,
       "resource_id": "e2e2c23a-6fc7-4456-8751-5321d8aa869b",
       "sha256": "9e1b0609bb3f25d4ebf75cfa48435983406f54fdf2cbfbfd85717bcde8f7bfc1",
       "size": 2535798,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=e2e2c23a-6fc7-4456-8751-5321d8aa869b"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "employee-earnings-report-2015.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2017-01-11T18:09:37.798282",
       "raw_rows": 21902,
       "resource_id": "2ff6343f-850d-46e7-98d1-aca79b619fd6",
       "sha256": "232e31edd7dd3b21713fe5ff789d9bb2b6d6a6f354579dd8d4f06b67598f5fd1",
       "size": 2712454,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=2ff6343f-850d-46e7-98d1-aca79b619fd6"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "employee-earnings-report-2016.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2017-02-14T19:02:25.658346",
       "raw_rows": 22046,
       "resource_id": "8368bd3d-3633-4927-8355-2a2f9811ab4f",
       "sha256": "1f9c53aef1f7e2dc097324141f564f974cf37a21b422f4f0658f767c89d24733",
       "size": 2397477,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=8368bd3d-3633-4927-8355-2a2f9811ab4f"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "employee-earnings-report-2017.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2018-02-16T22:04:52.828294",
       "raw_rows": 22245,
       "resource_id": "70129b87-bd4e-49bb-aa09-77644da73503",
       "sha256": "4395d988bca7fce11b1f291f22cee03856284ded95059651b0d4053c5c7521c3",
       "size": 2497573,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=70129b87-bd4e-49bb-aa09-77644da73503"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "employee-earnings-report-2021.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2022-02-23T20:55:44.741717",
       "raw_rows": 22552,
       "resource_id": "ec5aaf93-1509-4641-9310-28e62e028457",
       "sha256": "78e1f1539b88c80754257bb45d45dbf55c8a2f7dda5ee4bffd3ffeecaa7f77e7",
       "size": 2407767,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=ec5aaf93-1509-4641-9310-28e62e028457"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "employee-earnings-report-2023.xlsx": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2024-02-13T20:16:35.616935",
       "raw_rows": 25812,
       "resource_id": "6b3c5333-1dcb-4b3d-9cd7-6a03fb526da7",
       "sha256": "9c3b82ffc69d32f4c798b37e32293179d688b9d5e418337857e5d93982cf6e78",
       "size": 1967674,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=6b3c5333-1dcb-4b3d-9cd7-6a03fb526da7"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "employee-earnings-report-2025.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": null,
       "raw_rows": 25397,
       "resource_id": "29b3544f-752a-4cb1-a6af-a1de153d20a0",
       "sha256": "95a8a509a9756db523166a4f4b76d040205e0dc52a78f1831ff131c5a1b33937",
       "size": 2795362,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=29b3544f-752a-4cb1-a6af-a1de153d20a0"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "employee_earnings_report_2024.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": null,
       "raw_rows": 25530,
       "resource_id": "579a4be3-9ca7-4183-bc95-7d67ee715b6d",
       "sha256": "919a55bb60920224bdbd33615e3fb21a3da9874939bb2009faa12c1b1eb111af",
       "size": 2780939,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=579a4be3-9ca7-4183-bc95-7d67ee715b6d"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "employeeearningscy18full.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2019-03-05T19:11:05.706563",
       "raw_rows": 23605,
       "resource_id": "31358fd1-849a-48e0-8285-e813f6efbdf1",
       "sha256": "7df2700b372564487bfe61ff3e20af6ca15804c5f088c2b2120b6e430d732a39",
       "size": 2597411,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=31358fd1-849a-48e0-8285-e813f6efbdf1"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     },
     "finalconsolidatedcy22earnings_feb2023.xlsx-sheet1.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2023-02-28T17:28:33.539804",
       "raw_rows": 23204,
       "resource_id": "63ac638b-36c4-487d-9453-1d83eb5090d2",
       "sha256": "a3fb5be218f9dccd00589a6bd1f1371e56cd48b05962259e3e8d44a1ceb2ee53",
       "size": 2519912,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=63ac638b-36c4-487d-9453-1d83eb5090d2"
+      "source": "https://data.boston.gov/dataset/employee-earnings-report"
     }
   },
   "fire-incidents": {
     "2012-bostonfireincidentopendata.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2017-04-20T19:28:31.107637",
       "raw_rows": 38164,
       "resource_id": "64d6aa98-a3aa-4080-a316-b6d493082091",
       "sha256": "1dd4e3990954cff60e7474166288130452785f1646be5e3452c3dd74d59f03d7",
       "size": 11238884,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=64d6aa98-a3aa-4080-a316-b6d493082091"
+      "source": "https://data.boston.gov/dataset/fire-incident-reporting"
     },
     "2013-bostonfireincidentopendata.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2017-04-20T19:26:18.071136",
       "raw_rows": 40284,
       "resource_id": "76771c63-2d95-4095-bf3d-5f22844350d8",
       "sha256": "e058f2db42070afed1da964a27cb5e5746abb3577e097c2a15ace62ebad8e799",
       "size": 11868751,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=76771c63-2d95-4095-bf3d-5f22844350d8"
+      "source": "https://data.boston.gov/dataset/fire-incident-reporting"
     },
     "incident-type-code-list.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2017-06-08T21:23:39.290070",
       "raw_rows": 188,
       "resource_id": "29a6ef10-2e09-4e67-a4d3-9c2865c8b7ee",
       "sha256": "f76e577290e036b201015ea1bf88ec0760b339ce9784d6fe0a4b52a7810c1ded",
       "size": 13353,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=29a6ef10-2e09-4e67-a4d3-9c2865c8b7ee"
+      "source": "https://data.boston.gov/dataset/fire-incident-reporting"
     },
     "property-use-code-list.csv": {
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2017-06-08T21:24:55.997644",
       "raw_rows": 154,
       "resource_id": "e2819183-5029-42da-b9ab-2e90e044e6e3",
       "sha256": "6c595dce9559ac2f962d31eb99d022efe217232e89199185f879cacf68e13b45",
       "size": 10808,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=e2819183-5029-42da-b9ab-2e90e044e6e3"
+      "source": "https://data.boston.gov/dataset/fire-incident-reporting"
     },
     "tmpm7euesbm.csv": {
-      "raw_rows": 563167,
+      "download_type": "resource download",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-14T02:55:19.184897",
+      "raw_rows": 610626,
       "resource_id": "91a38b1f-8439-46df-ba47-a30c48845e06",
-      "sha256": "793fa1e9ac5a0a540b1c3f7616b1448e0c839b28db8d4c6f28fa40c87e5310d7",
-      "size": 92066010,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=91a38b1f-8439-46df-ba47-a30c48845e06"
+      "sha256": "78dcbe053454b299f68e19a7570398173326d792d3ba7823055cb391293cb4cf",
+      "size": 90254194,
+      "source": "https://data.boston.gov/dataset/fire-incident-reporting"
     }
   },
   "food-safety": {
     "active-food-licenses.csv": {
-      "raw_rows": 3347,
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:27:15.238829",
+      "raw_rows": 3368,
       "resource_id": "f1e13724-284d-478c-b8bc-ef042aa5b70b",
-      "sha256": "81797833ced3c90da9ff41b626ec58975404d010e2e463a3981636f62390f13e",
-      "size": 551409,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=f1e13724-284d-478c-b8bc-ef042aa5b70b"
+      "sha256": "57939929e534c5c112e7dfc6379db6743495abd626677c025db188a1cacaf903",
+      "size": 555277,
+      "source": "https://data.boston.gov/dataset/active-food-establishment-licenses"
     },
     "food-establishment-inspections.csv": {
-      "raw_rows": 900574,
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:29:20.383911",
+      "raw_rows": 912218,
       "resource_id": "4582bec6-2b4f-4f9e-bc55-cbaa73117f4c",
-      "sha256": "ae638435643380895b5694fe03f1a0de27bee48f625cf74fadc7994ecfcc5b13",
-      "size": 390148169,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=4582bec6-2b4f-4f9e-bc55-cbaa73117f4c"
+      "sha256": "72717629bf2fbe2f0de1949d52e753861533ea46f80b0b5bd606513f9c766aef",
+      "size": 395827425,
+      "source": "https://data.boston.gov/dataset/food-establishment-inspections"
     }
   },
   "public-works": {
     "pw-active-work-zones.csv": {
-      "raw_rows": 907,
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:28:30.745951",
+      "raw_rows": 726,
       "resource_id": "36fcf981-e414-4891-93ea-f5905cec46fc",
-      "sha256": "10affaf38833ddb484587b24ea0ad05889142af34519371b0d9b6211c8d12913",
-      "size": 205415,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=36fcf981-e414-4891-93ea-f5905cec46fc"
+      "sha256": "b896a60c4bd4c7be6cb45e545094605f07ca2f75ee9ec098ae2ae477f2f25be2",
+      "size": 163382,
+      "source": "https://data.boston.gov/dataset/public-works-active-work-zones"
     },
     "pw-code-enforcement-violations.csv": {
-      "raw_rows": 916375,
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-15T17:30:23.035881",
+      "raw_rows": 938064,
       "resource_id": "90ed3816-5e70-443c-803d-9a71f44470be",
-      "sha256": "eda8cbd4c48d387da90d1dfb340d245b3ba43128e0ca3643a7239f4402d51757",
-      "size": 193069242,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=90ed3816-5e70-443c-803d-9a71f44470be"
+      "sha256": "fd08a14da0c874de88e1f05ce54ce230de947cd172e2653ee1e1c32a3b90f0f9",
+      "size": 197648609,
+      "source": "https://data.boston.gov/dataset/public-works-violations"
     },
     "pw-snow-emergency-routes.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2026-12-13T15:24:12.567779",
       "raw_rows": 736,
       "resource_id": "a7a4ca31-f0fe-451d-be73-89fcc52ea0d2",
       "sha256": "baa2e230d93017937a752e9f973c39d5d8fc929422047bb43efc2409f42cd03f",
       "size": 122666,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=a7a4ca31-f0fe-451d-be73-89fcc52ea0d2"
+      "source": "https://data.boston.gov/dataset/snow-emergency-routes"
     },
     "pw-streetlight-locations.csv": {
+      "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
+      "last_modified": "2016-12-11T22:12:24.192335",
       "raw_rows": 74065,
       "resource_id": "c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5",
       "sha256": "8925739777f2a6eb0ec98382563db2b1734171604e1f49194f898bd740039d87",
       "size": 6779034,
-      "source": "https://data.boston.gov/api/3/action/resource_show?id=c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5"
+      "source": "https://data.boston.gov/dataset/streetlight-locations"
     }
   },
   "vision-zero": {
     "vision-zero-crashes.csv": {
       "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
       "last_modified": "2026-12-14T02:54:25.303440",
       "raw_rows": 45863,
       "resource_id": "e4bfe397-6bfc-49c5-9367-c879fac7401d",
@@ -361,6 +506,7 @@
     },
     "vision-zero-fatalities.csv": {
       "download_type": "datastore dump",
+      "downloaded": "2026-12-16",
       "last_modified": "2026-12-14T02:55:06.168449",
       "raw_rows": 159,
       "resource_id": "92f18923-d4ec-4c17-9405-4e0da63e1d6c",

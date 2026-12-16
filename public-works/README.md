@@ -2,14 +2,16 @@
 
 [Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/public-works/) · [Written findings](boston-public-works-summary.md) · [Ticket statistics](outputs/pw_stats.json) · [Source audit](outputs/pw_dump_audit.json)
 
-The September 1, 2026 snapshot covers Code Enforcement citation status times from June 14, 2008 through September 1, 2026. The full-year chart covers 2012–2025. Tickets, open caseload, work-zone entries, streetlights, snow routes and 311 requests each have their own counting unit.
+In the [December 16, 2026 downloads](../sources.json), 938,064 status rows yielded 825,387 non-void ticket identifiers with first observed status dates from June 14, 2008 through December 15, 2026. The full-year chart covers 2012–2025. Partial 2026 contains 62,789 tickets with $4.19M in assessed fines. The year-over-year comparison uses January–November in both years because December is incomplete.
+
+The City last updated the ticket and work-zone files on December 15, 2026 and the snow routes on December 13, 2026. The streetlight inventory dates to December 2016. Tickets, open caseload, work-zone entries, streetlights, snow routes and 311 requests each have their own counting unit.
 
 ## Counting rules
 
 1. Use ticket number as the identity, falling back to case number when absent. Drop repeated combinations of identity, case number, code, status, status time and amount. Exclude an entire identity if any of its rows is void.
 2. Use the earliest valid status timestamp as a proxy for issuance. The source timestamps have no offset and retain their supplied clock time. Some ticket numbers link to multiple case numbers or years. They remain grouped and are counted in the quality checks. This can undercount distinct citations. Open status uses the latest timestamp, with Open taking precedence on ties.
 3. Count each ticket once per code family and use the first observed amount for each ticket and code. Families can overlap. Assessed fines do not establish collections. [The mapping](pw_code_table.json) groups codes by subject. Unknown codes fall into Other. ZIP-based area labels are approximations.
-4. Keep every work-zone row in the category and neighborhood charts. A permit string can occur at multiple sites and can have conflicting categories. Count distinct nonblank permit strings separately. Flag blank values and apparent placeholders such as SINKHOLE, STATE PERMIT and EMER- followed by zeroes or no digits. The frozen date is tied to the release's SHA-256 digest. Later downloads record a retrieval date and digest in a sibling metadata file. Other cached files without matching metadata have an unknown retrieval date.
+4. Keep every work-zone row in the category and neighborhood charts. A permit string can occur at multiple sites and can have conflicting categories. Count distinct nonblank permit strings separately. The 726 rows contain 649 distinct nonblank permit strings. We flag 7 blank rows and 26 apparent placeholders, including `SINKHOLE`, `STATE PERMIT`, and `EMER-` or `EXCA-` followed by zeroes or no digits. The snapshot’s SHA-256 digest identifies its download and modification dates. Later downloads record a retrieval date and digest in a sibling metadata file. Other cached files without matching metadata have an unknown retrieval date.
 5. Streetlight points are a 2016 inventory. Count each snow-route row as a segment and count distinct street names separately. [The 311 briefing](../311-service-requests/boston-311-summary.md) supplies the comparison values.
 
 ## Source files
@@ -23,9 +25,10 @@ The September 1, 2026 snapshot covers Code Enforcement citation status times fro
 
 ## Reproduce
 
-Use Python 3.11 or newer with an installed IANA time-zone database. Run from this directory after rebuilding 311 if its source changed. Set `BOSTON_DATA_DIR` to use a source folder other than `~/Downloads`. Scripts retrieve missing files from the City. A fresh download can differ from this frozen release.
+Use Python 3.11 or newer with an installed IANA time-zone database. Run from this directory after rebuilding 311 if its source changed. The commands below use the repository’s verified extracts. Without `BOSTON_DATA_DIR`, the project scripts use `~/Downloads`. They retrieve missing files from the City and reuse existing ones. A fresh download can differ from this release.
 
 ```sh
+export BOSTON_DATA_DIR="$PWD/../data/raw"
 python3 audit_pw_dump.py
 python3 analyze_public_works.py
 python3 publish.py

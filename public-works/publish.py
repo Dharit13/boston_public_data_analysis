@@ -4,7 +4,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from briefing import Briefing, DAYS, HOURS, MONTHS, change, pct  # noqa: E402
+from briefing import Briefing, DAYS, HOURS, MONTHS, change, money, pct  # noqa: E402
 
 page = Briefing(HERE, "public-works", "Boston Public Works",
                 "Code Enforcement tickets by first observed status, 2008 through partial 2026. "
@@ -22,25 +22,43 @@ n = d["y2025"]["n"]
 n19 = d["y2019"]["n"]
 n26 = d["y2026_ytd"]["n"]
 trash = next(r["value"] for r in d["families_2025"] if r["label"] == "Trash storage")
-money = d["fines_2025"]
+assessed = d["fines_2025"]
 current = d["open_caseload"]
 years = d["years"]
 as_of = wz["as_of"] or "unknown retrieval date"
+updated = wz["source_modified"] or "unknown update date"
+matched = d["matched_months"]
+prior, latest = matched["y2025"], matched["y2026"]
+months = MONTHS[:matched["through_month"]]
+period = f"Jan–{months[-1]}"
 
 
-def bars(key, title, rows, unit):
-    page.chart(key, title, [r["label"] for r in rows], {unit: [r["value"] for r in rows]}, kind="horizontal")
+def bars(key, title, rows, unit, *, currency=False):
+    page.chart(key, title, [r["label"] for r in rows], {unit: [r["value"] for r in rows]},
+               kind="horizontal", currency=currency)
 
 
 page.tab("summary", "Summary")
+page.heading(f"Tickets and assessed fines through {q['citation_max']}")
+page.stats([(n26, "Tickets first observed in 2026"), (money(d["y2026_ytd"]["fines"]), "Assessed on those tickets"),
+            (current["n"], "Open across all years at the snapshot"), (wz["rows"], "Work-zone report rows")])
+page.paragraph(
+    f"Comparing {period} in both years, the number of tickets changed by {change(prior['n'], latest['n'])} "
+    f"and assessed fines by {change(prior['fines'], latest['fines'])}. The comparison leaves out the partial "
+    "final month. The records do not show how much the City collected."
+)
+page.table(["Period", "Tickets", "Assessed fines"], [
+    (f"{period} {year}", r["n"], money(r["fines"])) for year, r in [(2025, prior), (2026, latest)]])
+page.chart("cMatched", "Tickets by first observed month, matching months in 2025 and 2026",
+           months, {"2025": prior["monthly"], "2026": latest["monthly"]})
+
 page.heading(f"Trash storage appears on {pct(trash, n)} of the 2025 tickets")
 page.paragraph(
     f"The City recorded {n:,} distinct non-void ticket identifiers with their earliest observed status in 2025. "
     f"Of those, {trash:,} included a trash-storage code. The recorded fines across all 2025 codes "
-    f"totaled ${money['total']:,.0f}. The data do not show how much the City collected."
+    f"totaled {money(assessed['total'])}."
 )
-page.stats([(n, "Tickets first observed in 2025"), (change(n19, n), f"Change from {n19:,} in 2019"),
-            (current["n"], "Open across all years at the snapshot"), (wz["rows"], "Work-zone report rows")])
+page.stats([(n, "Tickets first observed in 2025"), (change(n19, n), f"Change from {n19:,} in 2019")])
 page.chart("cVolume", "Non-void tickets by first observed status year", years,
            {"Tickets": [r["n"] for r in d["by_year"]]}, kind="bar")
 page.paragraph(
@@ -50,8 +68,8 @@ page.heading("Separate measures of city services")
 page.table(["Measure", "Count", "Period or scope"], [
     ("Code Enforcement tickets", n, "First observed in 2025"),
     ("311 requests", cases["y2025_n"], "Opened in the legacy system in 2025"),
-    ("Work-zone permit strings", wz["identifiers"], f"Distinct nonblank values on {as_of}"),
-    ("Work-zone rows", wz["rows"], f"All entries on {as_of}")])
+    ("Work-zone permit strings", wz["identifiers"], f"Distinct nonblank values in the {updated} report"),
+    ("Work-zone rows", wz["rows"], f"All entries in the {updated} report")])
 page.paragraph("A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.")
 
 page.tab("overview", "Tickets and fines")
@@ -67,10 +85,10 @@ tot = sum(r["value"] for r in d["families_2025"])
 page.paragraph(f"A ticket contributes once to each family present. This produced {tot:,} ticket-and-family combinations "
                f"from {n:,} ticket identifiers in 2025. Each fine is counted once per ticket and code.")
 bars("cFamily", "Tickets with each code family, 2025", d["families_2025"], "Tickets")
-bars("cFines", "Assessed fines by family, 2025 (US dollars)", money["by_family"], "Dollars")
-fines = {r["label"]: r["value"] for r in money["by_family"]}
+bars("cFines", "Assessed fines by family, 2025 (US dollars)", assessed["by_family"], "Dollars", currency=True)
+fines = {r["label"]: r["value"] for r in assessed["by_family"]}
 page.table(["Code family", "Tickets", "Assessed fines"], [
-    (r["label"], r["value"], f"${fines[r['label']]:,.0f}") for r in d["families_2025"]])
+    (r["label"], r["value"], money(fines[r["label"]])) for r in d["families_2025"]])
 page.chart("cMix", "Five most common families across 2012–2025, tickets per year", years,
            {r["name"]: r["data"] for r in d["stacked_families"]["series"][:5]})
 page.heading("Most common codes in 2025")
@@ -104,11 +122,11 @@ for key, title, labels in [("hour", "Hour", HOURS), ("weekday", "Weekday", DAYS)
     page.chart("c" + title, f"{title} of first status, 2025", labels, {"Tickets": counts}, kind="bar")
 
 page.tab("construction", "Work zones and assets")
-page.heading(f"Work-zone report from {as_of}")
+page.heading(f"Work-zone report updated {updated}")
 page.paragraph(
     f"The file contains {wz['rows']:,} entries and {wz['identifiers']:,} distinct nonblank permit strings. "
     f"{wz['blank_rows']:,} rows have no permit and {wz['placeholder_rows']:,} contain apparent placeholders such as "
-    "SINKHOLE or EMER-0000000. The number of distinct jobs cannot be established from these strings.", warn=True)
+    "SINKHOLE or EXCA-. The number of distinct jobs cannot be established from these strings.", warn=True)
 page.paragraph(
     f"{wz['multiple_categories']:,} strings have more than one category and {wz['multiple_neighborhoods']:,} span multiple "
     "neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. "
@@ -120,7 +138,9 @@ for field, key, title in [("categories", "cWzCat", "Project category"), ("neighb
     page.table([title, "Report rows"], [(r["label"], r["value"]) for r in rows])
 page.heading("Streetlights and snow routes")
 page.paragraph(
-    f"The 2016 streetlight inventory includes {d['streetlights']['n']:,} points with coordinates. "
+    f"All {d['streetlights']['n']:,} records in the December 2016 streetlight inventory have coordinates. "
+    "The count covers inventory points, including entries with a blank type. The direct CSV and the City’s "
+    "database export matched on all original fields. The City updated its snow routes on December 13, 2026. "
     f"The snow-route file contains {d['snow_routes']['n']:,} segments covering {d['snow_routes']['street_names']:,} "
     "distinct street names. Neither file measures repair activity or plow trips."
 )
@@ -152,9 +172,12 @@ page.table(["Legacy 311 service or group", "2025 requests"], [
     ("Improper trash storage in barrels", cases["y2025_improper_trash_storage_requests"]),
     ("CE Collection", cases["y2025_ce_collection_requests"]), ("Lights and signs", cases["y2025_lights_signs_family"]),
     ("Snow, including unshoveled sidewalks", cases["y2025_snow_family"])])
-page.paragraph(f"The saved Public Works release was retrieved September 1, 2026. Status times span "
-               f"{q['citation_min']} to {q['citation_max']}. The 311 comparison uses the August 31 release.")
+page.paragraph(f"The City updated the citations and work-zone files on {updated}. We retrieved the Public Works "
+               f"and 311 files on {as_of}. The earliest recorded status dates for retained tickets span "
+               f"{q['citation_min']} to {q['citation_max']}. The last day may be incomplete.")
 page.links({"Public Works violations": "https://data.boston.gov/dataset/public-works-violations",
             "Active work zones": "https://data.boston.gov/dataset/public-works-active-work-zones",
+            "Streetlight inventory": "https://data.boston.gov/dataset/streetlight-locations",
+            "Snow routes": "https://data.boston.gov/dataset/snow-emergency-routes",
             "311 briefing": "https://dharit13.github.io/boston_public_data_analysis/311/"})
 page.write("boston-public-works-summary.md")

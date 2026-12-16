@@ -6,7 +6,7 @@ import hashlib
 import json
 import tempfile
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -29,14 +29,17 @@ def strip_null(value: str | None) -> str:
     return text
 
 
-def parse_dt(raw: str) -> datetime | None:
+def parse_dt(raw: str, *, assume_utc: bool = False) -> datetime | None:
     raw = strip_null(raw)
     if not raw:
         return None
     raw = raw.replace("Z", "+00:00")
     try:
         dt = datetime.fromisoformat(raw.replace(" ", "T", 1))
-        # Only offset-aware source values need conversion. Preserve local wall times.
+        # The new-system export dropped +00 while retaining UTC clock values.
+        # Leave date-only fields and offset-free legacy wall times unchanged.
+        if assume_utc and dt.tzinfo is None and len(raw) > 10:
+            dt = dt.replace(tzinfo=timezone.utc)
         if dt.tzinfo is not None:
             dt = dt.astimezone(BOSTON).replace(tzinfo=None)
         return dt

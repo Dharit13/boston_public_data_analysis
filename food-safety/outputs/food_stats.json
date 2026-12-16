@@ -1,15 +1,16 @@
 {
   "quality": {
-    "insp_raw": 900574,
-    "insp_kept_rows": 894176,
+    "insp_raw": 912218,
+    "insp_kept_rows": 905820,
     "insp_drop": 6398,
-    "insp_kept": 217847,
+    "insp_kept": 221541,
     "conflicting_results": 20,
-    "events_without_violation": 58497,
+    "events_without_violation": 59350,
     "insp_min": "2006-04-04",
-    "insp_max": "2026-08-28",
-    "lic_raw": 3347,
-    "lic_kept": 3347,
+    "insp_max": "2026-12-14",
+    "lic_raw": 3368,
+    "lic_kept": 3368,
+    "lic_distinct_name_address_zip_category": 3365,
     "note": "Group result rows by license and local timestamp to the second, retaining UTC offsets. Boston time applies to offset-aware timestamps. Keep naive timestamps as supplied. Conflicting results at the same key are flagged and excluded from pass/fail comparisons. Pass/fail outcomes use HE_Pass and HE_Filed for passes, and HE_Fail, HE_FailExt, Fail, Failed and HE_FAILNOR for failures. Other results remain in the event counts. Aggregate license histories use status at extraction. Active licenses in the separate snapshot have a different scope. Name-based categories are analytical overlays."
   },
   "years": [
@@ -150,10 +151,10 @@
     },
     {
       "year": 2017,
-      "inspections": 9725,
-      "events": 10199,
-      "n": 9725,
-      "passes": 6164,
+      "inspections": 9726,
+      "events": 10200,
+      "n": 9726,
+      "passes": 6165,
       "fails": 3561,
       "fail_rate": 36.6,
       "not_required": 166,
@@ -169,18 +170,18 @@
         "HE_Misc": 4,
         "HE_NotReq": 166,
         "HE_OutBus": 41,
-        "HE_Pass": 4682,
+        "HE_Pass": 4683,
         "HE_TSOP": 66,
         "Pass": 1
       }
     },
     {
       "year": 2018,
-      "inspections": 10421,
-      "events": 10817,
-      "n": 10421,
-      "passes": 6387,
-      "fails": 4034,
+      "inspections": 10424,
+      "events": 10820,
+      "n": 10424,
+      "passes": 6389,
+      "fails": 4035,
       "fail_rate": 38.7,
       "not_required": 20,
       "other": 376,
@@ -188,109 +189,110 @@
         "Conflicting results": 1,
         "HE_Closure": 51,
         "HE_FAILNOR": 1,
-        "HE_Fail": 3662,
+        "HE_Fail": 3663,
         "HE_FailExt": 371,
         "HE_Filed": 1606,
         "HE_Hearing": 183,
         "HE_Misc": 6,
         "HE_NotReq": 20,
         "HE_OutBus": 58,
-        "HE_Pass": 4781,
+        "HE_Pass": 4783,
         "HE_TSOP": 75,
         "Pass": 2
       }
     },
     {
       "year": 2019,
-      "inspections": 9800,
-      "events": 10116,
-      "n": 9800,
-      "passes": 6062,
-      "fails": 3738,
+      "inspections": 9805,
+      "events": 10121,
+      "n": 9805,
+      "passes": 6065,
+      "fails": 3740,
       "fail_rate": 38.1,
       "not_required": 24,
       "other": 292,
       "results": {
         "HE_Closure": 22,
-        "HE_Fail": 3407,
+        "HE_Fail": 3409,
         "HE_FailExt": 331,
         "HE_Filed": 1354,
         "HE_Hearing": 164,
         "HE_Misc": 5,
         "HE_NotReq": 24,
         "HE_OutBus": 45,
-        "HE_Pass": 4708,
+        "HE_Pass": 4711,
         "HE_TSOP": 34,
         "HE_VolClos": 22
       }
     },
     {
       "year": 2020,
-      "inspections": 7310,
-      "events": 7932,
-      "n": 7310,
-      "passes": 4587,
-      "fails": 2723,
-      "fail_rate": 37.3,
+      "inspections": 7313,
+      "events": 7935,
+      "n": 7313,
+      "passes": 4589,
+      "fails": 2724,
+      "fail_rate": 37.2,
       "not_required": 392,
       "other": 230,
       "results": {
         "Closed": 1,
         "HE_Closure": 2,
-        "HE_Fail": 2471,
+        "HE_Fail": 2472,
         "HE_FailExt": 252,
         "HE_Filed": 1019,
         "HE_Hearing": 126,
         "HE_Misc": 7,
         "HE_NotReq": 392,
         "HE_OutBus": 51,
-        "HE_Pass": 3568,
+        "HE_Pass": 3570,
         "HE_TSOP": 19,
         "HE_VolClos": 24
       }
     },
     {
       "year": 2021,
-      "inspections": 10901,
-      "events": 11318,
-      "n": 10901,
-      "passes": 6737,
-      "fails": 4164,
+      "inspections": 10905,
+      "events": 11322,
+      "n": 10905,
+      "passes": 6739,
+      "fails": 4166,
       "fail_rate": 38.2,
       "not_required": 145,
       "other": 272,
       "results": {
         "Closed": 1,
         "HE_Closure": 1,
-        "HE_Fail": 3699,
+        "HE_Fail": 3701,
         "HE_FailExt": 465,
         "HE_Filed": 1822,
         "HE_Hearing": 153,
         "HE_NotReq": 145,
         "HE_OutBus": 49,
-        "HE_Pass": 4915,
+        "HE_Pass": 4917,
         "HE_TSOP": 14,
         "HE_VolClos": 54
       }
     },
     {
       "year": 2022,
-      "inspections": 11904,
-      "events": 19648,
-      "n": 11904,
-      "passes": 7018,
-      "fails": 4886,
-      "fail_rate": 41.0,
-      "not_required": 7401,
+      "inspections": 11908,
+      "events": 19653,
+      "n": 11908,
+      "passes": 7019,
+      "fails": 4889,
+      "fail_rate": 41.1,
+      "not_required": 7402,
       "other": 343,
       "results": {
         "HE_Closure": 1,
-        "HE_Fail": 4205,
+        "HE_FAILNOR": 1,
+        "HE_Fail": 4207,
         "HE_FailExt": 681,
-        "HE_Filed": 1250,
+        "HE_Filed": 1251,
         "HE_Hearing": 222,
         "HE_Misc": 1,
-        "HE_NotReq": 7401,
+        "HE_NotReq": 7402,
         "HE_OutBus": 29,
         "HE_Pass": 5768,
         "HE_TSOP": 12,
@@ -300,13 +302,13 @@
     },
     {
       "year": 2023,
-      "inspections": 10573,
-      "events": 13381,
-      "n": 10573,
-      "passes": 6442,
+      "inspections": 10574,
+      "events": 13383,
+      "n": 10574,
+      "passes": 6443,
       "fails": 4131,
       "fail_rate": 39.1,
-      "not_required": 2601,
+      "not_required": 2602,
       "other": 207,
       "results": {
         "HE_Closure": 3,
@@ -316,21 +318,21 @@
         "HE_Filed": 916,
         "HE_Hearing": 98,
         "HE_Misc": 3,
-        "HE_NotReq": 2601,
+        "HE_NotReq": 2602,
         "HE_OutBus": 14,
-        "HE_Pass": 5526,
+        "HE_Pass": 5527,
         "HE_TSOP": 16,
         "HE_VolClos": 73
       }
     },
     {
       "year": 2024,
-      "inspections": 11161,
-      "events": 14576,
-      "n": 11161,
-      "passes": 6423,
+      "inspections": 11162,
+      "events": 14577,
+      "n": 11162,
+      "passes": 6424,
       "fails": 4738,
-      "fail_rate": 42.5,
+      "fail_rate": 42.4,
       "not_required": 3114,
       "other": 301,
       "results": {
@@ -342,129 +344,128 @@
         "HE_Hearing": 170,
         "HE_NotReq": 3114,
         "HE_OutBus": 30,
-        "HE_Pass": 5588,
+        "HE_Pass": 5589,
         "HE_TSOP": 19,
         "HE_VolClos": 81
       }
     },
     {
       "year": 2025,
-      "inspections": 12024,
-      "events": 12414,
-      "n": 12024,
-      "passes": 7021,
-      "fails": 5003,
+      "inspections": 12020,
+      "events": 12409,
+      "n": 12020,
+      "passes": 7019,
+      "fails": 5001,
       "fail_rate": 41.6,
       "not_required": 30,
-      "other": 360,
+      "other": 359,
       "results": {
         "HE_Closure": 1,
         "HE_FAILNOR": 2,
-        "HE_Fail": 3867,
+        "HE_Fail": 3865,
         "HE_FailExt": 1134,
         "HE_Filed": 830,
         "HE_Hearing": 199,
         "HE_Misc": 3,
         "HE_NotReq": 30,
         "HE_OutBus": 32,
-        "HE_Pass": 6191,
+        "HE_Pass": 6189,
         "HE_TSOP": 17,
-        "HE_VolClos": 108
+        "HE_VolClos": 107
       }
     }
   ],
   "y2019": {
-    "events": 10116,
-    "n": 9800,
-    "passes": 6062,
-    "fails": 3738,
+    "events": 10121,
+    "n": 9805,
+    "passes": 6065,
+    "fails": 3740,
     "fail_rate": 38.1,
     "not_required": 24,
     "other": 292,
     "results": {
       "HE_Closure": 22,
-      "HE_Fail": 3407,
+      "HE_Fail": 3409,
       "HE_FailExt": 331,
       "HE_Filed": 1354,
       "HE_Hearing": 164,
       "HE_Misc": 5,
       "HE_NotReq": 24,
       "HE_OutBus": 45,
-      "HE_Pass": 4708,
+      "HE_Pass": 4711,
       "HE_TSOP": 34,
       "HE_VolClos": 22
     }
   },
   "y2020": {
-    "events": 7932,
-    "n": 7310,
-    "passes": 4587,
-    "fails": 2723,
-    "fail_rate": 37.3,
+    "events": 7935,
+    "n": 7313,
+    "passes": 4589,
+    "fails": 2724,
+    "fail_rate": 37.2,
     "not_required": 392,
     "other": 230,
     "results": {
       "Closed": 1,
       "HE_Closure": 2,
-      "HE_Fail": 2471,
+      "HE_Fail": 2472,
       "HE_FailExt": 252,
       "HE_Filed": 1019,
       "HE_Hearing": 126,
       "HE_Misc": 7,
       "HE_NotReq": 392,
       "HE_OutBus": 51,
-      "HE_Pass": 3568,
+      "HE_Pass": 3570,
       "HE_TSOP": 19,
       "HE_VolClos": 24
     }
   },
   "y2025": {
-    "events": 12414,
-    "n": 12024,
-    "passes": 7021,
-    "fails": 5003,
+    "events": 12409,
+    "n": 12020,
+    "passes": 7019,
+    "fails": 5001,
     "fail_rate": 41.6,
     "not_required": 30,
-    "other": 360,
+    "other": 359,
     "results": {
       "HE_Closure": 1,
       "HE_FAILNOR": 2,
-      "HE_Fail": 3867,
+      "HE_Fail": 3865,
       "HE_FailExt": 1134,
       "HE_Filed": 830,
       "HE_Hearing": 199,
       "HE_Misc": 3,
       "HE_NotReq": 30,
       "HE_OutBus": 32,
-      "HE_Pass": 6191,
+      "HE_Pass": 6189,
       "HE_TSOP": 17,
-      "HE_VolClos": 108
+      "HE_VolClos": 107
     },
     "per_day": 32.9
   },
   "y2026_ytd": {
-    "events": 8894,
-    "n": 8564,
-    "passes": 4639,
-    "fails": 3925,
-    "fail_rate": 45.8,
-    "not_required": 22,
-    "other": 308,
+    "events": 12569,
+    "n": 12066,
+    "passes": 6752,
+    "fails": 5314,
+    "fail_rate": 44.0,
+    "not_required": 95,
+    "other": 408,
     "results": {
-      "HE_Closure": 1,
       "HE_FAILNOR": 1,
-      "HE_Fail": 2863,
-      "HE_FailExt": 1061,
-      "HE_Filed": 441,
-      "HE_Hearing": 177,
-      "HE_Misc": 4,
-      "HE_NotReq": 22,
-      "HE_OutBus": 14,
-      "HE_Pass": 4198,
-      "HE_TSOP": 4,
-      "HE_VolClos": 108
+      "HE_Fail": 3924,
+      "HE_FailExt": 1389,
+      "HE_Filed": 704,
+      "HE_Hearing": 242,
+      "HE_Misc": 5,
+      "HE_NotReq": 95,
+      "HE_OutBus": 25,
+      "HE_Pass": 6048,
+      "HE_TSOP": 8,
+      "HE_VolClos": 128
     },
-    "per_day": 35.7
+    "per_day": 34.7
   },
   "hour_2025": [
     2,
@@ -475,13 +476,13 @@
     0,
     3,
     51,
-    314,
+    312,
     243,
-    1621,
+    1623,
     2656,
-    2476,
-    2037,
-    2104,
+    2474,
+    2035,
+    2103,
     541,
     72,
     86,
@@ -495,34 +496,34 @@
   "weekday_2025": [
     2156,
     2620,
-    2622,
-    2448,
-    2480,
+    2623,
+    2446,
+    2476,
     62,
     26
   ],
   "month_2025": [
-    1064,
+    1062,
     905,
-    981,
-    1153,
-    1042,
-    890,
-    967,
+    982,
+    1155,
+    1041,
+    889,
+    965,
     1039,
     938,
-    1316,
+    1314,
     1001,
     1118
   ],
   "results_2025": [
     {
       "label": "HE_Pass",
-      "value": 6191
+      "value": 6189
     },
     {
       "label": "HE_Fail",
-      "value": 3867
+      "value": 3865
     },
     {
       "label": "HE_FailExt",
@@ -538,7 +539,7 @@
     },
     {
       "label": "HE_VolClos",
-      "value": 108
+      "value": 107
     },
     {
       "label": "HE_OutBus",
@@ -568,21 +569,21 @@
   "levels_2025": [
     {
       "label": "*",
-      "value": 24219
+      "value": 24214
     },
     {
       "label": "**",
-      "value": 11929
+      "value": 11917
     },
     {
       "label": "***",
-      "value": 4498
+      "value": 4497
     }
   ],
   "violdesc_2025": [
     {
       "label": "Nonfood Contact Surfaces (C)",
-      "value": 1963
+      "value": 1962
     },
     {
       "label": "Controlling Pests (Pf)",
@@ -598,11 +599,11 @@
     },
     {
       "label": "(A) Equipment  Food-Contact Surfaces  Nonfood-Contact Surfaces  and Utensils (Pf)",
-      "value": 1121
+      "value": 1120
     },
     {
       "label": "Repairing-Premises  Structures  Attachments  and Fixtures-Methods (C)",
-      "value": 1095
+      "value": 1094
     },
     {
       "label": "(A)(2) and (B) Time/Temperature Control for Safety Food  Hot and Cold Holding (P)",
@@ -610,7 +611,7 @@
     },
     {
       "label": "System Maintained in Good Repair (C)",
-      "value": 980
+      "value": 979
     },
     {
       "label": "(A)-(P) Person-In-Charge-Duties (Pf)",
@@ -632,18 +633,18 @@
   "fail_severity": {
     "rule": "On a failed outcome, count only rows with viol_status = Fail. A two- or three-star viol_level on any such row puts the event in the higher band. One-star only and no failed starred check are separate. This is not an official ISD rating. The data do not establish when individual check statuses were last changed.",
     "y2025": {
-      "fails": 5003,
-      "major": 3631,
-      "major_including_passed_checks": 4035,
-      "minor_only": 1273,
+      "fails": 5001,
+      "major": 3628,
+      "major_including_passed_checks": 4032,
+      "minor_only": 1274,
       "unstarred": 99,
-      "major_share": 72.6,
-      "minor_only_share": 25.4,
-      "foodborne_critical": 1643,
-      "critical_not_foodborne": 1988,
+      "major_share": 72.5,
+      "minor_only_share": 25.5,
+      "foodborne_critical": 1642,
+      "critical_not_foodborne": 1986,
       "severe_ops": {
-        "n": 126,
-        "HE_VolClos": 108,
+        "n": 125,
+        "HE_VolClos": 107,
         "HE_TSOP": 17,
         "HE_Closure": 1
       },
@@ -654,7 +655,7 @@
         },
         {
           "label": "(A) Equipment  Food-Contact Surfaces  Nonfood-Contact Surfaces  and Utensils (Pf)",
-          "value": 544
+          "value": 543
         },
         {
           "label": "(A)(2) and (B) Time/Temperature Control for Safety Food  Hot and Cold Holding (P)",
@@ -674,17 +675,17 @@
         },
         {
           "label": "Hand Drying Provision (Pf)",
-          "value": 361
+          "value": 360
         },
         {
           "label": "Sanitizing Solutions  Testing Devices (Pf)",
-          "value": 345
+          "value": 344
         }
       ],
       "top_minor": [
         {
           "label": "Nonfood Contact Surfaces (C)",
-          "value": 887
+          "value": 886
         },
         {
           "label": "Floors  Walls and Ceilings-Cleanability (C)",
@@ -696,11 +697,11 @@
         },
         {
           "label": "Repairing-Premises  Structures  Attachments  and Fixtures-Methods (C)",
-          "value": 508
+          "value": 507
         },
         {
           "label": "System Maintained in Good Repair (C)",
-          "value": 476
+          "value": 475
         },
         {
           "label": "Food Storage Containers Identified with Common Name of Food (C)",
@@ -708,7 +709,7 @@
         },
         {
           "label": "Wiping Cloths  Use Limitation (C)",
-          "value": 372
+          "value": 371
         },
         {
           "label": "In-Use Utensils  Between-Use Storage (C)",
@@ -798,19 +799,19 @@
         },
         {
           "label": "Take-out",
-          "fails": 1632,
-          "major": 1127,
+          "fails": 1631,
+          "major": 1126,
           "minor_only": 466,
           "unstarred": 39,
-          "major_share": 69.1
+          "major_share": 69.0
         },
         {
           "label": "Retail food",
-          "fails": 286,
-          "major": 228,
-          "minor_only": 48,
+          "fails": 285,
+          "major": 226,
+          "minor_only": 49,
           "unstarred": 10,
-          "major_share": 79.7
+          "major_share": 79.3
         },
         {
           "label": "Mobile food",
@@ -823,193 +824,193 @@
       ]
     },
     "y2026_ytd": {
-      "fails": 3925,
-      "major": 2780,
-      "major_including_passed_checks": 3193,
-      "minor_only": 1081,
-      "unstarred": 64,
-      "major_share": 70.8,
-      "minor_only_share": 27.5,
-      "foodborne_critical": 1446,
-      "critical_not_foodborne": 1334,
+      "fails": 5314,
+      "major": 3725,
+      "major_including_passed_checks": 4258,
+      "minor_only": 1510,
+      "unstarred": 79,
+      "major_share": 70.1,
+      "minor_only_share": 28.4,
+      "foodborne_critical": 1915,
+      "critical_not_foodborne": 1810,
       "severe_ops": {
-        "n": 113,
-        "HE_VolClos": 108,
-        "HE_TSOP": 4,
-        "HE_Closure": 1
+        "n": 136,
+        "HE_VolClos": 128,
+        "HE_TSOP": 8,
+        "HE_Closure": 0
       },
       "top_major": [
         {
           "label": "Controlling Pests (Pf)",
-          "value": 547
-        },
-        {
-          "label": "(A) Equipment  Food-Contact Surfaces  Nonfood-Contact Surfaces  and Utensils (Pf)",
-          "value": 407
-        },
-        {
-          "label": "Backflow Prevention (P)",
-          "value": 399
+          "value": 755
         },
         {
           "label": "(A)(2) and (B) Time/Temperature Control for Safety Food  Hot and Cold Holding (P)",
-          "value": 385
+          "value": 525
+        },
+        {
+          "label": "(A) Equipment  Food-Contact Surfaces  Nonfood-Contact Surfaces  and Utensils (Pf)",
+          "value": 523
+        },
+        {
+          "label": "Backflow Prevention (P)",
+          "value": 493
         },
         {
           "label": "Using a Handwashing Sink-Operation and Maintenance (Pf)",
-          "value": 345
-        },
-        {
-          "label": "Sanitizing Solutions  Testing Devices (Pf)",
-          "value": 317
+          "value": 449
         },
         {
           "label": "(A)-(P) Person-In-Charge-Duties (Pf)",
-          "value": 313
+          "value": 422
+        },
+        {
+          "label": "Sanitizing Solutions  Testing Devices (Pf)",
+          "value": 386
         },
         {
           "label": "Ready-To-Eat Time/Temperature Control for Safety Food  Date Marking (Pf)",
-          "value": 303
+          "value": 384
         }
       ],
       "top_minor": [
         {
           "label": "Nonfood Contact Surfaces (C)",
-          "value": 541
-        },
-        {
-          "label": "Floors  Walls and Ceilings-Cleanability (C)",
-          "value": 534
+          "value": 776
         },
         {
           "label": "Cleaning Ventilation Systems  Nuisance and Discharge Prohibition (C)",
-          "value": 522
+          "value": 758
+        },
+        {
+          "label": "Floors  Walls and Ceilings-Cleanability (C)",
+          "value": 729
         },
         {
           "label": "Repairing-Premises  Structures  Attachments  and Fixtures-Methods (C)",
-          "value": 469
+          "value": 667
         },
         {
           "label": "System Maintained in Good Repair (C)",
-          "value": 345
+          "value": 471
         },
         {
           "label": "In-Use Utensils  Between-Use Storage (C)",
-          "value": 319
-        },
-        {
-          "label": "Food Storage Containers Identified with Common Name of Food (C)",
-          "value": 308
+          "value": 418
         },
         {
           "label": "Outer Openings  Protected (C)",
-          "value": 303
+          "value": 415
+        },
+        {
+          "label": "Food Storage Containers Identified with Common Name of Food (C)",
+          "value": 402
         }
       ],
       "by_category": [
         {
           "label": "Ice cream",
-          "fails": 28,
-          "major": 18,
-          "minor_only": 10,
+          "fails": 41,
+          "major": 30,
+          "minor_only": 11,
           "unstarred": 0,
-          "major_share": 64.3
+          "major_share": 73.2
         },
         {
           "label": "Cultural / attraction",
-          "fails": 14,
-          "major": 12,
-          "minor_only": 2,
+          "fails": 24,
+          "major": 19,
+          "minor_only": 5,
           "unstarred": 0,
-          "major_share": 85.7
+          "major_share": 79.2
         },
         {
           "label": "Hospital",
-          "fails": 13,
-          "major": 9,
-          "minor_only": 4,
+          "fails": 20,
+          "major": 12,
+          "minor_only": 8,
           "unstarred": 0,
-          "major_share": 69.2
+          "major_share": 60.0
         },
         {
           "label": "Hotel",
-          "fails": 70,
-          "major": 49,
-          "minor_only": 20,
+          "fails": 102,
+          "major": 71,
+          "minor_only": 30,
           "unstarred": 1,
-          "major_share": 70.0
+          "major_share": 69.6
         },
         {
           "label": "School",
-          "fails": 25,
-          "major": 16,
-          "minor_only": 8,
-          "unstarred": 1,
-          "major_share": 64.0
+          "fails": 36,
+          "major": 23,
+          "minor_only": 11,
+          "unstarred": 2,
+          "major_share": 63.9
         },
         {
           "label": "Cafe",
-          "fails": 383,
-          "major": 273,
-          "minor_only": 105,
-          "unstarred": 5,
-          "major_share": 71.3
+          "fails": 546,
+          "major": 389,
+          "minor_only": 150,
+          "unstarred": 7,
+          "major_share": 71.2
         },
         {
           "label": "Pharmacy",
-          "fails": 25,
+          "fails": 28,
           "major": 14,
-          "minor_only": 11,
+          "minor_only": 14,
           "unstarred": 0,
-          "major_share": 56.0
+          "major_share": 50.0
         },
         {
           "label": "Grocery",
-          "fails": 104,
-          "major": 75,
-          "minor_only": 28,
+          "fails": 139,
+          "major": 103,
+          "minor_only": 35,
           "unstarred": 1,
-          "major_share": 72.1
+          "major_share": 74.1
         },
         {
           "label": "Variety / general merchandise",
-          "fails": 22,
-          "major": 12,
-          "minor_only": 10,
+          "fails": 27,
+          "major": 13,
+          "minor_only": 14,
           "unstarred": 0,
-          "major_share": 54.5
+          "major_share": 48.1
         },
         {
           "label": "Food and drinks",
-          "fails": 1719,
-          "major": 1276,
-          "minor_only": 431,
-          "unstarred": 12,
-          "major_share": 74.2
+          "fails": 2270,
+          "major": 1667,
+          "minor_only": 586,
+          "unstarred": 17,
+          "major_share": 73.4
         },
         {
           "label": "Take-out",
-          "fails": 1220,
-          "major": 807,
-          "minor_only": 392,
-          "unstarred": 21,
-          "major_share": 66.1
+          "fails": 1697,
+          "major": 1107,
+          "minor_only": 564,
+          "unstarred": 26,
+          "major_share": 65.2
         },
         {
           "label": "Retail food",
-          "fails": 240,
-          "major": 181,
-          "minor_only": 46,
-          "unstarred": 13,
-          "major_share": 75.4
+          "fails": 309,
+          "major": 232,
+          "minor_only": 62,
+          "unstarred": 15,
+          "major_share": 75.1
         },
         {
           "label": "Mobile food",
-          "fails": 62,
-          "major": 38,
-          "minor_only": 14,
+          "fails": 75,
+          "major": 45,
+          "minor_only": 20,
           "unstarred": 10,
-          "major_share": 61.3
+          "major_share": 60.0
         }
       ]
     }
@@ -1021,7 +1022,7 @@
     },
     {
       "label": "East Boston",
-      "value": 995
+      "value": 994
     },
     {
       "label": "Back Bay / Bay Village",
@@ -1029,7 +1030,7 @@
     },
     {
       "label": "Fenway / Kenmore",
-      "value": 906
+      "value": 904
     },
     {
       "label": "Seaport / Fort Point",
@@ -1045,7 +1046,7 @@
     },
     {
       "label": "Chinatown / Leather District",
-      "value": 518
+      "value": 520
     },
     {
       "label": "Allston",
@@ -1061,7 +1062,7 @@
     },
     {
       "label": "South Boston",
-      "value": 432
+      "value": 434
     }
   ],
   "fail_rate_zip_year": [
@@ -2541,7 +2542,7 @@
       "year": 2017,
       "zip": "02128",
       "neighborhood": "East Boston",
-      "inspections": 775,
+      "inspections": 776,
       "fails": 252,
       "fail_rate": 32.5
     },
@@ -2805,7 +2806,7 @@
       "year": 2018,
       "zip": "02128",
       "neighborhood": "East Boston",
-      "inspections": 867,
+      "inspections": 868,
       "fails": 257,
       "fail_rate": 29.6
     },
@@ -2861,8 +2862,8 @@
       "year": 2018,
       "zip": "02136",
       "neighborhood": "Hyde Park",
-      "inspections": 177,
-      "fails": 89,
+      "inspections": 179,
+      "fails": 90,
       "fail_rate": 50.3
     },
     {
@@ -3069,8 +3070,8 @@
       "year": 2019,
       "zip": "02128",
       "neighborhood": "East Boston",
-      "inspections": 744,
-      "fails": 191,
+      "inspections": 747,
+      "fails": 192,
       "fail_rate": 25.7
     },
     {
@@ -3125,9 +3126,9 @@
       "year": 2019,
       "zip": "02136",
       "neighborhood": "Hyde Park",
-      "inspections": 141,
-      "fails": 71,
-      "fail_rate": 50.4
+      "inspections": 143,
+      "fails": 72,
+      "fail_rate": 50.3
     },
     {
       "year": 2019,
@@ -3389,9 +3390,9 @@
       "year": 2020,
       "zip": "02136",
       "neighborhood": "Hyde Park",
-      "inspections": 202,
-      "fails": 103,
-      "fail_rate": 51.0
+      "inspections": 205,
+      "fails": 104,
+      "fail_rate": 50.7
     },
     {
       "year": 2020,
@@ -3653,8 +3654,8 @@
       "year": 2021,
       "zip": "02136",
       "neighborhood": "Hyde Park",
-      "inspections": 250,
-      "fails": 123,
+      "inspections": 254,
+      "fails": 125,
       "fail_rate": 49.2
     },
     {
@@ -3853,9 +3854,9 @@
       "year": 2022,
       "zip": "02128",
       "neighborhood": "East Boston",
-      "inspections": 796,
-      "fails": 231,
-      "fail_rate": 29.0
+      "inspections": 798,
+      "fails": 233,
+      "fail_rate": 29.2
     },
     {
       "year": 2022,
@@ -3909,8 +3910,8 @@
       "year": 2022,
       "zip": "02136",
       "neighborhood": "Hyde Park",
-      "inspections": 256,
-      "fails": 132,
+      "inspections": 258,
+      "fails": 133,
       "fail_rate": 51.6
     },
     {
@@ -4109,9 +4110,9 @@
       "year": 2023,
       "zip": "02128",
       "neighborhood": "East Boston",
-      "inspections": 806,
-      "fails": 200,
-      "fail_rate": 24.8
+      "inspections": 805,
+      "fails": 199,
+      "fail_rate": 24.7
     },
     {
       "year": 2023,
@@ -4165,8 +4166,8 @@
       "year": 2023,
       "zip": "02136",
       "neighborhood": "Hyde Park",
-      "inspections": 208,
-      "fails": 107,
+      "inspections": 210,
+      "fails": 108,
       "fail_rate": 51.4
     },
     {
@@ -4261,9 +4262,9 @@
       "year": 2024,
       "zip": "02111",
       "neighborhood": "Chinatown / Leather District",
-      "inspections": 517,
+      "inspections": 518,
       "fails": 254,
-      "fail_rate": 49.1
+      "fail_rate": 49.0
     },
     {
       "year": 2024,
@@ -4277,9 +4278,9 @@
       "year": 2024,
       "zip": "02114",
       "neighborhood": "West End / Beacon Hill",
-      "inspections": 423,
+      "inspections": 422,
       "fails": 138,
-      "fail_rate": 32.6
+      "fail_rate": 32.7
     },
     {
       "year": 2024,
@@ -4317,9 +4318,9 @@
       "year": 2024,
       "zip": "02120",
       "neighborhood": "Mission Hill / Roxbury",
-      "inspections": 193,
+      "inspections": 191,
       "fails": 93,
-      "fail_rate": 48.2
+      "fail_rate": 48.7
     },
     {
       "year": 2024,
@@ -4365,17 +4366,17 @@
       "year": 2024,
       "zip": "02127",
       "neighborhood": "South Boston",
-      "inspections": 375,
+      "inspections": 376,
       "fails": 158,
-      "fail_rate": 42.1
+      "fail_rate": 42.0
     },
     {
       "year": 2024,
       "zip": "02128",
       "neighborhood": "East Boston",
-      "inspections": 878,
+      "inspections": 879,
       "fails": 279,
-      "fail_rate": 31.8
+      "fail_rate": 31.7
     },
     {
       "year": 2024,
@@ -4429,9 +4430,9 @@
       "year": 2024,
       "zip": "02136",
       "neighborhood": "Hyde Park",
-      "inspections": 219,
+      "inspections": 220,
       "fails": 110,
-      "fail_rate": 50.2
+      "fail_rate": 50.0
     },
     {
       "year": 2024,
@@ -4525,8 +4526,8 @@
       "year": 2025,
       "zip": "02111",
       "neighborhood": "Chinatown / Leather District",
-      "inspections": 518,
-      "fails": 245,
+      "inspections": 520,
+      "fails": 246,
       "fail_rate": 47.3
     },
     {
@@ -4541,9 +4542,9 @@
       "year": 2025,
       "zip": "02114",
       "neighborhood": "West End / Beacon Hill",
-      "inspections": 422,
-      "fails": 117,
-      "fail_rate": 27.7
+      "inspections": 420,
+      "fails": 116,
+      "fail_rate": 27.6
     },
     {
       "year": 2025,
@@ -4581,8 +4582,8 @@
       "year": 2025,
       "zip": "02120",
       "neighborhood": "Mission Hill / Roxbury",
-      "inspections": 197,
-      "fails": 104,
+      "inspections": 193,
+      "fails": 102,
       "fail_rate": 52.8
     },
     {
@@ -4629,15 +4630,15 @@
       "year": 2025,
       "zip": "02127",
       "neighborhood": "South Boston",
-      "inspections": 432,
-      "fails": 178,
+      "inspections": 434,
+      "fails": 179,
       "fail_rate": 41.2
     },
     {
       "year": 2025,
       "zip": "02128",
       "neighborhood": "East Boston",
-      "inspections": 995,
+      "inspections": 994,
       "fails": 310,
       "fail_rate": 31.2
     },
@@ -4693,9 +4694,9 @@
       "year": 2025,
       "zip": "02136",
       "neighborhood": "Hyde Park",
-      "inspections": 259,
+      "inspections": 260,
       "fails": 133,
-      "fail_rate": 51.4
+      "fail_rate": 51.2
     },
     {
       "year": 2025,
@@ -4749,8 +4750,8 @@
       "year": 2025,
       "zip": "02215",
       "neighborhood": "Fenway / Kenmore",
-      "inspections": 906,
-      "fails": 345,
+      "inspections": 904,
+      "fails": 344,
       "fail_rate": 38.1
     },
     {
@@ -4762,15 +4763,15 @@
       "fail_rate": 13.5
     }
   ],
-  "active_licenses": 3347,
+  "active_licenses": 3368,
   "license_cats": [
     {
       "label": "FS",
-      "value": 1766
+      "value": 1758
     },
     {
       "label": "FT",
-      "value": 1581
+      "value": 1610
     }
   ],
   "license_nb": [
@@ -4780,15 +4781,15 @@
     },
     {
       "label": "Fenway / Kenmore",
-      "value": 272
+      "value": 271
     },
     {
       "label": "East Boston",
-      "value": 249
+      "value": 251
     },
     {
       "label": "Dorchester",
-      "value": 229
+      "value": 230
     },
     {
       "label": "Seaport / Fort Point",
@@ -4796,44 +4797,44 @@
     },
     {
       "label": "West End / Beacon Hill",
-      "value": 202
+      "value": 206
     },
     {
       "label": "Financial District / Waterfront",
-      "value": 174
+      "value": 178
     },
     {
       "label": "Allston",
-      "value": 164
+      "value": 166
     },
     {
       "label": "Fenway / Longwood",
-      "value": 161
+      "value": 156
     },
     {
       "label": "Brighton",
-      "value": 144
+      "value": 147
     },
     {
       "label": "Chinatown / Leather District",
-      "value": 140
+      "value": 139
     },
     {
       "label": "Downtown / North End",
-      "value": 114
+      "value": 113
     }
   ],
   "vs_2019": {
-    "n2019": 9800,
-    "n2025": 12024,
-    "insp_pct": 22.7,
+    "n2019": 9805,
+    "n2025": 12020,
+    "insp_pct": 22.6,
     "fail_change_pp": 3.5
   },
   "place_windows": {
     "2019": {
-      "active_with_outcomes": 2108,
-      "always_pass_n": 296,
-      "repeat_n": 354,
+      "active_with_outcomes": 2074,
+      "always_pass_n": 294,
+      "repeat_n": 344,
       "year": 2019,
       "ytd": false,
       "min_pass_inspections": 2,
@@ -4896,13 +4897,13 @@
         },
         {
           "label": "Retail food",
-          "inspections": 874,
-          "fails": 290
+          "inspections": 876,
+          "fails": 291
         },
         {
           "label": "Mobile food",
-          "inspections": 213,
-          "fails": 50
+          "inspections": 216,
+          "fails": 51
         }
       ],
       "by_category": {
@@ -4922,7 +4923,7 @@
           "repeat_n": 2
         },
         "Hotel": {
-          "active_with_outcomes": 45,
+          "active_with_outcomes": 44,
           "always_pass_n": 13,
           "repeat_n": 6
         },
@@ -4932,12 +4933,12 @@
           "repeat_n": 6
         },
         "Cafe": {
-          "active_with_outcomes": 203,
+          "active_with_outcomes": 200,
           "always_pass_n": 50,
-          "repeat_n": 31
+          "repeat_n": 28
         },
         "Pharmacy": {
-          "active_with_outcomes": 45,
+          "active_with_outcomes": 44,
           "always_pass_n": 5,
           "repeat_n": 0
         },
@@ -4952,31 +4953,31 @@
           "repeat_n": 0
         },
         "Food and drinks": {
-          "active_with_outcomes": 847,
-          "always_pass_n": 84,
-          "repeat_n": 179
+          "active_with_outcomes": 834,
+          "always_pass_n": 83,
+          "repeat_n": 176
         },
         "Take-out": {
-          "active_with_outcomes": 606,
-          "always_pass_n": 89,
-          "repeat_n": 93
+          "active_with_outcomes": 596,
+          "always_pass_n": 88,
+          "repeat_n": 89
         },
         "Retail food": {
-          "active_with_outcomes": 209,
+          "active_with_outcomes": 205,
           "always_pass_n": 29,
           "repeat_n": 16
         },
         "Mobile food": {
-          "active_with_outcomes": 27,
+          "active_with_outcomes": 25,
           "always_pass_n": 7,
           "repeat_n": 0
         }
       }
     },
     "2024": {
-      "active_with_outcomes": 3244,
-      "always_pass_n": 447,
-      "repeat_n": 768,
+      "active_with_outcomes": 3183,
+      "always_pass_n": 434,
+      "repeat_n": 749,
       "year": 2024,
       "ytd": false,
       "min_pass_inspections": 2,
@@ -4984,7 +4985,7 @@
       "category_n": [
         {
           "label": "Ice cream",
-          "inspections": 119,
+          "inspections": 118,
           "fails": 48
         },
         {
@@ -4999,7 +5000,7 @@
         },
         {
           "label": "Hotel",
-          "inspections": 188,
+          "inspections": 186,
           "fails": 60
         },
         {
@@ -5029,7 +5030,7 @@
         },
         {
           "label": "Food and drinks",
-          "inspections": 4390,
+          "inspections": 4392,
           "fails": 1974
         },
         {
@@ -5044,18 +5045,18 @@
         },
         {
           "label": "Mobile food",
-          "inspections": 211,
+          "inspections": 213,
           "fails": 55
         }
       ],
       "by_category": {
         "Ice cream": {
-          "active_with_outcomes": 32,
+          "active_with_outcomes": 31,
           "always_pass_n": 4,
           "repeat_n": 8
         },
         "Cultural / attraction": {
-          "active_with_outcomes": 5,
+          "active_with_outcomes": 4,
           "always_pass_n": 0,
           "repeat_n": 2
         },
@@ -5065,22 +5066,22 @@
           "repeat_n": 2
         },
         "Hotel": {
-          "active_with_outcomes": 62,
-          "always_pass_n": 21,
-          "repeat_n": 7
+          "active_with_outcomes": 60,
+          "always_pass_n": 20,
+          "repeat_n": 6
         },
         "School": {
-          "active_with_outcomes": 28,
+          "active_with_outcomes": 27,
           "always_pass_n": 5,
           "repeat_n": 10
         },
         "Cafe": {
-          "active_with_outcomes": 325,
-          "always_pass_n": 55,
-          "repeat_n": 84
+          "active_with_outcomes": 321,
+          "always_pass_n": 53,
+          "repeat_n": 82
         },
         "Pharmacy": {
-          "active_with_outcomes": 48,
+          "active_with_outcomes": 47,
           "always_pass_n": 5,
           "repeat_n": 3
         },
@@ -5095,31 +5096,31 @@
           "repeat_n": 9
         },
         "Food and drinks": {
-          "active_with_outcomes": 1271,
-          "always_pass_n": 139,
-          "repeat_n": 320
+          "active_with_outcomes": 1253,
+          "always_pass_n": 138,
+          "repeat_n": 315
         },
         "Take-out": {
-          "active_with_outcomes": 980,
-          "always_pass_n": 134,
-          "repeat_n": 259
+          "active_with_outcomes": 956,
+          "always_pass_n": 129,
+          "repeat_n": 248
         },
         "Retail food": {
-          "active_with_outcomes": 327,
-          "always_pass_n": 46,
+          "active_with_outcomes": 322,
+          "always_pass_n": 42,
           "repeat_n": 37
         },
         "Mobile food": {
-          "active_with_outcomes": 73,
+          "active_with_outcomes": 69,
           "always_pass_n": 19,
           "repeat_n": 4
         }
       }
     },
     "2025": {
-      "active_with_outcomes": 3604,
-      "always_pass_n": 688,
-      "repeat_n": 877,
+      "active_with_outcomes": 3529,
+      "always_pass_n": 679,
+      "repeat_n": 856,
       "year": 2025,
       "ytd": false,
       "min_pass_inspections": 2,
@@ -5127,7 +5128,7 @@
       "category_n": [
         {
           "label": "Ice cream",
-          "inspections": 118,
+          "inspections": 117,
           "fails": 37
         },
         {
@@ -5142,7 +5143,7 @@
         },
         {
           "label": "Hotel",
-          "inspections": 209,
+          "inspections": 207,
           "fails": 73
         },
         {
@@ -5172,18 +5173,18 @@
         },
         {
           "label": "Food and drinks",
-          "inspections": 4710,
+          "inspections": 4712,
           "fails": 2121
         },
         {
           "label": "Take-out",
-          "inspections": 3959,
-          "fails": 1632
+          "inspections": 3957,
+          "fails": 1631
         },
         {
           "label": "Retail food",
-          "inspections": 895,
-          "fails": 286
+          "inspections": 894,
+          "fails": 285
         },
         {
           "label": "Mobile food",
@@ -5193,12 +5194,12 @@
       ],
       "by_category": {
         "Ice cream": {
-          "active_with_outcomes": 38,
+          "active_with_outcomes": 37,
           "always_pass_n": 15,
           "repeat_n": 6
         },
         "Cultural / attraction": {
-          "active_with_outcomes": 5,
+          "active_with_outcomes": 4,
           "always_pass_n": 1,
           "repeat_n": 2
         },
@@ -5208,24 +5209,24 @@
           "repeat_n": 2
         },
         "Hotel": {
-          "active_with_outcomes": 71,
-          "always_pass_n": 23,
+          "active_with_outcomes": 69,
+          "always_pass_n": 22,
           "repeat_n": 11
         },
         "School": {
-          "active_with_outcomes": 28,
+          "active_with_outcomes": 27,
           "always_pass_n": 7,
           "repeat_n": 7
         },
         "Cafe": {
-          "active_with_outcomes": 350,
-          "always_pass_n": 88,
-          "repeat_n": 93
+          "active_with_outcomes": 347,
+          "always_pass_n": 87,
+          "repeat_n": 92
         },
         "Pharmacy": {
-          "active_with_outcomes": 49,
+          "active_with_outcomes": 48,
           "always_pass_n": 3,
-          "repeat_n": 11
+          "repeat_n": 10
         },
         "Grocery": {
           "active_with_outcomes": 69,
@@ -5238,31 +5239,31 @@
           "repeat_n": 9
         },
         "Food and drinks": {
-          "active_with_outcomes": 1362,
-          "always_pass_n": 215,
-          "repeat_n": 392
+          "active_with_outcomes": 1341,
+          "always_pass_n": 214,
+          "repeat_n": 382
         },
         "Take-out": {
-          "active_with_outcomes": 1117,
-          "always_pass_n": 220,
-          "repeat_n": 272
+          "active_with_outcomes": 1085,
+          "always_pass_n": 217,
+          "repeat_n": 265
         },
         "Retail food": {
-          "active_with_outcomes": 390,
-          "always_pass_n": 69,
-          "repeat_n": 41
+          "active_with_outcomes": 382,
+          "always_pass_n": 66,
+          "repeat_n": 39
         },
         "Mobile food": {
-          "active_with_outcomes": 93,
+          "active_with_outcomes": 88,
           "always_pass_n": 24,
           "repeat_n": 3
         }
       }
     },
     "2026_ytd": {
-      "active_with_outcomes": 3629,
-      "always_pass_n": 220,
-      "repeat_n": 556,
+      "active_with_outcomes": 3951,
+      "always_pass_n": 490,
+      "repeat_n": 937,
       "year": 2026,
       "ytd": true,
       "min_pass_inspections": 2,
@@ -5270,134 +5271,134 @@
       "category_n": [
         {
           "label": "Ice cream",
-          "inspections": 65,
-          "fails": 28
+          "inspections": 94,
+          "fails": 41
         },
         {
           "label": "Cultural / attraction",
-          "inspections": 25,
-          "fails": 14
+          "inspections": 42,
+          "fails": 24
         },
         {
           "label": "Hospital",
-          "inspections": 35,
-          "fails": 13
+          "inspections": 55,
+          "fails": 20
         },
         {
           "label": "Hotel",
-          "inspections": 158,
-          "fails": 70
+          "inspections": 232,
+          "fails": 102
         },
         {
           "label": "School",
-          "inspections": 56,
-          "fails": 25
+          "inspections": 89,
+          "fails": 36
         },
         {
           "label": "Cafe",
-          "inspections": 842,
-          "fails": 383
+          "inspections": 1257,
+          "fails": 546
         },
         {
           "label": "Pharmacy",
-          "inspections": 68,
-          "fails": 25
+          "inspections": 86,
+          "fails": 28
         },
         {
           "label": "Grocery",
-          "inspections": 211,
-          "fails": 104
+          "inspections": 294,
+          "fails": 139
         },
         {
           "label": "Variety / general merchandise",
-          "inspections": 50,
-          "fails": 22
+          "inspections": 65,
+          "fails": 27
         },
         {
           "label": "Food and drinks",
-          "inspections": 3349,
-          "fails": 1719
+          "inspections": 4658,
+          "fails": 2270
         },
         {
           "label": "Take-out",
-          "inspections": 2734,
-          "fails": 1220
+          "inspections": 3939,
+          "fails": 1697
         },
         {
           "label": "Retail food",
-          "inspections": 711,
-          "fails": 240
+          "inspections": 913,
+          "fails": 309
         },
         {
           "label": "Mobile food",
-          "inspections": 260,
-          "fails": 62
+          "inspections": 342,
+          "fails": 75
         }
       ],
       "by_category": {
         "Ice cream": {
-          "active_with_outcomes": 32,
-          "always_pass_n": 0,
-          "repeat_n": 3
+          "active_with_outcomes": 37,
+          "always_pass_n": 5,
+          "repeat_n": 7
         },
         "Cultural / attraction": {
-          "active_with_outcomes": 7,
+          "active_with_outcomes": 8,
           "always_pass_n": 0,
-          "repeat_n": 3
+          "repeat_n": 5
         },
         "Hospital": {
           "active_with_outcomes": 15,
-          "always_pass_n": 2,
-          "repeat_n": 2
+          "always_pass_n": 5,
+          "repeat_n": 3
         },
         "Hotel": {
-          "active_with_outcomes": 73,
-          "always_pass_n": 5,
-          "repeat_n": 12
+          "active_with_outcomes": 74,
+          "always_pass_n": 15,
+          "repeat_n": 22
         },
         "School": {
           "active_with_outcomes": 29,
-          "always_pass_n": 0,
-          "repeat_n": 2
+          "always_pass_n": 6,
+          "repeat_n": 4
         },
         "Cafe": {
-          "active_with_outcomes": 363,
-          "always_pass_n": 18,
-          "repeat_n": 53
+          "active_with_outcomes": 396,
+          "always_pass_n": 64,
+          "repeat_n": 106
         },
         "Pharmacy": {
-          "active_with_outcomes": 40,
-          "always_pass_n": 0,
+          "active_with_outcomes": 47,
+          "always_pass_n": 3,
           "repeat_n": 4
         },
         "Grocery": {
-          "active_with_outcomes": 68,
-          "always_pass_n": 7,
-          "repeat_n": 16
+          "active_with_outcomes": 70,
+          "always_pass_n": 13,
+          "repeat_n": 25
         },
         "Variety / general merchandise": {
-          "active_with_outcomes": 18,
+          "active_with_outcomes": 21,
           "always_pass_n": 3,
           "repeat_n": 1
         },
         "Food and drinks": {
-          "active_with_outcomes": 1336,
-          "always_pass_n": 48,
-          "repeat_n": 270
+          "active_with_outcomes": 1427,
+          "always_pass_n": 121,
+          "repeat_n": 442
         },
         "Take-out": {
-          "active_with_outcomes": 1148,
-          "always_pass_n": 85,
-          "repeat_n": 158
+          "active_with_outcomes": 1287,
+          "always_pass_n": 174,
+          "repeat_n": 269
         },
         "Retail food": {
-          "active_with_outcomes": 399,
-          "always_pass_n": 26,
-          "repeat_n": 27
+          "active_with_outcomes": 430,
+          "always_pass_n": 53,
+          "repeat_n": 44
         },
         "Mobile food": {
-          "active_with_outcomes": 101,
-          "always_pass_n": 26,
+          "active_with_outcomes": 110,
+          "always_pass_n": 28,
           "repeat_n": 5
         }
       }
@@ -5423,7 +5424,7 @@
       2025,
       2026
     ],
-    "repeat_n": 2763
+    "repeat_n": 2745
   },
   "ranking_labels": [
     "Ice cream",
@@ -5486,30 +5487,30 @@
       "Food and drinks": 4344,
       "Take-out": 3542,
       "Retail food": 1656,
-      "Mobile food": 183,
+      "Mobile food": 184,
       "Other / unclassified": 0
     },
     {
       "year": 2018,
       "Food and drinks": 4771,
       "Take-out": 3665,
-      "Retail food": 1674,
-      "Mobile food": 311,
+      "Retail food": 1676,
+      "Mobile food": 312,
       "Other / unclassified": 0
     },
     {
       "year": 2019,
       "Food and drinks": 4696,
       "Take-out": 3624,
-      "Retail food": 1262,
-      "Mobile food": 218,
+      "Retail food": 1264,
+      "Mobile food": 221,
       "Other / unclassified": 0
     },
     {
       "year": 2020,
       "Food and drinks": 3251,
       "Take-out": 2836,
-      "Retail food": 1180,
+      "Retail food": 1183,
       "Mobile food": 43,
       "Other / unclassified": 0
     },
@@ -5517,7 +5518,7 @@
       "year": 2021,
       "Food and drinks": 5017,
       "Take-out": 4119,
-      "Retail food": 1667,
+      "Retail food": 1671,
       "Mobile food": 98,
       "Other / unclassified": 0
     },
@@ -5525,16 +5526,16 @@
       "year": 2022,
       "Food and drinks": 5421,
       "Take-out": 4713,
-      "Retail food": 1636,
-      "Mobile food": 134,
+      "Retail food": 1638,
+      "Mobile food": 136,
       "Other / unclassified": 0
     },
     {
       "year": 2023,
       "Food and drinks": 4885,
       "Take-out": 4126,
-      "Retail food": 1359,
-      "Mobile food": 203,
+      "Retail food": 1361,
+      "Mobile food": 202,
       "Other / unclassified": 0
     },
     {
@@ -5542,15 +5543,15 @@
       "Food and drinks": 5236,
       "Take-out": 4367,
       "Retail food": 1343,
-      "Mobile food": 215,
+      "Mobile food": 216,
       "Other / unclassified": 0
     },
     {
       "year": 2025,
       "Food and drinks": 5596,
-      "Take-out": 4738,
-      "Retail food": 1437,
-      "Mobile food": 253,
+      "Take-out": 4736,
+      "Retail food": 1436,
+      "Mobile food": 252,
       "Other / unclassified": 0
     }
   ]

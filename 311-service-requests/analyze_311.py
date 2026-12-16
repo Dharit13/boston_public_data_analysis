@@ -78,12 +78,12 @@ def unify_legacy(raw: dict) -> dict | None:
 
 def unify_new(raw: dict) -> dict | None:
     inc = strip_null(raw.get("case_id"))
-    dt = parse_dt(raw.get("open_date", ""))
+    dt = parse_dt(raw.get("open_date", ""), assume_utc=True)
     if not inc or dt is None:
         return None
     subject = strip_null(raw.get("case_topic"))
     typ = strip_null(raw.get("service_name"))
-    closed = parse_dt(raw.get("close_date", ""))
+    closed = parse_dt(raw.get("close_date", ""), assume_utc=True)
     return {
         "incident": inc,
         "source_system": "new",
@@ -135,7 +135,8 @@ COMPLETE_YEARS = list(range(2016, 2026))
 FAMILY_ORDER = [*SERVICE_GROUPS, "Other"]
 QUALITY_NOTE = (
     "Coverage changed by service during migration. Report legacy and new-system volumes separately. "
-    "Times with offsets are converted to Boston time. Legacy wall times are unchanged."
+    "Convert offset-aware timestamps to Boston time. Treat offset-free new-system timestamps as UTC "
+    "and preserve legacy wall times."
 )
 DATASET_DOWNLOAD = (
     "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323"
@@ -221,6 +222,7 @@ def briefing_from_rows(rows, quality: dict) -> dict:
     volumes = Counter()
     families = defaultdict(Counter)
     hours = defaultdict(Counter)
+    months = defaultdict(Counter)
     last_day = {}
     first_day = {}
     before_october = Counter()
@@ -239,6 +241,7 @@ def briefing_from_rows(rows, quality: dict) -> dict:
         volumes[key] += 1
         families[key][row["family"]] += 1
         hours[key][row["hour"]] += 1
+        months[key][row["month"]] += 1
         if row["month"] < 10:
             before_october[key] += 1
             if source == "legacy" and year in (2024, 2025) and row["type"] in comparison:
@@ -257,7 +260,8 @@ def briefing_from_rows(rows, quality: dict) -> dict:
             span = (date.fromisoformat(last_day[key]) - date(year, 1, 1)).days + 1
         return {
             "n": n, "per_day": round(n / span, 1) if n else None,
-            "last_day": last_day.get(key),
+            "first_day": first_day.get(key), "last_day": last_day.get(key),
+            "monthly": [months[key][i] for i in range(1, max(months[key], default=0) + 1)],
             "peak_hour": max(range(24), key=lambda h: hours[key][h]) if n else None,
             "quiet_hour": min(range(24), key=lambda h: hours[key][h]) if n else None,
             "families": _top(families[key]),

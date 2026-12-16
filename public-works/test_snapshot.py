@@ -29,6 +29,27 @@ class SnapshotTests(unittest.TestCase):
         self.assertIsNone(s["as_of"])
         self.assertEqual(sum(x["value"] for x in s["categories"]), 8)
 
+    def test_exca_placeholder_and_misspelled_drilling(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "zones.csv"
+            path.write_text("Permit,Project_Category\nEXCA-,DRILILNG\nEXCA-0123,DRILLING\n")
+            zones, q = load_workzones(path)
+        self.assertEqual(q["workzone_placeholder_rows"], 1)
+        self.assertEqual([z["category"] for z in zones], ["DRILLING", "DRILLING"])
+
+    def test_matching_period_excludes_last_observed_month_from_both_years(self):
+        tickets, charges, q = load_citations(FIX / "pw_citations_sample.csv")
+        q["citation_max"] = "2026-07-15"
+        d = briefing_from_rows(tickets, charges, [], [], q)
+        matched = d["matched_months"]
+        self.assertEqual(matched["through_month"], 6)
+        self.assertEqual(matched["y2025"]["n"], 2)
+        self.assertEqual(matched["y2025"]["fines"], 90)
+        self.assertEqual(matched["y2026"]["n"], 1)
+        self.assertEqual(matched["y2026"]["fines"], 50)
+        self.assertEqual(d["y2025"]["n"], 3)
+        self.assertEqual(d["y2025"]["fines"], 115)
+
     def test_reused_id_keeps_case_keys_and_uses_first_status(self):
         lines = (FIX / "pw_citations_sample.csv").read_text().splitlines()
         lines.append(lines[1].replace("CE1,", "CE7,"))
@@ -48,10 +69,26 @@ class SnapshotTests(unittest.TestCase):
         data = json.loads((root / "outputs/pw_stats.json").read_text())
         requests = json.loads((root.parent / "311-service-requests/outputs/311_briefing_stats.json").read_text())
         self.assertEqual(data["overlap_311"], requests["overlap_311"])
-        self.assertEqual(data["workzones"]["rows"], 907)
-        self.assertEqual(data["workzones"]["identifiers"], 810)
-        self.assertEqual(data["workzones"]["as_of"], "2026-09-01")
-        self.assertEqual(data["quality"]["multiple_case_ids"], 146)
+        self.assertEqual(data["workzones"]["rows"], 726)
+        self.assertEqual(data["workzones"]["identifiers"], 649)
+        self.assertEqual(data["workzones"]["as_of"], "2026-12-16")
+        self.assertEqual(data["workzones"]["source_modified"], "2026-12-15")
+        self.assertEqual(data["workzones"]["placeholder_rows"], 26)
+        self.assertEqual(data["workzones"]["blank_rows"], 7)
+        self.assertEqual(data["streetlights"]["n"], 74065)
+        self.assertEqual(data["snow_routes"]["n"], 736)
+        self.assertEqual(data["quality"]["citation_tickets"], 825387)
+        self.assertEqual(data["quality"]["citation_raw"], 938064)
+        self.assertEqual(data["quality"]["multiple_case_ids"], 155)
         self.assertEqual(data["y2025"]["n"], 63226)
+        self.assertEqual(data["quality"]["citation_max"], "2026-12-15")
+        self.assertEqual(data["y2026_ytd"]["n"], 62789)
+        self.assertEqual(data["y2026_ytd"]["fines"], 4194115)
+        matched = data["matched_months"]
+        self.assertEqual(matched["through_month"], 11)
+        for year, n, fines in [("y2025", 57835, 3722125), ("y2026", 60143, 3986700)]:
+            self.assertEqual(sum(matched[year]["monthly"]), n)
+            self.assertEqual(matched[year]["n"], n)
+            self.assertEqual(matched[year]["fines"], fines)
         self.assertEqual(data["fines_2025"]["total"], 4050220)
         self.assertEqual(sum(x["value"] for x in data["fines_2025"]["by_family"]), 4050220)

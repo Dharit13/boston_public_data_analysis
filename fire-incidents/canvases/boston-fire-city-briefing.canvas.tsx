@@ -1,8 +1,9 @@
 // Generated from docs/fire by scripts/publish_canvases.py.
-const page = {"title":"Boston fire incidents and estimated losses","subtitle":"Primary incidents in mapped Boston ZIP codes · 2012–2024 · August 27, 2026 snapshot","link":"https://dharit13.github.io/boston_public_data_analysis/fire/"};
+const page = {"title":"Boston fire incidents and estimated losses","subtitle":"Annual trends for 2012–2024 and partial 2025–2026 records · City files retrieved December 16, 2026","link":"https://dharit13.github.io/boston_public_data_analysis/fire/"};
 const charts: Chart[] = [
   {"title":"Primary incidents by year","kind":"line","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"Primary incidents","data":[37290,39356,40975,46147,45871,46119,49183,48694,43758,48062,53174,57952,59890],"color":"#75b5ff"}],"stacked":false},
   {"title":"Fires and the building-fire subset","kind":"line","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"All fires","data":[5609,5751,5638,5935,5976,5433,4782,4445,4591,3862,4284,3827,3697],"color":"#75b5ff"},{"label":"Building fires (111)","data":[491,479,448,427,474,405,378,374,361,369,348,304,352],"color":"#f89e7e"}],"stacked":false},
+  {"title":"Mapped incident IDs · April–November 2026","kind":"bar","labels":["Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],"series":[{"label":"Incident IDs","data":[4002,4890,4852,5555,5259,5377,5189,4698],"color":"#75b5ff"}],"stacked":false},
   {"title":"Incident counts by NFIRS group","kind":"bar","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"False alarm / false call","data":[12264,13598,13997,14794,15281,15899,17564,17977,15856,17767,19381,20740,21675],"color":"#75b5ff"},{"label":"Service call","data":[9147,10000,10852,13422,11632,11721,14275,14213,13629,16308,19702,25027,25853],"color":"#f89e7e"},{"label":"Good intent","data":[6406,6290,7051,8199,7688,8285,8395,8585,6848,7625,7092,5711,6299],"color":"#66c997"},{"label":"Hazardous condition","data":[3746,3591,3276,3615,3899,3733,3851,3243,2615,2274,2472,2348,2128],"color":"#eed07e"},{"label":"Fire","data":[5609,5751,5638,5935,5976,5433,4782,4445,4591,3862,4284,3827,3697],"color":"#c8a2ef"},{"label":"Explosion / overpressure (no fire)","data":[49,55,58,41,58,47,35,37,34,40,44,40,34],"color":"#8cdce4"},{"label":"Severe weather","data":[18,9,14,15,20,32,33,11,59,29,8,21,8],"color":"#df8ba6"},{"label":"Special incident","data":[51,62,89,126,1317,969,248,183,126,157,191,238,196],"color":"#b9bfcb"}],"stacked":true},
   {"title":"Primary incidents by alarm hour · 2024","kind":"bar","labels":["00:00","01:00","02:00","03:00","04:00","05:00","06:00","07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00","23:00"],"series":[{"label":"Count","data":[1746,1534,1326,1112,1029,1193,1458,1956,2524,2889,3255,3641,3519,3383,3383,3227,3418,3151,3179,3087,2862,2612,2426,1980],"color":"#75b5ff"}],"stacked":false},
   {"title":"Fires by alarm hour · 2024","kind":"bar","labels":["00:00","01:00","02:00","03:00","04:00","05:00","06:00","07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00","23:00"],"series":[{"label":"Count","data":[100,66,44,40,43,42,59,81,107,155,159,184,222,222,228,223,235,234,285,278,225,203,144,118],"color":"#75b5ff"}],"stacked":false},
@@ -13,8 +14,8 @@ const charts: Chart[] = [
   {"title":"Building fires in the five highest-count areas for 2012–2024","kind":"line","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"Dorchester","data":[132,139,126,116,131,121,121,97,121,124,107,92,92],"color":"#75b5ff"},{"label":"Roxbury","data":[53,49,37,35,42,41,38,49,37,26,32,30,40],"color":"#f89e7e"},{"label":"Allston-Brighton","data":[40,41,32,32,37,26,25,20,34,32,29,29,30],"color":"#66c997"},{"label":"Jamaica Plain","data":[32,31,26,28,35,22,22,40,20,23,22,17,30],"color":"#eed07e"},{"label":"Downtown core","data":[29,35,25,36,50,22,23,26,14,25,11,13,27],"color":"#c8a2ef"}],"stacked":false},
   {"title":"Confined cooking and building fires by individual code","kind":"line","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"Confined cooking (113)","data":[3319,3453,3536,3440,3398,3431,3124,2880,2599,2289,2304,2290,2174],"color":"#75b5ff"},{"label":"Building (111)","data":[491,479,448,427,474,405,378,374,361,369,348,304,352],"color":"#f89e7e"}],"stacked":false},
   {"title":"Fires by broader group","kind":"bar","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"Confined / contained fire (mostly cooking)","data":[3596,3719,3742,3625,3578,3626,3310,3080,2805,2448,2475,2482,2355],"color":"#75b5ff"},{"label":"Building / structure fire","data":[521,507,460,466,497,424,394,400,393,404,384,328,370],"color":"#f89e7e"},{"label":"Outside trash / dumpster","data":[564,512,449,543,606,503,362,449,616,449,532,457,432],"color":"#66c997"},{"label":"Vegetation / brush / grass","data":[457,489,482,810,837,459,303,241,515,307,640,292,304],"color":"#eed07e"},{"label":"Vehicle fire","data":[273,292,294,305,248,216,235,193,176,178,180,190,156],"color":"#c8a2ef"},{"label":"Other outside fire","data":[96,101,87,74,85,75,72,79,79,73,66,73,79],"color":"#8cdce4"},{"label":"Other fire","data":[102,131,124,112,125,130,106,3,7,3,7,5,1],"color":"#df8ba6"}],"stacked":true},
-  {"title":"Estimated loss by year · millions of nominal dollars","kind":"bar","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"All incidents","data":[53.279,48.03,38.569,28.637,47.782,74.682,35.729,51.229,34.759,38.678,41.095,34.949,44.875],"color":"#75b5ff"},{"label":"Building fires","data":[49.649,33.69,34.627,25.029,43.361,71.039,32.812,46.803,32.564,35.848,37.201,29.965,41.354],"color":"#f89e7e"}],"stacked":false},
-  {"title":"Cumulative estimated loss · millions of nominal dollars","kind":"line","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"All incidents","data":[53.279,101.309,139.878,168.515,216.297,290.979,326.707,377.936,412.695,451.373,492.468,527.417,572.293],"color":"#75b5ff"}],"stacked":false}
+  {"title":"Estimated loss by year · nominal dollars","kind":"bar","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"All incidents","data":[53279010,48029760,38568995,28637490,47781692,74681726,35728559,51228849,34758722,38677838,41095470,34949348,44875092],"color":"#75b5ff"},{"label":"Building fires","data":[49648847,33689901,34627377,25028722,43360600,71038590,32811501,46802816,32563991,35848201,37201465,29964820,41353745],"color":"#f89e7e"}],"stacked":false,"currency":true},
+  {"title":"Cumulative estimated loss · nominal dollars","kind":"line","labels":[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"series":[{"label":"All incidents","data":[53279010,101308770,139877765,168515255,216296947,290978673,326707232,377936081,412694803,451372641,492468111,527417459,572292551],"color":"#75b5ff"}],"stacked":false,"currency":true}
 ];
 
 type Chart = {
@@ -23,11 +24,21 @@ type Chart = {
   labels: (string | number)[];
   series: { label: string; color: string; data: number[] }[];
   stacked: boolean;
+  currency?: boolean;
 };
-const format = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 8 });
+function amount(n: number, exact = false) {
+  const scale = exact ? 1 : n >= 1e9 ? 1e9 : n >= 1e6 ? 1e6 : 1;
+  const suffix = scale === 1e9 ? "B" : scale === 1e6 ? "M" : "";
+  const digits = n === 0 && !exact ? 0 : 2;
+  return "$" + (n / scale).toLocaleString("en-US", {
+    minimumFractionDigits: digits, maximumFractionDigits: digits
+  }) + suffix;
+}
 
 function Plot({ chart }: { chart: Chart }) {
   const { labels, series, title, stacked } = chart;
+  const format = (n: number, exact = false) => chart.currency
+    ? amount(n, exact) : n.toLocaleString("en-US", { maximumFractionDigits: 8 });
   const max = Math.max(1, ...labels.map((_, i) => stacked
     ? series.reduce((sum, s) => sum + s.data[i], 0)
     : Math.max(...series.map(s => s.data[i]))));
@@ -41,9 +52,9 @@ function Plot({ chart }: { chart: Chart }) {
       <svg viewBox="0 0 520 204" role="img" aria-label={title} style={{ width: "100%", maxWidth: 760 }}>
         {[0, max / 2, max].map(v => <g key={v}>
           <line x1={91} x2={487} y1={y(v)} y2={y(v)} stroke="#455667" />
-          <text x={82} y={y(v)+5} textAnchor="end" fill="#d3e0ed" fontSize={15}>{format(v)}</text>
+          <text x={85} y={y(v)+5} textAnchor="end" fill="#d3e0ed" fontSize={15}>{format(v)}</text>
         </g>)}
-        {labels.map((label, i) => i % Math.ceil(labels.length / 6) === 0 || i === labels.length - 1
+        {labels.map((label, i) => i === 0 || i === labels.length - 1 || (i < labels.length - 2 && i % Math.ceil(labels.length / 6) === 0)
           ? <text key={i} x={x(i)} y={193} textAnchor="middle" fill="#d3e0ed" fontSize={15}>{label}</text> : null)}
         {series.map((s, k) => <g key={k} fill={s.color}>
           <polyline points={s.data.map((v,i) => [x(i),y(v)].join(",")).join(" ")} stroke={s.color} strokeWidth={2} fill="none" />
@@ -69,7 +80,7 @@ function Plot({ chart }: { chart: Chart }) {
           <caption>{title}</caption>
           <thead><tr><th scope="col">Category</th>{series.map((s, k) => <th scope="col" key={k}>{s.label}</th>)}</tr></thead>
           <tbody>{labels.map((label, i) => <tr key={i}><th scope="row">{label}</th>
-            {series.map((s,k) => <td key={k}>{format(s.data[i])}</td>)}
+            {series.map((s,k) => <td key={k}>{format(s.data[i], true)}</td>)}
           </tr>)}</tbody>
         </table>
       </div>

@@ -1,22 +1,23 @@
 {
   "quality": {
-    "citation_raw": 916375,
-    "citation_exact_dup": 377,
-    "citation_tickets": 807282,
-    "multiple_case_ids": 146,
+    "citation_raw": 938064,
+    "citation_exact_dup": 387,
+    "citation_tickets": 825387,
+    "multiple_case_ids": 155,
     "multiple_years": 17,
     "pre2012": 98711,
-    "void_tickets": 246,
+    "void_tickets": 290,
     "citation_min": "2008-06-14",
-    "citation_max": "2026-09-01",
-    "workzone_raw": 907,
-    "workzone_identifiers": 810,
-    "workzone_blank_rows": 9,
-    "workzone_placeholder_rows": 34,
-    "workzone_multiple_categories": 19,
-    "workzone_multiple_neighborhoods": 14,
-    "workzone_as_of": "2026-09-01",
-    "workzone_sha256": "10affaf38833ddb484587b24ea0ad05889142af34519371b0d9b6211c8d12913",
+    "citation_max": "2026-12-15",
+    "workzone_raw": 726,
+    "workzone_identifiers": 649,
+    "workzone_blank_rows": 7,
+    "workzone_placeholder_rows": 26,
+    "workzone_multiple_categories": 30,
+    "workzone_multiple_neighborhoods": 9,
+    "workzone_as_of": "2026-12-16",
+    "workzone_source_modified": "2026-12-15",
+    "workzone_sha256": "b896a60c4bd4c7be6cb45e545094605f07ca2f75ee9ec098ae2ae477f2f25be2",
     "streetlight_raw": 74065,
     "streetlight_n": 74065,
     "snow_raw": 736,
@@ -25,7 +26,7 @@
   },
   "date_span": {
     "min": "2008-06-14",
-    "max": "2026-09-01"
+    "max": "2026-12-15"
   },
   "years": [
     2012,
@@ -333,11 +334,48 @@
     "fines": 4050220.0
   },
   "y2026_ytd": {
-    "n": 44684,
-    "per_day": 183.1,
+    "n": 62789,
+    "per_day": 179.9,
     "peak_hour": 7,
     "quiet_hour": 20,
-    "fines": 2965935.0
+    "fines": 4194115.0
+  },
+  "matched_months": {
+    "through_month": 11,
+    "y2025": {
+      "n": 57835,
+      "fines": 3722125.0,
+      "monthly": [
+        4946,
+        5910,
+        4821,
+        5112,
+        4407,
+        5625,
+        5045,
+        6475,
+        5966,
+        5057,
+        4471
+      ]
+    },
+    "y2026": {
+      "n": 60143,
+      "fines": 3986700.0,
+      "monthly": [
+        5600,
+        6183,
+        5317,
+        5200,
+        5451,
+        5281,
+        4771,
+        6871,
+        6152,
+        4785,
+        4532
+      ]
+    }
   },
   "hour_2025": [
     2031,
@@ -638,171 +676,164 @@
     ]
   },
   "open_caseload": {
-    "n": 116431,
+    "n": 118982,
     "neighborhoods": [
       {
         "label": "Dorchester",
-        "value": 21012
+        "value": 21986
       },
       {
         "label": "Brighton",
-        "value": 8206
+        "value": 8131
       },
       {
         "label": "Allston",
-        "value": 7873
+        "value": 7778
       },
       {
         "label": "South Boston",
-        "value": 7362
+        "value": 7622
       },
       {
         "label": "Back Bay / Bay Village",
-        "value": 7263
+        "value": 7272
       },
       {
         "label": "Mission Hill / Roxbury",
-        "value": 6686
+        "value": 6818
       },
       {
         "label": "Mattapan",
-        "value": 6188
+        "value": 6261
       },
       {
-        "label": "Roxbury",
-        "value": 5827
+        "label": "East Boston",
+        "value": 6235
       }
     ]
   },
   "workzones": {
-    "rows": 907,
-    "identifiers": 810,
-    "blank_rows": 9,
-    "placeholder_rows": 34,
-    "multiple_categories": 19,
-    "multiple_neighborhoods": 14,
-    "as_of": "2026-09-01",
+    "rows": 726,
+    "identifiers": 649,
+    "blank_rows": 7,
+    "placeholder_rows": 26,
+    "multiple_categories": 30,
+    "multiple_neighborhoods": 9,
+    "as_of": "2026-12-16",
+    "source_modified": "2026-12-15",
     "categories": [
       {
-        "label": "EMERGENCY",
-        "value": 283
-      },
-      {
         "label": "MAINTENANCE",
-        "value": 233
+        "value": 193
       },
       {
         "label": "NEW CONDUIT AND/OR MAIN",
-        "value": 163
+        "value": 153
+      },
+      {
+        "label": "EMERGENCY",
+        "value": 152
       },
       {
         "label": "Unspecified",
-        "value": 104
+        "value": 103
       },
       {
         "label": "SERVICE",
-        "value": 87
+        "value": 99
       },
       {
         "label": "CAPITAL",
-        "value": 18
+        "value": 12
       },
       {
         "label": "SINKHOLE",
-        "value": 8
+        "value": 6
       },
       {
-        "label": "POINT REPAIR",
-        "value": 3
+        "label": "TEST PITS",
+        "value": 4
       },
       {
         "label": "DRILLING",
         "value": 2
       },
       {
-        "label": "NEW FIRE PROTECTION SERVICE CONNECTION",
-        "value": 2
-      },
-      {
-        "label": "NEW SEWER LINE SERVICE CONNECTION",
-        "value": 2
-      },
-      {
-        "label": "CUT AND CAP WATER LINE",
+        "label": "NEW DRAIN LINE SERVICE CONNECTION",
         "value": 1
       },
       {
-        "label": "NEW WATER LINE SERVICE CONNECTION",
+        "label": "NEW SEWER LINE SERVICE CONNECTION",
         "value": 1
       }
     ],
     "neighborhoods": [
       {
         "label": "ALLSTON/BRIGHTON",
-        "value": 110
+        "value": 77
       },
       {
         "label": "SOUTH DORCHESTER/MATTAPAN",
-        "value": 92
-      },
-      {
-        "label": "SOUTH END/BACK BAY",
-        "value": 92
-      },
-      {
-        "label": "ROXBURY",
-        "value": 91
+        "value": 71
       },
       {
         "label": "NORTH DORCHESTER",
-        "value": 80
+        "value": 69
       },
       {
         "label": "WEST ROXBURY/ROSLINDALE",
-        "value": 78
+        "value": 65
       },
       {
         "label": "SOUTH BOSTON",
-        "value": 67
+        "value": 62
       },
       {
-        "label": "MISSION HILL/FENWAY",
-        "value": 66
-      },
-      {
-        "label": "BOSTON PROPER",
+        "label": "SOUTH END/BACK BAY",
         "value": 61
       },
       {
         "label": "EAST BOSTON",
-        "value": 57
+        "value": 59
+      },
+      {
+        "label": "ROXBURY",
+        "value": 56
+      },
+      {
+        "label": "MISSION HILL/FENWAY",
+        "value": 51
       },
       {
         "label": "JAMAICA PLAIN",
         "value": 44
       },
       {
-        "label": "NORTH END/BEACON HILL",
+        "label": "BOSTON PROPER",
         "value": 40
       },
       {
+        "label": "NORTH END/BEACON HILL",
+        "value": 26
+      },
+      {
         "label": "HYDE PARK",
-        "value": 15
+        "value": 25
       },
       {
         "label": "CHARLESTOWN",
-        "value": 14
+        "value": 20
       }
     ]
   },
   "streetlights": {
     "n": 74065,
-    "vintage_caption": "Streetlight Locations last modified 2016-12-11. City-owned inventory points, not outages. Outages are 311."
+    "vintage_caption": "Streetlight Locations last modified 2016-12-11. City-owned inventory points. Outages are reported separately through 311."
   },
   "snow_routes": {
     "n": 736,
     "street_names": 214,
-    "grain": "Named snow-emergency route segment, not a plow run."
+    "grain": "One row per snow-emergency route segment."
   },
   "overlap_311": {
     "caption": "The 311 counts are legacy requests opened in 2025. Keep them separate from citations.",
