@@ -43,6 +43,22 @@ def chart(slug, key):
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_compact_currency_keeps_original_amounts(self):
+        from scripts.briefing import amount_html
+
+        for text, short, numeric in [
+            ("$1,551,892,383.46", "$1.55B", "1551892383.46"),
+            ("$183,319,196.79", "$183.32M", "183319196.79"),
+            ("$4,050,220", "$4.05M", "4050220"),
+            ("−$1,000,000.00", "−$1.00M", "-1000000.00"),
+        ]:
+            rendered = amount_html(text)
+            self.assertIn(f">{short}</data>", rendered)
+            self.assertIn(f'value="{numeric}"', rendered)
+            self.assertIn(f'title="{text}"', rendered)
+        self.assertEqual(amount_html("$90,581.58"), "$90,581.58")
+        self.assertEqual(amount_html("A & B < $2.4M"), "A &amp; B &lt; $2.4M")
+
     def test_discovery_and_sources(self):
         sources = json.loads((ROOT / "sources.json").read_text())
         self.assertEqual(set(sources), set(PIPELINES))

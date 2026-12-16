@@ -6,14 +6,14 @@ Calendar years 2015–2025 · City payroll files verified December 16, 2026
 
 ## Overview
 
-- **$2.456B** gross payroll in 2025
+- **$2,455,548,218.85** gross payroll in 2025
 - **25,397** payroll rows
 - **$90,581.58** median gross per row
-- **$183.3M** overtime
+- **$183,319,196.79** overtime
 
 The City reported $2,455,548,218.85 in 2025 gross pay. Education, Police and Fire accounted for 79.23% of it. The reports do not include a stable employee identifier, hours worked or a full-time equivalent measure.
 
-The 2025 payroll equals $2.393 billion in 2024 dollars. Real growth since 2015 was 16.49%, compared with +58.2% nominal growth.
+The 2025 payroll equals $2,392,592,680.14 in 2024 dollars. Real growth since 2015 was 16.49%, compared with +58.2% nominal growth.
 
 | Year | Payroll rows | Gross | Median | CPI-U | In 2024 dollars |
 | --- | --- | --- | --- | --- | --- |

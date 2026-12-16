@@ -157,7 +157,7 @@ function parseSortValue(text, numericHint) {
     else if (/\d(\.\d+)?\s*[mM]\b/.test(compact) || /\$[\d.]+[mM]\b/.test(compact)) mult = 1e6;
     else if (/\d(\.\d+)?\s*[kK]\b/.test(compact) || /\$[\d.]+[kK]\b/.test(compact)) mult = 1e3;
   }
-  const m = compact.replace(/[$+%()]/g, " ").match(/-?\d+(?:\.\d+)?/);
+  const m = compact.replace(/[$+%()]/g, "").match(/-?\d+(?:\.\d+)?/);
   const looksNum = numericHint || /^[-$0-9#]/.test(raw) || /%$/.test(raw);
   if (m && looksNum) return { empty: false, n: parseFloat(m[0]) * mult, s: raw.toLowerCase() };
   return { empty: false, n: null, s: raw.toLowerCase() };
@@ -178,7 +178,9 @@ function applyTableSort(table) {
   const numericHint = !!(th && th.classList.contains("num"));
   const rows = Array.from(tbody.rows).map((tr, idx) => {
     const cell = tr.cells[col];
-    const key = parseSortValue(cell ? cell.textContent : "", numericHint || !!(cell && cell.classList.contains("num")));
+    // Distinct amounts can have the same rounded label (e.g. $2.21B).
+    const text = cell?.querySelector("data[value]")?.value ?? cell?.textContent ?? "";
+    const key = parseSortValue(text, numericHint || cell?.classList.contains("num"));
     return { tr, idx, key };
   });
   const anyNum = rows.some((r) => r.key.n != null && !r.key.empty);
@@ -208,6 +210,24 @@ function bindSortableTables() {
     const hint = document.createElement("p");
     hint.className = "sort-hint";
     hint.textContent = "Select a column heading to sort. Select again to reverse.";
+    const amounts = document.querySelectorAll(".tab-panel data[value][title]");
+    if (amounts.length) {
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "amount-toggle";
+      toggle.textContent = "Show exact amounts";
+      const compact = Array.from(amounts, amount => amount.textContent);
+      let exact = false;
+      toggle.addEventListener("click", () => {
+        exact = !exact;
+        document.body.classList.toggle('exact-amounts', exact);
+        amounts.forEach((amount, i) => {
+          amount.textContent = exact ? amount.title : compact[i];
+        });
+        toggle.textContent = exact ? "Show compact amounts" : "Show exact amounts";
+      });
+      hint.append(toggle);
+    }
     tabs.after(hint);
   });
   document.querySelectorAll("table").forEach((table) => {

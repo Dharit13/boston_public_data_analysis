@@ -8,8 +8,8 @@ Permits issued in 2012–2025 · Zoning appeals from 2013 · August 2026 extract
 
 - **36,801** unique permits issued in 2025
 - **−18.7%** count change since 2019
-- **$12.463B** declared value in 2025
-- **$5.668B** excluding occupancy certificates
+- **$12,463,006,183.74** declared value in 2025
+- **$5,667,713,366.43** excluding occupancy certificates
 
 Permit volume fell from 45,291 to 36,801 between 2019 and 2025. Declared value rose +12.4% across all permits. Excluding certificates of occupancy changes that trend to −24.2%. Neither sum measures spending on distinct projects.
 
@@ -32,7 +32,7 @@ Permit volume fell from 45,291 to 36,801 between 2019 and 2025. Declared value r
 
 ## Declared values
 
-Certificates of occupancy account for $3.610B in 2019 and $6.795B in 2025 (54.5% of 2025 value). Certificates COO1649895 and COO1682023 both reference ERT1146231 and each report $87.8 million. A project estimate would require linking permits, certificates and amendments.
+Certificates of occupancy account for $3,610,318,990.07 in 2019 and $6,795,292,817.31 in 2025 (54.5% of 2025 value). Certificates COO1649895 and COO1682023 both reference ERT1146231 and each report $87.8 million. A project estimate would require linking permits, certificates and amendments.
 
 ### Values flagged for review
 

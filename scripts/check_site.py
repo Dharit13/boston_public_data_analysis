@@ -125,6 +125,42 @@ def check_charts(panel, label):
     )
 
 
+def check_amounts(page, slug, key):
+    if slug == "earnings" and key == "summary":
+        cell = page.locator('#summary data[value="1551892383.46"]')
+        require(cell.inner_text() == "$1.55B", "2015 gross should be in billions")
+        require(
+            cell.get_attribute("title") == "$1,551,892,383.46", "Missing exact amount"
+        )
+        page.get_by_role("button", name="Show exact amounts").click()
+        require(cell.inner_text() == "$1,551,892,383.46", "Exact amount changed")
+        require(
+            page.locator("#summary .stat-val").first.inner_text() == "$2,455,548,218.85",
+            "The summary and table must use the same dollar display",
+        )
+        check_layout(page, "full dollar amounts")
+        page.get_by_role("button", name="Show compact amounts").click()
+        require(cell.inner_text() == "$1.55B", "Compact display was not restored")
+        # The 2020 and 2023 totals both display as $2.21B in 2024 dollars.
+        column = page.locator("#summary thead th").last
+        for reverse in (False, True):
+            column.click()
+            values = page.locator("#summary td:last-child data").evaluate_all(
+                "cells => cells.map(cell => Number(cell.value))"
+            )
+            require(
+                len(values) == 11 and values == sorted(values, reverse=reverse),
+                "Table should sort by unrounded amounts",
+            )
+    if slug == "building-permits" and key == "values-detail":
+        page.locator("#values-detail th").last.click()
+        amounts = page.locator("#values-detail td:last-child").all_inner_texts()
+        require(
+            amounts[:2] == ["−$1.00M", "−$900,000.00"],
+            "Incorrect negative amount order",
+        )
+
+
 def check_filters(page, slug, key):
     if slug == "food-safety" and key == "places":
         # Exercise all 4 time windows × 14 category choices, including the aggregate.
@@ -234,6 +270,7 @@ def check_viewport(browser, base, width, height):
                 and active.get_attribute("id") == key,
                 f"{where} not activated",
             )
+            check_amounts(page, slug, key)
             check_filters(page, slug, key)
             check_layout(page, where)
             charts.extend(check_charts(active, where))

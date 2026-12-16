@@ -40,10 +40,10 @@ def main():
     b.tab("summary", "Overview")
     b.stats(
         [
-            (f"${y['gross'] / 1e9:.3f}B", "gross payroll in 2025"),
+            (money(y["gross"]), "gross payroll in 2025"),
             (y["rows"], "payroll rows"),
             (money(y["median"]), "median gross per row"),
-            (f"${y['ot'] / 1e6:.1f}M", "overtime"),
+            (money(y["ot"]), "overtime"),
         ]
     )
     b.paragraph(
@@ -57,7 +57,7 @@ def main():
         {"Nominal": series("gross", 1e9), "2024 dollars": series("real", 1e9)},
     )
     b.paragraph(
-        f"The 2025 payroll equals ${y['real'] / 1e9:.3f} billion in 2024 dollars. Real growth since 2015 was {(y['real'] / annual[0]['real'] - 1) * 100:.2f}%, compared with {change(annual[0]['gross'], y['gross'])} nominal growth."
+        f"The 2025 payroll equals {money(y['real'])} in 2024 dollars. Real growth since 2015 was {(y['real'] / annual[0]['real'] - 1) * 100:.2f}%, compared with {change(annual[0]['gross'], y['gross'])} nominal growth."
     )
     b.table(
         ["Year", "Payroll rows", "Gross", "Median", "CPI-U", "In 2024 dollars"],

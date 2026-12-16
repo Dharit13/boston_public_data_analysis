@@ -12,10 +12,6 @@ def money(v):
     return f"${v:,.2f}" if v >= 0 else f"−${-v:,.2f}"
 
 
-def billions(v):
-    return f"${v / 1e9:.3f}B"
-
-
 def main():
     b = Briefing(
         HERE,
@@ -51,8 +47,8 @@ def main():
         [
             (y["n"], "unique permits issued in 2025"),
             (change(old["n"], y["n"]), "count change since 2019"),
-            (billions(y["valuation"]), "declared value in 2025"),
-            (billions(y["without_certificates"]), "excluding occupancy certificates"),
+            (money(y["valuation"]), "declared value in 2025"),
+            (money(y["without_certificates"]), "excluding occupancy certificates"),
         ]
     )
     b.paragraph(
@@ -92,7 +88,7 @@ def main():
 
     b.tab("values-detail", "Declared values")
     b.paragraph(
-        f"Certificates of occupancy account for {billions(old['certificates'])} in 2019 and {billions(y['certificates'])} in 2025 ({pct(y['certificates'], y['valuation'])} of 2025 value). Certificates COO1649895 and COO1682023 both reference ERT1146231 and each report $87.8 million. A project estimate would require linking permits, certificates and amendments."
+        f"Certificates of occupancy account for {money(old['certificates'])} in 2019 and {money(y['certificates'])} in 2025 ({pct(y['certificates'], y['valuation'])} of 2025 value). Certificates COO1649895 and COO1682023 both reference ERT1146231 and each report $87.8 million. A project estimate would require linking permits, certificates and amendments."
     )
     b.chart(
         "certs",

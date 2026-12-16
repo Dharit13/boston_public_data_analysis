@@ -125,3 +125,20 @@ p { margin-bottom: 12px; color: #ccc; }
 .home-card { display: flex; flex-direction: column; }
 .home-card small { color: #aaa; margin-top: auto; }
 .sources { margin-top: 28px; }
+
+/* Give large amounts a compact default, with exact values on demand. */
+.sort-hint:has(.amount-toggle) {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 6px 12px;
+}
+.amount-toggle {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border: 1px solid #466381; border-radius: 4px; color: #9ecbff;
+  background: #1e2a38; padding: 6px 10px;
+}
+.amount-toggle:hover { background: #263b52; }
+data[title] { font-variant-numeric: tabular-nums; cursor: help; }
+td data[title] { white-space: nowrap; }
+.exact-amounts .stats:has(data) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}

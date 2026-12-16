@@ -1,9 +1,11 @@
 """Render Boston analysis results into Pages, charts and Markdown."""
 
 import argparse
+from decimal import Decimal
 from html import escape
 import json
 import os
+import re
 from pathlib import Path
 
 NAV = {
@@ -36,6 +38,26 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 def fmt(value):
     return f"{value:,}" if isinstance(value, int) else str(value)
+
+
+# Match full dollar amounts of at least one million in generated prose and tables.
+# Currency strings that already specify a unit (e.g. "$2.10B") stay untouched.
+LARGE_DOLLARS = re.compile(r"([−-]?)\$([1-9]\d{0,2}(?:,\d{3}){2,}(?:\.\d{2})?)(?!\w)")
+
+
+def amount_html(text):
+    """Keep exact dollars for sorting, hover and the full-amount view."""
+
+    def compact(match):
+        sign, digits = match.groups()
+        value = Decimal(digits.replace(",", ""))
+        if sign:
+            value = -value
+        scale, unit = (10**9, "B") if abs(value) >= 10**9 else (10**6, "M")
+        short = f"{sign}${abs(value) / scale:.2f}{unit}"
+        return f'<data value="{value}" title="{match[0]}">{short}</data>'
+
+    return LARGE_DOLLARS.sub(compact, escape(text))
 
 
 def pct(n, total):
@@ -79,7 +101,7 @@ class Briefing:
     def paragraph(self, text, *, warn=False):
         self.md.append(text)
         cls = ' class="callout warn"' if warn else ""
-        self.panels.append(f"<p{cls}>{escape(text)}</p>")
+        self.panels.append(f"<p{cls}>{amount_html(text)}</p>")
 
     def heading(self, text):
         self.md.append(f"### {text}")
@@ -100,7 +122,7 @@ class Briefing:
         self.panels.append('<div class="stats">')
         for value, label in pairs:
             self.panels.append(
-                f'<div class="stat"><div class="stat-val">{escape(fmt(value))}</div>'
+                f'<div class="stat"><div class="stat-val">{amount_html(fmt(value))}</div>'
                 f'<div class="stat-label">{escape(label)}</div></div>'
             )
         self.panels.append("</div>")
@@ -112,7 +134,7 @@ class Briefing:
                 raise ValueError(f"Expected {len(headers)} columns in {row}")
             return (
                 "<tr>"
-                + "".join(f"<{tag}>{escape(fmt(item))}</{tag}>" for item in row)
+                + "".join(f"<{tag}>{amount_html(fmt(item))}</{tag}>" for item in row)
                 + "</tr>"
             )
 
