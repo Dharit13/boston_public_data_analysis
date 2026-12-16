@@ -90,6 +90,15 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(family_of("", "Building Maintenance Violations"), "Housing / ISD")
         self.assertEqual(family_of("", "Construction Debris"), "Sanitation / streets")
 
+    def test_neighborhood_cutoff_applies_only_to_the_published_table(self):
+        labels = [f"Area {i}" for i in range(18)] + ["Area 7", "Boston", ""]
+        rows = [dict(legacy(i), neighborhood=name) for i, name in enumerate(labels)]
+        places = briefing_from_rows(rows, {})["neighborhoods_2025"]
+        self.assertEqual(len(places), 19)
+        self.assertEqual(places[0], {"label": "Area 7", "value": 2})
+        self.assertEqual(sum(r["value"] for r in places), len(labels) - 1)
+        self.assertEqual({r["label"] for r in places}, set(labels) - {""})
+
     def test_saved_release_cohorts_and_families_reconcile(self):
         import json
         from pathlib import Path

@@ -61,6 +61,7 @@
       <tbody id="yearRows"></tbody>
     </table>
     <p class="caption">“Other events” include hearings, closures and unresolved results. The failure share uses only the pass/fail column.</p>
+    <p class="caption"><!-- food:legacy --></p>
     <p id="partial"></p>
     <p>Follow-up inspections can make some establishments appear more often. The failure share describes outcomes and cannot tell us what percentage of businesses were unsafe.</p>
   </div>

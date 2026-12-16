@@ -98,6 +98,16 @@ def main():
     b.chart("cMix", "Incident counts by NFIRS group", years, series, kind="bar", stacked=True)
     b.table(["Year", "Primary incidents", "Service calls", "False alarms", "Fires", "Building fires", "Confined cooking"],
             zip(years, volumes, series["Service call"], series["False alarm / false call"], fires, buildings, cooking, strict=True))
+    repeats = d["legacy_repeats"]
+    additions = repeats["additional_by_year"]
+    buildings_by_year = {r["year"]: r["value"] for r in d["year_building"]}
+    if any(r["building"] for r in additions):
+        largest = max(additions, key=lambda r: r["building"])
+        year = largest["year"]
+        building_count = buildings_by_year[year]
+        b.paragraph(f"Some incident numbers appear with different alarm dates. Counting each date separately "
+                    f"would raise the {year} building fire count from {building_count:,} to "
+                    f"{building_count + largest['building']:,}. See Sources and coverage for all affected years.", warn=True)
     b.heading("The mix of recorded incidents in 2024")
     b.table(["Incident group", "Incidents", "Share"], ((r["label"], r["value"], pct(r["value"], y["n"])) for r in d["mix_2024"]))
     b.heading("January and February only")
@@ -130,7 +140,8 @@ def main():
               v.get("Service call", 0), v.get("False alarm / false call", 0)) for key, v in districts.items()))
     missing = y["n"] - sum(sum(v.values()) for v in districts.values())
     if missing:
-        b.paragraph(f"Another {missing:,} 2024 incidents have no numeric district.")
+        b.paragraph("One incident in 2024 has no numeric district." if missing == 1
+                    else f"{missing:,} incidents in 2024 have no numeric district.")
 
     b.tab("city", "ZIP areas")
     leader = a["fire_leader"]
@@ -183,7 +194,7 @@ def main():
         ("After the system change, analyzed separately", end_25["source"] + current["source"]),
         ("Legacy rows through March 10, 2025", q["legacy_raw"]),
         ("Excluded without a three-digit numeric incident code", q["drop_bad_incident_type"]),
-        ("Duplicate incident and exposure pairs removed", q["drop_duplicate"]), ("Retained before exposure filter", q["kept"]),
+        ("Extra rows with a repeated incident and exposure number", q["drop_duplicate"]), ("Retained before exposure filter", q["kept"]),
         ("Secondary exposures excluded", q["kept_exposures"]), ("Primary incidents", d["primaries"]),
         ("Unmapped or missing ZIP excluded", q["unmapped_zip_primaries"]), ("Mapped primaries through March 10, 2025", d["boston_primaries"]),
         ("Mapped primaries in 2012–2024", sum(volumes))])
@@ -193,6 +204,33 @@ def main():
     b.paragraph("After the system change, each incident ID occurs once. We include every ID in a mapped ZIP, "
                 "even when the numeric type is missing. The filing gaps and coding change prevent a full-year comparison. "
                 "Loss totals retain nonnegative reported amounts, including unusually large estimates.")
+    b.heading("When incident numbers repeat")
+    b.paragraph(f"The legacy files contain {repeats['keys']:,} repeated combinations of incident number and exposure "
+                f"number. Of these, {repeats['different_dates_and_addresses']:,} have both different dates and different "
+                f"addresses and {repeats['different_types']:,} have different incident types. The records alone cannot tell us "
+                "whether these are corrections or separate events.", warn=True)
+    b.paragraph("The main series keeps one eligible record per combination, using the latest alarm date. "
+                "For ties on the same date we sort the cleaned records by field name and value and keep the first. "
+                "This makes the choice independent of file order. A later alarm date does not establish a correction.")
+    if additions:
+        b.paragraph("The alternative counts each distinct alarm date once for the same incident and exposure number. "
+                    "Both methods exclude secondary exposures and unmapped ZIPs. Only years with additional mapped "
+                    "incidents appear below.")
+        volumes_by_year = {r["year"]: r["incidents"] for r in d["by_year"]}
+        fires_by_year = {r["year"]: r["value"] for r in d["year_fires"]}
+        loss_by_year = {r["year"]: r["dollars"] for r in d["year_loss"]}
+        comparison = []
+        for extra in additions:
+            yr = extra["year"]
+            comparison.append((yr, "Main series", volumes_by_year[yr], fires_by_year[yr],
+                               buildings_by_year[yr], money(loss_by_year[yr])))
+            comparison.append((yr, "By alarm date", volumes_by_year[yr] + extra["incidents"],
+                               fires_by_year[yr] + extra["fires"], buildings_by_year[yr] + extra["building"],
+                               money(loss_by_year[yr] + extra["loss"])))
+        b.table(["Year", "Counting rule", "Primary incidents", "Fires", "Building fires", "Estimated loss"], comparison)
+        added_loss = sum(r["loss"] for r in additions)
+        b.paragraph(f"The alternative adds {sum(r['incidents'] for r in additions):,} mapped primary incidents "
+                    f"and {money(added_loss)} in estimated loss across all years.")
     b.heading("Decisions that need more evidence")
     b.paragraph("The incident file has limited EMS coverage. Evaluating staffing, dispatch changes or overtime savings requires crew assignments, "
                 "durations, simultaneous calls, safety outcomes and labor costs. Employee earnings are a separate series.")

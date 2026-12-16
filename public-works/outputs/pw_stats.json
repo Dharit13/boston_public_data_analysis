@@ -36,6 +36,7 @@
     "workzone_sha256": "b896a60c4bd4c7be6cb45e545094605f07ca2f75ee9ec098ae2ae477f2f25be2",
     "streetlight_raw": 74065,
     "streetlight_n": 74065,
+    "streetlight_distinct_coordinates": 74049,
     "snow_raw": 736,
     "snow_street_names": 214,
     "note": "Group by ticket number, falling back to case number when absent. Exclude identities with any Void. Reused ticket numbers stay grouped and are flagged. Dates use the first observed status timestamp, a proxy for issuance. Open means latest status Open, including ties. The work-zone charts count all source rows, including multiple sites per permit. Separate snapshots and 311 requests from ticket totals."
@@ -137,22 +138,22 @@
     ],
     "series": [
       {
-        "name": "Trash storage",
+        "name": "Trash storage and overflow",
         "data": [
-          22566,
-          22524,
-          35828,
-          36335,
-          39909,
-          35984,
-          41371,
-          37498,
-          34693,
-          36292,
-          39426,
-          49105,
-          54077,
-          50587
+          22545,
+          22494,
+          35781,
+          36258,
+          39815,
+          35909,
+          41251,
+          37391,
+          34586,
+          36092,
+          39227,
+          48862,
+          53864,
+          50433
         ]
       },
       {
@@ -175,60 +176,41 @@
         ]
       },
       {
-        "name": "Snow / ice sidewalk",
+        "name": "Sidewalk snow clearance",
         "data": [
-          122,
-          3704,
-          1715,
-          6606,
-          3728,
-          5410,
-          3414,
-          3553,
-          1805,
-          2761,
-          3723,
-          802,
-          3377,
-          6039
+          72,
+          3272,
+          1574,
+          6194,
+          3514,
+          5271,
+          3295,
+          3388,
+          1759,
+          2523,
+          3640,
+          791,
+          3370,
+          5934
         ]
       },
       {
         "name": "Illegal dumping",
         "data": [
-          708,
-          653,
-          1875,
-          1707,
-          1386,
-          998,
-          1443,
-          1084,
-          1027,
-          2015,
-          2196,
-          2400,
-          2419,
-          2303
-        ]
-      },
-      {
-        "name": "Illegal parking on property",
-        "data": [
-          1469,
-          802,
-          826,
-          1390,
-          2091,
-          1840,
-          1370,
-          1013,
-          744,
-          721,
-          609,
-          976,
-          1026,
-          745
+          701,
+          649,
+          1867,
+          1705,
+          1382,
+          997,
+          1440,
+          1077,
+          1023,
+          2008,
+          2181,
+          2359,
+          2408,
+          2296
         ]
       },
       {
@@ -251,60 +233,231 @@
         ]
       },
       {
-        "name": "Site cleanliness / admin",
+        "name": "Illegal parking on property",
         "data": [
-          460,
-          274,
-          342,
-          941,
-          378,
-          321,
-          449,
-          169,
-          456,
-          380,
-          350,
-          275,
-          216,
-          458
+          1035,
+          535,
+          406,
+          805,
+          1233,
+          1118,
+          870,
+          618,
+          472,
+          497,
+          376,
+          655,
+          650,
+          440
         ]
       },
       {
-        "name": "Signs / vending / graffiti",
+        "name": "Unregistered vehicles",
         "data": [
-          113,
-          187,
+          588,
+          327,
+          447,
+          624,
+          894,
+          761,
+          552,
+          464,
           316,
-          137,
-          166,
-          241,
-          100,
-          52,
-          24,
-          113,
-          88,
-          102,
-          73,
-          65
+          303,
+          253,
+          372,
+          474,
+          396
         ]
       },
       {
-        "name": "Other",
+        "name": "Snow removal from property",
         "data": [
-          43,
-          147,
+          50,
+          435,
+          141,
+          439,
+          216,
+          143,
+          124,
+          167,
+          46,
+          238,
+          85,
+          11,
+          7,
+          105
+        ]
+      },
+      {
+        "name": "Dumpster permits",
+        "data": [
+          29,
+          37,
+          53,
           101,
-          23,
-          24,
-          28,
+          111,
+          74,
+          146,
+          125,
+          131,
+          258,
+          256,
+          322,
+          302,
+          215
+        ]
+      },
+      {
+        "name": "Site cleanliness licenses",
+        "data": [
+          132,
+          147,
+          195,
+          87,
+          83,
+          102,
+          67,
+          53,
+          65,
+          169,
+          162,
+          224,
+          138,
+          371
+        ]
+      },
+      {
+        "name": "Failure to register",
+        "data": [
+          0,
+          0,
+          4,
+          123,
+          154,
+          56,
+          285,
+          25,
+          348,
+          139,
+          55,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "name": "Inspections",
+        "data": [
+          64,
+          2,
           3,
-          39,
-          68,
-          45,
-          13,
-          19,
+          589,
+          5,
+          94,
+          41,
+          105,
+          83,
+          78,
+          83,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "Graffiti",
+        "data": [
+          57,
+          48,
+          200,
+          102,
+          115,
+          182,
+          23,
+          16,
+          2,
+          79,
+          59,
+          38,
+          23,
+          21
+        ]
+      },
+      {
+        "name": "Missing building numbers",
+        "data": [
+          96,
+          92,
+          76,
+          132,
+          124,
+          60,
+          55,
+          20,
+          3,
+          25,
+          50,
+          50,
+          75,
+          85
+        ]
+      },
+      {
+        "name": "Signs",
+        "data": [
+          20,
+          59,
+          12,
+          17,
+          35,
+          22,
+          14,
+          3,
+          5,
+          10,
           8,
-          18
+          41,
+          10,
+          21
+        ]
+      },
+      {
+        "name": "Shopping carts",
+        "data": [
+          3,
+          12,
+          73,
+          4,
+          4,
+          19,
+          51,
+          26,
+          15,
+          20,
+          14,
+          10,
+          13,
+          6
+        ]
+      },
+      {
+        "name": "Illegal vending",
+        "data": [
+          32,
+          68,
+          31,
+          14,
+          12,
+          18,
+          12,
+          7,
+          2,
+          4,
+          7,
+          14,
+          27,
+          16
         ]
       },
       {
@@ -324,6 +477,177 @@
           18,
           8,
           5
+        ]
+      },
+      {
+        "name": "Non-emergency auto repair",
+        "data": [
+          26,
+          23,
+          18,
+          20,
+          24,
+          28,
+          3,
+          3,
+          17,
+          11,
+          13,
+          18,
+          8,
+          18
+        ]
+      },
+      {
+        "name": "Vacant property",
+        "data": [
+          17,
+          125,
+          82,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Management notices",
+        "data": [
+          150,
+          20,
+          35,
+          0,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "Delivery standards",
+        "data": [
+          25,
+          18,
+          35,
+          15,
+          11,
+          8,
+          0,
+          1,
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Refuse transport permits",
+        "data": [
+          6,
+          3,
+          8,
+          1,
+          2,
+          0,
+          3,
+          3,
+          2,
+          9,
+          14,
+          37,
+          12,
+          10
+        ]
+      },
+      {
+        "name": "Medical waste disposal",
+        "data": [
+          2,
+          1,
+          3,
+          2,
+          2,
+          1,
+          0,
+          4,
+          2,
+          3,
+          1,
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "Large-building recycling",
+        "data": [
+          3,
+          1,
+          0,
+          1,
+          3,
+          6,
+          0,
+          0,
+          1,
+          2,
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "name": "Calling out wares",
+        "data": [
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "Littering",
+        "data": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
         ]
       }
     ]
@@ -544,20 +868,20 @@
   ],
   "families_2025": [
     {
-      "label": "Trash storage",
-      "value": 50587
-    },
-    {
-      "label": "Snow / ice sidewalk",
-      "value": 6039
+      "label": "Trash storage and overflow",
+      "value": 50433
     },
     {
       "label": "Overgrown weeds",
       "value": 6001
     },
     {
+      "label": "Sidewalk snow clearance",
+      "value": 5934
+    },
+    {
       "label": "Illegal dumping",
-      "value": 2303
+      "value": 2296
     },
     {
       "label": "Occupying city property",
@@ -565,25 +889,163 @@
     },
     {
       "label": "Illegal parking on property",
-      "value": 745
+      "value": 440
     },
     {
-      "label": "Site cleanliness / admin",
-      "value": 458
+      "label": "Unregistered vehicles",
+      "value": 396
     },
     {
-      "label": "Signs / vending / graffiti",
-      "value": 65
+      "label": "Site cleanliness licenses",
+      "value": 371
     },
     {
-      "label": "Other",
+      "label": "Dumpster permits",
+      "value": 215
+    },
+    {
+      "label": "Snow removal from property",
+      "value": 105
+    },
+    {
+      "label": "Missing building numbers",
+      "value": 85
+    },
+    {
+      "label": "Graffiti",
+      "value": 21
+    },
+    {
+      "label": "Signs",
+      "value": 21
+    },
+    {
+      "label": "Non-emergency auto repair",
       "value": 18
+    },
+    {
+      "label": "Illegal vending",
+      "value": 16
+    },
+    {
+      "label": "Refuse transport permits",
+      "value": 10
+    },
+    {
+      "label": "Shopping carts",
+      "value": 6
     },
     {
       "label": "Sidewalk cleanliness",
       "value": 5
+    },
+    {
+      "label": "Failure to register",
+      "value": 2
+    },
+    {
+      "label": "Calling out wares",
+      "value": 1
+    },
+    {
+      "label": "Inspections",
+      "value": 1
+    },
+    {
+      "label": "Large-building recycling",
+      "value": 1
     }
   ],
+  "family_codes_2025": {
+    "Calling out wares": [
+      "30b"
+    ],
+    "Dumpster permits": [
+      "4"
+    ],
+    "Failure to register": [
+      "44"
+    ],
+    "Graffiti": [
+      "33a",
+      "33b"
+    ],
+    "Illegal dumping": [
+      "8",
+      "9a",
+      "9b",
+      "10a",
+      "13"
+    ],
+    "Illegal parking on property": [
+      "21a",
+      "21b"
+    ],
+    "Illegal vending": [
+      "28",
+      "29"
+    ],
+    "Inspections": [
+      "40"
+    ],
+    "Large-building recycling": [
+      "20a"
+    ],
+    "Missing building numbers": [
+      "25"
+    ],
+    "Non-emergency auto repair": [
+      "26"
+    ],
+    "Occupying city property": [
+      "27a",
+      "27b",
+      "27c"
+    ],
+    "Overgrown weeds": [
+      "24"
+    ],
+    "Refuse transport permits": [
+      "5"
+    ],
+    "Shopping carts": [
+      "23a",
+      "23b"
+    ],
+    "Sidewalk cleanliness": [
+      "7"
+    ],
+    "Sidewalk snow clearance": [
+      "17a",
+      "17b",
+      "17c"
+    ],
+    "Signs": [
+      "18",
+      "39b"
+    ],
+    "Site cleanliness licenses": [
+      "19a",
+      "19b"
+    ],
+    "Snow removal from property": [
+      "15a",
+      "15b",
+      "15c",
+      "15d",
+      "16a",
+      "16b"
+    ],
+    "Trash storage and overflow": [
+      "1",
+      "2",
+      "3"
+    ],
+    "Unregistered vehicles": [
+      "22a",
+      "22b"
+    ]
+  },
   "top_codes_2025": [
     {
       "code": "1",
@@ -650,44 +1112,92 @@
     "total": 4050220.0,
     "by_family": [
       {
-        "label": "Trash storage",
-        "value": 2424075.0
+        "label": "Trash storage and overflow",
+        "value": 2359425.0
       },
       {
         "label": "Illegal dumping",
-        "value": 587800.0
+        "value": 586800.0
       },
       {
-        "label": "Snow / ice sidewalk",
-        "value": 470500.0
+        "label": "Sidewalk snow clearance",
+        "value": 462850.0
       },
       {
-        "label": "Illegal parking on property",
-        "value": 192300.0
-      },
-      {
-        "label": "Site cleanliness / admin",
-        "value": 145150.0
+        "label": "Site cleanliness licenses",
+        "value": 140000.0
       },
       {
         "label": "Occupying city property",
         "value": 123100.0
       },
       {
+        "label": "Illegal parking on property",
+        "value": 103800.0
+      },
+      {
         "label": "Overgrown weeds",
         "value": 90015.0
       },
       {
-        "label": "Signs / vending / graffiti",
-        "value": 12530.0
+        "label": "Unregistered vehicles",
+        "value": 88500.0
       },
       {
-        "label": "Other",
+        "label": "Dumpster permits",
+        "value": 64500.0
+      },
+      {
+        "label": "Snow removal from property",
+        "value": 7650.0
+      },
+      {
+        "label": "Signs",
+        "value": 5900.0
+      },
+      {
+        "label": "Non-emergency auto repair",
         "value": 4500.0
+      },
+      {
+        "label": "Missing building numbers",
+        "value": 4250.0
+      },
+      {
+        "label": "Graffiti",
+        "value": 3400.0
+      },
+      {
+        "label": "Illegal vending",
+        "value": 2880.0
+      },
+      {
+        "label": "Refuse transport permits",
+        "value": 1000.0
+      },
+      {
+        "label": "Failure to register",
+        "value": 600.0
+      },
+      {
+        "label": "Inspections",
+        "value": 300.0
+      },
+      {
+        "label": "Shopping carts",
+        "value": 250.0
       },
       {
         "label": "Sidewalk cleanliness",
         "value": 250.0
+      },
+      {
+        "label": "Large-building recycling",
+        "value": 150.0
+      },
+      {
+        "label": "Calling out wares",
+        "value": 100.0
       }
     ]
   },
@@ -844,7 +1354,8 @@
   },
   "streetlights": {
     "n": 74065,
-    "vintage_caption": "Streetlight Locations last modified 2016-12-11. City-owned inventory points. Outages are reported separately through 311."
+    "distinct_coordinates": 74049,
+    "vintage_caption": "Streetlight inventory records dated 2016-12-11. Outages are reported separately through 311."
   },
   "snow_routes": {
     "n": 736,

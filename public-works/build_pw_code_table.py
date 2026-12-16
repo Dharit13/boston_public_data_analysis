@@ -15,71 +15,41 @@ REPO = Path(__file__).resolve().parent
 TABLE_PATH = (OUT if "BOSTON_ANALYSIS_OUT" in os.environ else REPO) / "pw_code_table.json"
 CITATION_CSV = DOWNLOADS / "pw-code-enforcement-violations.csv"
 
-# Codes from the dump; family labels from boston.gov Code Enforcement.
-OFFICIAL_FAMILY = {
-    "1": "Trash storage",
-    "2": "Trash storage",
-    "3": "Trash storage",
-    "4": "Trash storage",
-    "20a": "Trash storage",
-    "20b": "Trash storage",
-    "5": "Illegal dumping",
-    "6": "Illegal dumping",
-    "8": "Illegal dumping",
-    "9a": "Illegal dumping",
-    "9b": "Illegal dumping",
-    "9c": "Illegal dumping",
-    "10a": "Illegal dumping",
-    "10b": "Illegal dumping",
-    "10c": "Illegal dumping",
-    "11": "Illegal dumping",
-    "12": "Illegal dumping",
-    "13": "Illegal dumping",
-    "14a": "Illegal dumping",
-    "14b": "Illegal dumping",
-    "34": "Illegal dumping",
-    "36": "Illegal dumping",
-    "15a": "Snow / ice sidewalk",
-    "15b": "Snow / ice sidewalk",
-    "15c": "Snow / ice sidewalk",
-    "15d": "Snow / ice sidewalk",
-    "16a": "Snow / ice sidewalk",
-    "16b": "Snow / ice sidewalk",
-    "17a": "Snow / ice sidewalk",
-    "17b": "Snow / ice sidewalk",
-    "17c": "Snow / ice sidewalk",
-    "7": "Sidewalk cleanliness",
-    "24": "Overgrown weeds",
-    "27a": "Occupying city property",
-    "27b": "Occupying city property",
-    "27c": "Occupying city property",
-    "21a": "Illegal parking on property",
-    "21b": "Illegal parking on property",
-    "22a": "Illegal parking on property",
-    "22b": "Illegal parking on property",
-    "18": "Signs / vending / graffiti",
-    "23a": "Signs / vending / graffiti",
-    "23b": "Signs / vending / graffiti",
-    "28": "Signs / vending / graffiti",
-    "29": "Signs / vending / graffiti",
-    "30a": "Signs / vending / graffiti",
-    "30b": "Signs / vending / graffiti",
-    "30c": "Signs / vending / graffiti",
-    "33a": "Signs / vending / graffiti",
-    "33b": "Signs / vending / graffiti",
-    "39a": "Signs / vending / graffiti",
-    "39b": "Signs / vending / graffiti",
-    "19a": "Site cleanliness / admin",
-    "19b": "Site cleanliness / admin",
-    "25": "Site cleanliness / admin",
-    "38": "Site cleanliness / admin",
-    "40": "Site cleanliness / admin",
-    "41": "Site cleanliness / admin",
-    "44": "Site cleanliness / admin",
-    "46": "Site cleanliness / admin",
+# Analyst groupings based on the City's violation descriptions. Each code has
+# one family, but a ticket can contain several codes and span multiple families.
+FAMILY_CODES = {
+    "Trash storage and overflow": "1 2 3",
+    "Dumpster permits": "4",
+    "Refuse transport permits": "5",
+    "Medical waste disposal": "6",
+    "Sidewalk cleanliness": "7",
+    "Illegal dumping": "8 9a 9b 9c 10a 10b 10c 11 12 13 14a 14b 36",
+    "Snow removal from property": "15a 15b 15c 15d 16a 16b",
+    "Sidewalk snow clearance": "17a 17b 17c",
+    "Signs": "18 39a 39b",
+    "Site cleanliness licenses": "19a 19b",
+    "Large-building recycling": "20a 20b",
+    "Illegal parking on property": "21a 21b",
+    "Unregistered vehicles": "22a 22b",
+    "Shopping carts": "23a 23b",
+    "Overgrown weeds": "24",
+    "Missing building numbers": "25",
+    "Non-emergency auto repair": "26",
+    "Occupying city property": "27a 27b 27c",
+    "Illegal vending": "28 29",
+    "Calling out wares": "30a 30b 30c",
+    "Use of propelled novelty": "31",
+    "Abusive solicitation": "32",
+    "Graffiti": "33a 33b",
+    "Littering": "34",
+    "Vacant property": "37 42 43",
+    "Management notices": "38",
+    "Inspections": "40 45 46",
+    "Delivery standards": "41",
+    "Failure to register": "44",
 }
-
-OFFICIAL_SOURCE = "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+CODE_FAMILY = {code: name for name, codes in FAMILY_CODES.items() for code in codes.split()}
+SOURCE = "https://data.boston.gov/dataset/public-works-violations"
 
 
 def _cluster_codes(path: Path) -> dict[str, tuple[str, int]]:
@@ -121,13 +91,13 @@ def build_table(path: Path) -> list[dict]:
     rows = []
     for code in sorted(clusters, key=lambda c: (-clusters[c][1], c)):
         desc, n = clusters[code]
-        family = OFFICIAL_FAMILY.get(code, "Other")
+        family = CODE_FAMILY.get(code, "Other")
         rows.append({
             "code": code,
             "description": desc,
             "family": family,
             "n": n,
-            "source": OFFICIAL_SOURCE if code in OFFICIAL_FAMILY else "dump cluster leftover",
+            "source": SOURCE,
         })
     return rows
 

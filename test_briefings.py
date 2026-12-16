@@ -226,6 +226,19 @@ class ReleaseTests(unittest.TestCase):
             (food["n"], food["fails"], food["fail_rate"]), (12020, 5001, 41.6)
         )
 
+    def test_311_neighborhood_table_discloses_the_omitted_requests(self):
+        project = ROOT / "311-service-requests"
+        service = json.loads((project / "outputs/311_briefing_stats.json").read_text())
+        counts = {r["label"]: r["value"] for r in service["neighborhoods_2025"]}
+        missing = service["y2025"]["n"] - sum(counts.values())
+        self.assertEqual((missing, counts.pop("Boston")), (1875, 12442))
+        self.assertEqual(len(counts), 22)
+        self.assertEqual(sum(sorted(counts.values(), reverse=True)[12:]), 41352)
+        for page in [project / "boston-311-summary.md", ROOT / "docs/311/index.html"]:
+            text = page.read_text()
+            for phrase in ["Top 12", "22 neighborhood", "41,352", "12,442", "1,875"]:
+                self.assertIn(phrase, text)
+
     def test_public_works_reuses_311_totals(self):
         service = json.loads(
             (ROOT / "311-service-requests/outputs/311_briefing_stats.json").read_text()

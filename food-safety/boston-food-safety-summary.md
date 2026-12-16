@@ -27,6 +27,8 @@ The failure share was 38.2% in 2021. In 2022, 4,889 of 11,908 pass/fail outcomes
 | 2024 | 14,577 | 3,114 | 301 | 11,162 | 6,424 | 4,738 | 42.4% |
 | 2025 | 12,409 | 30 | 359 | 12,020 | 7,019 | 5,001 | 41.6% |
 
+The 8 events coded Pass from 2013 through 2018 appear in Other events. The City’s dictionary lists HE_Pass and HE_Filed as passing codes. It does not define the older Pass label. Including the 3 events coded Pass in 2014 would increase the denominator from 8,820 to 8,823 and lower the failure share from 39.0% to 38.9%.
+
 Through **14 December 2026**, the partial 2026 extract includes 12,569 events, 12,066 pass/fail outcomes and 5,314 failures. The complete-year series ends in 2025.
 
 ## What the 2025 result codes mean

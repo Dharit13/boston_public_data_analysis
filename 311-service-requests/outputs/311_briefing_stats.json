@@ -657,6 +657,38 @@
     {
       "label": "West Roxbury",
       "value": 8115
+    },
+    {
+      "label": "Charlestown",
+      "value": 7724
+    },
+    {
+      "label": "Fenway / Kenmore / Audubon Circle / Longwood",
+      "value": 5364
+    },
+    {
+      "label": "Mission Hill",
+      "value": 4869
+    },
+    {
+      "label": "South Boston",
+      "value": 2623
+    },
+    {
+      "label": "Brighton",
+      "value": 2233
+    },
+    {
+      "label": "Allston",
+      "value": 1179
+    },
+    {
+      "label": "Mattapan",
+      "value": 476
+    },
+    {
+      "label": "Chestnut Hill",
+      "value": 14
     }
   ],
   "families_2025": [

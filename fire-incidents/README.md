@@ -27,6 +27,14 @@ One June 14, 2026 entry reports $100.00M in property loss and $10.00M in content
 - In the legacy files, code 111 identifies a building fire. Codes 110–112 form the broader structure group. Confined cooking (113) accounts for $5.15M in estimated loss during 2012–2024. The wider group of confined fires (113–118) accounts for $6.29M.
 - The current extract supplies combined addresses. The false-alarm table groups ZIP areas because street names are no longer separate fields. The incident records have limited EMS coverage. Staffing or dispatch decisions would also require crew assignments, durations, concurrent calls, outcomes and costs.
 
+## Repeated incident numbers
+
+Nineteen combinations of incident number and exposure number occur more than once in the eligible legacy data. Seventeen differ in both alarm date and address. Sixteen differ in incident type. For example, incident 18-0052319 with exposure zero appears on July 5, 2018 as a building fire (111) and on August 10 as a good intent call (600). The file does not identify corrections.
+
+We keep one eligible record per combination to avoid counting a possible correction twice. All three analyses select the latest alarm date. Ties use the lexicographically first cleaned record serialized as JSON with sorted field names. This convention gives the same choice if the rows are reordered. It cannot establish which record is accurate. The exposure and ZIP filters apply after selection.
+
+The [comparison by alarm date](boston-fire-summary.md#when-incident-numbers-repeat) keeps one eligible record per combination per distinct date and uses the same tie and filter rules. This adds 15 mapped primary incidents in 2018, raising fires from 4,782 to 4,794 and building fires from 378 to 385. It adds one non-fire incident each in 2021 and 2022. Estimated loss stays unchanged in every year. The annual charts use the one-record-per-combination series.
+
 ## Reproduce
 
 Run from this folder with Python 3.11 or later and the standard library. Use the five [City fire files](https://data.boston.gov/dataset/fire-incident-reporting) in the [source manifest](../sources.json). The commands below use the repository’s verified extracts under `data/raw/`. Without `BOSTON_DATA_DIR`, the scripts use `~/Downloads`.

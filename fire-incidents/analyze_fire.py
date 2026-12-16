@@ -241,6 +241,9 @@ def load_legacy(path: Path):
                 "estimated_property_loss": strip_null(raw.get("Estimated Property Loss")),
                 "estimated_content_loss": strip_null(raw.get("Estimated Content Loss")),
                 "district": strip_null(raw.get("District")),
+                "address": " ".join(strip_null(raw.get(k)) for k in (
+                    "Street Number", "Street Prefix", "Street Name", "Street Type", "Street Suffix", "Address 2"
+                )).strip(),
                 "city_section": strip_null(raw.get("City Section")),
                 "neighborhood": strip_null(raw.get("Neighborhood")),
                 "zip": strip_null(raw.get("Zip")),
@@ -263,6 +266,7 @@ def load_modern(path: Path):
                 "estimated_property_loss": strip_null(raw.get("estimated_property_loss")),
                 "estimated_content_loss": strip_null(raw.get("estimated_content_loss")),
                 "district": strip_null(raw.get("district")),
+                "address": strip_null(raw.get("address")),
                 "city_section": strip_null(raw.get("city_section")),
                 "neighborhood": strip_null(raw.get("neighborhood")),
                 "zip": strip_null(raw.get("zip")),
@@ -299,6 +303,37 @@ def recent_coverage(source, mapped, coding):
     }
 
 
+def resolve_repeated_keys(legacy, repeats):
+    """Select one eligible row per key and measure the effect of splitting by date."""
+    extra = defaultdict(Counter)
+    different_dates = different_addresses = different_types = 0
+    for key, candidates in repeats.items():
+        by_date = defaultdict(list)
+        for row in candidates:
+            by_date[row["date"]].append(row)
+        if len(by_date) > 1:
+            different_dates += 1
+            different_addresses += len({r["address"] for r in candidates if r["address"]}) > 1
+        different_types += len({r["incident_type"] for r in candidates}) > 1
+        latest = max(by_date)
+        for day, rows in by_date.items():
+            # Use the same deterministic tie-break for both counts. Dates are ISO strings.
+            winner = min(rows, key=lambda r: json.dumps(r, sort_keys=True))
+            if day == latest:
+                legacy[key] = winner
+            elif not winner["exposure"] and winner["neighborhood"]:
+                delta = extra[winner["year"]]
+                delta["incidents"] += 1
+                delta["fires"] += winner["series"] == "Fire"
+                delta["building"] += winner["incident_type"] == "111"
+                delta["loss"] += winner["total_loss"]
+    return {
+        "keys": len(repeats), "different_dates": different_dates,
+        "different_dates_and_addresses": different_addresses, "different_types": different_types,
+        "additional_by_year": [dict(year=y, **extra[y]) for y in sorted(extra)],
+    }
+
+
 def load_primaries():
     """One cleaning path for the overview, area and loss outputs."""
     incident_codes = load_code_map(DOWNLOADS / "incident-type-code-list.csv")
@@ -311,8 +346,7 @@ def load_primaries():
     )
 
     quality = Counter()
-    seen_keys: set[tuple[str, int]] = set()
-    primaries = []
+    legacy, repeats = {}, {}
     recent_source, recent_mapped, coding = Counter(), defaultdict(list), {}
     new_ids = set()
     unmapped_2026 = Counter(n=0, fires=0, loss=0, zero_zip=0)
@@ -370,24 +404,11 @@ def load_primaries():
             continue
         exp = int(re.sub(r"\D", "", row["exposure_number"]) or "0")
         key = (inc, exp)
-        if key in seen_keys:
-            quality["drop_duplicate"] += 1
-            continue
-        seen_keys.add(key)
 
         district = strip_null(row["district"]).lstrip("0") or strip_null(row["district"])
         if district and not district.isdigit():
             district = ""
 
-        quality["kept"] += 1
-        if exp:
-            quality["kept_exposures"] += 1
-            continue
-        area = area_for_zip(zip5)
-        if not area:
-            quality["unmapped_zip_primaries"] += 1
-        elif dt.year >= 2025:
-            recent_mapped[day].append((prop_loss + cont_loss, code.startswith("1")))
         cleaned = {
             "incident_number": inc,
             "exposure": int(exp),
@@ -406,12 +427,32 @@ def load_primaries():
             "cont_loss": cont_loss,
             "total_loss": prop_loss + cont_loss,
             "district": district,
+            "address": row["address"],
             "city_section": strip_null(row["city_section"]).upper(),
             "zip": zip5,
-            "neighborhood": area,
+            "neighborhood": area_for_zip(zip5),
         }
-        primaries.append(cleaned)
+        if key in legacy:
+            quality["drop_duplicate"] += 1
+            repeats.setdefault(key, [legacy[key]]).append(cleaned)
+        else:
+            legacy[key] = cleaned
+
+    audit = resolve_repeated_keys(legacy, repeats)
+    quality["kept"] = len(legacy)
+    primaries = []
+    for row in legacy.values():
+        if row["exposure"]:
+            quality["kept_exposures"] += 1
+            continue
+        del row["address"]
+        primaries.append(row)
+        if not row["neighborhood"]:
+            quality["unmapped_zip_primaries"] += 1
+        elif row["year"] >= 2025:
+            recent_mapped[date.fromisoformat(row["date"])].append((row["total_loss"], row["series"] == "Fire"))
     recent = recent_coverage(recent_source, recent_mapped, coding)
+    recent["legacy_repeats"] = audit
     unmapped_2026["loss"] = round(unmapped_2026["loss"], 2)
     recent["unmapped_2026"] = dict(unmapped_2026)
     recent["transition_1xx"] = [

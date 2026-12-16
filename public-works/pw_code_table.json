@@ -2,470 +2,470 @@
   {
     "code": "1",
     "description": "Improper storage trash: res",
-    "family": "Trash storage",
+    "family": "Trash storage and overflow",
     "n": 538045,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "3",
     "description": "Overfilling of barrel/dumpster",
-    "family": "Trash storage",
+    "family": "Trash storage and overflow",
     "n": 110525,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "24",
     "description": "Overgrown Weeds On Property",
     "family": "Overgrown weeds",
     "n": 89004,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "2",
     "description": "Improper storage trash: com",
-    "family": "Trash storage",
+    "family": "Trash storage and overflow",
     "n": 52711,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "17a",
     "description": "Failure clear sidewalk - snow",
-    "family": "Snow / ice sidewalk",
+    "family": "Sidewalk snow clearance",
     "n": 45776,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "9a",
     "description": "Illegal dumping < 1 cubic yd",
     "family": "Illegal dumping",
     "n": 26625,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "27a",
     "description": "Occupying City prop wo permit",
     "family": "Occupying city property",
     "n": 10781,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "17c",
     "description": "Failure clear sidewalk - snow",
-    "family": "Snow / ice sidewalk",
+    "family": "Sidewalk snow clearance",
     "n": 10522,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "21b",
     "description": "illegal parking prop owner 2",
     "family": "Illegal parking on property",
     "n": 7665,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "21a",
     "description": "illegal parking prop owner 1",
     "family": "Illegal parking on property",
     "n": 7377,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "22b",
     "description": "Unregistered motor vehicles- 2",
-    "family": "Illegal parking on property",
+    "family": "Unregistered vehicles",
     "n": 5865,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "22a",
     "description": "Unregistered motor vehicles-1",
-    "family": "Illegal parking on property",
+    "family": "Unregistered vehicles",
     "n": 3018,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "27c",
     "description": "Occupying City prop wo permit",
     "family": "Occupying city property",
     "n": 2631,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "4",
     "description": "Maint a dumpster wopermit",
-    "family": "Trash storage",
+    "family": "Dumpster permits",
     "n": 2436,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "9b",
     "description": "Illegal dumping 1-5 cubic yd.:",
     "family": "Illegal dumping",
     "n": 2367,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "17b",
     "description": "Failure clear sidewalk - snow:",
-    "family": "Snow / ice sidewalk",
+    "family": "Sidewalk snow clearance",
     "n": 2093,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "19a",
     "description": "Site Cleanliness license \u2013 WAR",
-    "family": "Site cleanliness / admin",
+    "family": "Site cleanliness licenses",
     "n": 2069,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "8",
     "description": "Trash illegally dump container",
     "family": "Illegal dumping",
     "n": 1644,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "15a",
     "description": "Removal snow private prop",
-    "family": "Snow / ice sidewalk",
+    "family": "Snow removal from property",
     "n": 1469,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "25",
     "description": "No Number On A Building",
-    "family": "Site cleanliness / admin",
+    "family": "Missing building numbers",
     "n": 1321,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "27b",
     "description": "Occupying City prop wo permit",
     "family": "Occupying city property",
     "n": 1288,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "23b",
     "description": "Shopping Cart - 2",
-    "family": "Signs / vending / graffiti",
+    "family": "Shopping carts",
     "n": 1242,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "44",
     "description": "Failure To Register",
-    "family": "Site cleanliness / admin",
+    "family": "Failure to register",
     "n": 1213,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "33a",
     "description": "Graffiti on building- 1",
-    "family": "Signs / vending / graffiti",
+    "family": "Graffiti",
     "n": 1098,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "40",
     "description": "Failure to secure a Re-Inspect",
-    "family": "Site cleanliness / admin",
+    "family": "Inspections",
     "n": 971,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "33b",
     "description": "Graffiti on building- 2",
-    "family": "Signs / vending / graffiti",
+    "family": "Graffiti",
     "n": 965,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "23a",
     "description": "Shopping Cart - 1",
-    "family": "Signs / vending / graffiti",
+    "family": "Shopping carts",
     "n": 880,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "16b",
     "description": "Removal snow non-res property",
-    "family": "Snow / ice sidewalk",
+    "family": "Snow removal from property",
     "n": 816,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "19b",
     "description": "Site Cleanliness license \u2013 VIO",
-    "family": "Site cleanliness / admin",
+    "family": "Site cleanliness licenses",
     "n": 694,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "18",
     "description": "Posting signs wo authority",
-    "family": "Signs / vending / graffiti",
+    "family": "Signs",
     "n": 606,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "26",
     "description": "Non-Emergency Auto Repair",
-    "family": "Other",
+    "family": "Non-emergency auto repair",
     "n": 409,
-    "source": "dump cluster leftover"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "29",
     "description": "Illegal Vending",
-    "family": "Signs / vending / graffiti",
+    "family": "Illegal vending",
     "n": 398,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "9c",
     "description": "Illegal dumping 5+ cubic yd",
     "family": "Illegal dumping",
     "n": 387,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "38",
     "description": "Fail to post management comp",
-    "family": "Site cleanliness / admin",
+    "family": "Management notices",
     "n": 358,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "7",
     "description": "Failure clean sidewalk com",
     "family": "Sidewalk cleanliness",
     "n": 273,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "41",
     "description": "Failure of Delivery Standards",
-    "family": "Site cleanliness / admin",
+    "family": "Delivery standards",
     "n": 211,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "46",
     "description": "Failure to Obtain Inspection",
-    "family": "Site cleanliness / admin",
+    "family": "Inspections",
     "n": 188,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "16a",
     "description": "Removal snow non-res property",
-    "family": "Snow / ice sidewalk",
+    "family": "Snow removal from property",
     "n": 155,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "37",
     "description": "Maintain vacant/foreclose prop",
-    "family": "Other",
+    "family": "Vacant property",
     "n": 149,
-    "source": "dump cluster leftover"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "5",
     "description": "Transporting refuse without pe",
-    "family": "Illegal dumping",
+    "family": "Refuse transport permits",
     "n": 145,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "42",
     "description": "Vacant Property (Ch 111-122)",
-    "family": "Other",
+    "family": "Vacant property",
     "n": 144,
-    "source": "dump cluster leftover"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "15b",
     "description": "Removal snow private property",
-    "family": "Snow / ice sidewalk",
+    "family": "Snow removal from property",
     "n": 143,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "15d",
     "description": "Removal snow private property",
-    "family": "Snow / ice sidewalk",
+    "family": "Snow removal from property",
     "n": 123,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "45",
     "description": "Failed Multiple Rental Insp",
-    "family": "Other",
+    "family": "Inspections",
     "n": 121,
-    "source": "dump cluster leftover"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "43",
     "description": "Board Up Property (Ch 139-3A)",
-    "family": "Other",
+    "family": "Vacant property",
     "n": 97,
-    "source": "dump cluster leftover"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "20a",
     "description": "Large building recycling- 1",
-    "family": "Trash storage",
+    "family": "Large-building recycling",
     "n": 88,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "20b",
     "description": "Large building recycling - 2",
-    "family": "Trash storage",
+    "family": "Large-building recycling",
     "n": 79,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "14a",
     "description": "Illegal dumping w a vehicle",
     "family": "Illegal dumping",
     "n": 47,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "15c",
     "description": "Removal snow private property",
-    "family": "Snow / ice sidewalk",
+    "family": "Snow removal from property",
     "n": 46,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "10a",
     "description": "Illegal dumping park",
     "family": "Illegal dumping",
     "n": 45,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "13",
     "description": "Illegal dumping: Haz Waste",
     "family": "Illegal dumping",
     "n": 44,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "12",
     "description": "Illegal dumping Const debris",
     "family": "Illegal dumping",
     "n": 40,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "39a",
     "description": "Sign: COB Zoning Article 11-1",
-    "family": "Signs / vending / graffiti",
+    "family": "Signs",
     "n": 37,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "10b",
     "description": "Illegal dumping 1-5 cuyd.",
     "family": "Illegal dumping",
     "n": 36,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "6",
     "description": "Disposal med waste",
-    "family": "Illegal dumping",
+    "family": "Medical waste disposal",
     "n": 33,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "28",
     "description": "Illegal vending: fruit",
-    "family": "Signs / vending / graffiti",
+    "family": "Illegal vending",
     "n": 22,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "10c",
     "description": "Illegal dumping 5 cubic yd.",
     "family": "Illegal dumping",
     "n": 18,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "11",
     "description": "Illegal dumping solid waste",
     "family": "Illegal dumping",
     "n": 15,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "34",
     "description": "Littering",
-    "family": "Illegal dumping",
+    "family": "Littering",
     "n": 13,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "30a",
     "description": "Crying out wares- 1",
-    "family": "Signs / vending / graffiti",
+    "family": "Calling out wares",
     "n": 8,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "39b",
     "description": "Sign: Zoning Code Art 11-2&sub",
-    "family": "Signs / vending / graffiti",
+    "family": "Signs",
     "n": 7,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "30c",
     "description": "Crying out wares - 3",
-    "family": "Signs / vending / graffiti",
+    "family": "Calling out wares",
     "n": 3,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "14b",
     "description": "Illegal dumping  vehicle:",
     "family": "Illegal dumping",
     "n": 2,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "32",
     "description": "Abusive Language In Solicitati",
-    "family": "Other",
+    "family": "Abusive solicitation",
     "n": 2,
-    "source": "dump cluster leftover"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "30b",
     "description": "Crying out wares - 2",
-    "family": "Signs / vending / graffiti",
+    "family": "Calling out wares",
     "n": 1,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "31",
     "description": "Use of propelled novelty",
-    "family": "Other",
+    "family": "Use of propelled novelty",
     "n": 1,
-    "source": "dump cluster leftover"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   },
   {
     "code": "36",
     "description": "Illegal Dumping (vehicle)",
     "family": "Illegal dumping",
     "n": 1,
-    "source": "https://www.boston.gov/departments/public-works/how-code-enforcement-works-boston"
+    "source": "https://data.boston.gov/dataset/public-works-violations"
   }
 ]

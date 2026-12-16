@@ -44,6 +44,8 @@ DISTRICT_NAME = {
     "E18": "Hyde Park",
 }
 
+BICYCLE_NO_MV = "Bicycle injury without a motor vehicle"
+
 # Lower number = more serious; used to pick one offense per incident in 2015–2018.
 FAMILY_RANK = {
     "Homicide": 0,
@@ -60,6 +62,7 @@ FAMILY_RANK = {
     "Weapons": 9,
     "Vandalism / fraud": 10,
     "MV crash / traffic": 11,
+    BICYCLE_NO_MV: 11,
     "Medical / sick assist": 12,
     "Verbal dispute": 13,
     "Investigate": 14,
@@ -82,6 +85,7 @@ WORKLOAD = {
     "Drugs": "Drugs",
     "Weapons": "Other crime and enforcement",
     "MV crash / traffic": "Motor vehicle",
+    BICYCLE_NO_MV: "Other",
     "Medical / sick assist": "Service and administrative",
     "Verbal dispute": "Service and administrative",
     "Investigate": "Service and administrative",
@@ -269,6 +273,9 @@ def classify(desc: str, code: str) -> str:
     if c.isdigit() and (1400 <= int(c) <= 1499 or 1100 <= int(c) <= 1199):
         return "Vandalism / fraud"
 
+    # Check the explicit exclusion first, since "NO M/V INVOLVED" contains "M/V".
+    if c == "3004" or ("BICYCLE" in d and "NO M/V INVOLVED" in d):
+        return BICYCLE_NO_MV
     if any(
         k in d
         for k in (
@@ -842,6 +849,7 @@ def main() -> None:
             "multi_offense_incidents": sum(multi_year.values()),
             "march_2024_windows": march_windows,
             "low_days_2024": low_days,
+            "bicycle_no_mv_by_year": [year_family[y][BICYCLE_NO_MV] for y in full_years],
             "note": "2015 starts 15 Jun. 2015–2018 are offense-level. Unusually low report counts on February 5 and March 8–14, 2024. 2026 is partial.",
         },
         "date_span": {

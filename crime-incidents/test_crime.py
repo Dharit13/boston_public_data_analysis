@@ -23,6 +23,33 @@ class PoliceAudit(unittest.TestCase):
         self.assertEqual(crime.classify("KIDNAPPING/CUSTODIAL KIDNAPPING", "2622"), "Kidnapping")
         self.assertEqual(crime.classify("SICK ASSIST", "1831"), "Medical / sick assist")
 
+    def test_bicycle_reports_distinguish_motor_vehicle_involvement(self):
+        for code, desc in [("03004", "INJURY BICYCLE NO M/V INVOLVED"),
+                           ("3004", ""), ("", "injury bicycle no  m/v involved")]:
+            with self.subTest(code=code, desc=desc):
+                self.assertEqual(crime.WORKLOAD[crime.classify(desc, code)], "Other")
+        for code, desc in [("03810", "M/V ACCIDENT - INVOLVING BICYCLE - INJURY"),
+                           ("3811", "M/V ACCIDENT - INVOLVING BICYCLE - NO INJURY")]:
+            with self.subTest(code=code):
+                self.assertEqual(crime.WORKLOAD[crime.classify(desc, code)], "Motor vehicle")
+
+    def test_annual_motor_vehicle_boundary_matches_published_counts(self):
+        series = {r["name"]: r["data"] for r in self.d["stacked"]["series"]}
+        self.assertEqual(self.d["years"], list(range(2016, 2026)))
+        self.assertEqual(series["Motor vehicle"],
+                         [13275, 13451, 13150, 13116, 10303, 12381, 12334, 12547, 13056, 13112])
+        self.assertEqual(series["Other"], [1704, 1703, 1491, 1356, 953, 662, 615, 844, 847, 773])
+        self.assertEqual(self.d["quality"]["bicycle_no_mv_by_year"],
+                         [26, 16, 9, 18, 11, 14, 14, 23, 12, 27])
+        chart_js = (HERE.parent / "docs/crime/data.js").read_text()
+        chart = json.loads(chart_js.split(" = ", 1)[1].strip().removesuffix(";"))["cMix"]
+        self.assertEqual(chart["labels"], self.d["years"])
+        self.assertEqual({s["label"]: s["data"] for s in chart["series"]}, series)
+        summary = (HERE / "boston-police-summary.md").read_text()
+        self.assertIn("| Motor vehicle | 13,112 | 16.1% |", summary)
+        self.assertIn("| Other | 773 | 1.0% |", summary)
+        self.assertIn("170 bicycle injury reports", summary)
+
     def test_victim_period_and_units(self):
         s = self.d["shootings"]
         self.assertEqual((s["n"], s["fatal"], s["core_b2_b3_c11"]), (2164, 360, 1566))

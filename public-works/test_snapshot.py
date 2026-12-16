@@ -108,3 +108,68 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(matched[year]["fines"], fines)
         self.assertEqual(data["fines_2025"]["total"], 4050220)
         self.assertEqual(sum(x["value"] for x in data["fines_2025"]["by_family"]), 4050220)
+
+    def test_all_code_families_match_their_2025_counts_and_fines(self):
+        root = Path(__file__).resolve().parent
+        data = json.loads((root / "outputs/pw_stats.json").read_text())
+        counts = {r["label"]: r["value"] for r in data["families_2025"]}
+        fines = {r["label"]: r["value"] for r in data["fines_2025"]["by_family"]}
+        # Independent counts of distinct ticket IDs by source code, including groups
+        # too small to make the top twelve. Fines use each ticket and code once.
+        expected = {
+            "Trash storage and overflow": (50433, 2359425),
+            "Dumpster permits": (215, 64500),
+            "Large-building recycling": (1, 150),
+            "Illegal dumping": (2296, 586800),
+            "Refuse transport permits": (10, 1000),
+            "Sidewalk snow clearance": (5934, 462850),
+            "Snow removal from property": (105, 7650),
+            "Illegal parking on property": (440, 103800),
+            "Unregistered vehicles": (396, 88500),
+            "Shopping carts": (6, 250),
+            "Overgrown weeds": (6001, 90015),
+        }
+        for name, values in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual((counts.get(name), fines.get(name)), values)
+        self.assertEqual(list(counts)[:3], ["Trash storage and overflow", "Overgrown weeds", "Sidewalk snow clearance"])
+        series = data["stacked_families"]["series"]
+        self.assertEqual({r["name"]: r["data"][-1] for r in series if r["data"][-1]}, counts)
+        self.assertEqual(counts.keys(), fines.keys())
+        self.assertEqual(sum(fines.values()), data["y2025"]["fines"])
+        self.assertEqual([sum(r["data"]) for r in series], sorted((sum(r["data"]) for r in series), reverse=True))
+
+    def test_published_code_groups_and_inventory(self):
+        root = Path(__file__).resolve().parent
+        summary = (root / "boston-public-works-summary.md").read_text()
+        docs = root.parent / "docs" / "public-works"
+        page = (docs / "index.html").read_text()
+        data = json.loads((root / "outputs/pw_stats.json").read_text())
+        charts = json.loads((docs / "data.js").read_text().split(" = ", 1)[1].strip().rstrip(";"))
+        for name, rows in [("cFamily", data["families_2025"]), ("cFines", data["fines_2025"]["by_family"])]:
+            self.assertEqual(charts[name]["labels"], [r["label"] for r in rows])
+            self.assertEqual(charts[name]["series"][0]["data"], [r["value"] for r in rows])
+        expected = data["stacked_families"]["series"][:5]
+        self.assertEqual([(r["label"], r["data"]) for r in charts["cMix"]["series"]],
+                         [(r["name"], r["data"]) for r in expected])
+        for text in (summary, page):
+            for label in ("50,433", "79.8%", "Streetlight inventory records", "74,049", "21a, 21b", "22a, 22b"):
+                self.assertIn(label, text)
+            self.assertNotIn("50,587", text)
+        self.assertEqual(data["streetlights"]["distinct_coordinates"], 74049)
+
+    def test_split_codes_do_not_inflate_ticket_totals(self):
+        rows = ["ticket_no,status_dttm,status,code,value"]
+        for code, amount in [("21a", 150), ("21b", 300), ("22a", 0), ("22b", 300), ("23a", 25)]:
+            rows.append(f"T1,2025-04-01 00:00:00,Open,{code},{amount}")
+        rows.append("T1,2025-05-01 00:00:00,Closed,21a,150")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tickets.csv"
+            path.write_text("\n".join(rows))
+            tickets, charges, quality = load_citations(path)
+        data = briefing_from_rows(tickets, charges, [], [], quality)
+        self.assertEqual(data["y2025"]["n"], 1)
+        self.assertEqual(data["y2025"]["fines"], 775)
+        self.assertEqual({row["label"]: row["value"] for row in data["families_2025"]}, {
+            "Illegal parking on property": 1, "Unregistered vehicles": 1, "Shopping carts": 1,
+        })

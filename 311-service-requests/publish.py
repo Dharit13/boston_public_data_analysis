@@ -150,12 +150,20 @@ page.paragraph(f"The busiest opening hour in 2025 began at {HOURS[peak_hour]} Bo
 for key, title, labels in [("hour", "Hour", HOURS), ("weekday", "Weekday", DAYS), ("month", "Month", MONTHS)]:
     page.chart("c" + title, f"{title} of opening, 2025 legacy requests", labels,
                {"Requests": d[f"{key}_2025"]}, kind="bar")
-places = [r for r in d["neighborhoods_2025"] if r["label"] != "Boston"][:12]
-page.heading("Where requests were recorded")
-page.paragraph("These are the City’s neighborhood labels at intake. Other briefings group ZIP codes, so the "
-               "boundaries can differ. The table excludes the generic Boston label and blank locations. "
-               "The figures are counts without adjustment for population or reporting rates.")
-page.table(["Neighborhood", "2025 requests"], [(r["label"], r["value"]) for r in places])
+neighborhoods = {r["label"]: r["value"] for r in d["neighborhoods_2025"]}
+missing = n - sum(neighborhoods.values())
+generic = neighborhoods.pop("Boston", 0)
+ranked = sorted(neighborhoods.items(), key=lambda item: (-item[1], item[0]))
+places = ranked[:12]
+remaining = sum(count for _, count in ranked[len(places):])
+page.heading(f"Top {len(places)} neighborhoods by 2025 legacy requests")
+page.paragraph(
+    f"Of the {len(ranked)} neighborhood labels at intake, the {len(ranked) - len(places)} "
+    f"outside the table account for {remaining:,} requests. We also excluded {generic:,} requests labeled "
+    f"only “Boston” and {missing:,} without a neighborhood. These labels can differ from ZIP-based groups. "
+    "The counts do not adjust for population or reporting rates."
+)
+page.table(["Neighborhood", "2025 requests"], places)
 page.heading("Most frequent location labels")
 page.paragraph("A repeated address can be a shared intake location. Multiple cases can refer to one condition.")
 page.table(["Recorded location and neighborhood", "2025 requests"],

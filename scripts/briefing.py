@@ -191,6 +191,7 @@ class Briefing:
         stacked=False,
         percent_stack=False,
         currency=False,
+        show_values=False,
     ):
         if (
             key in self.charts
@@ -209,6 +210,7 @@ class Briefing:
             "options": {
                 "stacked": stacked,
                 **({"currency": True} if currency else {}),
+                **({"showValues": True} if show_values else {}),
                 **({"max": 100} if percent_stack else {}),
                 "zero": True,
                 "horizontal": kind == "horizontal",

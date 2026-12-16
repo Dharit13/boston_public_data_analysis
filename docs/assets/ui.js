@@ -84,6 +84,31 @@ function wrapTick(ctx, label, width) {
   return lines;
 }
 
+// Keep small categories readable without inflating bars that are under one pixel.
+function barValues(currency) {
+  return {
+    id: "barValues",
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: area } = chart;
+      const exact = document.body.classList.contains("exact-amounts");
+      ctx.save();
+      ctx.font = "600 12px " + Chart.defaults.font.family;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      chart.getDatasetMeta(0).data.forEach((bar, i) => {
+        const raw = chart.data.datasets[0].data[i];
+        const text = currency ? dollars(raw, exact) : num(raw);
+        const width = ctx.measureText(text).width;
+        const inside = bar.x + width + 8 > area.right;
+        const x = inside ? Math.max(area.left + 2, bar.x - width - 5) : bar.x + 5;
+        ctx.fillStyle = inside ? "#102134" : "#e1e6ed";
+        ctx.fillText(text, x, bar.y);
+      });
+      ctx.restore();
+    },
+  };
+}
+
 function barChart(id, labels, series, opts) {
   const ctx = document.getElementById(id);
   if (!ctx) return;
@@ -105,6 +130,7 @@ function barChart(id, labels, series, opts) {
   }
   new Chart(ctx, {
     type: "bar",
+    plugins: opts?.showValues ? [barValues(opts.currency)] : [],
     data: {
       labels,
       datasets: series.map((s) => ({
@@ -249,6 +275,9 @@ function bindSortableTables() {
         amounts.forEach((amount, i) => {
           amount.textContent = exact ? amount.title : compact[i];
         });
+        if (typeof Chart !== "undefined") {
+          document.querySelectorAll("canvas[data-currency]").forEach(canvas => Chart.getChart(canvas)?.draw());
+        }
         toggle.textContent = exact ? "Show compact amounts" : "Show exact amounts";
       });
       hint.append(toggle);

@@ -271,6 +271,7 @@ def load_workzones(path: Path) -> tuple[list[dict], dict]:
 
 def load_streetlights(path: Path) -> tuple[list[dict], dict]:
     quality: Counter = Counter()
+    coordinates = set()
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
         for raw in csv.DictReader(handle):
             quality["streetlight_raw"] += 1
@@ -278,6 +279,8 @@ def load_streetlights(path: Path) -> tuple[list[dict], dict]:
             lon = strip_null(raw.get("Long") or raw.get("Lon") or raw.get("long"))
             if lat and lon:
                 quality["streetlight_n"] += 1
+                coordinates.add((float(lat), float(lon)))
+    quality["streetlight_distinct_coordinates"] = len(coordinates)
     return [], dict(quality)
 
 
@@ -336,19 +339,16 @@ def briefing_from_rows(
     year_n = Counter(r["year"] for r in tickets)
     by_year = [{"year": y, "n": year_n[y]} for y in COMPLETE_YEARS]
 
-    fam_year: dict[int, Counter] = defaultdict(Counter)
-    for charge in charges:
-        if charge["year"] in COMPLETE_YEARS and charge["family"]:
-            fam_year[charge["year"]][(charge["ticket"], charge["family"])] = 1
+    # load_citations retains each family once per ticket, even if multiple
+    # codes on that ticket fall in the same family. Fines still use each code.
     fam_counts: dict[int, Counter] = defaultdict(Counter)
-    for year, pairs in fam_year.items():
-        for _ticket, family in pairs:
-            fam_counts[year][family] += 1
-    family_names = []
+    for ticket in tickets:
+        if ticket["year"] in COMPLETE_YEARS:
+            fam_counts[ticket["year"]].update(ticket["families"])
     overall = Counter()
     for year in COMPLETE_YEARS:
         overall.update(fam_counts[year])
-    family_names = [name for name, _n in overall.most_common() if name]
+    family_names = sorted(overall, key=lambda name: (-overall[name], name))
     stacked_families = {
         "years": COMPLETE_YEARS,
         "series": [
@@ -358,17 +358,13 @@ def briefing_from_rows(
     }
 
     charges_2025 = [c for c in charges if c["year"] == 2025]
-    fam_2025 = Counter()
-    seen_tf: set[tuple[str, str]] = set()
-    for c in charges_2025:
-        key = (c["ticket"], c["family"])
-        if c["family"] and key not in seen_tf:
-            seen_tf.add(key)
-            fam_2025[c["family"]] += 1
+    fam_2025 = fam_counts[2025]
+    observed_codes = defaultdict(set)
     codes_2025 = Counter((c["code"], c["description"]) for c in charges_2025)
     fine_fam = Counter()
     for c in charges_2025:
         fine_fam[c["family"]] += c["fine"]
+        observed_codes[c["family"]].add(c["code"])
 
     open_rows = [r for r in tickets if r["status"].lower() == "open"]
     wz_cat = Counter(w["category"] for w in workzones)
@@ -402,7 +398,11 @@ def briefing_from_rows(
         "month_2025": [Counter(r["month"] for r in y2025).get(m, 0) for m in range(1, 13)],
         "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025), 12),
         "streets_2025": _top(Counter(r["street"] for r in y2025), 12),
-        "families_2025": _top(fam_2025, 12),
+        "families_2025": breakdown(fam_2025),
+        "family_codes_2025": {
+            family: sorted(codes, key=lambda code: (len(re.sub(r"\D", "", code)), code))
+            for family, codes in sorted(observed_codes.items())
+        },
         "top_codes_2025": [
             {"code": code, "description": desc, "n": n}
             for (code, desc), n in codes_2025.most_common(12)
@@ -411,7 +411,7 @@ def briefing_from_rows(
             "total": round(sum(r["fine"] for r in y2025), 2),
             "by_family": [
                 {"label": k, "value": round(v, 2)}
-                for k, v in fine_fam.most_common()
+                for k, v in sorted(fine_fam.items(), key=lambda pair: (-pair[1], pair[0]))
                 if k
             ],
         },
@@ -433,9 +433,10 @@ def briefing_from_rows(
         },
         "streetlights": {
             "n": light_n,
+            "distinct_coordinates": quality.get("streetlight_distinct_coordinates", 0),
             "vintage_caption": (
-                "Streetlight Locations last modified 2016-12-11. City-owned "
-                "inventory points. Outages are reported separately through 311."
+                "Streetlight inventory records dated 2016-12-11. "
+                "Outages are reported separately through 311."
             ),
         },
         "snow_routes": {

@@ -159,9 +159,9 @@ E18 Hyde Park had the highest late share among eligible closures (20.9%). Differ
 
 The busiest opening hour in 2025 began at 08:00 Boston time, with 23,430 legacy cases. These timestamps record intake. They cannot measure staff time or the duration of the underlying problem.
 
-### Where requests were recorded
+### Top 12 neighborhoods by 2025 legacy requests
 
-These are the City’s neighborhood labels at intake. Other briefings group ZIP codes, so the boundaries can differ. The table excludes the generic Boston label and blank locations. The figures are counts without adjustment for population or reporting rates.
+Of the 22 neighborhood labels at intake, the 10 outside the table account for 41,352 requests. We also excluded 12,442 requests labeled only “Boston” and 1,875 without a neighborhood. These labels can differ from ZIP-based groups. The counts do not adjust for population or reporting rates.
 
 | Neighborhood | 2025 requests |
 | --- | --- |

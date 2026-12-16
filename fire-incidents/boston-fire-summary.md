@@ -97,6 +97,8 @@ All loss amounts cover mapped records of every type. The 2026 chart includes onl
 | 2023 | 57,952 | 25,027 | 20,740 | 3,827 | 304 | 2,290 |
 | 2024 | 59,890 | 25,853 | 21,675 | 3,697 | 352 | 2,174 |
 
+Some incident numbers appear with different alarm dates. Counting each date separately would raise the 2018 building fire count from 378 to 385. See Sources and coverage for all affected years.
+
 ### The mix of recorded incidents in 2024
 
 | Incident group | Incidents | Share |
@@ -175,7 +177,7 @@ The refreshed extract combines address fields. ZIP groups allow comparison witho
 | 11 | 4,829 | 329 | 6.8% | 1,745 | 2,146 |
 | 12 | 4,135 | 369 | 8.9% | 1,840 | 1,263 |
 
-Another 1 2024 incidents have no numeric district.
+One incident in 2024 has no numeric district.
 
 ## ZIP areas
 
@@ -269,7 +271,7 @@ Estimated loss combines reported property and contents damage in nominal dollars
 | After the system change, analyzed separately | 47,459 |
 | Legacy rows through March 10, 2025 | 641,615 |
 | Excluded without a three-digit numeric incident code | 9,706 |
-| Duplicate incident and exposure pairs removed | 19 |
+| Extra rows with a repeated incident and exposure number | 19 |
 | Retained before exposure filter | 631,890 |
 | Secondary exposures excluded | 305 |
 | Primary incidents | 631,585 |
@@ -280,6 +282,25 @@ Estimated loss combines reported property and contents damage in nominal dollars
 The legacy analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, including drills and other activities. Those records fall outside the selected code format. A primary has exposure number zero. Only ZIP codes in the published mapping qualify, even if a city section is present.
 
 After the system change, each incident ID occurs once. We include every ID in a mapped ZIP, even when the numeric type is missing. The filing gaps and coding change prevent a full-year comparison. Loss totals retain nonnegative reported amounts, including unusually large estimates.
+
+### When incident numbers repeat
+
+The legacy files contain 19 repeated combinations of incident number and exposure number. Of these, 17 have both different dates and different addresses and 16 have different incident types. The records alone cannot tell us whether these are corrections or separate events.
+
+The main series keeps one eligible record per combination, using the latest alarm date. For ties on the same date we sort the cleaned records by field name and value and keep the first. This makes the choice independent of file order. A later alarm date does not establish a correction.
+
+The alternative counts each distinct alarm date once for the same incident and exposure number. Both methods exclude secondary exposures and unmapped ZIPs. Only years with additional mapped incidents appear below.
+
+| Year | Counting rule | Primary incidents | Fires | Building fires | Estimated loss |
+| --- | --- | --- | --- | --- | --- |
+| 2018 | Main series | 49,183 | 4,782 | 378 | $35.73M |
+| 2018 | By alarm date | 49,198 | 4,794 | 385 | $35.73M |
+| 2021 | Main series | 48,062 | 3,862 | 369 | $38.68M |
+| 2021 | By alarm date | 48,063 | 3,862 | 369 | $38.68M |
+| 2022 | Main series | 53,174 | 4,284 | 348 | $41.10M |
+| 2022 | By alarm date | 53,175 | 4,284 | 348 | $41.10M |
+
+The alternative adds 17 mapped primary incidents and $0.00 in estimated loss across all years.
 
 ### Decisions that need more evidence
 

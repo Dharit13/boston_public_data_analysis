@@ -35,7 +35,7 @@ class CollapseTests(unittest.TestCase):
         self.assertEqual(b["open_caseload"]["n"], 2)  # T1 and T4
         self.assertNotEqual(b["open_caseload"]["n"], b["y2025"]["n"])
         fam = {x["label"]: x["value"] for x in b["families_2025"]}
-        self.assertIn("Trash storage", fam)
+        self.assertIn("Trash storage and overflow", fam)
         self.assertEqual(b["workzones"]["identifiers"], 3)
         self.assertEqual(b["workzones"]["rows"], 4)
 

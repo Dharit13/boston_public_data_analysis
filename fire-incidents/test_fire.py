@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import analyze_fire as fire
 
@@ -18,6 +19,65 @@ class FireAudit(unittest.TestCase):
         cls.stats = load("fire_briefing_stats")
         cls.area = load("timeline_areas")
         cls.loss = load("fire_issues_loss")
+
+    def test_repeated_ids_choose_latest_valid_date_in_either_file_order(self):
+        def record(day, code="111", **fields):
+            return dict({
+                "incident_number": "X", "exposure_number": "0", "alarm_date": day,
+                "alarm_time": "11:00", "incident_type": code, "incident_description": "",
+                "estimated_property_loss": "0", "estimated_content_loss": "0",
+                "district": "01", "zip": "02124", "address": "A",
+                "city_section": "", "property_use": "", "property_description": "",
+            }, **fields)
+
+        rows = [
+            record("2024-01-01", estimated_property_loss="20"),
+            record("2024-01-01", estimated_property_loss="20"),
+            record("2025-01-01", "600", address="B", property_use="900"),
+            record("2025-01-01", "600", address="B"),
+            record("2025-01-02", "900T"),  # invalid code cannot displace the winner
+            record("2024-01-02", exposure_number="1"),
+            record("2025-01-05", exposure_number="1"),
+            record("2024-01-07", incident_number="Y", zip="99999"),
+            record("2024-01-08", incident_number="Y"),
+        ]
+
+        def run(records):
+            with patch.object(fire, "load_legacy", return_value=()), \
+                    patch.object(fire, "load_modern", return_value=records), \
+                    patch.object(fire, "load_code_map", return_value={}):
+                primaries, quality, extra = fire.load_primaries()
+            return {r["incident_number"]: r for r in primaries}, quality, extra
+
+        first = run(rows)
+        self.assertEqual(first, run(list(reversed(rows))))
+        chosen, q, extra = first
+        self.assertEqual(chosen["X"]["date"], "2025-01-01")
+        self.assertEqual(chosen["X"]["incident_type"], "600")
+        self.assertEqual(q["kept_exposures"], 1)
+        self.assertEqual(q["drop_duplicate"], 5)
+        self.assertEqual(sum(r["n"] for r in extra["recent_periods"]), 1)
+        # The date-based comparison counts each older date once, with identical filters.
+        self.assertEqual(extra["legacy_repeats"]["additional_by_year"], [
+            {"year": 2024, "incidents": 1, "fires": 1, "building": 1, "loss": 20},
+        ])
+
+    def test_conflicting_dates_and_published_comparison(self):
+        audit = self.stats["legacy_repeats"]
+        self.assertEqual(self.stats["quality"]["drop_duplicate"], 19)
+        self.assertEqual(audit["keys"], 19)
+        self.assertEqual(audit["different_dates"], 17)
+        self.assertEqual(audit["different_dates_and_addresses"], 17)
+        self.assertEqual(audit["different_types"], 16)
+        self.assertEqual(audit["additional_by_year"], [
+            {"year": 2018, "incidents": 15, "fires": 12, "building": 7, "loss": 0},
+            {"year": 2021, "incidents": 1, "fires": 0, "building": 0, "loss": 0},
+            {"year": 2022, "incidents": 1, "fires": 0, "building": 0, "loss": 0},
+        ])
+        text = (HERE / "boston-fire-summary.md").read_text()
+        self.assertIn("One incident in 2024 has no numeric district.", text)
+        self.assertIn("| 2018 | By alarm date | 49,198 | 4,794 | 385 | $35.73M |", text)
+        self.assertIn("| 2018 | Main series | 49,183 | 4,782 | 378 | $35.73M |", text)
 
     def test_zip_only_and_rollups(self):
         self.assertEqual({z for z in fire.ZIP_NEIGHBORHOOD if fire.area_for_zip(z) == "Dorchester"},

@@ -93,6 +93,7 @@
 <tr><td>2023</td><td>57,952</td><td>25,027</td><td>20,740</td><td>3,827</td><td>304</td><td>2,290</td></tr>
 <tr><td>2024</td><td>59,890</td><td>25,853</td><td>21,675</td><td>3,697</td><td>352</td><td>2,174</td></tr>
 </tbody></table></div>
+<p class="callout warn">Some incident numbers appear with different alarm dates. Counting each date separately would raise the 2018 building fire count from 378 to 385. See Sources and coverage for all affected years.</p>
 <h2>The mix of recorded incidents in 2024</h2>
 <div style="overflow-x:auto"><table><thead><tr><th>Incident group</th><th>Incidents</th><th>Share</th></tr></thead><tbody>
 <tr><td>Service call</td><td>25,853</td><td>43.2%</td></tr>
@@ -163,7 +164,7 @@
 <tr><td>11</td><td>4,829</td><td>329</td><td>6.8%</td><td>1,745</td><td>2,146</td></tr>
 <tr><td>12</td><td>4,135</td><td>369</td><td>8.9%</td><td>1,840</td><td>1,263</td></tr>
 </tbody></table></div>
-<p>Another 1 2024 incidents have no numeric district.</p>
+<p>One incident in 2024 has no numeric district.</p>
 </section>
 <section id="city" class="tab-panel">
 <p>Dorchester recorded the most fires in 13 of 13 years. Its fire count changed from 1,178 to 830. The Dorchester group combines 02121, 02122, 02124 and 02125. ZIP groups approximate neighborhoods. Use counts for recorded volume. Comparing individual risk would require population or building exposures.</p>
@@ -252,7 +253,7 @@
 <tr><td>After the system change, analyzed separately</td><td>47,459</td></tr>
 <tr><td>Legacy rows through March 10, 2025</td><td>641,615</td></tr>
 <tr><td>Excluded without a three-digit numeric incident code</td><td>9,706</td></tr>
-<tr><td>Duplicate incident and exposure pairs removed</td><td>19</td></tr>
+<tr><td>Extra rows with a repeated incident and exposure number</td><td>19</td></tr>
 <tr><td>Retained before exposure filter</td><td>631,890</td></tr>
 <tr><td>Secondary exposures excluded</td><td>305</td></tr>
 <tr><td>Primary incidents</td><td>631,585</td></tr>
@@ -262,6 +263,19 @@
 </tbody></table></div>
 <p>The legacy analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, including drills and other activities. Those records fall outside the selected code format. A primary has exposure number zero. Only ZIP codes in the published mapping qualify, even if a city section is present.</p>
 <p>After the system change, each incident ID occurs once. We include every ID in a mapped ZIP, even when the numeric type is missing. The filing gaps and coding change prevent a full-year comparison. Loss totals retain nonnegative reported amounts, including unusually large estimates.</p>
+<h2>When incident numbers repeat</h2>
+<p class="callout warn">The legacy files contain 19 repeated combinations of incident number and exposure number. Of these, 17 have both different dates and different addresses and 16 have different incident types. The records alone cannot tell us whether these are corrections or separate events.</p>
+<p>The main series keeps one eligible record per combination, using the latest alarm date. For ties on the same date we sort the cleaned records by field name and value and keep the first. This makes the choice independent of file order. A later alarm date does not establish a correction.</p>
+<p>The alternative counts each distinct alarm date once for the same incident and exposure number. Both methods exclude secondary exposures and unmapped ZIPs. Only years with additional mapped incidents appear below.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Counting rule</th><th>Primary incidents</th><th>Fires</th><th>Building fires</th><th>Estimated loss</th></tr></thead><tbody>
+<tr><td>2018</td><td>Main series</td><td>49,183</td><td>4,782</td><td>378</td><td><data value="35728559.00" title="$35,728,559.00">$35.73M</data></td></tr>
+<tr><td>2018</td><td>By alarm date</td><td>49,198</td><td>4,794</td><td>385</td><td><data value="35728559.00" title="$35,728,559.00">$35.73M</data></td></tr>
+<tr><td>2021</td><td>Main series</td><td>48,062</td><td>3,862</td><td>369</td><td><data value="38677838.00" title="$38,677,838.00">$38.68M</data></td></tr>
+<tr><td>2021</td><td>By alarm date</td><td>48,063</td><td>3,862</td><td>369</td><td><data value="38677838.00" title="$38,677,838.00">$38.68M</data></td></tr>
+<tr><td>2022</td><td>Main series</td><td>53,174</td><td>4,284</td><td>348</td><td><data value="41095470.00" title="$41,095,470.00">$41.10M</data></td></tr>
+<tr><td>2022</td><td>By alarm date</td><td>53,175</td><td>4,284</td><td>348</td><td><data value="41095470.00" title="$41,095,470.00">$41.10M</data></td></tr>
+</tbody></table></div>
+<p>The alternative adds 17 mapped primary incidents and $0.00 in estimated loss across all years.</p>
 <h2>Decisions that need more evidence</h2>
 <p>The incident file has limited EMS coverage. Evaluating staffing, dispatch changes or overtime savings requires crew assignments, durations, simultaneous calls, safety outcomes and labor costs. Employee earnings are a separate series.</p>
 <p><a href="https://data.boston.gov/dataset/fire-incident-reporting">City fire incident data and code lists</a> · <a href="https://data.boston.gov/api/3/action/package_show?id=fire-incident-reporting">City release metadata</a> · <a href="https://dharit13.github.io/boston_public_data_analysis/earnings/">Employee earnings</a></p>

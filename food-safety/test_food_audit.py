@@ -56,6 +56,15 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(stats["fail_severity"]["y2025"]["severe_ops"]["HE_TSOP"], 1)
         self.assertIsNone(stats["y2019"]["fail_rate"])
 
+    def test_legacy_pass_code_is_an_event_outside_the_rate(self):
+        rows, q = self.load([f"{code},2014-01-0{i}T12:00:00,,"
+                             for i, code in enumerate(("Pass", "HE_Pass", "HE_Filed", "HE_Fail"), 1)])
+        stats = food.briefing_from_rows(rows, [], q)
+        annual = next(r for r in stats["by_year"] if r["year"] == 2014)
+        self.assertEqual((annual["events"], annual["other"], annual["passes"], annual["n"]), (4, 1, 2, 3))
+        self.assertEqual(annual["fail_rate"], 33.3)
+        self.assertEqual(annual["results"]["Pass"], 1)
+
     def test_license_snapshot_keeps_separate_rows_for_shared_locations(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "licenses.csv"
@@ -122,6 +131,22 @@ class PublishedBriefingTests(unittest.TestCase):
         self.assertNotIn("/Users/", self.canvas)
         self.assertNotIn("fetch(", self.canvas)
         self.assertIn("https://dharit13.github.io/boston_public_data_analysis/food-safety/", self.canvas)
+
+    def test_legacy_pass_sensitivity_is_derived_and_published(self):
+        from publish_food import legacy_pass_note
+
+        note = legacy_pass_note(self.stats)
+        for phrase in ("8 events", "2013", "2018", "Other events", "2014", "8,823", "39.0%", "38.9%"):
+            self.assertIn(phrase, note)
+        for view in (self.html, self.summary, self.canvas):
+            self.assertIn(note, view)
+        changed = json.loads(json.dumps(self.stats))
+        year = next(r for r in changed["by_year"] if r["year"] == 2014)
+        year["results"]["Pass"] = 4
+        self.assertIn("8,824", legacy_pass_note(changed))
+        for year in changed["by_year"]:
+            year["results"].pop("Pass", None)
+        self.assertEqual(legacy_pass_note(changed), "")
 
     def test_2022_denominator_explanation_matches_results(self):
         from publish_food import denominator_note

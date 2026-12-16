@@ -269,6 +269,35 @@
       "largest_date": "2026-12-09"
     }
   ],
+  "legacy_repeats": {
+    "keys": 19,
+    "different_dates": 17,
+    "different_dates_and_addresses": 17,
+    "different_types": 16,
+    "additional_by_year": [
+      {
+        "year": 2018,
+        "incidents": 15,
+        "fires": 12,
+        "building": 7,
+        "loss": 0.0
+      },
+      {
+        "year": 2021,
+        "incidents": 1,
+        "fires": 0,
+        "building": 0,
+        "loss": 0.0
+      },
+      {
+        "year": 2022,
+        "incidents": 1,
+        "fires": 0,
+        "building": 0,
+        "loss": 0.0
+      }
+    ]
+  },
   "unmapped_2026": {
     "n": 920,
     "fires": 50,
@@ -347,11 +376,11 @@
   "quality": {
     "raw": 689074,
     "legacy_raw": 641615,
+    "drop_bad_incident_type": 9706,
+    "drop_duplicate": 19,
     "kept": 631890,
     "unmapped_zip_primaries": 5338,
-    "drop_bad_incident_type": 9706,
-    "kept_exposures": 305,
-    "drop_duplicate": 19
+    "kept_exposures": 305
   },
   "raw_total": 689074,
   "kept_total": 631890,

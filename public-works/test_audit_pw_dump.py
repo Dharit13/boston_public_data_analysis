@@ -38,9 +38,21 @@ class CodeTableTests(unittest.TestCase):
         table = build_table(FIX / "pw_citations_sample.csv")
         codes = {row["code"] for row in table}
         self.assertEqual(codes, {"27b", "24", "1", "17a", "3"})
-        self.assertEqual(family_for_code("1", "Improper storage trash: res", table), "Trash storage")
-        self.assertEqual(family_for_code("17a", "Failure clear sidewalk - snow", table), "Snow / ice sidewalk")
-        self.assertNotEqual(family_for_code("1", "Improper storage trash: res", table), "Snow / ice sidewalk")
+        self.assertEqual(family_for_code("1", "Improper storage trash: res", table), "Trash storage and overflow")
+        self.assertEqual(family_for_code("17a", "Failure clear sidewalk - snow", table), "Sidewalk snow clearance")
+        self.assertNotEqual(family_for_code("1", "Improper storage trash: res", table), "Sidewalk snow clearance")
+
+    def test_each_reviewed_code_has_one_family_and_new_codes_are_visible(self):
+        import json
+        from build_pw_code_table import CODE_FAMILY, FAMILY_CODES, family_for_code
+
+        table = json.loads((FIX.parent / "pw_code_table.json").read_text())
+        codes = [c for group in FAMILY_CODES.values() for c in group.split()]
+        self.assertEqual(len(codes), len(set(codes)))
+        self.assertEqual(CODE_FAMILY, {row["code"]: row["family"] for row in table})
+        self.assertEqual(family_for_code("34", "Littering", table), "Littering")
+        self.assertEqual(family_for_code("6", "Disposal med waste", table), "Medical waste disposal")
+        self.assertEqual(family_for_code("unknown", "Illegal dumping", table), "Other")
 
 
 if __name__ == "__main__":

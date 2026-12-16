@@ -176,7 +176,7 @@ DISTRICT_NAME = {
 }
 
 
-def _top(counter: Counter, n: int = 12) -> list[dict]:
+def _top(counter: Counter, n: int | None = 12) -> list[dict]:
     return [{"label": k, "value": v} for k, v in counter.most_common(n) if k]
 
 
@@ -325,7 +325,7 @@ def briefing_from_rows(rows, quality: dict) -> dict:
         "y2025": year_slice("legacy", 2025), "y2026_ytd": year_slice("legacy", 2026),
         "hour_2025": clock("hour", range(24)), "weekday_2025": clock("weekday", range(7)),
         "month_2025": clock("month", range(1, 13)),
-        "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025 if r["neighborhood"]), 15),
+        "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025 if r["neighborhood"]), n=None),
         "families_2025": _top(f25), "top_types_2025": _top(types, 15),
         "on_time_2025": _sla(y2025), "district_profile_2025": districts,
         "repeat_streets_2025": _top(streets),

@@ -15,6 +15,7 @@ def main():
     y, q, partial = data["y2025"], data["quality"], data["y2026_ytd"]
     s, shots = data["shootings"], data["shots_fired"]
     years = data["years"]
+    bicycle_no_mv = q["bicycle_no_mv_by_year"]
     victim_years = [r["year"] for r in s["by_year"]]
     totals = {r["year"]: r["n"] for r in s["by_year"]}
     by_year = {r["year"]: r for r in s["core_by_year"]}
@@ -101,6 +102,9 @@ def main():
             ((r["label"], r["value"], pct(r["value"], y["n"])) for r in y["workload"]))
     b.paragraph("Service and administrative reports include investigations, medical assistance, verbal disputes and other service records. "
                 "Warrants and trespassing fall under enforcement. The broader assault group also includes threats and harassment.")
+    b.paragraph(f"In 2025, Other includes {bicycle_no_mv[years.index(2025)]:,} bicycle injury reports "
+                "that explicitly state no motor vehicle was involved. Incidents involving both a bicycle "
+                "and a motor vehicle count in Motor vehicle.")
     b.chart("cWorkload", "Descriptions mentioned in reports · flags can overlap", years,
             {"Sick or medical": data["year_sick"], "Investigate person": data["year_invest_person"], "Shoplifting": data["year_shop"]})
     b.paragraph(f"In 2025, {y['sick_or_investigate']:,} reports mentioned a sick or medical assist or an investigation of a person. "
@@ -182,6 +186,9 @@ def main():
                 f"Of these, {q['multi_offense_incidents']:,} IDs had more than one offense row. "
                 "The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. "
                 "The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.")
+    b.paragraph(f"From {years[0]} to {years[-1]}, Other includes {sum(bicycle_no_mv):,} bicycle injury reports "
+                "with no motor vehicle involved (code 3004, written as 03004 in older files). Codes 3810 and 3811 "
+                "describe motor vehicle incidents involving a bicycle, with and without injury respectively.")
     b.heading("Unusually low daily report counts in 2024")
     b.paragraph("For each of the 366 days, we compared its report count with the median of the four preceding and four following "
                 "occurrences of that weekday. This includes dates in late 2023 and early 2025 for days near the year boundaries. "

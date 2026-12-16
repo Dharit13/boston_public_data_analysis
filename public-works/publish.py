@@ -21,7 +21,7 @@ cases = d["overlap_311"]
 n = d["y2025"]["n"]
 n19 = d["y2019"]["n"]
 n26 = d["y2026_ytd"]["n"]
-trash = next(r["value"] for r in d["families_2025"] if r["label"] == "Trash storage")
+trash = next(r["value"] for r in d["families_2025"] if r["label"] == "Trash storage and overflow")
 assessed = d["fines_2025"]
 current = d["open_caseload"]
 years = d["years"]
@@ -33,9 +33,9 @@ months = MONTHS[:matched["through_month"]]
 period = f"Jan–{months[-1]}"
 
 
-def bars(key, title, rows, unit, *, currency=False):
+def bars(key, title, rows, unit, *, currency=False, show_values=False):
     page.chart(key, title, [r["label"] for r in rows], {unit: [r["value"] for r in rows]},
-               kind="horizontal", currency=currency)
+               kind="horizontal", currency=currency, show_values=show_values)
 
 
 page.tab("summary", "Summary")
@@ -52,10 +52,11 @@ page.table(["Period", "Tickets", "Assessed fines"], [
 page.chart("cMatched", "Tickets by first observed month, matching months in 2025 and 2026",
            months, {"2025": prior["monthly"], "2026": latest["monthly"]})
 
-page.heading(f"Trash storage appears on {pct(trash, n)} of the 2025 tickets")
+page.heading(f"{pct(trash, n)} of 2025 tickets involved trash storage or overflow")
 page.paragraph(
     f"The City recorded {n:,} distinct non-void ticket identifiers with their earliest observed status in 2025. "
-    f"Of those, {trash:,} included a trash-storage code. The recorded fines across all 2025 codes "
+    f"Of those, {trash:,} cited improper trash storage or an overfilled barrel or dumpster (codes 1–3). "
+    "We count dumpster permits and large-building recycling separately. The recorded fines across all 2025 codes "
     f"totaled {money(assessed['total'])}."
 )
 page.stats([(n, "Tickets first observed in 2025"), (change(n19, n), f"Change from {n19:,} in 2019")])
@@ -70,7 +71,7 @@ page.table(["Measure", "Count", "Period or scope"], [
     ("311 requests", cases["y2025_n"], "Opened in the legacy system in 2025"),
     ("Work-zone permit strings", wz["identifiers"], f"Distinct nonblank values in the {updated} report"),
     ("Work-zone rows", wz["rows"], f"All entries in the {updated} report"),
-    ("Streetlight locations", d["streetlights"]["n"], "December 2016 inventory")])
+    ("Streetlight inventory records", d["streetlights"]["n"], "December 2016 inventory")])
 page.paragraph("A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.")
 
 page.tab("overview", "Tickets and fines")
@@ -83,13 +84,18 @@ page.paragraph(
 page.table(["Year", "Tickets"], [(r["year"], r["n"]) for r in d["by_year"]])
 page.heading("What the tickets covered")
 tot = sum(r["value"] for r in d["families_2025"])
-page.paragraph(f"A ticket contributes once to each family present. This produced {tot:,} ticket-and-family combinations "
-               f"from {n:,} ticket identifiers in 2025. Each fine is counted once per ticket and code.")
-bars("cFamily", "Tickets with each code family, 2025", d["families_2025"], "Tickets")
-bars("cFines", "Assessed fines by family, 2025 (US dollars)", assessed["by_family"], "Dollars", currency=True)
+page.paragraph(
+    "We grouped the City’s violation codes by their descriptions. Each ticket counts once in every group it includes. "
+    f"This produced {tot:,} ticket-and-family combinations from {n:,} ticket identifiers in 2025. "
+    "Each fine counts once per ticket and code. The table lists the codes observed in 2025."
+)
+bars("cFamily", "Tickets with each code family, 2025", d["families_2025"], "Tickets", show_values=True)
+bars("cFines", "Assessed fines by family, 2025 (US dollars)", assessed["by_family"], "Dollars",
+     currency=True, show_values=True)
 fines = {r["label"]: r["value"] for r in assessed["by_family"]}
-page.table(["Code family", "Tickets", "Assessed fines"], [
-    (r["label"], r["value"], money(fines[r["label"]])) for r in d["families_2025"]])
+page.table(["Code family", "Tickets", "Assessed fines", "2025 codes"], [
+    (r["label"], r["value"], money(fines[r["label"]]), ", ".join(d["family_codes_2025"][r["label"]]))
+    for r in d["families_2025"]])
 page.chart("cMix", "Five most common families across 2012–2025, tickets per year", years,
            {r["name"]: r["data"] for r in d["stacked_families"]["series"][:5]})
 page.heading("Most common codes in 2025")
@@ -142,7 +148,8 @@ for field, key, title in [("categories", "cWzCat", "Project category"), ("neighb
 page.heading("December 2016 streetlight inventory and December 2026 snow routes")
 page.paragraph(
     f"All {d['streetlights']['n']:,} records in the December 2016 streetlight inventory have coordinates. "
-    "The City labels this a legacy dataset. It cannot establish how many lights are in service today. "
+    f"There are {d['streetlights']['distinct_coordinates']:,} distinct latitude and longitude pairs. "
+    "Multiple records can share coordinates. This legacy inventory cannot establish how many lights are in service today. "
     "The count includes entries with a blank type. The direct CSV and the City’s "
     "database export matched on all original fields. The City updated its snow routes on December 13, 2026. "
     f"The snow-route file contains {d['snow_routes']['n']:,} segments covering {d['snow_routes']['street_names']:,} "

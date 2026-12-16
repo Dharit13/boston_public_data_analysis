@@ -20,9 +20,9 @@ Comparing Jan–Nov in both years, the number of tickets changed by +4.0% and as
 | Jan–Nov 2025 | 57,835 | $3.72M |
 | Jan–Nov 2026 | 60,143 | $3.99M |
 
-### Trash storage appears on 80.0% of the 2025 tickets
+### 79.8% of 2025 tickets involved trash storage or overflow
 
-The City recorded 63,226 distinct non-void ticket identifiers with their earliest observed status in 2025. Of those, 50,587 included a trash-storage code. The recorded fines across all 2025 codes totaled $4.05M.
+The City recorded 63,226 distinct non-void ticket identifiers with their earliest observed status in 2025. Of those, 50,433 cited improper trash storage or an overfilled barrel or dumpster (codes 1–3). We count dumpster permits and large-building recycling separately. The recorded fines across all 2025 codes totaled $4.05M.
 
 - **63,226** Tickets first observed in 2025
 - **+36.8%** Change from 46,214 in 2019
@@ -37,7 +37,7 @@ The file records status timestamps. The first timestamp observed for a ticket is
 | 311 requests | 276,093 | Opened in the legacy system in 2025 |
 | Work-zone permit strings | 649 | Distinct nonblank values in the 2026-12-15 report |
 | Work-zone rows | 726 | All entries in the 2026-12-15 report |
-| Streetlight locations | 74,065 | December 2016 inventory |
+| Streetlight inventory records | 74,065 | December 2016 inventory |
 
 A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.
 
@@ -66,20 +66,32 @@ Counting each ticket identifier once reduced 73,219 raw 2025 status rows to a fi
 
 ### What the tickets covered
 
-A ticket contributes once to each family present. This produced 67,859 ticket-and-family combinations from 63,226 ticket identifiers in 2025. Each fine is counted once per ticket and code.
+We grouped the City’s violation codes by their descriptions. Each ticket counts once in every group it includes. This produced 68,016 ticket-and-family combinations from 63,226 ticket identifiers in 2025. Each fine counts once per ticket and code. The table lists the codes observed in 2025.
 
-| Code family | Tickets | Assessed fines |
-| --- | --- | --- |
-| Trash storage | 50,587 | $2.42M |
-| Snow / ice sidewalk | 6,039 | $470,500.00 |
-| Overgrown weeds | 6,001 | $90,015.00 |
-| Illegal dumping | 2,303 | $587,800.00 |
-| Occupying city property | 1,638 | $123,100.00 |
-| Illegal parking on property | 745 | $192,300.00 |
-| Site cleanliness / admin | 458 | $145,150.00 |
-| Signs / vending / graffiti | 65 | $12,530.00 |
-| Other | 18 | $4,500.00 |
-| Sidewalk cleanliness | 5 | $250.00 |
+| Code family | Tickets | Assessed fines | 2025 codes |
+| --- | --- | --- | --- |
+| Trash storage and overflow | 50,433 | $2.36M | 1, 2, 3 |
+| Overgrown weeds | 6,001 | $90,015.00 | 24 |
+| Sidewalk snow clearance | 5,934 | $462,850.00 | 17a, 17b, 17c |
+| Illegal dumping | 2,296 | $586,800.00 | 8, 9a, 9b, 10a, 13 |
+| Occupying city property | 1,638 | $123,100.00 | 27a, 27b, 27c |
+| Illegal parking on property | 440 | $103,800.00 | 21a, 21b |
+| Unregistered vehicles | 396 | $88,500.00 | 22a, 22b |
+| Site cleanliness licenses | 371 | $140,000.00 | 19a, 19b |
+| Dumpster permits | 215 | $64,500.00 | 4 |
+| Snow removal from property | 105 | $7,650.00 | 15a, 15b, 15c, 15d, 16a, 16b |
+| Missing building numbers | 85 | $4,250.00 | 25 |
+| Graffiti | 21 | $3,400.00 | 33a, 33b |
+| Signs | 21 | $5,900.00 | 18, 39b |
+| Non-emergency auto repair | 18 | $4,500.00 | 26 |
+| Illegal vending | 16 | $2,880.00 | 28, 29 |
+| Refuse transport permits | 10 | $1,000.00 | 5 |
+| Shopping carts | 6 | $250.00 | 23a, 23b |
+| Sidewalk cleanliness | 5 | $250.00 | 7 |
+| Failure to register | 2 | $600.00 | 44 |
+| Calling out wares | 1 | $100.00 | 30b |
+| Inspections | 1 | $300.00 | 40 |
+| Large-building recycling | 1 | $150.00 | 20a |
 
 ### Most common codes in 2025
 
@@ -176,7 +188,7 @@ The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows h
 
 ### December 2016 streetlight inventory and December 2026 snow routes
 
-All 74,065 records in the December 2016 streetlight inventory have coordinates. The City labels this a legacy dataset. It cannot establish how many lights are in service today. The count includes entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.
+All 74,065 records in the December 2016 streetlight inventory have coordinates. There are 74,049 distinct latitude and longitude pairs. Multiple records can share coordinates. This legacy inventory cannot establish how many lights are in service today. The count includes entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.
 
 ## Methods and 311
 

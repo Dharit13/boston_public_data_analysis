@@ -167,6 +167,37 @@ def check_currency_modes(page, label):
 
 
 def check_amounts(page, slug, key):
+    if slug == "public-works" and key == "overview":
+        # A one-ticket bar is narrower than a pixel. Verify readable values on
+        # each bar in both currency modes, including values too small to hover.
+        page.wait_for_function(
+            "() => ['cFamily', 'cFines'].every(id => Chart.getChart(id)?.chartArea.width > 0)"
+        )
+        for exact in (False, True):
+            page.evaluate("""exact => {
+                for (const id of ["cFamily", "cFines"]) {
+                    const chart = Chart.getChart(id);
+                    chart.stop();
+                    chart.update("none");
+                    const {ctx, chartArea: area} = chart;
+                    const original = ctx.fillText;
+                    const labels = [];
+                    ctx.fillText = function (text, x, y, ...args) {
+                        if (y > area.top && y < area.bottom && x >= area.left) {
+                            if (x + this.measureText(text).width > area.right + 1)
+                                throw Error(id + " clipped value " + text);
+                            labels.push(text);
+                        }
+                        return original.call(this, text, x, y, ...args);
+                    };
+                    try { chart.draw(); } finally { ctx.fillText = original; }
+                    const expected = chart.data.datasets[0].data.map(
+                        n => id === "cFines" ? dollars(n, exact) : num(n));
+                    if (JSON.stringify(labels) !== JSON.stringify(expected))
+                        throw Error(id + " missing or incorrect bar values " + JSON.stringify(labels));
+                }
+            }""", exact)
+            page.locator(".amount-toggle").click()
     if slug == "earnings" and key == "summary":
 
         def first_tooltip():

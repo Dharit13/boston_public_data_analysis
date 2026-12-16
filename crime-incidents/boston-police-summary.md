@@ -69,13 +69,15 @@ From January 1 through December 13, 2025, the public extract yielded 0 reports c
 | --- | --- | --- |
 | Service and administrative | 36,876 | 45.4% |
 | Property crime | 17,611 | 21.7% |
-| Motor vehicle | 13,139 | 16.2% |
+| Motor vehicle | 13,112 | 16.1% |
 | Selected offenses, assaults and threats | 8,110 | 10.0% |
 | Drugs | 2,688 | 3.3% |
 | Other crime and enforcement | 2,055 | 2.5% |
-| Other | 746 | 0.9% |
+| Other | 773 | 1.0% |
 
 Service and administrative reports include investigations, medical assistance, verbal disputes and other service records. Warrants and trespassing fall under enforcement. The broader assault group also includes threats and harassment.
+
+In 2025, Other includes 27 bicycle injury reports that explicitly state no motor vehicle was involved. Incidents involving both a bicycle and a motor vehicle count in Motor vehicle.
 
 In 2025, 18,663 reports mentioned a sick or medical assist or an investigation of a person. The 9,717 sick or medical flags include 334 police medical records. These counts cannot establish how many assignments another agency could handle.
 
@@ -223,6 +225,8 @@ The final recovery file row is dated 2026-12-15. The last two rows have no repor
 ### How reports were counted
 
 The RMS extracts contained 975,640 rows and 933,567 distinct report IDs, including partial 2015 and 2026. Of these, 31,269 IDs had more than one offense row. The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.
+
+From 2016 to 2025, Other includes 170 bicycle injury reports with no motor vehicle involved (code 3004, written as 03004 in older files). Codes 3810 and 3811 describe motor vehicle incidents involving a bicycle, with and without injury respectively.
 
 ### Unusually low daily report counts in 2024
 

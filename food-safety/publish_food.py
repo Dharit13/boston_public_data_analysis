@@ -38,6 +38,29 @@ def denominator_note(s):
     )
 
 
+def legacy_pass_note(s):
+    affected = [r for r in s["by_year"] if r["results"].get("Pass")]
+    if not affected:
+        return ""
+    total = sum(r["results"]["Pass"] for r in affected)
+    note = (
+        f"The {total:,} events coded Pass from {affected[0]['year']} through {affected[-1]['year']} "
+        "appear in Other events. The City’s dictionary lists HE_Pass and HE_Filed as passing codes. "
+        "It does not define the older Pass label."
+    )
+    for r in affected:
+        extra = r["results"]["Pass"]
+        revised = r["n"] + extra
+        rate = round(100 * r["fails"] / revised, 1)
+        if rate != r["fail_rate"]:
+            note += (
+                f" Including the {extra:,} events coded Pass in {r['year']} would increase the "
+                f"denominator from {r['n']:,} to {revised:,} and lower the failure share "
+                f"from {r['fail_rate']:.1f}% to {rate:.1f}%."
+            )
+    return note
+
+
 def intro(s):
     current = s["y2025"]
     cards = [
@@ -90,6 +113,8 @@ The City recorded {y['events']:,} result events in 2025. There were {y['passes']
 | Year | All events | No inspection required | Other events | Pass/fail outcomes | Pass | Fail | Failure share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 {trend}
+
+{legacy_pass_note(s)}
 
 Through **{date.fromisoformat(q['insp_max']):%d %B %Y}**, the partial 2026 extract includes {ytd['events']:,} events, {ytd['n']:,} pass/fail outcomes and {ytd['fails']:,} failures. The complete-year series ends in 2025.
 
@@ -152,6 +177,7 @@ export default function BostonFoodSafetyBriefing() {{
         series={{[{{ name: "Failure share", data: {rates}, tone: "warning" }}]}} />
       <Text>HE_Filed counts as passing with minor violations. Administrative results are separate.
         Repeated visits can contribute multiple outcomes per license.</Text>
+      <Text>{legacy_pass_note(s)}</Text>
       <Text>{clock(s)} The clock covers all {s['y2025']['events']:,} recorded events in 2025.</Text>
       <Text>The 2026 extract ends on {s['quality']['insp_max']}. The charts show complete years only.</Text>
       <Text>Explore the aggregate filters and methodology at {URL}</Text>
@@ -172,7 +198,8 @@ def publish(stats: dict, *, check: bool = False):
     if not all(row["n"] for row in stats["by_year"]) or not stats["y2026_ytd"]["n"]:
         raise ValueError("Publication requires all reporting years and 2026 YTD")
     for marker, content in [("<!-- food:summary -->", intro(stats)),
-                            ("<!-- food:denominator -->", denominator_note(stats))]:
+                            ("<!-- food:denominator -->", denominator_note(stats)),
+                            ("<!-- food:legacy -->", legacy_pass_note(stats))]:
         if template.count(marker) != 1:
             raise ValueError(f"Expected one {marker} in the HTML template")
         template = template.replace(marker, content)

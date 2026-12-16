@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # The second route for each briefing opens the evidence behind its main caveat.
 QUALITY_NOTES = {
     "earnings": ("checks", "Gross pay and component differences"),
-    "fire": ("recent", "Reporting gaps and the largest loss estimate"),
-    "crime": ("notes", "Unusually low daily report counts"),
+    "fire": ("notes", "How repeated incident IDs affect fire counts"),
+    "crime": ("notes", "Bicycle injuries and low daily report counts"),
     "311": ("department", "Which requests count toward the on-time rate"),
     "vision-zero": ("modes", "How the City counts fatal incidents"),
     "building-permits": (
@@ -23,7 +23,7 @@ QUALITY_NOTES = {
         "Repeated estimates and unusual permit values",
     ),
     "food-safety": ("summary", "How administrative events affect the failure rate"),
-    "public-works": ("quality", "Ticket identifiers linked to several cases"),
+    "public-works": ("overview", "Which codes count toward each ticket category"),
 }
 
 

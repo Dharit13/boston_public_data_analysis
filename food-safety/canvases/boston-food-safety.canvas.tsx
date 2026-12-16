@@ -15,6 +15,7 @@ export default function BostonFoodSafetyBriefing() {
         series={[{ name: "Failure share", data: [37.7, 37.0, 39.0, 40.2, 42.2, 36.6, 38.7, 38.1, 37.2, 38.2, 41.1, 39.1, 42.4, 41.6], tone: "warning" }]} />
       <Text>HE_Filed counts as passing with minor violations. Administrative results are separate.
         Repeated visits can contribute multiple outcomes per license.</Text>
+      <Text>The 8 events coded Pass from 2013 through 2018 appear in Other events. The City’s dictionary lists HE_Pass and HE_Filed as passing codes. It does not define the older Pass label. Including the 3 events coded Pass in 2014 would increase the denominator from 8,820 to 8,823 and lower the failure share from 39.0% to 38.9%.</Text>
       <Text>The busiest hour for recording results began at 11 a.m. Boston time (2,656 events). The clock covers all 12,409 recorded events in 2025.</Text>
       <Text>The 2026 extract ends on 2026-12-14. The charts show complete years only.</Text>
       <Text>Explore the aggregate filters and methodology at https://dharit13.github.io/boston_public_data_analysis/food-safety/</Text>

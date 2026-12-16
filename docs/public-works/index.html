@@ -27,8 +27,8 @@
 <tr><td>Jan–Nov 2026</td><td>60,143</td><td><data value="3986700.00" title="$3,986,700.00">$3.99M</data></td></tr>
 </tbody></table></div>
 <h3>Tickets by first observed month, matching months in 2025 and 2026</h3><div class="chart-box"><canvas id="cMatched" role="img" aria-label="Tickets by first observed month, matching months in 2025 and 2026"></canvas></div>
-<h2>Trash storage appears on 80.0% of the 2025 tickets</h2>
-<p>The City recorded 63,226 distinct non-void ticket identifiers with their earliest observed status in 2025. Of those, 50,587 included a trash-storage code. The recorded fines across all 2025 codes totaled <data value="4050220.00" title="$4,050,220.00">$4.05M</data>.</p>
+<h2>79.8% of 2025 tickets involved trash storage or overflow</h2>
+<p>The City recorded 63,226 distinct non-void ticket identifiers with their earliest observed status in 2025. Of those, 50,433 cited improper trash storage or an overfilled barrel or dumpster (codes 1–3). We count dumpster permits and large-building recycling separately. The recorded fines across all 2025 codes totaled <data value="4050220.00" title="$4,050,220.00">$4.05M</data>.</p>
 <div class="stats">
 <div class="stat"><div class="stat-val">63,226</div><div class="stat-label">Tickets first observed in 2025</div></div>
 <div class="stat"><div class="stat-val">+36.8%</div><div class="stat-label">Change from 46,214 in 2019</div></div>
@@ -41,7 +41,7 @@
 <tr><td>311 requests</td><td>276,093</td><td>Opened in the legacy system in 2025</td></tr>
 <tr><td>Work-zone permit strings</td><td>649</td><td>Distinct nonblank values in the 2026-12-15 report</td></tr>
 <tr><td>Work-zone rows</td><td>726</td><td>All entries in the 2026-12-15 report</td></tr>
-<tr><td>Streetlight locations</td><td>74,065</td><td>December 2016 inventory</td></tr>
+<tr><td>Streetlight inventory records</td><td>74,065</td><td>December 2016 inventory</td></tr>
 </tbody></table></div>
 <p>A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.</p>
 </section>
@@ -65,20 +65,32 @@
 <tr><td>2025</td><td>63,226</td></tr>
 </tbody></table></div>
 <h2>What the tickets covered</h2>
-<p>A ticket contributes once to each family present. This produced 67,859 ticket-and-family combinations from 63,226 ticket identifiers in 2025. Each fine is counted once per ticket and code.</p>
+<p>We grouped the City’s violation codes by their descriptions. Each ticket counts once in every group it includes. This produced 68,016 ticket-and-family combinations from 63,226 ticket identifiers in 2025. Each fine counts once per ticket and code. The table lists the codes observed in 2025.</p>
 <h3>Tickets with each code family, 2025</h3><div class="chart-box"><canvas id="cFamily" role="img" aria-label="Tickets with each code family, 2025"></canvas></div>
 <h3>Assessed fines by family, 2025 (US dollars)</h3><div class="chart-box"><canvas id="cFines" data-currency="USD" role="img" aria-label="Assessed fines by family, 2025 (US dollars)"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Code family</th><th>Tickets</th><th>Assessed fines</th></tr></thead><tbody>
-<tr><td>Trash storage</td><td>50,587</td><td><data value="2424075.00" title="$2,424,075.00">$2.42M</data></td></tr>
-<tr><td>Snow / ice sidewalk</td><td>6,039</td><td>$470,500.00</td></tr>
-<tr><td>Overgrown weeds</td><td>6,001</td><td>$90,015.00</td></tr>
-<tr><td>Illegal dumping</td><td>2,303</td><td>$587,800.00</td></tr>
-<tr><td>Occupying city property</td><td>1,638</td><td>$123,100.00</td></tr>
-<tr><td>Illegal parking on property</td><td>745</td><td>$192,300.00</td></tr>
-<tr><td>Site cleanliness / admin</td><td>458</td><td>$145,150.00</td></tr>
-<tr><td>Signs / vending / graffiti</td><td>65</td><td>$12,530.00</td></tr>
-<tr><td>Other</td><td>18</td><td>$4,500.00</td></tr>
-<tr><td>Sidewalk cleanliness</td><td>5</td><td>$250.00</td></tr>
+<div style="overflow-x:auto"><table><thead><tr><th>Code family</th><th>Tickets</th><th>Assessed fines</th><th>2025 codes</th></tr></thead><tbody>
+<tr><td>Trash storage and overflow</td><td>50,433</td><td><data value="2359425.00" title="$2,359,425.00">$2.36M</data></td><td>1, 2, 3</td></tr>
+<tr><td>Overgrown weeds</td><td>6,001</td><td>$90,015.00</td><td>24</td></tr>
+<tr><td>Sidewalk snow clearance</td><td>5,934</td><td>$462,850.00</td><td>17a, 17b, 17c</td></tr>
+<tr><td>Illegal dumping</td><td>2,296</td><td>$586,800.00</td><td>8, 9a, 9b, 10a, 13</td></tr>
+<tr><td>Occupying city property</td><td>1,638</td><td>$123,100.00</td><td>27a, 27b, 27c</td></tr>
+<tr><td>Illegal parking on property</td><td>440</td><td>$103,800.00</td><td>21a, 21b</td></tr>
+<tr><td>Unregistered vehicles</td><td>396</td><td>$88,500.00</td><td>22a, 22b</td></tr>
+<tr><td>Site cleanliness licenses</td><td>371</td><td>$140,000.00</td><td>19a, 19b</td></tr>
+<tr><td>Dumpster permits</td><td>215</td><td>$64,500.00</td><td>4</td></tr>
+<tr><td>Snow removal from property</td><td>105</td><td>$7,650.00</td><td>15a, 15b, 15c, 15d, 16a, 16b</td></tr>
+<tr><td>Missing building numbers</td><td>85</td><td>$4,250.00</td><td>25</td></tr>
+<tr><td>Graffiti</td><td>21</td><td>$3,400.00</td><td>33a, 33b</td></tr>
+<tr><td>Signs</td><td>21</td><td>$5,900.00</td><td>18, 39b</td></tr>
+<tr><td>Non-emergency auto repair</td><td>18</td><td>$4,500.00</td><td>26</td></tr>
+<tr><td>Illegal vending</td><td>16</td><td>$2,880.00</td><td>28, 29</td></tr>
+<tr><td>Refuse transport permits</td><td>10</td><td>$1,000.00</td><td>5</td></tr>
+<tr><td>Shopping carts</td><td>6</td><td>$250.00</td><td>23a, 23b</td></tr>
+<tr><td>Sidewalk cleanliness</td><td>5</td><td>$250.00</td><td>7</td></tr>
+<tr><td>Failure to register</td><td>2</td><td>$600.00</td><td>44</td></tr>
+<tr><td>Calling out wares</td><td>1</td><td>$100.00</td><td>30b</td></tr>
+<tr><td>Inspections</td><td>1</td><td>$300.00</td><td>40</td></tr>
+<tr><td>Large-building recycling</td><td>1</td><td>$150.00</td><td>20a</td></tr>
 </tbody></table></div>
 <h3>Five most common families across 2012–2025, tickets per year</h3><div class="chart-box"><canvas id="cMix" role="img" aria-label="Five most common families across 2012–2025, tickets per year"></canvas></div>
 <h2>Most common codes in 2025</h2>
@@ -166,7 +178,7 @@
 <tr><td>CHARLESTOWN</td><td>20</td></tr>
 </tbody></table></div>
 <h2>December 2016 streetlight inventory and December 2026 snow routes</h2>
-<p>All 74,065 records in the December 2016 streetlight inventory have coordinates. The City labels this a legacy dataset. It cannot establish how many lights are in service today. The count includes entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.</p>
+<p>All 74,065 records in the December 2016 streetlight inventory have coordinates. There are 74,049 distinct latitude and longitude pairs. Multiple records can share coordinates. This legacy inventory cannot establish how many lights are in service today. The count includes entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.</p>
 </section>
 <section id="quality" class="tab-panel">
 <h2>How tickets are counted</h2>
