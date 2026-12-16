@@ -13,9 +13,9 @@ Annual trends and partial 2026 records · City files retrieved December 16, 2026
 
 The public police file contains 81,225 reports in 2025, a change of −6.8% from 2019. The separate shooting file recorded 190 victims in 2019 and 120 in 2025 (−36.8%). One shooting can injure several people. These two measures describe different events.
 
-From January through November, the report count rose from 74,987 in 2025 to 77,622 in 2026 (+3.5%). Recorded shooting victims fell from 114 to 107. The latest dates differ across files, so the comparison ends in November.
+From January through November, the report count rose from 74,987 in 2025 to 77,622 in 2026 (+3.5%). Sick or medical reports accounted for 1,841 of the 2,635 additional reports (69.9%). The change in total reports cannot establish a change in crime. The separate shooting file recorded 114 victims in those months in 2025 and 107 in 2026.
 
-Possible gap in the police records. March 8–13, 2024 has just 89 reports, compared with 1,267 on March 1–6 and 1,424 on March 15–20. The analysis keeps the reported values. Changes involving 2024 may reflect missing records.
+On 8 dates in 2024, report counts fell below half the median for nearby matching weekdays. February 5 had 60 reports, March 8–13 had 89 combined and March 14 had 87. These low counts could reflect reporting gaps. The analysis keeps the published counts and makes no adjustment for possible omissions.
 
 In 2025, D4 South End recorded the most reports (12,771). B3 recorded the most shooting victims (37). District totals reflect reporting patterns and activity. Population, visitors and time spent in each area also affect comparisons.
 
@@ -224,7 +224,22 @@ The final recovery file row is dated 2026-12-15. The last two rows have no repor
 
 The RMS extracts contained 975,640 rows and 933,567 distinct report IDs, including partial 2015 and 2026. Of these, 31,269 IDs had more than one offense row. The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.
 
-Possible gap in the police records. March 8–13, 2024 has just 89 reports, compared with 1,267 on March 1–6 and 1,424 on March 15–20. The analysis keeps the reported values. Changes involving 2024 may reflect missing records.
+### Unusually low daily report counts in 2024
+
+For each of the 366 days, we compared its report count with the median of the four preceding and four following occurrences of that weekday. This includes dates in late 2023 and early 2025 for days near the year boundaries. The table shows days below half the comparison median. This check cannot establish whether records are missing.
+
+| Date | Weekday | Report IDs | Same-weekday median | Share of median |
+| --- | --- | --- | --- | --- |
+| 2024-02-05 | Mon | 60 | 197.5 | 30.4% |
+| 2024-03-08 | Fri | 8 | 234.5 | 3.4% |
+| 2024-03-09 | Sat | 13 | 206.0 | 6.3% |
+| 2024-03-10 | Sun | 13 | 180.5 | 7.2% |
+| 2024-03-11 | Mon | 16 | 234.5 | 6.8% |
+| 2024-03-12 | Tue | 17 | 213.5 | 8.0% |
+| 2024-03-13 | Wed | 22 | 214.5 | 10.3% |
+| 2024-03-14 | Thu | 87 | 212.0 | 41.0% |
+
+March 8–13, 2024 had 89 reports in six days. The same weekdays one week earlier (March 1–6) had 1,267 reports and one week later (March 15–20) had 1,424. All published reports remain in the annual totals.
 
 Reports and victims cannot establish staffing needs or quantify hours saved by redirecting calls. That requires dispatch records, assignment durations, eligibility rules and outcomes. Payroll is analyzed separately.
 

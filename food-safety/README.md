@@ -4,6 +4,10 @@
 
 In 2025, 5,001 of 12,020 pass/fail outcomes failed (41.6%). In 2019, that figure was 3,740 of 9,805 (38.1%). The inspection extract contains 12,409 result events in 2025, including 389 without a pass/fail outcome. The recorded event peak was 11 a.m. Boston time. These figures describe recorded results and cannot establish how many businesses were unsafe or when more staff were needed.
 
+The failure share rose from 38.2% in 2021 to 41.1% in 2022. The 2022 numerator was 4,889 failures and the denominator was 11,908 pass/fail outcomes. Dividing by all 19,653 events would give 24.9% because that total includes administrative records, including 7,402 where no inspection was required.
+
+ZIP codes approximate neighborhoods. The briefings use the Dorchester label for 02121, 02122, 02124 and 02125. The food tables and charts retain the separate ZIP rates.
+
 ## Reproduce the briefing
 
 Use Python 3.11 or newer with the IANA time zone database available to `zoneinfo`. Run these commands in this folder.

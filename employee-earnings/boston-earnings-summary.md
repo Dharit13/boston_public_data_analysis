@@ -41,6 +41,8 @@ The 2025 payroll equals $2.39B in 2024 dollars. Real growth since 2015 was 16.49
 | Detail | $78.99M | 3.2% |
 | Quinn | $34.71M | 1.4% |
 
+The City’s reported gross payroll is $3,490.09 higher than the seven components combined in 2025. We use the reported gross for payroll totals. See Data checks for the annual differences.
+
 In 2025 the top 1% of rows by gross pay accounted for 3.66% of payroll. The top tenth accounted for 24.75% and the bottom half for 22.12%. The row-level Gini coefficient was 0.389. Partial-year payments contribute to the spread.
 
 ## Departments
@@ -379,21 +381,21 @@ These are groupings of reported postal codes. They cover only the listed ZIPs an
 
 ## Data checks
 
-Across the eleven reports, we retained 257,455 payroll rows. The two repeated headers in 2018 were excluded. Parentheses represent negative amounts. We sum integer cents, preserve reported gross pay and flag absolute differences above $1 between gross and the seven components.
+Across the eleven reports, we retained 257,455 payroll rows. The two repeated headers in 2018 were excluded. Parentheses represent negative amounts. We sum integer cents, preserve reported gross pay and flag rows where gross and the seven components differ by more than $1. The net difference is reported gross minus the component sum across all rows, including smaller differences. A negative value means the components exceed gross. The source does not explain the discrepancies.
 
-| Year | Repeated headers | Differences over $1 | Overtime above regular | At least $200,000 |
-| --- | --- | --- | --- | --- |
-| 2015 | 0 | 0 | 31 | 1.35% |
-| 2016 | 0 | 0 | 24 | 2.35% |
-| 2017 | 0 | 0 | 42 | 2.18% |
-| 2018 | 2 | 0 | 44 | 2.59% |
-| 2019 | 0 | 0 | 50 | 3.21% |
-| 2020 | 0 | 0 | 49 | 3.35% |
-| 2021 | 0 | 0 | 65 | 3.30% |
-| 2022 | 0 | 0 | 68 | 3.32% |
-| 2023 | 0 | 0 | 88 | 3.32% |
-| 2024 | 0 | 1 | 76 | 9.14% |
-| 2025 | 0 | 1 | 93 | 7.56% |
+| Year | Repeated headers | Rows differing by over $1 | Net difference | Overtime above regular | At least $200,000 |
+| --- | --- | --- | --- | --- | --- |
+| 2015 | 0 | 0 | $0.00 | 31 | 1.35% |
+| 2016 | 0 | 0 | $0.00 | 24 | 2.35% |
+| 2017 | 0 | 0 | $0.00 | 42 | 2.18% |
+| 2018 | 2 | 0 | $0.00 | 44 | 2.59% |
+| 2019 | 0 | 0 | $0.00 | 50 | 3.21% |
+| 2020 | 0 | 0 | $0.00 | 49 | 3.35% |
+| 2021 | 0 | 0 | $0.00 | 65 | 3.30% |
+| 2022 | 0 | 0 | $0.00 | 68 | 3.32% |
+| 2023 | 0 | 0 | $0.00 | 88 | 3.32% |
+| 2024 | 0 | 1 | −$394.64 | 76 | 9.14% |
+| 2025 | 0 | 1 | $3,490.09 | 93 | 7.56% |
 
 The inflation adjustment multiplies annual gross by the 2024 national annual average CPI-U and divides by each year’s CPI-U. Medians describe payroll rows and can include part-year pay.
 

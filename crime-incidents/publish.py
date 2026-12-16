@@ -1,4 +1,5 @@
 """Publish the police charts and text from the same dated results."""
+from datetime import date
 from pathlib import Path
 import sys
 
@@ -21,12 +22,17 @@ def main():
     lead = {r["year"]: r for r in s["leaders"]}
     districts = data["district_profile_2025"]
     before, gap, after = q["march_2024_windows"]
-    warning = (f"Possible gap in the police records. March 8–13, 2024 has just {gap:,} reports, "
-               f"compared with {before:,} on March 1–6 and {after:,} on March 15–20. "
-               "The analysis keeps the reported values. Changes involving 2024 may reflect missing records.")
+    low_days = q["low_days_2024"]
+    flags = {r["date"]: r["reports"] for r in low_days}
+    warning = (f"On {len(low_days)} dates in 2024, report counts fell below half the median for nearby matching weekdays. "
+               f"February 5 had {flags['2024-02-05']} reports, March 8–13 had {gap} combined and March 14 had "
+               f"{flags['2024-03-14']}. These low counts could reflect reporting gaps. The analysis keeps the "
+               "published counts and makes no adjustment for possible omissions.")
 
     half_25, half_26 = data["matched_periods"]["jan_jun"]
     nov_25, nov_26 = data["matched_periods"]["jan_nov"]
+    report_delta = nov_26["reports"] - nov_25["reports"]
+    medical_delta = nov_26["sick"] - nov_25["sick"]
     b.tab("summary", "Summary")
     b.stats([(y["n"], "Distinct police report IDs in 2025"), (last["n"], "Shooting victims in 2025"),
              (pct(last["core"], last["n"]), "Victims in B2, B3 and C11 in 2025"),
@@ -37,10 +43,11 @@ def main():
                 "One shooting can injure several people. These two measures describe different events.")
     b.paragraph(f"From January through November, the report count rose from {nov_25['reports']:,} in 2025 "
                 f"to {nov_26['reports']:,} in 2026 ({change(nov_25['reports'], nov_26['reports'])}). "
-                f"Recorded shooting victims fell from {nov_25['victims']} to {nov_26['victims']}. "
-                "The latest dates differ across files, so the comparison ends in November.")
+                f"Sick or medical reports accounted for {medical_delta:,} of the {report_delta:,} additional reports "
+                f"({pct(medical_delta, report_delta)}). The change in total reports cannot establish a change in crime. "
+                f"The separate shooting file recorded {nov_25['victims']} victims in those months in 2025 and {nov_26['victims']} in 2026.")
     b.paragraph(warning, warn=True)
-    b.chart("cVol", "Police report IDs by year · possible gap in 2024", years, {"Reports": data["volume"]})
+    b.chart("cVol", "Police report IDs by year · possible gaps in 2024", years, {"Reports": data["volume"]})
     b.chart("cShootStack", "Shooting victims by outcome", victim_years,
             {"Nonfatal": [r["nonfatal"] for r in s["by_year"]], "Fatal": [r["fatal"] for r in s["by_year"]]},
             kind="bar", stacked=True)
@@ -175,7 +182,16 @@ def main():
                 f"Of these, {q['multi_offense_incidents']:,} IDs had more than one offense row. "
                 "The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. "
                 "The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.")
-    b.paragraph(warning, warn=True)
+    b.heading("Unusually low daily report counts in 2024")
+    b.paragraph("For each of the 366 days, we compared its report count with the median of the four preceding and four following "
+                "occurrences of that weekday. This includes dates in late 2023 and early 2025 for days near the year boundaries. "
+                "The table shows days below half the comparison median. This check cannot establish whether records are missing.")
+    b.table(["Date", "Weekday", "Report IDs", "Same-weekday median", "Share of median"],
+            ((r["date"], DAYS[date.fromisoformat(r["date"]).weekday()], r["reports"], f"{r['median']:,.1f}",
+              pct(r["reports"], r["median"])) for r in low_days))
+    b.paragraph(f"March 8–13, 2024 had {gap:,} reports in six days. The same weekdays one week earlier "
+                f"(March 1–6) had {before:,} reports and one week later (March 15–20) had {after:,}. "
+                "All published reports remain in the annual totals.", warn=True)
     b.paragraph("Reports and victims cannot establish staffing needs or quantify hours saved by redirecting calls. "
                 "That requires dispatch records, assignment durations, eligibility rules and outcomes. Payroll is analyzed separately.")
     b.links({"City RMS metadata and exclusions": "https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system",

@@ -26,6 +26,23 @@ class EarningsTest(unittest.TestCase):
         self.assertEqual(sum(r["rows"] for r in years.values()), 257455)
         self.assertEqual(years[2018]["rows"], 23603)
         self.assertEqual(years[2020]["gaps"], 0)
+        from analyze_earnings import FIELDS
+
+        self.assertEqual(
+            {
+                y: r["gross_less_components"]
+                for y, r in years.items()
+                if r["gross_less_components"]
+            },
+            {2024: -394.64, 2025: 3490.09},
+        )
+        for row in years.values():
+            cents = sum(round(row[key] * 100) for key in FIELDS)
+            self.assertEqual(
+                cents + round(row["gross_less_components"] * 100),
+                round(row["gross"] * 100),
+            )
+        self.assertEqual([row["gaps"] for row in d["annual"]], [0] * 9 + [1, 1])
         self.assertEqual(years[2025]["rows"], 25397)
         self.assertEqual(years[2025]["names"], 25319)
         self.assertEqual(years[2025]["gross"], 2455548218.85)

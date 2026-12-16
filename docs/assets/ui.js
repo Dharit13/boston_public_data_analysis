@@ -149,10 +149,12 @@ function pieChart(id, slices) {
 }
 
 function bindTabs() {
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
+  const tabs = [...document.querySelectorAll(".tab-btn")];
+  tabs.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-tab");
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      const id = btn.dataset.tab;
+      if (location.hash !== "#tab=" + id) history.replaceState(null, "", "#tab=" + id);
+      tabs.forEach((b) => b.classList.toggle("active", b === btn));
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === id));
       requestAnimationFrame(() => {
         document.querySelectorAll("canvas").forEach((c) => {
@@ -162,6 +164,12 @@ function bindTabs() {
       });
     });
   });
+  function openLinkedTab() {
+    const tab = tabs.find(btn => location.hash === "#tab=" + btn.dataset.tab);
+    if (tab) tab.click();
+  }
+  openLinkedTab();
+  window.addEventListener("hashchange", openLinkedTab);
 }
 
 function parseSortValue(text, numericHint) {

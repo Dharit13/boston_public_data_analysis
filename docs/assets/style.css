@@ -124,6 +124,19 @@ p { margin-bottom: 12px; color: #ccc; }
 }
 .home-card { display: flex; flex-direction: column; }
 .home-card small { color: #aaa; margin-top: auto; }
+.quality-links {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px; list-style: none; font-size: .9rem;
+}
+.quality-links a {
+  display: block; padding: 10px 0; color: #ccc;
+  border-top: 1px solid #363636; text-decoration: none;
+}
+.quality-links strong { color: #85bafb; margin-right: 6px; }
+.quality-links a:hover strong { text-decoration: underline; }
+@media (max-width: 850px) {
+  .quality-links { grid-template-columns: minmax(0, 1fr); }
+}
 .sources { margin-top: 28px; }
 
 /* Give large amounts a compact default, with exact values on demand. */

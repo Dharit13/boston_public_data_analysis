@@ -1,6 +1,6 @@
 # Boston Public Works
 
-Code Enforcement tickets by first observed status, 2008 through partial 2026. The annual series covers 2012–2025. Work zones, streetlights and snow routes are separate snapshots.
+Code Enforcement tickets by first observed status, 2008 through partial 2026. The annual series covers 2012–2025. The streetlight inventory dates to December 2016.
 
 [Interactive charts](https://dharit13.github.io/boston_public_data_analysis/public-works/) · [Reproduction instructions](README.md)
 
@@ -37,6 +37,7 @@ The file records status timestamps. The first timestamp observed for a ticket is
 | 311 requests | 276,093 | Opened in the legacy system in 2025 |
 | Work-zone permit strings | 649 | Distinct nonblank values in the 2026-12-15 report |
 | Work-zone rows | 726 | All entries in the 2026-12-15 report |
+| Streetlight locations | 74,065 | December 2016 inventory |
 
 A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.
 
@@ -101,11 +102,11 @@ A ticket contributes once to each family present. This produced 67,859 ticket-an
 
 ### Ticket locations in 2025
 
-Dorchester had the largest mapped total with 10,541 tickets. The analysis groups ZIP codes 02122, 02124 and 02125 as Dorchester. ZIP areas approximate neighborhoods. Longer streets can cover more addresses, and the counts do not adjust for population or enforcement activity.
+Dorchester had the largest mapped total with 12,524 tickets. The analysis groups ZIP codes 02121, 02122, 02124 and 02125 as Dorchester. These ZIP groups approximate neighborhoods and can differ from the City’s labels in the work-zone and 311 files. Longer streets can cover more addresses, and the counts do not adjust for population or enforcement activity.
 
 | ZIP-based area | 2025 tickets |
 | --- | --- |
-| Dorchester | 10,541 |
+| Dorchester | 12,524 |
 | South Boston | 4,933 |
 | Brighton | 4,402 |
 | Back Bay / Bay Village | 4,399 |
@@ -140,7 +141,7 @@ The peak month in 2025 was Aug (6,475 tickets).
 
 The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows have no permit and 26 contain apparent placeholders such as SINKHOLE or EXCA-. The number of distinct jobs cannot be established from these strings.
 
-30 strings have more than one category and 9 span multiple neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. Rows can repeat a location. The breakdowns cover every entry, including rows without a usable permit.
+30 strings have more than one category and 9 span multiple neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. Rows can repeat a location. The breakdowns use the City’s neighborhood labels and cover every entry, including rows without a usable permit.
 
 | Project category | Report rows |
 | --- | --- |
@@ -173,17 +174,19 @@ The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows h
 | HYDE PARK | 25 |
 | CHARLESTOWN | 20 |
 
-### Streetlights and snow routes
+### December 2016 streetlight inventory and December 2026 snow routes
 
-All 74,065 records in the December 2016 streetlight inventory have coordinates. The count covers inventory points, including entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.
+All 74,065 records in the December 2016 streetlight inventory have coordinates. The City labels this a legacy dataset. It cannot establish how many lights are in service today. The count includes entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.
 
 ## Methods and 311
 
 ### How tickets are counted
 
-The analysis uses ticket number, falling back to case number if needed. It drops repeated combinations of ticket identity, case number, code, status, timestamp and amount. If any row is void, the identifier is excluded. The earliest status sets the year and address. Open takes precedence when the latest statuses tie.
+The analysis uses ticket number, falling back to case number if needed. It drops repeated combinations of ticket identity, case number, code, status, timestamp and amount. If any row is void, the identifier is excluded. The earliest status sets the year. We use the first available street and ZIP code. Open takes precedence when the latest statuses tie.
 
-155 identifiers link to multiple case numbers, and 17 retained identifiers span multiple years. The analysis keeps each such identifier together, which can undercount distinct citations if numbers were reused. For a repeated code it uses the first observed amount.
+Before exclusions, 155 identifiers link to multiple case numbers. Among retained tickets, 17 identifiers span multiple years. The analysis keeps each such identifier together, which can undercount distinct citations if numbers were reused. For a repeated code it uses the first observed amount.
+
+To measure the effect of possible ticket reuse, we kept the same void exclusions and counted each distinct case number within a ticket in the year of that case’s first status. This adds 170 records across all years, including 14 in 2025 and 41 in partial 2026. The published totals count each ticket identifier once.
 
 | Check | Count |
 | --- | --- |

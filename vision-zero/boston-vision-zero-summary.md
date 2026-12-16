@@ -1,4 +1,4 @@
-# Boston crash dispatches and traffic deaths
+# Boston crash dispatches and fatal incidents
 
 2015–2025 and partial 2026 · Boston local time · December 14, 2026 City releases downloaded December 16
 
@@ -8,14 +8,16 @@
 
 - **3,412** dispatch records in 2025
 - **9.3** dispatches per day
-- **13** recorded traffic deaths in 2025
+- **13** recorded fatal incidents in 2025
 - **−21.6%** dispatch change since 2019
+
+The City counts each fatal incident once, even when several people were involved. The file cannot tell us how many people died. It covers a narrower set of streets than the dispatch file.
 
 Boston recorded 4,350 crash dispatches in 2019 and 3,412 in 2025. Boston EMS changed how it identified motor vehicle cases in June 2024. That break limits what the decline can tell us about road safety.
 
-The 2026 files contain 3,184 dispatches through 2026-10-31 and 4 traffic deaths. The latest recorded death was on 2026-09-29. Annual comparisons end in 2025.
+The 2026 files contain 3,184 dispatches through 2026-10-31 and 4 fatal incidents. The latest fatal incident in the file was on 2026-09-29. Annual comparisons end in 2025.
 
-| Year | Dispatches | Traffic deaths |
+| Year | Dispatches | Fatal incidents |
 | --- | --- | --- |
 | 2015 | 4,103 | 20 |
 | 2016 | 4,360 | 21 |
@@ -39,18 +41,18 @@ The 2026 files contain 3,184 dispatches through 2026-10-31 and 4 traffic deaths.
 | Pedestrian | 571 |
 | Bicycle | 256 |
 
-Pedestrians accounted for 10 of 13 recorded deaths (76.9%). The fatality file has narrower jurisdictional coverage, including exclusions for State Police cases. Dividing deaths by dispatches would combine different populations.
+Each fatal incident counts once, regardless of how many people died. The City classified 10 of 13 fatal incidents in 2025 as pedestrian incidents (76.9%). The file excludes streets under State Police jurisdiction. The two files cover different populations, so a rate per dispatch would be misleading.
 
-### Recorded deaths by mode in 2025
+### Fatal incidents by recorded mode in 2025
 
-| Category | Deaths |
+| Category | Fatal incidents |
 | --- | --- |
 | Pedestrian | 10 |
 | Motor vehicle | 3 |
 
-### Recorded deaths by mode across 2015–2025
+### Fatal incidents by recorded mode across 2015–2025
 
-| Category | Deaths |
+| Category | Fatal incidents |
 | --- | --- |
 | Pedestrian | 91 |
 | Motor vehicle | 53 |
@@ -114,7 +116,9 @@ In 2025 the busiest hour started at 17:00 with 210 dispatches. The quietest star
 
 ## Locations
 
-Street names come from the primary field when available, then the reported cross streets. The counts reflect exposure, road length and reporting patterns. A risk comparison would need traffic volumes.
+Interstate 93 combines 132 dispatch records in 2025, including 106 labeled Interstate 93 and 26 labeled I93. Ramps and intersections retain their own labels.
+
+Street names come from the primary field when available, then the reported cross streets. Longer or busier roads can have more dispatches. A risk comparison would need traffic volumes.
 
 ### 2025 dispatches by location type
 
@@ -128,8 +132,8 @@ Street names come from the primary field when available, then the reported cross
 
 | Category | Dispatches |
 | --- | --- |
+| Interstate 93 | 132 |
 | Washington St | 111 |
-| Interstate 93 | 106 |
 | Blue Hill Ave | 78 |
 | Dorchester Ave | 47 |
 | Hyde Park Ave | 37 |
@@ -139,14 +143,14 @@ Street names come from the primary field when available, then the reported cross
 | Columbia Rd | 33 |
 | William T Morrissey Blvd | 30 |
 | Tremont St | 29 |
-| I93 | 26 |
+| Commonwealth Ave | 25 |
 
 ## Coverage and sources
 
-The two files contain 45,863 dispatch records and 159 fatality records including partial 2026. We convert each timestamp to America/New_York before computing calendar fields, including daylight saving time.
+The two files contain 45,863 dispatch records and 159 fatal-incident records including partial 2026. We convert each timestamp to America/New_York before computing calendar fields, including daylight saving time.
 
-The last 2026 dispatch is dated 2026-10-31 (3,184 records this year). The last recorded death is dated 2026-09-29 (4 this year). These are the last dates observed in each file. Both partial series are excluded from the annual charts.
+The last 2026 dispatch is dated 2026-10-31 (3,184 records this year). The latest fatal incident in the file is dated 2026-09-29 (4 this year). These are the last dates observed in each file. Both partial series are excluded from the annual charts.
 
-City releases can revise past years. The earlier extract listed 14 deaths in 2025, including 11 pedestrians. These charts use the December revision throughout.
+City releases can revise past years. These charts use the December revision throughout. The City excludes private property, streets outside City jurisdiction and certain medical or intentional events.
 
 [City crash dispatch metadata](https://data.boston.gov/dataset/vision-zero-crash-records) · [City fatality metadata](https://data.boston.gov/dataset/vision-zero-fatality-records)

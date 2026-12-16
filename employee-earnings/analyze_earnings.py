@@ -209,6 +209,7 @@ def analyze(folder):
             cpi=CPI[i],
             real=round(item["gross"] * CPI[-2] / CPI[i], 2),
             gaps=sum(abs(r["gap"]) > 100 for r in rows),
+            gross_less_components=total(rows, "gap"),
             zip_missing=sum(not r["zip"] for r in rows),
             above_regular=sum(r["ot"] > 0 and r["ot"] > r["regular"] for r in rows),
             above_200k=percent(sum(r["gross"] >= 20000000 for r in rows), len(rows)),

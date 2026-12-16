@@ -6,13 +6,13 @@ Eight briefings based on [Analyze Boston](https://data.boston.gov/). Each includ
 | Analysis | Findings | Tables |
 | --- | --- | --- |
 | [Employee earnings](employee-earnings/) | In 2025, 25,397 payroll rows totaled $2.46B. Median gross pay per row was $90,581.58. | [Summary](employee-earnings/boston-earnings-summary.md) |
-| [Fire incidents](fire-incidents/) | In 2024, 3,697 of 59,890 primary incidents were fires. The 2025 and 2026 files have gaps. | [Summary](fire-incidents/boston-fire-summary.md) |
-| [Police reports](crime-incidents/) | The 2025 files contain 81,225 distinct report IDs and 120 shooting victims. A possible gap affects the March 2024 data. | [Summary](crime-incidents/boston-police-summary.md) |
+| [Fire incidents](fire-incidents/) | In 2024, 3,697 of 59,890 primary incidents in mapped ZIP codes were fires. The 2025 and 2026 files have gaps. | [Summary](fire-incidents/boston-fire-summary.md) |
+| [Police reports](crime-incidents/) | The 2025 files contain 81,225 distinct report IDs and 120 shooting victims. Report counts were unusually low on 8 days in 2024. | [Summary](crime-incidents/boston-police-summary.md) |
 | [311 service requests](311-service-requests/) | Of 276,093 legacy requests opened in 2025, 187,544 had closed with a recorded target. 87.8% of those closed on time. | [Summary](311-service-requests/boston-311-summary.md) |
-| [Vision Zero](vision-zero/) | Boston recorded 3,412 crash dispatches and 13 traffic deaths in 2025. The two files cover different populations. | [Summary](vision-zero/boston-vision-zero-summary.md) |
+| [Vision Zero](vision-zero/) | Boston recorded 3,412 crash dispatches and 13 fatal incidents in 2025. Each incident counts once, regardless of the number of people involved. | [Summary](vision-zero/boston-vision-zero-summary.md) |
 | [Building permits](building-permits/) | Boston issued 36,774 permits in 2025. The zoning tracker separately records 783 appeal IDs on 923 rows. | [Summary](building-permits/boston-building-permits-summary.md) |
 | [Food safety](food-safety/) | In 2025, 5,001 of 12,020 pass/fail outcomes were failures (41.6%). Administrative events are excluded. | [Summary](food-safety/boston-food-safety-summary.md) |
-| [Public Works](public-works/) | The earliest status date places 63,226 non-void tickets in 2025. Across all years, 118,982 tickets were open at extraction. | [Summary](public-works/boston-public-works-summary.md) |
+| [Public Works](public-works/) | The first recorded status places 63,226 non-void tickets in 2025. Across all years, 118,982 tickets were open at extraction. | [Summary](public-works/boston-public-works-summary.md) |
 <!-- /findings -->
 
 ## What the figures cover
@@ -20,6 +20,8 @@ Eight briefings based on [Analyze Boston](https://data.boston.gov/). Each includ
 On December 16, 2026 we downloaded all 50 inputs from the City. Their 7,550,700 raw rows matched the City's published counts file by file. The [input manifest](sources.json) records download dates, source links, resource IDs, modification dates where available, row counts, byte sizes and SHA-256 digests. Counts exclude the first header and empty rows. They include duplicates and embedded headers before cleaning. The City can revise historical records.
 
 The annual payroll reports end in 2025. The other briefings show partial 2026 data separately, with the latest dates for each source. Fire records have gaps in 2025 and 2026, so the annual series ends in 2024. The two 311 systems overlap. Their counts should stay separate. Comparisons within a partial year use matching periods where available. Recorded activity alone cannot establish staffing needs, personal risk or the effect of a policy.
+
+Fire, payroll, permits, food safety and Public Works group ZIPs 02121, 02122, 02124 and 02125 as Dorchester. ZIPs approximate areas. They can span neighborhoods, and payroll ZIPs describe reported postal addresses. City-supplied neighborhoods and police districts retain their original boundaries. Compare geographies only when their definitions match.
 
 Dollar amounts of $1.00M and above use **M** for millions and **B** for billions, rounded to two decimal places. Choose **Show exact amounts** for full values in the briefing text, tables and chart tooltips. Chart axes stay compact. Tables sort on the original amounts.
 

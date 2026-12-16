@@ -11,11 +11,11 @@ Cases opened from 2016 through partial 2026. The City moved services to a new sy
 - **191,730** Legacy cases through 2026-11-10
 - **105,517** New-system cases through 2026-12-15
 
-Boston moved parking requests to the new system on October 14 and the remaining services on November 5. The two files have different service definitions and identifiers. Their separate counts show the change in coverage, so a drop in legacy records alone cannot establish a drop in citywide demand.
+Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. The two systems overlap and use different service definitions and identifiers. Keep the counts separate. A drop in legacy records alone cannot establish a drop in citywide demand.
 
-### In 2025, 87.8% of eligible legacy requests closed on time
+### 87.8% of eligible legacy requests opened in 2025 met their deadline
 
-Boston recorded 276,093 legacy requests opened in 2025. In the September 18, 2026 version of that file, 187,544 had closed with a recorded target. Of those, 164,588 closed on time and 22,956 closed late. Another 65,528 were flagged overdue and still open.
+Of 276,093 legacy requests opened in 2025, 187,544 had closed with a recorded target in the September 18, 2026 file. This includes 3,905 that closed after 2025. Among all eligible requests, 164,588 closed on time and 22,956 closed late. Another 65,528 were flagged overdue and still open.
 
 - **276,093** Legacy requests opened in 2025
 - **87.8%** On time among closed cases with targets
@@ -28,7 +28,7 @@ The legacy file recorded +8.8% compared with 2019 and −10.0% compared with 202
 
 ### Monthly openings during the 2026 transition
 
-The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-15. The chart omits the final, partial months. The table includes them. A dash means the month is outside the recorded date range.
+The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-15. The chart covers Jan–Oct, the complete months shared by both files. The table includes the partial months. A dash means the month is outside the recorded date range.
 
 | Month in 2026 | Legacy cases | New-system cases |
 | --- | --- | --- |
@@ -120,9 +120,9 @@ The new system recorded 105,517 cases in partial 2026. It covers a different mix
 
 ### How the deadline calculation works
 
-For each legacy request opened in 2025, compare the closing timestamp with the recorded deadline. Closing exactly at the deadline counts as on time. Cases that remain open and closed cases without a target are shown separately. The results describe this snapshot and can change as more cases close.
+For each legacy request opened in 2025, compare the closing timestamp with the recorded deadline. Closing exactly at the deadline counts as on time. Cases that remain open and closed cases without a target are shown separately. Of the 187,544 requests in the on-time calculation, 3,905 closed after 2025. The rate can change as more cases close.
 
-| Status | Cases | In closure rate |
+| Status of requests opened in 2025 | Cases | In on-time rate |
 | --- | --- | --- |
 | Closed on or before target | 164,588 | Yes |
 | Closed after target | 22,956 | Yes |
@@ -161,7 +161,7 @@ The busiest opening hour in 2025 began at 08:00 Boston time, with 23,430 legacy 
 
 ### Where requests were recorded
 
-The legacy neighborhood field comes from intake. The table excludes the generic Boston label and blank locations. The figures are counts without adjustment for population or reporting rates.
+These are the City’s neighborhood labels at intake. Other briefings group ZIP codes, so the boundaries can differ. The table excludes the generic Boston label and blank locations. The figures are counts without adjustment for population or reporting rates.
 
 | Neighborhood | 2025 requests |
 | --- | --- |
@@ -210,6 +210,10 @@ The files were retrieved December 16, 2026. The City last updated the 2016–202
 
 The analysis checks IDs within each system and assigns groups by service name. Unmapped labels go to Other. It keeps offset-free legacy times as supplied and converts explicit time zones to Boston time.
 
-The December new-system export omits the time zone. We assume UTC before converting to Boston time. The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained the same UTC clock value to the second. This assumption can change which month a case falls in near midnight.
+The December new-system export omits the time zone. We assume UTC before converting to Boston time. The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained the same UTC clock value to the second.
 
-[City 311 data](https://data.boston.gov/dataset/311-service-requests) · [New-system data dictionary](https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf) · [City transition guide](https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub) · [Service mapping](https://github.com/Dharit13/boston_public_data_analysis/blob/main/311-service-requests/service_families.json)
+If the new-system timestamps already represented Boston time, 2,197 cases in the 2026 comparison would change calendar date, including 62 that would change month. The annual totals would stay the same.
+
+[City 311 data](https://data.boston.gov/dataset/311-service-requests) · [New-system data dictionary](https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf) · [City transition guide](https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub)
+
+[Service groups and labels](service_families.json)

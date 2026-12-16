@@ -32,22 +32,32 @@ Permit volume fell from 45,284 to 36,774 between 2019 and 2025. Declared value r
 
 ## Declared values
 
-Certificates of occupancy account for $3.61B in 2019 and $6.79B in 2025 (54.5% of 2025 value). Certificates COO1649895 and COO1682023 both reference ERT1146231 and each report $87.80M. A project estimate would require linking permits, certificates and amendments.
+Certificates of occupancy account for $3.61B in 2019 and $6.79B in 2025 (54.5% of 2025 value). Several documents can repeat the value of one project. Estimating spending would require linking permits, certificates and amendments.
+
+### What if matching certificates were counted once?
+
+In 2025, 102 occupancy certificates formed 51 groups with the same recorded property ID and the same positive declared value. Keeping one amount per group would reduce the total by $552.91M (4.4%), from $12.47B to $11.91B. Distinct work can share a property and value. This check does not establish duplication. The annual totals retain all certificates.
+
+Certificates COO1723512 and COO1746817 share a property ID and each declare $175.83M.
+
+Certificates COO1649895 and COO1682023 share a property ID and each declare $87.80M.
 
 ### Values flagged for review
 
-The full file includes 5 negative values and 3 values of at least $1.00B. We retain them as recorded. The $2.10B plumbing entry needs verification before interpreting the 2022 total.
+The full file includes 5 negative values and 3 values of at least $1.00B. Each row shows how the year's total would change if we excluded only that permit. The charts retain all reported amounts.
 
-| Permit | Year | Type | Declared value |
-| --- | --- | --- | --- |
-| A1530627 | 2023 | Amendment to a Long Form | $1.31B |
-| A613433 | 2016 | Amendment to a Long Form | −$250,000.00 |
-| A687464 | 2017 | Amendment to a Long Form | −$900,000.00 |
-| A748553 | 2017 | Amendment to a Long Form | −$1.00M |
-| A771335 | 2018 | Amendment to a Long Form | −$40,000.00 |
-| A781148 | 2018 | Amendment to a Long Form | −$200,000.00 |
-| PL1407060 | 2022 | Plumbing Permit | $2.10B |
-| SF119339 | 2012 | Short Form Bldg Permit | $1.83B |
+The largest flagged entry, Plumbing Permit PL1407060, accounts for $2.10B (12.6%) of the 2022 total. Excluding it would lower that year's declared value from $16.63B to $14.53B. Verify the entry before interpreting that year's total.
+
+| Permit | Year | Type | Share of year | Year without this permit | Declared value |
+| --- | --- | --- | --- | --- | --- |
+| A1530627 | 2023 | Amendment to a Long Form | 7.4% | $16.35B | $1.31B |
+| A613433 | 2016 | Amendment to a Long Form | −0.0028% | $8.82B | −$250,000.00 |
+| A687464 | 2017 | Amendment to a Long Form | −0.0083% | $10.87B | −$900,000.00 |
+| A748553 | 2017 | Amendment to a Long Form | −0.0092% | $10.87B | −$1.00M |
+| A771335 | 2018 | Amendment to a Long Form | −0.0004% | $10.07B | −$40,000.00 |
+| A781148 | 2018 | Amendment to a Long Form | −0.0020% | $10.07B | −$200,000.00 |
+| PL1407060 | 2022 | Plumbing Permit | 12.6% | $14.53B | $2.10B |
+| SF119339 | 2012 | Short Form Bldg Permit | 33.5% | $3.64B | $1.83B |
 
 ## Types and occupancy
 
@@ -100,13 +110,13 @@ The 2025 permits report $53.41M in total fees. Occupancy categories group the Ci
 
 ## Location and status
 
-Neighborhoods approximate ZIP areas. The table shows the most frequent mapped areas. Status is a snapshot of the 2025 issue cohort and can change over time.
+ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The table shows the most frequent mapped areas. Status is a snapshot of the 2025 issue cohort and can change over time.
 
 ### Leading ZIP areas for 2025 permit issues
 
 | Category | Permits |
 | --- | --- |
-| Dorchester | 4,776 |
+| Dorchester | 5,740 |
 | Back Bay / Bay Village | 2,692 |
 | Jamaica Plain | 2,275 |
 | Hyde Park | 2,261 |

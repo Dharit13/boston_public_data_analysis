@@ -4,7 +4,7 @@
     "crash_kept": 45863,
     "fat_raw": 159,
     "fat_kept": 159,
-    "note": "Dispatch timestamps and fatality records use Boston local dates. Boston EMS changed motor vehicle case identification in June 2024. Fatality records have separate jurisdictional exclusions. Keep the two series separate and treat 2026 as partial."
+    "note": "Dispatch timestamps and fatality records use Boston local dates. Boston EMS changed motor vehicle case identification in June 2024. The fatality file counts each incident once, regardless of how many people were involved. It has separate jurisdictional exclusions. Keep the two series separate and treat 2026 as partial."
   },
   "date_span": {
     "crashes": {
@@ -33,62 +33,62 @@
     {
       "year": 2015,
       "crashes": 4103,
-      "deaths": 20
+      "fatal_incidents": 20
     },
     {
       "year": 2016,
       "crashes": 4360,
-      "deaths": 21
+      "fatal_incidents": 21
     },
     {
       "year": 2017,
       "crashes": 4531,
-      "deaths": 14
+      "fatal_incidents": 14
     },
     {
       "year": 2018,
       "crashes": 4369,
-      "deaths": 10
+      "fatal_incidents": 10
     },
     {
       "year": 2019,
       "crashes": 4350,
-      "deaths": 11
+      "fatal_incidents": 11
     },
     {
       "year": 2020,
       "crashes": 3348,
-      "deaths": 14
+      "fatal_incidents": 14
     },
     {
       "year": 2021,
       "crashes": 3911,
-      "deaths": 15
+      "fatal_incidents": 15
     },
     {
       "year": 2022,
       "crashes": 3301,
-      "deaths": 10
+      "fatal_incidents": 10
     },
     {
       "year": 2023,
       "crashes": 3539,
-      "deaths": 11
+      "fatal_incidents": 11
     },
     {
       "year": 2024,
       "crashes": 3455,
-      "deaths": 16
+      "fatal_incidents": 16
     },
     {
       "year": 2025,
       "crashes": 3412,
-      "deaths": 13
+      "fatal_incidents": 13
     },
     {
       "year": 2026,
       "crashes": 3184,
-      "deaths": 4
+      "fatal_incidents": 4
     }
   ],
   "stacked": {
@@ -236,10 +236,10 @@
       }
     ]
   },
-  "deaths_2019": 11,
-  "deaths_2020": 14,
-  "deaths_2025": 13,
-  "deaths_2026_ytd": 4,
+  "fatal_incidents_2019": 11,
+  "fatal_incidents_2020": 14,
+  "fatal_incidents_2025": 13,
+  "fatal_incidents_2026_ytd": 4,
   "hour_2025": [
     113,
     84,
@@ -303,7 +303,7 @@
       "value": 256
     }
   ],
-  "deaths_modes_2025": [
+  "fatal_modes_2025": [
     {
       "label": "Pedestrian",
       "value": 10
@@ -313,7 +313,7 @@
       "value": 3
     }
   ],
-  "deaths_modes": [
+  "fatal_modes": [
     {
       "label": "Pedestrian",
       "value": 91
@@ -327,14 +327,18 @@
       "value": 11
     }
   ],
+  "i93_labels_2025": {
+    "Interstate 93": 106,
+    "I93": 26
+  },
   "streets_2025": [
+    {
+      "label": "Interstate 93",
+      "value": 132
+    },
     {
       "label": "Washington St",
       "value": 111
-    },
-    {
-      "label": "Interstate 93",
-      "value": 106
     },
     {
       "label": "Blue Hill Ave",
@@ -373,8 +377,8 @@
       "value": 29
     },
     {
-      "label": "I93",
-      "value": 26
+      "label": "Commonwealth Ave",
+      "value": 25
     }
   ],
   "location_2025": [
@@ -393,7 +397,7 @@
   ],
   "vs_2019": {
     "crashes_pct": -21.6,
-    "deaths_2019": 11,
-    "deaths_2025": 13
+    "fatal_incidents_2019": 11,
+    "fatal_incidents_2025": 13
   }
 }

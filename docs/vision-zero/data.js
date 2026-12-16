@@ -39,7 +39,7 @@ window.VZ = {
       "horizontal": false
     }
   },
-  "fatalities": {
+  "fatalIncidents": {
     "kind": "bar",
     "labels": [
       2015,
@@ -56,7 +56,7 @@ window.VZ = {
     ],
     "series": [
       {
-        "label": "Deaths",
+        "label": "Fatal incidents",
         "data": [
           20,
           21,
@@ -177,7 +177,7 @@ window.VZ = {
       "horizontal": true
     }
   },
-  "deaths_modes_2025": {
+  "fatal_modes_2025": {
     "kind": "bar",
     "labels": [
       "Pedestrian",
@@ -185,7 +185,7 @@ window.VZ = {
     ],
     "series": [
       {
-        "label": "Deaths",
+        "label": "Fatal incidents",
         "data": [
           10,
           3
@@ -199,7 +199,7 @@ window.VZ = {
       "horizontal": true
     }
   },
-  "deaths_modes": {
+  "fatal_modes": {
     "kind": "bar",
     "labels": [
       "Pedestrian",
@@ -208,7 +208,7 @@ window.VZ = {
     ],
     "series": [
       {
-        "label": "Deaths",
+        "label": "Fatal incidents",
         "data": [
           91,
           53,
@@ -390,8 +390,8 @@ window.VZ = {
   "streets_2025": {
     "kind": "bar",
     "labels": [
-      "Washington St",
       "Interstate 93",
+      "Washington St",
       "Blue Hill Ave",
       "Dorchester Ave",
       "Hyde Park Ave",
@@ -401,14 +401,14 @@ window.VZ = {
       "Columbia Rd",
       "William T Morrissey Blvd",
       "Tremont St",
-      "I93"
+      "Commonwealth Ave"
     ],
     "series": [
       {
         "label": "Dispatches",
         "data": [
+          132,
           111,
-          106,
           78,
           47,
           37,
@@ -418,7 +418,7 @@ window.VZ = {
           33,
           30,
           29,
-          26
+          25
         ],
         "color": "#75b5ff"
       }

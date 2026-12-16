@@ -9,7 +9,49 @@
       89,
       1424
     ],
-    "note": "2015 starts 15 Jun. 2015\u20132018 are offense-level. Possible undercoverage on March 8\u201313, 2024. 2026 is partial."
+    "low_days_2024": [
+      {
+        "date": "2024-02-05",
+        "reports": 60,
+        "median": 197.5
+      },
+      {
+        "date": "2024-03-08",
+        "reports": 8,
+        "median": 234.5
+      },
+      {
+        "date": "2024-03-09",
+        "reports": 13,
+        "median": 206.0
+      },
+      {
+        "date": "2024-03-10",
+        "reports": 13,
+        "median": 180.5
+      },
+      {
+        "date": "2024-03-11",
+        "reports": 16,
+        "median": 234.5
+      },
+      {
+        "date": "2024-03-12",
+        "reports": 17,
+        "median": 213.5
+      },
+      {
+        "date": "2024-03-13",
+        "reports": 22,
+        "median": 214.5
+      },
+      {
+        "date": "2024-03-14",
+        "reports": 87,
+        "median": 212.0
+      }
+    ],
+    "note": "2015 starts 15 Jun. 2015\u20132018 are offense-level. Unusually low report counts on February 5 and March 8\u201314, 2024. 2026 is partial."
   },
   "date_span": {
     "min_year": 2015,

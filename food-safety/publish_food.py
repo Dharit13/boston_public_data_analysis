@@ -26,6 +26,18 @@ def clock(s):
             f"Boston time ({peak:,} events).")
 
 
+def denominator_note(s):
+    annual = {row["year"]: row for row in s["by_year"]}
+    prior, spike = annual[2021], annual[2022]
+    return (
+        f"The failure share was {prior['fail_rate']:.1f}% in 2021. In 2022, "
+        f"{spike['fails']:,} of {spike['n']:,} pass/fail outcomes failed "
+        f"({spike['fail_rate']:.1f}%). Dividing those failures by all "
+        f"{spike['events']:,} events would give {100 * spike['fails'] / spike['events']:.1f}%. "
+        f"That denominator includes {spike['not_required']:,} records where no inspection was required."
+    )
+
+
 def intro(s):
     current = s["y2025"]
     cards = [
@@ -47,7 +59,6 @@ def intro(s):
 def summary(s):
     q, y, ytd = s["quality"], s["y2025"], s["y2026_ytd"]
     sev = s["fail_severity"]["y2025"]
-    spike = next(row for row in s["by_year"] if row["year"] == 2022)
     trend = "\n".join(
         f"| {r['year']} | {r['events']:,} | {r['not_required']:,} | {r['other']:,} | "
         f"{r['n']:,} | {r['passes']:,} | {r['fails']:,} | {r['fail_rate']:.1f}% |"
@@ -74,7 +85,7 @@ def summary(s):
 
 The City recorded {y['events']:,} result events in 2025. There were {y['passes']:,} passes, including {y['results']['HE_Filed']:,} passes with minor violations. The {y['events'] - y['n']:,} events outside the pass/fail calculation include hearings, closures and records where no inspection was required.
 
-In 2022, {spike['not_required']:,} of {spike['events']:,} events required no inspection. The pass/fail series contains {spike['n']:,} outcomes that year. Mixing the two populations would make the rise in volume and fall in the failure share look much larger.
+{denominator_note(s)}
 
 | Year | All events | No inspection required | Other events | Pass/fail outcomes | Pass | Fail | Failure share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -98,7 +109,7 @@ Of {y['fails']:,} failed outcomes, **{sev['major']:,} ({sev['major_share']:.1f}%
 
 {clock(s)} The clock covers every event, including administrative outcomes. It cannot establish when an inspector arrived, how long a visit took or how many inspectors were needed.
 
-The table shows the eight highest-volume ZIP codes with at least 80 pass/fail outcomes in 2025. ZIP labels approximate neighborhoods. Differences in inspection mix, follow-ups and reporting limit comparisons.
+The table shows the eight highest-volume ZIP codes with at least 80 pass/fail outcomes in 2025. ZIP labels approximate neighborhoods. The Dorchester label covers 02121, 02122, 02124 and 02125. Each ZIP retains its own rate. Differences in inspection mix, follow-ups and reporting limit comparisons.
 
 | ZIP | Approximate area | Outcomes | Failures | Failure share |
 | --- | --- | ---: | ---: | ---: |
@@ -158,13 +169,15 @@ def publish(stats: dict, *, check: bool = False):
     site = root / "docs" / "food-safety"
     here = root / project.name
     template = (project / "briefing.html.in").read_text(encoding="utf-8")
-    marker = "<!-- food:summary -->"
-    if template.count(marker) != 1:
-        raise ValueError("Expected one food summary marker in the HTML template")
     if not all(row["n"] for row in stats["by_year"]) or not stats["y2026_ytd"]["n"]:
         raise ValueError("Publication requires all reporting years and 2026 YTD")
+    for marker, content in [("<!-- food:summary -->", intro(stats)),
+                            ("<!-- food:denominator -->", denominator_note(stats))]:
+        if template.count(marker) != 1:
+            raise ValueError(f"Expected one {marker} in the HTML template")
+        template = template.replace(marker, content)
     views = {
-        site / "index.html": template.replace(marker, intro(stats)),
+        site / "index.html": template,
         site / "data.js": "window.FOOD = " + json.dumps(stats, indent=2, allow_nan=False) + ";\n",
         here / "boston-food-safety-summary.md": summary(stats),
         here / "canvases" / "boston-food-safety.canvas.tsx": canvas(stats),

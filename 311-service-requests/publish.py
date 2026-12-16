@@ -1,4 +1,6 @@
 """Build the Boston 311 page and written briefing from the same analysis result."""
+from html import escape
+import json
 from pathlib import Path
 import sys
 
@@ -32,14 +34,15 @@ page.heading("How 311 requests moved to the new system in 2026")
 page.stats([(ytd["n"], f"Legacy cases through {ytd['last_day']}"),
             (new_ytd["n"], f"New-system cases through {new_ytd['last_day']}")])
 page.paragraph(
-    "Boston moved parking requests to the new system on October 14 and the remaining services on November 5. "
-    "The two files have different service definitions and identifiers. Their separate counts show the change in "
-    "coverage, so a drop in legacy records alone cannot establish a drop in citywide demand."
+    "Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. "
+    "The two systems overlap and use different service definitions and identifiers. Keep the counts separate. "
+    "A drop in legacy records alone cannot establish a drop in citywide demand."
 )
-page.heading(f"In 2025, {rate} of eligible legacy requests closed on time")
+page.heading(f"{rate} of eligible legacy requests opened in 2025 met their deadline")
 page.paragraph(
-    f"Boston recorded {n:,} legacy requests opened in 2025. In the September 18, 2026 version of that file, {eligible:,} had closed with a recorded "
-    f"target. Of those, {sla['ontime']:,} closed on time and {sla['overdue']:,} closed late. "
+    f"Of {n:,} legacy requests opened in 2025, {eligible:,} had closed with a recorded target in the "
+    f"September 18, 2026 file. This includes {sla['eligible_closed_later_year']:,} that closed after 2025. "
+    f"Among all eligible requests, {sla['ontime']:,} closed on time and {sla['overdue']:,} closed late. "
     f"Another {sla['open_overdue']:,} were flagged overdue and still open."
 )
 page.stats([(n, "Legacy requests opened in 2025"), (rate, "On time among closed cases with targets"),
@@ -58,8 +61,8 @@ page.chart("cTransition", "2026 openings in months fully covered by both files",
            {"Legacy": ytd["monthly"][:common_months], "New system": new_ytd["monthly"][:common_months]})
 page.paragraph(
     f"The last legacy case opened on {ytd['last_day']} and the last new-system case on {new_ytd['last_day']}. "
-    "The chart omits the final, partial months. The table includes them. A dash means the month is outside "
-    "the recorded date range."
+    f"The chart covers Jan–{MONTHS[common_months - 1]}, the complete months shared by both files. "
+    "The table includes the partial months. A dash means the month is outside the recorded date range."
 )
 page.table(["Month in 2026", "Legacy cases", "New-system cases"], [
     (month, *(r["monthly"][i] if i < len(r["monthly"]) else "—" for r in (ytd, new_ytd)))
@@ -116,9 +119,11 @@ page.heading("How the deadline calculation works")
 page.paragraph(
     "For each legacy request opened in 2025, compare the closing timestamp with the recorded deadline. "
     "Closing exactly at the deadline counts as on time. Cases that remain open and closed cases without a target "
-    "are shown separately. The results describe this snapshot and can change as more cases close."
+    "are shown separately. "
+    f"Of the {eligible:,} requests in the on-time calculation, {sla['eligible_closed_later_year']:,} "
+    "closed after 2025. The rate can change as more cases close."
 )
-page.table(["Status", "Cases", "In closure rate"], [
+page.table(["Status of requests opened in 2025", "Cases", "In on-time rate"], [
     ("Closed on or before target", sla["ontime"], "Yes"), ("Closed after target", sla["overdue"], "Yes"),
     ("Closed without a target", sla["closed_no_target"], "No"),
     ("Open and flagged overdue", sla["open_overdue"], "No"),
@@ -147,8 +152,9 @@ for key, title, labels in [("hour", "Hour", HOURS), ("weekday", "Weekday", DAYS)
                {"Requests": d[f"{key}_2025"]}, kind="bar")
 places = [r for r in d["neighborhoods_2025"] if r["label"] != "Boston"][:12]
 page.heading("Where requests were recorded")
-page.paragraph("The legacy neighborhood field comes from intake. The table excludes the generic Boston label and blank "
-               "locations. The figures are counts without adjustment for population or reporting rates.")
+page.paragraph("These are the City’s neighborhood labels at intake. Other briefings group ZIP codes, so the "
+               "boundaries can differ. The table excludes the generic Boston label and blank locations. "
+               "The figures are counts without adjustment for population or reporting rates.")
 page.table(["Neighborhood", "2025 requests"], [(r["label"], r["value"]) for r in places])
 page.heading("Most frequent location labels")
 page.paragraph("A repeated address can be a shared intake location. Multiple cases can refer to one condition.")
@@ -170,10 +176,23 @@ page.paragraph(
 page.paragraph(
     "The December new-system export omits the time zone. We assume UTC before converting to Boston time. "
     "The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained "
-    "the same UTC clock value to the second. This assumption can change which month a case falls in near midnight."
+    "the same UTC clock value to the second."
+)
+clock = transition["new_2026_clock"]
+year_effect = (f"{clock['changed_years']:,} would move between years." if clock["changed_years"]
+               else "The annual totals would stay the same.")
+page.paragraph(
+    f"If the new-system timestamps already represented Boston time, {clock['changed_dates']:,} cases in the "
+    f"2026 comparison would change calendar date, including {clock['changed_months']:,} that would change month. "
+    f"{year_effect}"
 )
 page.links({"City 311 data": "https://data.boston.gov/dataset/311-service-requests",
             "New-system data dictionary": "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf",
-            "City transition guide": "https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub",
-            "Service mapping": "https://github.com/Dharit13/boston_public_data_analysis/blob/main/311-service-requests/service_families.json"})
+            "City transition guide": "https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub"})
+groups = json.loads((HERE / "service_families.json").read_text())
+page.md.append("[Service groups and labels](service_families.json)")
+page.panels.append("<details><summary>Service groups and labels</summary><dl>")
+for name, services in groups.items():
+    page.panels.append(f"<dt><strong>{escape(name)}</strong></dt><dd>{escape(', '.join(services))}</dd>")
+page.panels.append("</dl></details>")
 page.write("boston-311-summary.md")

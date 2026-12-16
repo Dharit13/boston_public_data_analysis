@@ -7,6 +7,22 @@
     "multiple_years": 17,
     "pre2012": 98711,
     "void_tickets": 290,
+    "extra_cases_by_year": {
+      "2010": 1,
+      "2013": 1,
+      "2014": 2,
+      "2015": 11,
+      "2016": 1,
+      "2018": 15,
+      "2019": 6,
+      "2020": 5,
+      "2021": 4,
+      "2022": 24,
+      "2023": 17,
+      "2024": 28,
+      "2025": 14,
+      "2026": 41
+    },
     "citation_min": "2008-06-14",
     "citation_max": "2026-12-15",
     "workzone_raw": 726,
@@ -429,7 +445,7 @@
   "neighborhoods_2025": [
     {
       "label": "Dorchester",
-      "value": 10541
+      "value": 12524
     },
     {
       "label": "South Boston",
@@ -680,7 +696,7 @@
     "neighborhoods": [
       {
         "label": "Dorchester",
-        "value": 21986
+        "value": 26960
       },
       {
         "label": "Brighton",

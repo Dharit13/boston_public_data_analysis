@@ -3,28 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boston crash dispatches and traffic deaths</title>
+<title>Boston crash dispatches and fatal incidents</title>
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <!-- Generated from the saved analysis outputs by vision-zero/publish.py. -->
 <main class="wrap">
 <nav class="nav"><a href="../">All analyses</a> <a href="../earnings/">Earnings</a> <a href="../fire/">Fire</a> <a href="../crime/">Police</a> <a href="../311/">311</a> <a class="active" aria-current="page" href="../vision-zero/">Vision Zero</a> <a href="../building-permits/">Permits</a> <a href="../food-safety/">Food</a> <a href="../public-works/">Public Works</a></nav>
-<h1>Boston crash dispatches and traffic deaths</h1>
+<h1>Boston crash dispatches and fatal incidents</h1>
 <p class="subtitle">2015–2025 and partial 2026 · Boston local time · December 14, 2026 City releases downloaded December 16</p>
 <div class="tabs"><button class="tab-btn active" data-tab="overview" aria-controls="overview">Overview</button> <button class="tab-btn" data-tab="modes" aria-controls="modes">Travel modes</button> <button class="tab-btn" data-tab="timing" aria-controls="timing">Dispatch times</button> <button class="tab-btn" data-tab="streets" aria-controls="streets">Locations</button> <button class="tab-btn" data-tab="sources" aria-controls="sources">Coverage and sources</button></div>
 <section id="overview" class="tab-panel active">
 <div class="stats">
 <div class="stat"><div class="stat-val">3,412</div><div class="stat-label">dispatch records in 2025</div></div>
 <div class="stat"><div class="stat-val">9.3</div><div class="stat-label">dispatches per day</div></div>
-<div class="stat"><div class="stat-val">13</div><div class="stat-label">recorded traffic deaths in 2025</div></div>
+<div class="stat"><div class="stat-val">13</div><div class="stat-label">recorded fatal incidents in 2025</div></div>
 <div class="stat"><div class="stat-val">−21.6%</div><div class="stat-label">dispatch change since 2019</div></div>
 </div>
+<p>The City counts each fatal incident once, even when several people were involved. The file cannot tell us how many people died. It covers a narrower set of streets than the dispatch file.</p>
 <p class="callout warn">Boston recorded 4,350 crash dispatches in 2019 and 3,412 in 2025. Boston EMS changed how it identified motor vehicle cases in June 2024. That break limits what the decline can tell us about road safety.</p>
-<p>The 2026 files contain 3,184 dispatches through 2026-10-31 and 4 traffic deaths. The latest recorded death was on 2026-09-29. Annual comparisons end in 2025.</p>
+<p>The 2026 files contain 3,184 dispatches through 2026-10-31 and 4 fatal incidents. The latest fatal incident in the file was on 2026-09-29. Annual comparisons end in 2025.</p>
 <h3>911 crash dispatch records by year</h3><div class="chart-box"><canvas id="dispatches" role="img" aria-label="911 crash dispatch records by year"></canvas></div>
-<h3>Traffic deaths recorded separately by year</h3><div class="chart-box"><canvas id="fatalities" role="img" aria-label="Traffic deaths recorded separately by year"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Dispatches</th><th>Traffic deaths</th></tr></thead><tbody>
+<h3>Fatal incidents recorded separately by year</h3><div class="chart-box"><canvas id="fatalIncidents" role="img" aria-label="Fatal incidents recorded separately by year"></canvas></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Dispatches</th><th>Fatal incidents</th></tr></thead><tbody>
 <tr><td>2015</td><td>4,103</td><td>20</td></tr>
 <tr><td>2016</td><td>4,360</td><td>21</td></tr>
 <tr><td>2017</td><td>4,531</td><td>14</td></tr>
@@ -46,14 +47,14 @@
 <tr><td>Pedestrian</td><td>571</td></tr>
 <tr><td>Bicycle</td><td>256</td></tr>
 </tbody></table></div>
-<p class="callout warn">Pedestrians accounted for 10 of 13 recorded deaths (76.9%). The fatality file has narrower jurisdictional coverage, including exclusions for State Police cases. Dividing deaths by dispatches would combine different populations.</p>
-<h3>Recorded deaths by mode in 2025</h3><div class="chart-box"><canvas id="deaths_modes_2025" role="img" aria-label="Recorded deaths by mode in 2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Deaths</th></tr></thead><tbody>
+<p class="callout warn">Each fatal incident counts once, regardless of how many people died. The City classified 10 of 13 fatal incidents in 2025 as pedestrian incidents (76.9%). The file excludes streets under State Police jurisdiction. The two files cover different populations, so a rate per dispatch would be misleading.</p>
+<h3>Fatal incidents by recorded mode in 2025</h3><div class="chart-box"><canvas id="fatal_modes_2025" role="img" aria-label="Fatal incidents by recorded mode in 2025"></canvas></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Fatal incidents</th></tr></thead><tbody>
 <tr><td>Pedestrian</td><td>10</td></tr>
 <tr><td>Motor vehicle</td><td>3</td></tr>
 </tbody></table></div>
-<h3>Recorded deaths by mode across 2015–2025</h3><div class="chart-box"><canvas id="deaths_modes" role="img" aria-label="Recorded deaths by mode across 2015–2025"></canvas></div>
-<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Deaths</th></tr></thead><tbody>
+<h3>Fatal incidents by recorded mode across 2015–2025</h3><div class="chart-box"><canvas id="fatal_modes" role="img" aria-label="Fatal incidents by recorded mode across 2015–2025"></canvas></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Fatal incidents</th></tr></thead><tbody>
 <tr><td>Pedestrian</td><td>91</td></tr>
 <tr><td>Motor vehicle</td><td>53</td></tr>
 <tr><td>Bicycle</td><td>11</td></tr>
@@ -115,7 +116,8 @@
 </tbody></table></div>
 </section>
 <section id="streets" class="tab-panel">
-<p>Street names come from the primary field when available, then the reported cross streets. The counts reflect exposure, road length and reporting patterns. A risk comparison would need traffic volumes.</p>
+<p>Interstate 93 combines 132 dispatch records in 2025, including 106 labeled Interstate 93 and 26 labeled I93. Ramps and intersections retain their own labels.</p>
+<p>Street names come from the primary field when available, then the reported cross streets. Longer or busier roads can have more dispatches. A risk comparison would need traffic volumes.</p>
 <h3>2025 dispatches by location type</h3><div class="chart-box"><canvas id="location_2025" role="img" aria-label="2025 dispatches by location type"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Dispatches</th></tr></thead><tbody>
 <tr><td>Street</td><td>1,859</td></tr>
@@ -124,8 +126,8 @@
 </tbody></table></div>
 <h3>Most frequent street labels in 2025</h3><div class="chart-box"><canvas id="streets_2025" role="img" aria-label="Most frequent street labels in 2025"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Category</th><th>Dispatches</th></tr></thead><tbody>
+<tr><td>Interstate 93</td><td>132</td></tr>
 <tr><td>Washington St</td><td>111</td></tr>
-<tr><td>Interstate 93</td><td>106</td></tr>
 <tr><td>Blue Hill Ave</td><td>78</td></tr>
 <tr><td>Dorchester Ave</td><td>47</td></tr>
 <tr><td>Hyde Park Ave</td><td>37</td></tr>
@@ -135,13 +137,13 @@
 <tr><td>Columbia Rd</td><td>33</td></tr>
 <tr><td>William T Morrissey Blvd</td><td>30</td></tr>
 <tr><td>Tremont St</td><td>29</td></tr>
-<tr><td>I93</td><td>26</td></tr>
+<tr><td>Commonwealth Ave</td><td>25</td></tr>
 </tbody></table></div>
 </section>
 <section id="sources" class="tab-panel">
-<p>The two files contain 45,863 dispatch records and 159 fatality records including partial 2026. We convert each timestamp to America/New_York before computing calendar fields, including daylight saving time.</p>
-<p>The last 2026 dispatch is dated 2026-10-31 (3,184 records this year). The last recorded death is dated 2026-09-29 (4 this year). These are the last dates observed in each file. Both partial series are excluded from the annual charts.</p>
-<p>City releases can revise past years. The earlier extract listed 14 deaths in 2025, including 11 pedestrians. These charts use the December revision throughout.</p>
+<p>The two files contain 45,863 dispatch records and 159 fatal-incident records including partial 2026. We convert each timestamp to America/New_York before computing calendar fields, including daylight saving time.</p>
+<p>The last 2026 dispatch is dated 2026-10-31 (3,184 records this year). The latest fatal incident in the file is dated 2026-09-29 (4 this year). These are the last dates observed in each file. Both partial series are excluded from the annual charts.</p>
+<p>City releases can revise past years. These charts use the December revision throughout. The City excludes private property, streets outside City jurisdiction and certain medical or intentional events.</p>
 <p><a href="https://data.boston.gov/dataset/vision-zero-crash-records">City crash dispatch metadata</a> · <a href="https://data.boston.gov/dataset/vision-zero-fatality-records">City fatality metadata</a></p>
 </section>
 </main>

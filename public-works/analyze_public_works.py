@@ -126,8 +126,10 @@ def load_citations(path: Path) -> tuple[list[dict], list[dict], dict]:
             grouped[ident].append(raw)
     tickets: list[dict] = []
     charges: list[dict] = []
+    extra_cases_by_year = Counter()
     for ident, rows in grouped.items():
-        if len({r["case_no"] for r in rows if strip_null(r.get("case_no"))}) > 1:
+        case_ids = {strip_null(r.get("case_no")) for r in rows} - {""}
+        if len(case_ids) > 1:
             quality["multiple_case_ids"] += 1
         statuses = [strip_null(r.get("status")) for r in rows]
         if any(s.lower() == "void" for s in statuses):
@@ -146,6 +148,16 @@ def load_citations(path: Path) -> tuple[list[dict], list[dict], dict]:
         if len(dated) > 1:
             dated.sort(key=lambda pair: (pair[0], pair[1].get("case_no", ""), pair[1].get("_id", "")))
         issued = dated[0][0]
+        if len(case_ids) > 1:
+            # Keep the void rule fixed. Count the first status of each additional
+            # nonblank case within this retained ticket as a sensitivity check.
+            seen_cases = set()
+            for dt, row in dated:
+                case = strip_null(row.get("case_no"))
+                if case and case not in seen_cases:
+                    if seen_cases:
+                        extra_cases_by_year[str(dt.year)] += 1
+                    seen_cases.add(case)
         if issued.year != dated[-1][0].year:
             quality["multiple_years"] += 1
         latest_dt = max(dt for dt, _row in dated)
@@ -207,6 +219,7 @@ def load_citations(path: Path) -> tuple[list[dict], list[dict], dict]:
             "families": tuple(families),
         })
     out = dict(quality)
+    out["extra_cases_by_year"] = dict(sorted(extra_cases_by_year.items()))
     if first is not None and last is not None:
         out["citation_min"] = first.date().isoformat()
         out["citation_max"] = last.date().isoformat()

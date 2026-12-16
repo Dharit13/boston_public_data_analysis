@@ -6,7 +6,7 @@ The City files retrieved December 16, 2026 contain **81,225 distinct RMS report 
 
 ## What the 2026 files cover
 
-The first half of 2026 has 41,440 public report IDs, compared with 38,962 in the first half of 2025. From January through November, the count rose from 74,987 to 77,622 (+3.5%). Over those same eleven months the separate shooting file recorded 114 victims in 2025 and 107 in 2026. The annual series end in 2025.
+The first half of 2026 has 41,440 public report IDs, compared with 38,962 in the first half of 2025. From January through November, the count rose from 74,987 to 77,622 (+3.5%). Reports with sick or medical descriptions increased from 8,921 to 10,762. That increase accounts for 1,841 of the 2,635 additional report IDs (69.9%). Total report volume includes service calls and cannot establish a change in crime. Over those same eleven months the separate shooting file recorded 114 victims in 2025 and 107 in 2026. The annual series end in 2025.
 
 | 2026 source | Latest observed date | Count in the partial file |
 | --- | --- | --- |
@@ -17,9 +17,15 @@ The first half of 2026 has 41,440 public report IDs, compared with 38,962 in the
 
 Only 12 RMS reports fall on December 13. The last two recovery dates, December 14 and 15, contain blank counts. The shooting and shots-fired files have a seven-day reporting delay. A last event date cannot establish complete coverage. The matched comparisons exclude December and can change with later revisions.
 
+## Unusually low report counts in 2024
+
+For each of the 366 calendar dates, the analysis compares the observed number of distinct report IDs with the median of the four preceding and four following occurrences of that weekday. Dates near the year boundaries use late 2023 and early 2025. We flag counts below half the median for review. This threshold identifies unusual observations without estimating how many records might be missing.
+
+Eight dates met the threshold. Monday, February 5 had 60 reports against a median of 197.5. March 8–13 had 89 reports combined, compared with 1,267 and 1,424 for the same weekdays one week earlier and later. Thursday, March 14 had 87 reports against a median of 212. The [coverage table](boston-police-summary.md#unusually-low-daily-report-counts-in-2024) lists every flagged date. The 2024 total remains 79,148 as published. The files alone cannot explain these low counts.
+
 ## Interpreting the measures
 
-- **RMS reports** cover the public incident file. The 2016–2025 trend excludes partial 2015 and 2026. March 8–13, 2024 has 89 reports, compared with 1,267 and 1,424 in the same six weekdays a week earlier and later. Possible missing records remain unfilled.
+- **RMS reports** cover the public incident file. The 2016–2025 trend excludes partial 2015 and 2026. The 2024 counts may be incomplete.
 - **Selected offenses** use a custom description and code rule for homicide, sex offenses, robbery, aggravated assault and kidnapping. The change in this flag measures published reports. City exclusions and a reporting-system transition limit comparisons. The [City description](https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system) and [BPD Part One report](https://police.boston.gov/wp-content/uploads/2026/12/Pages-from-Weekly-Crime-Overview_-12-13-26.pdf#page=1) explain the difference in coverage.
 - **Report grouping** assigns a primary offense by the hierarchy in [analyze_crime.py](analyze_crime.py), breaking ties by description. The 2015–2018 files contain multiple rows for some IDs. The supplied year, hour and weekday columns govern reporting time. Description flags such as shoplifting and sick assist scan every row for that report and may overlap.
 - **Shooting victims** count people recorded in the separate shooting extract. The 2015–2025 totals, demographics and district shares exclude 2026. The shots-fired file counts rows and distinct incident IDs separately. The recovery file provides citywide counts for reported dates. Before 2021 it has fewer than 260 recorded dates per year. Missing dates and blank fields remain unknown. See [BPD definitions](https://www.boston.gov/departments/analytics-team/data-boston-police-department).
@@ -27,9 +33,10 @@ Only 12 RMS reports fall on December 13. The last two recovery dates, December 1
 
 ## Reproduce
 
-Run from this folder with Python 3.11 or later and the standard library. Put the saved City extracts in `~/Downloads` or set `BOSTON_DATA_DIR`. The [source manifest](../sources.json) identifies the snapshot. A newer release may contain revisions.
+Run from this folder with Python 3.11 or later and the standard library. The commands below use the verified extracts under `data/raw/` in the repository. Without `BOSTON_DATA_DIR`, the script uses `~/Downloads`. The [source manifest](../sources.json) identifies the snapshot. A newer release may contain revisions.
 
 ```sh
+export BOSTON_DATA_DIR="$PWD/../data/raw"
 python3 analyze_crime.py
 python3 publish.py
 python3 -m unittest discover -s .

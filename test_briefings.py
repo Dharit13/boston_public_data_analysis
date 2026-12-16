@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import unittest
@@ -114,6 +115,28 @@ class ReleaseTests(unittest.TestCase):
                 ):
                     self.assertRegex(label, r"^\$[\d,]+\.\d{2}[MB]$")
 
+    def test_shared_dorchester_zip_group(self):
+        expected = {"02121", "02122", "02124", "02125"}
+        for project in ["building-permits", "public-works", "food-safety"]:
+            with self.subTest(project=project):
+                areas = runpy.run_path(str(ROOT / project / "common.py"))[
+                    "ZIP_NEIGHBORHOOD"
+                ]
+                self.assertEqual(
+                    {z for z, name in areas.items() if name == "Dorchester"}, expected
+                )
+        fire = runpy.run_path(str(ROOT / "fire-incidents/analyze_fire.py"))
+        self.assertEqual(
+            {
+                z
+                for z in fire["ZIP_NEIGHBORHOOD"]
+                if fire["area_for_zip"](z) == "Dorchester"
+            },
+            expected,
+        )
+        pay = runpy.run_path(str(ROOT / "employee-earnings/analyze_earnings.py"))
+        self.assertEqual(set(pay["ZIP_GROUPS"]["Dorchester"].split()), expected)
+
     def test_discovery_and_sources(self):
         sources = json.loads((ROOT / "sources.json").read_text())
         self.assertEqual(set(sources), set(PIPELINES))
@@ -133,6 +156,47 @@ class ReleaseTests(unittest.TestCase):
                 self.assertGreater(source["size"], 0)
                 self.assertRegex(source["sha256"], r"^[0-9a-f]{64}$")
 
+    def test_reporting_units_across_published_views(self):
+        for relative in [
+            "README.md",
+            "docs/index.html",
+            "docs/vision-zero/index.html",
+            "vision-zero/boston-vision-zero-summary.md",
+            "vision-zero/README.md",
+            "docs/vision-zero/data.js",
+            "vision-zero/canvases/boston-vision-zero.canvas.tsx",
+        ]:
+            with self.subTest(relative=relative):
+                text = (ROOT / relative).read_text().lower()
+                self.assertIn("fatal incident", text)
+                self.assertNotRegex(text, r"\bdeaths?\b")
+        for project, slug, phrases in [
+            (
+                "311-service-requests",
+                "311",
+                ("87.8% of eligible legacy requests opened in 2025", "3,905"),
+            ),
+            ("food-safety", "food-safety", ("38.2%", "41.1%", "24.9%")),
+            (
+                "vision-zero",
+                "vision-zero",
+                (
+                    "10 of 13 fatal incidents",
+                    "132 dispatch records",
+                    "ramps and intersections",
+                ),
+            ),
+            ("employee-earnings", "earnings", ("−$394.64", "$3,490.09")),
+        ]:
+            (summary,) = (ROOT / project).glob("boston-*-summary.md")
+            for path in [summary, ROOT / "docs" / slug / "index.html"]:
+                with self.subTest(path=path):
+                    contents = path.read_text().lower()
+                    for phrase in phrases:
+                        self.assertIn(
+                            phrase.lower(), contents, f"Missing {phrase} in {path}"
+                        )
+
     def test_charts_use_correct_years_and_units(self):
         for slug, key, year, total in [
             ("earnings", "rowCounts", 2025, 25397),
@@ -140,7 +204,7 @@ class ReleaseTests(unittest.TestCase):
             ("crime", "cVol", 2025, 81225),
             ("311", "cVolume", 2025, 276093),
             ("building-permits", "appealCounts", 2025, 783),
-            ("vision-zero", "fatalities", 2025, 13),
+            ("vision-zero", "fatalIncidents", 2025, 13),
             ("public-works", "cVolume", 2025, 63226),
         ]:
             with self.subTest(slug=slug):

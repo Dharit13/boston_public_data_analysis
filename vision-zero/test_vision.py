@@ -1,5 +1,7 @@
 import unittest
-from analyze_vision_zero import _unify
+import json
+from pathlib import Path
+from analyze_vision_zero import _unify, street_of
 from common import parse_dt
 
 
@@ -22,21 +24,37 @@ class DispatchTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_dt("2025-01-01 12:00:00")
 
-    def test_revised_release(self):
-        import json
-        from pathlib import Path
+    def test_aliases_preserve_ramps_and_intersections(self):
+        for label in ["Interstate 93", "I93 ", "I-93", "I 93", "I93 NULL"]:
+            with self.subTest(label=label):
+                self.assertEqual(street_of(label, "", ""), "Interstate 93")
+        self.assertNotEqual(street_of("Ramp - to I-93 North", "", ""), "Interstate 93")
+        self.assertEqual(street_of("", "I93", "High St"), "Interstate 93 & High St")
+        self.assertEqual(street_of("", "Main St", "First St"), "Main St & First St")
 
+    def test_revised_release(self):
         data = json.loads(
             (Path(__file__).parent / "outputs/vision_zero_stats.json").read_text()
         )
         self.assertEqual(
-            (data["y2019"]["n"], data["y2025"]["n"], data["deaths_2025"]),
+            (data["y2019"]["n"], data["y2025"]["n"], data["fatal_incidents_2025"]),
             (4350, 3412, 13),
         )
         self.assertEqual(data["hour_2025"][17], 210)
         for period in ["hour", "weekday", "month"]:
             self.assertEqual(sum(data[period + "_2025"]), 3412)
         self.assertEqual(
-            data["deaths_modes_2025"][0], {"label": "Pedestrian", "value": 10}
+            data["fatal_modes_2025"][0], {"label": "Pedestrian", "value": 10}
         )
         self.assertEqual(data["y2026_ytd"]["n"], 3184)
+        self.assertEqual(data["fatal_incidents_2026_ytd"], 4)
+        self.assertEqual(
+            sum(r["fatal_incidents"] for r in data["by_year"]),
+            data["quality"]["fat_kept"],
+        )
+        self.assertEqual(sum(r["value"] for r in data["fatal_modes_2025"]), 13)
+        self.assertEqual(
+            data["streets_2025"][0], {"label": "Interstate 93", "value": 132}
+        )
+        self.assertEqual(data["i93_labels_2025"], {"Interstate 93": 106, "I93": 26})
+        self.assertNotIn("I93", [item["label"] for item in data["streets_2025"]])

@@ -520,7 +520,7 @@ window.PERMITS = {
       {
         "label": "Permits",
         "data": [
-          4776,
+          5740,
           2692,
           2275,
           2261,

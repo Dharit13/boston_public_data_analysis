@@ -15,7 +15,9 @@ Boston Fire recorded 37,290 primary incidents in 2012 and 59,890 in 2024 (+60.6%
 
 Service calls and false alarms made up 79.4% of 2024 incidents. Fires accounted for 6.2%. These figures describe recorded incidents, which can involve multiple crews or vehicles.
 
-The latest file contains 44,803 distinct IDs in mapped Boston ZIP codes from 2026-03-10 to 2026-12-12, including 2,334 in the Fire category. The file has gaps in 2025 and 2026, and the reporting system changed. Annual comparisons stop at 2024.
+Annual comparisons stop in 2024. The City changed systems in December 2025. The files cover only 82 days in 2025 and 278 days in 2026 (2026-03-10 to 2026-12-12). One estimate dated 2026-06-14 accounts for $110.00M of the $145.36M in reported loss across all mapped 2026 incidents (75.7%). Without that record, loss would be $35.36M. We retain the reported estimate.
+
+The partial 2026 file has 45,723 incident IDs, including 44,803 in mapped ZIPs. The City classified 2,334 of the mapped incidents as Fire. The ZIP filter excludes 920 IDs, including 50 in the Fire category.
 
 ## 2025 and 2026
 
@@ -29,9 +31,32 @@ There are no records from March 11 through December 18, 2025 or from January 1 t
 | 2025-12-19 | 2025-12-31 | 13 | 1,736 | 1,709 | Transition 1xx | 103 | $1.69M |
 | 2026-03-10 | 2026-12-12 | 278 | 45,723 | 44,803 | Fire category | 2,334 | $145.36M |
 
-The City changed systems on 2025-12-18. The first period uses the legacy primary-incident rules. The 1,709 mapped December IDs have no category field values, so the 103 flagged IDs only count codes beginning with 1. Descriptions changed, and a code can now cover different events. The 2026 reports use the Fire category directly and have blank exposure numbers. The three measures are shown separately because the definitions differ.
+The first period uses the legacy primary-incident rules. After the switch on 2025-12-18, the 1,709 mapped December IDs had no category values. The 103 flags count codes beginning with 1. Code 135, for example, describes an aircraft emergency and does not confirm that a fire occurred. In 2026 we count the Fire category directly. Exposure numbers are blank. These definitions prevent a like-for-like comparison.
 
-Across mapped 2026 reports, one estimate dated 2026-06-14 contributes $110.00M of $145.36M in reported loss (75.7%). Excluding this one entry leaves $35.36M. The published total retains the estimate.
+| December 2025 code | Description in the new system | Mapped IDs |
+| --- | --- | --- |
+| 111 | Room and Contents Fire | 11 |
+| 111 | Structural Involvement | 2 |
+| 113 | Confined Cooking / Appliance Fire | 73 |
+| 131 | Vehicle Fire - Passenger | 2 |
+| 132 | Vehicle Fire - Commercial | 2 |
+| 135 | Aircraft Emergency | 1 |
+| 141 | Vegetation / Grass Fire | 3 |
+| 151 | Trash / Rubbish Fire | 5 |
+| 154 | Dumpster / Other Outdoor Container Fire | 1 |
+| 160 | Other Outside Fire | 3 |
+
+### How ZIP coverage affects the partial 2026 totals
+
+| Records | Incident IDs | Fire category | Loss across all categories |
+| --- | --- | --- | --- |
+| Source file | 45,723 | 2,384 | $145.80M |
+| Excluded by ZIP | 920 | 50 | $439,000.00 |
+| Mapped ZIPs | 44,803 | 2,334 | $145.36M |
+
+Of the 920 excluded records, 725 have a ZIP value of 0. A missing or unmapped ZIP does not establish that an incident happened outside Boston.
+
+One estimate dated 2026-06-14 accounts for $110.00M of the $145.36M in reported loss across all mapped 2026 incidents (75.7%). Without that record, loss would be $35.36M. We retain the reported estimate.
 
 ### Observed months and partial months
 
@@ -192,6 +217,10 @@ Dorchester recorded the most fires in 13 of 13 years. Its fire count changed fro
 | 2024 | Dorchester | 10,919 | Dorchester | 830 |
 
 ## Fire types and loss
+
+Annual comparisons stop in 2024. The City changed systems in December 2025. The files cover only 82 days in 2025 and 278 days in 2026 (2026-03-10 to 2026-12-12). One estimate dated 2026-06-14 accounts for $110.00M of the $145.36M in reported loss across all mapped 2026 incidents (75.7%). Without that record, loss would be $35.36M. We retain the reported estimate.
+
+### Annual estimates for 2012–2024
 
 - **$572.29M** All estimated loss, 2012–2024
 - **$559.81M** Loss on fire incidents

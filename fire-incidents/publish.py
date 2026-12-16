@@ -31,6 +31,18 @@ def main():
     if (a["legacy_2025"]["n"] != start_25["n"] or loss["legacy_2025_loss"] != start_25["loss"]
             or loss["legacy_2025_fires"] != start_25["fires"]):
         raise ValueError("Early 2025 totals disagree across the fire outputs.")
+    excluded = d["unmapped_2026"]
+    if current["n"] + excluded["n"] != current["source"]:
+        raise ValueError("Mapped and unmapped IDs must account for every 2026 record.")
+    if sum(r["n"] for r in d["transition_1xx"]) != end_25["fires"]:
+        raise ValueError("December 2025 descriptions must account for every mapped 1xx code.")
+    coverage = ("Annual comparisons stop in 2024. The City changed systems in December 2025. "
+                f"The files cover only {start_25['days'] + end_25['days']} days in 2025 and {current['days']} days "
+                f"in 2026 ({current['first']} to {current['last']}).")
+    sensitivity = (f"One estimate dated {current['largest_date']} accounts for {money(current['largest_loss'])} "
+                   f"of the {money(current['loss'])} in reported loss across all mapped 2026 incidents "
+                   f"({pct(current['largest_loss'], current['loss'])}). Without that record, loss would be "
+                   f"{money(current['loss'] - current['largest_loss'])}. We retain the reported estimate.")
     b.tab("summary", "Summary")
     b.stats([(y["n"], "Primary incidents in 2024"), (y["fires"], "Fires in 2024"),
              (y["building_fires"], "Building fires in 2024"), (money(y["loss"]), "2024 estimated loss, all incidents")])
@@ -40,11 +52,12 @@ def main():
     b.paragraph(f"Service calls and false alarms made up {pct(y['service'] + y['false_alarms'], y['n'])} of 2024 incidents. "
                 f"Fires accounted for {pct(y['fires'], y['n'])}. These figures describe recorded incidents, "
                 "which can involve multiple crews or vehicles.")
+    b.paragraph(coverage + " " + sensitivity, warn=True)
+    b.paragraph(f"The partial 2026 file has {current['source']:,} incident IDs, including {current['n']:,} in mapped ZIPs. "
+                f"The City classified {current['fires']:,} of the mapped incidents as Fire. "
+                f"The ZIP filter excludes {excluded['n']:,} IDs, including {excluded['fires']:,} in the Fire category.")
     b.chart("cVol", "Primary incidents by year", years, {"Primary incidents": volumes})
     b.chart("cFire", "Fires and the building-fire subset", years, {"All fires": fires, "Building fires (111)": buildings})
-    b.paragraph(f"The latest file contains {current['n']:,} distinct IDs in mapped Boston ZIP codes from "
-                f"{current['first']} to {current['last']}, including {current['fires']:,} in the Fire category. "
-                "The file has gaps in 2025 and 2026, and the reporting system changed. Annual comparisons stop at 2024.", warn=True)
 
     b.tab("recent", "2025 and 2026")
     b.heading("Three separate periods appear in the file")
@@ -55,15 +68,22 @@ def main():
     b.table(["First date", "Last date", "Days present", "Source rows", "Mapped IDs", "Fire measure", "Flagged IDs", "Estimated loss"],
             ((r["first"], r["last"], r["days"], r["source"], r["n"], labels[r["coding"]], r["fires"], money(r["loss"]))
              for r in periods))
-    b.paragraph(f"The City changed systems on {d['system_change']}. The first period uses the legacy primary-incident rules. "
-                f"The {end_25['n']:,} mapped December IDs have no category field values, so the {end_25['fires']} flagged IDs "
-                "only count codes beginning with 1. Descriptions changed, and a code can now cover different events. "
-                "The 2026 reports use the Fire category directly and have blank exposure numbers. "
-                "The three measures are shown separately because the definitions differ.")
-    b.paragraph(f"Across mapped 2026 reports, one estimate dated {current['largest_date']} contributes "
-                f"{money(current['largest_loss'])} of {money(current['loss'])} in reported loss "
-                f"({pct(current['largest_loss'], current['loss'])}). Excluding this one entry leaves "
-                f"{money(current['loss'] - current['largest_loss'])}. The published total retains the estimate.")
+    b.paragraph(f"The first period uses the legacy primary-incident rules. After the switch on {d['system_change']}, "
+                f"the {end_25['n']:,} mapped December IDs had no category values. The {end_25['fires']:,} flags count "
+                "codes beginning with 1. Code 135, for example, describes an aircraft emergency and does not confirm "
+                "that a fire occurred. In 2026 we count the Fire category directly. Exposure numbers are blank. "
+                "These definitions prevent a like-for-like comparison.")
+    b.table(["December 2025 code", "Description in the new system", "Mapped IDs"],
+            ((r["code"], r["description"], r["n"]) for r in d["transition_1xx"]))
+    b.heading("How ZIP coverage affects the partial 2026 totals")
+    b.table(["Records", "Incident IDs", "Fire category", "Loss across all categories"], [
+        ("Source file", current["source"], current["fires"] + excluded["fires"], money(current["loss"] + excluded["loss"])),
+        ("Excluded by ZIP", excluded["n"], excluded["fires"], money(excluded["loss"])),
+        ("Mapped ZIPs", current["n"], current["fires"], money(current["loss"])),
+    ])
+    b.paragraph(f"Of the {excluded['n']:,} excluded records, {excluded['zero_zip']:,} have a ZIP value of 0. "
+                "A missing or unmapped ZIP does not establish that an incident happened outside Boston.")
+    b.paragraph(sensitivity, warn=True)
     months = [r for r in d["recent_months"] if r["coding"] == "category" and 4 <= r["months"][0] <= 11]
     b.chart("cRecent", "Mapped incident IDs · April–November 2026", MONTHS[3:11],
             {"Incident IDs": [r["n"] for r in months]}, kind="bar")
@@ -129,6 +149,8 @@ def main():
             ((r["year"], r["top_volume"], r["top_volume_n"], r["top_fire"], r["top_fire_n"]) for r in a["yearly"] if r["year"] in years))
 
     b.tab("loss", "Fire types and loss")
+    b.paragraph(coverage + " " + sensitivity, warn=True)
+    b.heading("Annual estimates for 2012–2024")
     b.stats([(money(all_loss), "All estimated loss, 2012–2024"), (money(fire_loss), "Loss on fire incidents"),
              (money(loss["total_bldg_loss"]), "Building fires (111)"), (money(loss["total_cooking_loss"]), "Confined cooking (113)")])
     b.paragraph(f"Confined cooking fires (113) accounted for {sum(cooking):,} of {sum(fires):,} fires "

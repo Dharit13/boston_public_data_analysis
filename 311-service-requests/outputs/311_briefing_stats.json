@@ -39,6 +39,11 @@
     "bulk_labels_2025": 0,
     "first_new_day": "2025-08-01",
     "new_before_october_2025": 957,
+    "new_2026_clock": {
+      "changed_dates": 2197,
+      "changed_months": 62,
+      "changed_years": 0
+    },
     "legacy_jan_sep_2024": 240291,
     "legacy_jan_sep_2025": 218407
   },
@@ -767,6 +772,7 @@
     "unscored": 0,
     "flag_disagreements": 0,
     "eligible": 187544,
+    "eligible_closed_later_year": 3905,
     "ontime_pct": 87.8,
     "overdue_pct": 12.2
   },
@@ -784,6 +790,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 32532,
+      "eligible_closed_later_year": 495,
       "ontime_pct": 90.7,
       "overdue_pct": 9.3
     },
@@ -800,6 +807,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 22680,
+      "eligible_closed_later_year": 300,
       "ontime_pct": 90.9,
       "overdue_pct": 9.1
     },
@@ -816,6 +824,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 16895,
+      "eligible_closed_later_year": 351,
       "ontime_pct": 90.4,
       "overdue_pct": 9.6
     },
@@ -832,6 +841,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 18545,
+      "eligible_closed_later_year": 334,
       "ontime_pct": 88.7,
       "overdue_pct": 11.3
     },
@@ -848,6 +858,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 18190,
+      "eligible_closed_later_year": 316,
       "ontime_pct": 87.5,
       "overdue_pct": 12.5
     },
@@ -864,6 +875,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 16847,
+      "eligible_closed_later_year": 409,
       "ontime_pct": 87.4,
       "overdue_pct": 12.6
     },
@@ -880,6 +892,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 12146,
+      "eligible_closed_later_year": 238,
       "ontime_pct": 90.9,
       "overdue_pct": 9.1
     },
@@ -896,6 +909,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 11605,
+      "eligible_closed_later_year": 245,
       "ontime_pct": 82.1,
       "overdue_pct": 17.9
     },
@@ -912,6 +926,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 11570,
+      "eligible_closed_later_year": 437,
       "ontime_pct": 81.7,
       "overdue_pct": 18.3
     },
@@ -928,6 +943,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 11186,
+      "eligible_closed_later_year": 319,
       "ontime_pct": 86.2,
       "overdue_pct": 13.8
     },
@@ -944,6 +960,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 9178,
+      "eligible_closed_later_year": 310,
       "ontime_pct": 79.1,
       "overdue_pct": 20.9
     },
@@ -960,6 +977,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 4728,
+      "eligible_closed_later_year": 129,
       "ontime_pct": 82.8,
       "overdue_pct": 17.2
     },
@@ -976,6 +994,7 @@
       "unscored": 0,
       "flag_disagreements": 0,
       "eligible": 1442,
+      "eligible_closed_later_year": 22,
       "ontime_pct": 87.1,
       "overdue_pct": 12.9
     }

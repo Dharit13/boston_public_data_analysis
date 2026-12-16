@@ -12,7 +12,7 @@ def main():
     b = Briefing(
         HERE,
         "vision-zero",
-        "Boston crash dispatches and traffic deaths",
+        "Boston crash dispatches and fatal incidents",
         "2015–2025 and partial 2026 · Boston local time · December 14, 2026 City releases downloaded December 16",
     )
     d = b.load("vision_zero_stats")
@@ -36,16 +36,19 @@ def main():
         [
             (y["n"], "dispatch records in 2025"),
             (y["per_day"], "dispatches per day"),
-            (d["deaths_2025"], "recorded traffic deaths in 2025"),
+            (d["fatal_incidents_2025"], "recorded fatal incidents in 2025"),
             (change(d["y2019"]["n"], y["n"]), "dispatch change since 2019"),
         ]
+    )
+    b.paragraph(
+        "The City counts each fatal incident once, even when several people were involved. The file cannot tell us how many people died. It covers a narrower set of streets than the dispatch file."
     )
     b.paragraph(
         f"Boston recorded {d['y2019']['n']:,} crash dispatches in 2019 and {y['n']:,} in 2025. Boston EMS changed how it identified motor vehicle cases in June 2024. That break limits what the decline can tell us about road safety.",
         warn=True,
     )
     b.paragraph(
-        f"The 2026 files contain {d['y2026_ytd']['n']:,} dispatches through {d['date_span']['crashes']['max']} and {d['deaths_2026_ytd']} traffic deaths. The latest recorded death was on {d['date_span']['fatalities']['max']}. Annual comparisons end in 2025."
+        f"The 2026 files contain {d['y2026_ytd']['n']:,} dispatches through {d['date_span']['crashes']['max']} and {d['fatal_incidents_2026_ytd']} fatal incidents. The latest fatal incident in the file was on {d['date_span']['fatalities']['max']}. Annual comparisons end in 2025."
     )
     b.chart(
         "dispatches",
@@ -54,15 +57,15 @@ def main():
         {"Dispatches": [r["crashes"] for r in rows]},
     )
     b.chart(
-        "fatalities",
-        "Traffic deaths recorded separately by year",
+        "fatalIncidents",
+        "Fatal incidents recorded separately by year",
         d["years"],
-        {"Deaths": [r["deaths"] for r in rows]},
+        {"Fatal incidents": [r["fatal_incidents"] for r in rows]},
         kind="bar",
     )
     b.table(
-        ["Year", "Dispatches", "Traffic deaths"],
-        [(r["year"], r["crashes"], r["deaths"]) for r in rows],
+        ["Year", "Dispatches", "Fatal incidents"],
+        [(r["year"], r["crashes"], r["fatal_incidents"]) for r in rows],
     )
 
     b.tab("modes", "Travel modes")
@@ -75,15 +78,24 @@ def main():
         stacked=True,
     )
     categories("modes_2025", "Dispatches by mode in 2025", "Dispatches")
-    ped = dict((r["label"], r["value"]) for r in d["deaths_modes_2025"]).get(
+    ped = dict((r["label"], r["value"]) for r in d["fatal_modes_2025"]).get(
         "Pedestrian", 0
     )
     b.paragraph(
-        f"Pedestrians accounted for {ped} of {d['deaths_2025']} recorded deaths ({pct(ped, d['deaths_2025'])}). The fatality file has narrower jurisdictional coverage, including exclusions for State Police cases. Dividing deaths by dispatches would combine different populations.",
+        "Each fatal incident counts once, regardless of how many people died. "
+        f"The City classified {ped} of {d['fatal_incidents_2025']} fatal incidents in 2025 as pedestrian incidents ({pct(ped, d['fatal_incidents_2025'])}). The file excludes streets under State Police jurisdiction. The two files cover different populations, so a rate per dispatch would be misleading.",
         warn=True,
     )
-    categories("deaths_modes_2025", "Recorded deaths by mode in 2025", "Deaths")
-    categories("deaths_modes", "Recorded deaths by mode across 2015–2025", "Deaths")
+    categories(
+        "fatal_modes_2025",
+        "Fatal incidents by recorded mode in 2025",
+        "Fatal incidents",
+    )
+    categories(
+        "fatal_modes",
+        "Fatal incidents by recorded mode across 2015–2025",
+        "Fatal incidents",
+    )
 
     b.tab("timing", "Dispatch times")
     peak, quiet = y["peak_hour"], y["quiet_hour"]
@@ -107,8 +119,16 @@ def main():
         b.table([title.capitalize(), "Dispatches"], zip(labels, counts))
 
     b.tab("streets", "Locations")
+    aliases = d["i93_labels_2025"]
+    if aliases:
+        counts = " and ".join(
+            f"{count:,} labeled {label}" for label, count in aliases.items()
+        )
+        b.paragraph(
+            f"Interstate 93 combines {sum(aliases.values()):,} dispatch records in 2025, including {counts}. Ramps and intersections retain their own labels."
+        )
     b.paragraph(
-        "Street names come from the primary field when available, then the reported cross streets. The counts reflect exposure, road length and reporting patterns. A risk comparison would need traffic volumes."
+        "Street names come from the primary field when available, then the reported cross streets. Longer or busier roads can have more dispatches. A risk comparison would need traffic volumes."
     )
     categories("location_2025", "2025 dispatches by location type", "Dispatches")
     categories("streets_2025", "Most frequent street labels in 2025", "Dispatches")
@@ -116,13 +136,13 @@ def main():
     b.tab("sources", "Coverage and sources")
     q = d["quality"]
     b.paragraph(
-        f"The two files contain {q['crash_kept']:,} dispatch records and {q['fat_kept']:,} fatality records including partial 2026. We convert each timestamp to America/New_York before computing calendar fields, including daylight saving time."
+        f"The two files contain {q['crash_kept']:,} dispatch records and {q['fat_kept']:,} fatal-incident records including partial 2026. We convert each timestamp to America/New_York before computing calendar fields, including daylight saving time."
     )
     b.paragraph(
-        f"The last 2026 dispatch is dated {d['date_span']['crashes']['max']} ({d['y2026_ytd']['n']:,} records this year). The last recorded death is dated {d['date_span']['fatalities']['max']} ({d['deaths_2026_ytd']} this year). These are the last dates observed in each file. Both partial series are excluded from the annual charts."
+        f"The last 2026 dispatch is dated {d['date_span']['crashes']['max']} ({d['y2026_ytd']['n']:,} records this year). The latest fatal incident in the file is dated {d['date_span']['fatalities']['max']} ({d['fatal_incidents_2026_ytd']} this year). These are the last dates observed in each file. Both partial series are excluded from the annual charts."
     )
     b.paragraph(
-        "City releases can revise past years. The earlier extract listed 14 deaths in 2025, including 11 pedestrians. These charts use the December revision throughout."
+        "City releases can revise past years. These charts use the December revision throughout. The City excludes private property, streets outside City jurisdiction and certain medical or intentional events."
     )
     b.links(
         {

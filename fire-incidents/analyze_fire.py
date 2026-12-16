@@ -315,6 +315,8 @@ def load_primaries():
     primaries = []
     recent_source, recent_mapped, coding = Counter(), defaultdict(list), {}
     new_ids = set()
+    unmapped_2026 = Counter(n=0, fires=0, loss=0, zero_zip=0)
+    transition_1xx = Counter()
 
     for row in raw_rows:
         quality["raw"] += 1
@@ -338,14 +340,21 @@ def load_primaries():
             if inc in new_ids or row["exposure_number"] not in {"", "0"}:
                 raise ValueError(f"Reconcile post-transition incident {inc}")
             new_ids.add(inc)
-            if not area_for_zip(parse_zip(row["zip"])):
-                continue
             amounts = [parse_money(row[k]) for k in ("estimated_property_loss", "estimated_content_loss")]
             if None in amounts:
                 raise ValueError(f"Unexpected loss on {inc}")
-            fire = (row["incident_category"] == "Fire" if system == "category"
-                    else parse_code(row["incident_type"]).startswith("1"))
-            recent_mapped[day].append((sum(amounts), fire))
+            code = parse_code(row["incident_type"])
+            flag = row["incident_category"] == "Fire" if system == "category" else code.startswith("1")
+            if not area_for_zip(parse_zip(row["zip"])):
+                if day.year == 2026:
+                    unmapped_2026["n"] += 1
+                    unmapped_2026["fires"] += flag
+                    unmapped_2026["loss"] += sum(amounts)
+                    unmapped_2026["zero_zip"] += row["zip"] == "0"
+                continue
+            if system == "transition" and flag:
+                transition_1xx[(code, row["incident_description"])] += 1
+            recent_mapped[day].append((sum(amounts), flag))
             continue
 
         quality["legacy_raw"] += 1
@@ -402,7 +411,14 @@ def load_primaries():
             "neighborhood": area,
         }
         primaries.append(cleaned)
-    return primaries, quality, recent_coverage(recent_source, recent_mapped, coding)
+    recent = recent_coverage(recent_source, recent_mapped, coding)
+    unmapped_2026["loss"] = round(unmapped_2026["loss"], 2)
+    recent["unmapped_2026"] = dict(unmapped_2026)
+    recent["transition_1xx"] = [
+        {"code": code, "description": description, "n": count}
+        for (code, description), count in sorted(transition_1xx.items())
+    ]
+    return primaries, quality, recent
 
 
 def mapped_primaries():

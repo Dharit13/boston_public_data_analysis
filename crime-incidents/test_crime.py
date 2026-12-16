@@ -1,4 +1,5 @@
 """Run with python3 -m unittest discover -s crime-incidents."""
+from datetime import date, timedelta
 import json
 import subprocess
 import sys
@@ -47,6 +48,35 @@ class PoliceAudit(unittest.TestCase):
         self.assertNotIn("n_2025_through_aug", self.d["y2026_ytd"])
         self.assertEqual([sum(x) for x in zip(*(s["data"] for s in self.d["stacked"]["series"]))],
                          self.d["volume"])
+
+    def test_low_report_days_compare_matching_weekdays_only(self):
+        target = date(2024, 2, 5)
+        daily = {target + timedelta(weeks=i): 200 for i in range(-4, 5)}
+        daily[target] = 100
+        daily[target + timedelta(days=1)] = 10000
+        self.assertEqual(crime.low_report_days(daily, target, target), [])
+        daily[target] = 99
+        self.assertEqual(crime.low_report_days(daily, target, target), [
+            {"date": "2024-02-05", "reports": 99, "median": 200.0}
+        ])
+        del daily[target]
+        with self.assertRaisesRegex(ValueError, "Missing report date"):
+            crime.low_report_days(daily, target, target)
+
+    def test_observed_2024_report_anomalies(self):
+        days = self.d["quality"]["low_days_2024"]
+        self.assertEqual([(d["date"], d["reports"], d["median"]) for d in days], [
+            ("2024-02-05", 60, 197.5), ("2024-03-08", 8, 234.5),
+            ("2024-03-09", 13, 206.0), ("2024-03-10", 13, 180.5),
+            ("2024-03-11", 16, 234.5), ("2024-03-12", 17, 213.5),
+            ("2024-03-13", 22, 214.5), ("2024-03-14", 87, 212.0),
+        ])
+        self.assertEqual(sum(r["reports"] for r in days[1:-1]), self.d["quality"]["march_2024_windows"][1])
+        self.assertEqual(self.d["y2024"]["n"], 79148)
+        summary = (HERE / "boston-police-summary.md").read_text()
+        for row in days:
+            self.assertIn(f"| {row['date']} |", summary)
+        self.assertIn("1,841 of the 2,635 additional reports (69.9%)", summary)
 
     def test_partial_periods_use_matching_months(self):
         recent = self.d["matched_periods"]

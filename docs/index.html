@@ -10,25 +10,38 @@
 <main class="wrap">
 <h1>Boston public data analysis</h1>
 <p class="subtitle">Eight briefings from City of Boston open data · Data downloaded Dec 16, 2026</p>
-<p>The findings use full years. Each card shows the latest records available. The briefings show partial 2026 figures separately.</p>
+<p>Annual comparisons use full years. The dates on each card show where the files end. Each briefing explains gaps and partial periods.</p>
 <div class="home-cards">
 <a class="home-card" href="earnings/"><h2>Employee earnings</h2>
 <p>In 2025, 25,397 payroll rows totaled <data value="2455548218.85" title="$2,455,548,218.85">$2.46B</data>. Median gross pay per row was $90,581.58.</p><small>Latest annual report · 2025</small></a>
 <a class="home-card" href="fire/"><h2>Fire incidents</h2>
-<p>In 2024, 3,697 of 59,890 primary incidents were fires. The 2025 and 2026 files have gaps.</p><small>Latest partial period · Mar 10, 2026 – Dec 12, 2026</small></a>
+<p>In 2024, 3,697 of 59,890 primary incidents in mapped ZIP codes were fires. The 2025 and 2026 files have gaps.</p><small>Latest partial period · Mar 10, 2026 – Dec 12, 2026</small></a>
 <a class="home-card" href="crime/"><h2>Police reports</h2>
-<p>The 2025 files contain 81,225 distinct report IDs and 120 shooting victims. A possible gap affects the March 2024 data.</p><small>Reports through Dec 13, 2026</small></a>
+<p>The 2025 files contain 81,225 distinct report IDs and 120 shooting victims. Report counts were unusually low on 8 days in 2024.</p><small>Reports through Dec 13, 2026</small></a>
 <a class="home-card" href="311/"><h2>311 service requests</h2>
 <p>Of 276,093 legacy requests opened in 2025, 187,544 had closed with a recorded target. 87.8% of those closed on time.</p><small>Legacy through Nov 10, 2026 · New through Dec 15, 2026</small></a>
 <a class="home-card" href="vision-zero/"><h2>Vision Zero</h2>
-<p>Boston recorded 3,412 crash dispatches and 13 traffic deaths in 2025. The two files cover different populations.</p><small>Dispatches through Oct 31, 2026 · Last death recorded Sep 29, 2026</small></a>
+<p>Boston recorded 3,412 crash dispatches and 13 fatal incidents in 2025. Each incident counts once, regardless of the number of people involved.</p><small>Dispatches through Oct 31, 2026 · Last fatal incident Sep 29, 2026</small></a>
 <a class="home-card" href="building-permits/"><h2>Building permits</h2>
 <p>Boston issued 36,774 permits in 2025. The zoning tracker separately records 783 appeal IDs on 923 rows.</p><small>Permits through Dec 15, 2026 · Appeals through Dec 10, 2026</small></a>
 <a class="home-card" href="food-safety/"><h2>Food safety</h2>
 <p>In 2025, 5,001 of 12,020 pass/fail outcomes were failures (41.6%). Administrative events are excluded.</p><small>Inspections through Dec 14, 2026</small></a>
 <a class="home-card" href="public-works/"><h2>Public Works</h2>
-<p>The earliest status date places 63,226 non-void tickets in 2025. Across all years, 118,982 tickets were open at extraction.</p><small>Ticket records through Dec 15, 2026</small></a>
+<p>The first recorded status places 63,226 non-void tickets in 2025. Across all years, 118,982 tickets were open at extraction.</p><small>Ticket records through Dec 15, 2026</small></a>
 </div>
+<section aria-labelledby="quality">
+<h2 id="quality">Data quality notes</h2>
+<ul class="quality-links">
+<li><a href="earnings/#tab=checks"><strong>Employee earnings</strong> Gross pay and component differences</a></li>
+<li><a href="fire/#tab=recent"><strong>Fire incidents</strong> Reporting gaps and the largest loss estimate</a></li>
+<li><a href="crime/#tab=notes"><strong>Police reports</strong> Unusually low daily report counts</a></li>
+<li><a href="311/#tab=department"><strong>311 service requests</strong> Which requests count toward the on-time rate</a></li>
+<li><a href="vision-zero/#tab=modes"><strong>Vision Zero</strong> How the City counts fatal incidents</a></li>
+<li><a href="building-permits/#tab=values-detail"><strong>Building permits</strong> Repeated estimates and unusual permit values</a></li>
+<li><a href="food-safety/#tab=summary"><strong>Food safety</strong> How administrative events affect the failure rate</a></li>
+<li><a href="public-works/#tab=quality"><strong>Public Works</strong> Ticket identifiers linked to several cases</a></li>
+</ul>
+</section>
 <p class="sources"><a href="https://github.com/Dharit13/boston_public_data_analysis">Methods, source files and tests</a> · <a href="https://data.boston.gov/">Analyze Boston</a></p>
 </main>
 </body>

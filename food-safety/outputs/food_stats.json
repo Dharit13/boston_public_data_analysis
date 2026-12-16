@@ -1018,7 +1018,7 @@
   "neighborhoods_2025": [
     {
       "label": "Dorchester",
-      "value": 1243
+      "value": 1413
     },
     {
       "label": "East Boston",
@@ -1173,7 +1173,7 @@
     {
       "year": 2012,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 176,
       "fails": 59,
       "fail_rate": 33.5
@@ -1445,7 +1445,7 @@
     {
       "year": 2013,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 169,
       "fails": 63,
       "fail_rate": 37.3
@@ -1709,7 +1709,7 @@
     {
       "year": 2014,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 113,
       "fails": 50,
       "fail_rate": 44.2
@@ -1965,7 +1965,7 @@
     {
       "year": 2015,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 163,
       "fails": 77,
       "fail_rate": 47.2
@@ -2229,7 +2229,7 @@
     {
       "year": 2016,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 177,
       "fails": 65,
       "fail_rate": 36.7
@@ -2493,7 +2493,7 @@
     {
       "year": 2017,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 168,
       "fails": 55,
       "fail_rate": 32.7
@@ -2757,7 +2757,7 @@
     {
       "year": 2018,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 142,
       "fails": 66,
       "fail_rate": 46.5
@@ -3021,7 +3021,7 @@
     {
       "year": 2019,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 138,
       "fails": 70,
       "fail_rate": 50.7
@@ -3285,7 +3285,7 @@
     {
       "year": 2020,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 141,
       "fails": 63,
       "fail_rate": 44.7
@@ -3549,7 +3549,7 @@
     {
       "year": 2021,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 227,
       "fails": 97,
       "fail_rate": 42.7
@@ -3805,7 +3805,7 @@
     {
       "year": 2022,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 216,
       "fails": 106,
       "fail_rate": 49.1
@@ -4061,7 +4061,7 @@
     {
       "year": 2023,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 179,
       "fails": 89,
       "fail_rate": 49.7
@@ -4325,7 +4325,7 @@
     {
       "year": 2024,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 176,
       "fails": 90,
       "fail_rate": 51.1
@@ -4589,7 +4589,7 @@
     {
       "year": 2025,
       "zip": "02121",
-      "neighborhood": "Roxbury / Dorchester",
+      "neighborhood": "Dorchester",
       "inspections": 170,
       "fails": 77,
       "fail_rate": 45.3
@@ -4784,12 +4784,12 @@
       "value": 271
     },
     {
-      "label": "East Boston",
-      "value": 251
+      "label": "Dorchester",
+      "value": 269
     },
     {
-      "label": "Dorchester",
-      "value": 230
+      "label": "East Boston",
+      "value": 251
     },
     {
       "label": "Seaport / Fort Point",

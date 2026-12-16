@@ -8,7 +8,7 @@ from briefing import Briefing, DAYS, HOURS, MONTHS, change, money, pct  # noqa: 
 
 page = Briefing(HERE, "public-works", "Boston Public Works",
                 "Code Enforcement tickets by first observed status, 2008 through partial 2026. "
-                "The annual series covers 2012–2025. Work zones, streetlights and snow routes are separate snapshots.")
+                "The annual series covers 2012–2025. The streetlight inventory dates to December 2016.")
 d = page.load("pw_stats")
 audit = page.load("pw_dump_audit")
 a = audit["citations"]
@@ -69,7 +69,8 @@ page.table(["Measure", "Count", "Period or scope"], [
     ("Code Enforcement tickets", n, "First observed in 2025"),
     ("311 requests", cases["y2025_n"], "Opened in the legacy system in 2025"),
     ("Work-zone permit strings", wz["identifiers"], f"Distinct nonblank values in the {updated} report"),
-    ("Work-zone rows", wz["rows"], f"All entries in the {updated} report")])
+    ("Work-zone rows", wz["rows"], f"All entries in the {updated} report"),
+    ("Streetlight locations", d["streetlights"]["n"], "December 2016 inventory")])
 page.paragraph("A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.")
 
 page.tab("overview", "Tickets and fines")
@@ -100,7 +101,8 @@ page.heading("Ticket locations in 2025")
 top = d["neighborhoods_2025"][0]
 page.paragraph(
     f"{top['label']} had the largest mapped total with {top['value']:,} tickets. The analysis groups ZIP codes "
-    "02122, 02124 and 02125 as Dorchester. ZIP areas approximate neighborhoods. Longer streets can cover more addresses, "
+    "02121, 02122, 02124 and 02125 as Dorchester. These ZIP groups approximate neighborhoods and can differ "
+    "from the City’s labels in the work-zone and 311 files. Longer streets can cover more addresses, "
     "and the counts do not adjust for population or enforcement activity."
 )
 bars("cNb", "Top 12 ZIP-based areas by 2025 tickets", d["neighborhoods_2025"], "Tickets")
@@ -130,16 +132,18 @@ page.paragraph(
 page.paragraph(
     f"{wz['multiple_categories']:,} strings have more than one category and {wz['multiple_neighborhoods']:,} span multiple "
     "neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. "
-    "Rows can repeat a location. The breakdowns cover every entry, including rows without a usable permit."
+    "Rows can repeat a location. The breakdowns use the City’s neighborhood labels and cover every entry, "
+    "including rows without a usable permit."
 )
 for field, key, title in [("categories", "cWzCat", "Project category"), ("neighborhoods", "cWzNb", "Neighborhood")]:
     rows = wz[field]
     bars(key, f"Work-zone entries by {title.lower()} (top eight)", rows[:8], "Report rows")
     page.table([title, "Report rows"], [(r["label"], r["value"]) for r in rows])
-page.heading("Streetlights and snow routes")
+page.heading("December 2016 streetlight inventory and December 2026 snow routes")
 page.paragraph(
     f"All {d['streetlights']['n']:,} records in the December 2016 streetlight inventory have coordinates. "
-    "The count covers inventory points, including entries with a blank type. The direct CSV and the City’s "
+    "The City labels this a legacy dataset. It cannot establish how many lights are in service today. "
+    "The count includes entries with a blank type. The direct CSV and the City’s "
     "database export matched on all original fields. The City updated its snow routes on December 13, 2026. "
     f"The snow-route file contains {d['snow_routes']['n']:,} segments covering {d['snow_routes']['street_names']:,} "
     "distinct street names. Neither file measures repair activity or plow trips."
@@ -150,12 +154,21 @@ page.heading("How tickets are counted")
 page.paragraph(
     "The analysis uses ticket number, falling back to case number if needed. It drops repeated combinations of "
     "ticket identity, case number, code, status, timestamp and amount. If any row is void, the identifier is excluded. "
-    "The earliest status sets the year and address. Open takes precedence when the latest statuses tie."
+    "The earliest status sets the year. We use the first available street and ZIP code. "
+    "Open takes precedence when the latest statuses tie."
 )
 page.paragraph(
-    f"{q['multiple_case_ids']:,} identifiers link to multiple case numbers, and {q['multiple_years']:,} retained "
+    f"Before exclusions, {q['multiple_case_ids']:,} identifiers link to multiple case numbers. "
+    f"Among retained tickets, {q['multiple_years']:,} "
     "identifiers span multiple years. The analysis keeps each such identifier together, which can undercount distinct "
     "citations if numbers were reused. For a repeated code it uses the first observed amount."
+)
+extra = q["extra_cases_by_year"]
+page.paragraph(
+    "To measure the effect of possible ticket reuse, we kept the same void exclusions and counted each distinct "
+    "case number within a ticket in the year of that case’s first status. "
+    f"This adds {sum(extra.values()):,} records across all years, including {extra.get('2025', 0):,} in 2025 "
+    f"and {extra.get('2026', 0):,} in partial 2026. The published totals count each ticket identifier once."
 )
 page.table(["Check", "Count"], [
     ("Source rows", q["citation_raw"]), ("Rows using case number as fallback", a["null_ticket_rows"]),

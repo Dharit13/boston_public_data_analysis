@@ -52,8 +52,8 @@
       </div>
     </div>
     <div class="callout info">
-      <strong>Why the result file grew in 2022</strong>
-      <span id="spike"></span>
+      <strong>Which records belong in the failure rate?</strong>
+      <span id="spike"><!-- food:denominator --></span>
     </div>
     <h3>Complete years</h3>
     <table>
@@ -122,7 +122,7 @@
     </div>
     <h3>ZIP codes with at least 80 pass/fail outcomes</h3>
     <table><thead><tr><th>ZIP</th><th>Approximate area</th><th class="num">Outcomes</th><th class="num">Failures</th><th class="num">Failure share</th></tr></thead><tbody id="zipRows"></tbody></table>
-    <p class="caption">ZIP codes approximate neighborhoods. The three ZIP codes labeled Dorchester are 02122, 02124 and 02125. Smaller samples and missing ZIPs remain in citywide counts.</p>
+    <p class="caption">ZIP codes approximate neighborhoods. The Dorchester label covers 02121, 02122, 02124 and 02125. Each ZIP retains its own rate. Smaller samples and missing ZIPs remain in citywide counts.</p>
   </div>
 
   <div id="places" class="tab-panel">
@@ -192,11 +192,7 @@ const fill = (id, rows, numericFrom) => {
 };
 const years = S.years.map(String);
 const rows = S.by_year;
-const spike = rows.find(r => r.year === 2022);
 put("lastDate", endDate);
-put("spike", "Of " + num(spike.events) + " events, " + num(spike.not_required) +
-    " recorded that an inspection was unnecessary. Only " + num(spike.n) +
-    " had a pass or failure. Counting every event would inflate inspection volume and lower the reported failure share.");
 put("partial", "Through " + endDate + ", Boston recorded " + num(ytd.events) + " events, including " +
     num(ytd.n) + " pass/fail outcomes and " + num(ytd.fails) + " failures. This is a partial year.");
 fill("yearRows", rows.map(r => [r.year, num(r.events), num(r.not_required), num(r.other), num(r.n), num(r.passes), num(r.fails), pct(r.fail_rate)]), 1);

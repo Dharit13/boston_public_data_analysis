@@ -204,6 +204,7 @@ def _sla(rows):
         elif not row["has_target"]:
             counts["closed_no_target"] += 1
         else:
+            counts["eligible_closed_later_year"] += int(row["closed_dt"][:4]) > row["year"]
             met = row["met_target"]
             counts["ontime" if met else "overdue"] += 1
             counts["flag_disagreements"] += row["on_time"] != ("ONTIME" if met else "OVERDUE")
@@ -212,6 +213,7 @@ def _sla(rows):
         **{key: counts[key] for key in ("ontime", "overdue", "open", "open_overdue",
                                        "closed_no_target", "unscored", "flag_disagreements")},
         "eligible": eligible,
+        "eligible_closed_later_year": counts["eligible_closed_later_year"],
         "ontime_pct": round(100 * counts["ontime"] / eligible, 1) if eligible else None,
         "overdue_pct": round(100 * counts["overdue"] / eligible, 1) if eligible else None,
     }
@@ -226,6 +228,7 @@ def briefing_from_rows(rows, quality: dict) -> dict:
     last_day = {}
     first_day = {}
     before_october = Counter()
+    new_clock = {"changed_dates": 0, "changed_months": 0, "changed_years": 0}
     comparison = {name: Counter() for name in ("Parking Enforcement", "Requests for Street Cleaning",
                                                 "Request for Pothole Repair", "Tree Maintenance Requests")}
     bulk_labels = {"Schedule a Bulk Item Pickup", "Schedule a Bulk Item Pickup SS", "Mattress_Pickup"}
@@ -236,6 +239,14 @@ def briefing_from_rows(rows, quality: dict) -> dict:
         source, year = row["source_system"], row["year"]
         key = source, year
         day = row["dt"][:10]
+        if source == "new":
+            # Compare treating offset-free values as Boston wall time with the UTC assumption.
+            # Explicit offsets are converted to Boston time in both interpretations.
+            alternative = parse_dt(row["source_open"]).date().isoformat()
+            if year == 2026 or alternative.startswith("2026-"):
+                new_clock["changed_dates"] += day != alternative
+                new_clock["changed_months"] += day[:7] != alternative[:7]
+                new_clock["changed_years"] += day[:4] != alternative[:4]
         first_day[key] = min(first_day.get(key, day), day)
         last_day[key] = max(last_day.get(key, day), day)
         volumes[key] += 1
@@ -296,6 +307,7 @@ def briefing_from_rows(rows, quality: dict) -> dict:
             "bulk_labels_2024": bulk[2024], "bulk_labels_2025": bulk[2025],
             "first_new_day": min((v for (s, _), v in first_day.items() if s == "new"), default=None),
             "new_before_october_2025": before_october["new", 2025],
+            "new_2026_clock": new_clock,
             "legacy_jan_sep_2024": before_october["legacy", 2024],
             "legacy_jan_sep_2025": before_october["legacy", 2025],
         },

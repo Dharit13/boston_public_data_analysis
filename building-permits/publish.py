@@ -86,7 +86,7 @@ def main():
 
     b.tab("values-detail", "Declared values")
     b.paragraph(
-        f"Certificates of occupancy account for {money(old['certificates'])} in 2019 and {money(y['certificates'])} in 2025 ({pct(y['certificates'], y['valuation'])} of 2025 value). Certificates COO1649895 and COO1682023 both reference ERT1146231 and each report $87,800,000.00. A project estimate would require linking permits, certificates and amendments."
+        f"Certificates of occupancy account for {money(old['certificates'])} in 2019 and {money(y['certificates'])} in 2025 ({pct(y['certificates'], y['valuation'])} of 2025 value). Several documents can repeat the value of one project. Estimating spending would require linking permits, certificates and amendments."
     )
     b.chart(
         "certs",
@@ -100,16 +100,68 @@ def main():
         stacked=True,
         currency=True,
     )
-    b.heading("Values flagged for review")
+    b.heading("What if matching certificates were counted once?")
+    scenario = q["certificate_sensitivity_2025"]
     b.paragraph(
-        f"The full file includes {q['negative_valuations']} negative values and {q['billion_plus_valuations']} values of at least $1,000,000,000.00. We retain them as recorded. The $2,100,000,000.00 plumbing entry needs verification before interpreting the 2022 total.",
-        warn=True,
+        f"In 2025, {scenario['certificates']:,} occupancy certificates formed "
+        f"{scenario['groups']:,} groups with the same recorded property ID and the "
+        f"same positive declared value. Keeping one amount per group would reduce "
+        f"the total by {money(scenario['difference'])} "
+        f"({pct(scenario['difference'], y['valuation'])}), from {money(y['valuation'])} "
+        f"to {money(scenario['scenario_total'])}. Distinct work can share a property and value. "
+        "This check does not establish duplication. The annual totals retain all certificates."
     )
+    for example in scenario["examples"]:
+        *first, last = example["ids"]
+        b.paragraph(
+            f"Certificates {', '.join(first)} and {last} share a property ID and each declare "
+            f"{money(example['amount'])}."
+        )
+
+    b.heading("Values flagged for review")
+    flagged = q["review_values"]
+    b.paragraph(
+        f"The full file includes {q.get('negative_valuations', 0):,} negative values and "
+        f"{q.get('billion_plus_valuations', 0):,} values of at least $1,000,000,000.00. "
+        "Each row shows how the year's total would change if we excluded only that permit. "
+        "The charts retain all reported amounts."
+    )
+    largest = max(flagged, key=lambda r: r["amount"], default=None)
+    if largest and largest["amount"] > 0:
+        b.paragraph(
+            f"The largest flagged entry, {largest['kind']} {largest['id']}, accounts for "
+            f"{money(largest['amount'])} ({pct(largest['amount'], largest['year_total'])}) "
+            f"of the {largest['year']} total. Excluding it would lower that year's declared value "
+            f"from {money(largest['year_total'])} to {money(largest['year_excluding'])}. "
+            "Verify the entry before interpreting that year's total.",
+            warn=True,
+        )
+
+    def share(row):
+        if row["amount"] < 0 and row["year_total"] > 0:
+            # A single decimal would display these small negative shares as −0.0%.
+            return f"−{-100 * row['amount'] / row['year_total']:.4f}%"
+        return pct(row["amount"], row["year_total"])
+
     b.table(
-        ["Permit", "Year", "Type", "Declared value"],
         [
-            (r["id"], r["year"], r["kind"], money(r["amount"]))
-            for r in q["review_values"]
+            "Permit",
+            "Year",
+            "Type",
+            "Share of year",
+            "Year without this permit",
+            "Declared value",
+        ],
+        [
+            (
+                r["id"],
+                r["year"],
+                r["kind"],
+                share(r),
+                money(r["year_excluding"]),
+                money(r["amount"]),
+            )
+            for r in flagged
         ],
     )
 
@@ -141,7 +193,7 @@ def main():
 
     b.tab("place", "Location and status")
     b.paragraph(
-        "Neighborhoods approximate ZIP areas. The table shows the most frequent mapped areas. Status is a snapshot of the 2025 issue cohort and can change over time."
+        "ZIP codes approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The table shows the most frequent mapped areas. Status is a snapshot of the 2025 issue cohort and can change over time."
     )
     categories("neighborhoods_2025", "Leading ZIP areas for 2025 permit issues")
     categories("status_2025", "Status of 2025 permits at extraction")

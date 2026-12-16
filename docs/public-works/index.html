@@ -11,7 +11,7 @@
 <main class="wrap">
 <nav class="nav"><a href="../">All analyses</a> <a href="../earnings/">Earnings</a> <a href="../fire/">Fire</a> <a href="../crime/">Police</a> <a href="../311/">311</a> <a href="../vision-zero/">Vision Zero</a> <a href="../building-permits/">Permits</a> <a href="../food-safety/">Food</a> <a class="active" aria-current="page" href="../public-works/">Public Works</a></nav>
 <h1>Boston Public Works</h1>
-<p class="subtitle">Code Enforcement tickets by first observed status, 2008 through partial 2026. The annual series covers 2012–2025. Work zones, streetlights and snow routes are separate snapshots.</p>
+<p class="subtitle">Code Enforcement tickets by first observed status, 2008 through partial 2026. The annual series covers 2012–2025. The streetlight inventory dates to December 2016.</p>
 <div class="tabs"><button class="tab-btn active" data-tab="summary" aria-controls="summary">Summary</button> <button class="tab-btn" data-tab="overview" aria-controls="overview">Tickets and fines</button> <button class="tab-btn" data-tab="place" aria-controls="place">Place and status</button> <button class="tab-btn" data-tab="clock" aria-controls="clock">Time</button> <button class="tab-btn" data-tab="construction" aria-controls="construction">Work zones and assets</button> <button class="tab-btn" data-tab="quality" aria-controls="quality">Methods and 311</button></div>
 <section id="summary" class="tab-panel active">
 <h2>Tickets and assessed fines through 2026-12-15</h2>
@@ -41,6 +41,7 @@
 <tr><td>311 requests</td><td>276,093</td><td>Opened in the legacy system in 2025</td></tr>
 <tr><td>Work-zone permit strings</td><td>649</td><td>Distinct nonblank values in the 2026-12-15 report</td></tr>
 <tr><td>Work-zone rows</td><td>726</td><td>All entries in the 2026-12-15 report</td></tr>
+<tr><td>Streetlight locations</td><td>74,065</td><td>December 2016 inventory</td></tr>
 </tbody></table></div>
 <p>A request, citation and work-zone entry can refer to related activity. They cannot be added to count jobs or repairs.</p>
 </section>
@@ -98,11 +99,11 @@
 </section>
 <section id="place" class="tab-panel">
 <h2>Ticket locations in 2025</h2>
-<p>Dorchester had the largest mapped total with 10,541 tickets. The analysis groups ZIP codes 02122, 02124 and 02125 as Dorchester. ZIP areas approximate neighborhoods. Longer streets can cover more addresses, and the counts do not adjust for population or enforcement activity.</p>
+<p>Dorchester had the largest mapped total with 12,524 tickets. The analysis groups ZIP codes 02121, 02122, 02124 and 02125 as Dorchester. These ZIP groups approximate neighborhoods and can differ from the City’s labels in the work-zone and 311 files. Longer streets can cover more addresses, and the counts do not adjust for population or enforcement activity.</p>
 <h3>Top 12 ZIP-based areas by 2025 tickets</h3><div class="chart-box"><canvas id="cNb" role="img" aria-label="Top 12 ZIP-based areas by 2025 tickets"></canvas></div>
 <h3>Top 12 street names by 2025 tickets</h3><div class="chart-box"><canvas id="cStreet" role="img" aria-label="Top 12 street names by 2025 tickets"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>ZIP-based area</th><th>2025 tickets</th></tr></thead><tbody>
-<tr><td>Dorchester</td><td>10,541</td></tr>
+<tr><td>Dorchester</td><td>12,524</td></tr>
 <tr><td>South Boston</td><td>4,933</td></tr>
 <tr><td>Brighton</td><td>4,402</td></tr>
 <tr><td>Back Bay / Bay Village</td><td>4,399</td></tr>
@@ -132,7 +133,7 @@
 <section id="construction" class="tab-panel">
 <h2>Work-zone report updated 2026-12-15</h2>
 <p class="callout warn">The file contains 726 entries and 649 distinct nonblank permit strings. 7 rows have no permit and 26 contain apparent placeholders such as SINKHOLE or EXCA-. The number of distinct jobs cannot be established from these strings.</p>
-<p>30 strings have more than one category and 9 span multiple neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. Rows can repeat a location. The breakdowns cover every entry, including rows without a usable permit.</p>
+<p>30 strings have more than one category and 9 span multiple neighborhoods. Each entry counts in its own category and neighborhood, preserving every reported location. Rows can repeat a location. The breakdowns use the City’s neighborhood labels and cover every entry, including rows without a usable permit.</p>
 <h3>Work-zone entries by project category (top eight)</h3><div class="chart-box"><canvas id="cWzCat" role="img" aria-label="Work-zone entries by project category (top eight)"></canvas></div>
 <div style="overflow-x:auto"><table><thead><tr><th>Project category</th><th>Report rows</th></tr></thead><tbody>
 <tr><td>MAINTENANCE</td><td>193</td></tr>
@@ -164,13 +165,14 @@
 <tr><td>HYDE PARK</td><td>25</td></tr>
 <tr><td>CHARLESTOWN</td><td>20</td></tr>
 </tbody></table></div>
-<h2>Streetlights and snow routes</h2>
-<p>All 74,065 records in the December 2016 streetlight inventory have coordinates. The count covers inventory points, including entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.</p>
+<h2>December 2016 streetlight inventory and December 2026 snow routes</h2>
+<p>All 74,065 records in the December 2016 streetlight inventory have coordinates. The City labels this a legacy dataset. It cannot establish how many lights are in service today. The count includes entries with a blank type. The direct CSV and the City’s database export matched on all original fields. The City updated its snow routes on December 13, 2026. The snow-route file contains 736 segments covering 214 distinct street names. Neither file measures repair activity or plow trips.</p>
 </section>
 <section id="quality" class="tab-panel">
 <h2>How tickets are counted</h2>
-<p>The analysis uses ticket number, falling back to case number if needed. It drops repeated combinations of ticket identity, case number, code, status, timestamp and amount. If any row is void, the identifier is excluded. The earliest status sets the year and address. Open takes precedence when the latest statuses tie.</p>
-<p>155 identifiers link to multiple case numbers, and 17 retained identifiers span multiple years. The analysis keeps each such identifier together, which can undercount distinct citations if numbers were reused. For a repeated code it uses the first observed amount.</p>
+<p>The analysis uses ticket number, falling back to case number if needed. It drops repeated combinations of ticket identity, case number, code, status, timestamp and amount. If any row is void, the identifier is excluded. The earliest status sets the year. We use the first available street and ZIP code. Open takes precedence when the latest statuses tie.</p>
+<p>Before exclusions, 155 identifiers link to multiple case numbers. Among retained tickets, 17 identifiers span multiple years. The analysis keeps each such identifier together, which can undercount distinct citations if numbers were reused. For a repeated code it uses the first observed amount.</p>
+<p>To measure the effect of possible ticket reuse, we kept the same void exclusions and counted each distinct case number within a ticket in the year of that case’s first status. This adds 170 records across all years, including 14 in 2025 and 41 in partial 2026. The published totals count each ticket identifier once.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Check</th><th>Count</th></tr></thead><tbody>
 <tr><td>Source rows</td><td>938,064</td></tr>
 <tr><td>Rows using case number as fallback</td><td>72</td></tr>

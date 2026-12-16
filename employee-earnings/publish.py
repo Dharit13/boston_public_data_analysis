@@ -93,6 +93,13 @@ def main():
         ["2025 component", "Amount", "Share of gross"],
         [(v, money(y[k]), pct(y[k], y["gross"])) for k, v in components.items()],
     )
+    gap = y["gross_less_components"]
+    if gap:
+        direction = "higher" if gap > 0 else "lower"
+        b.paragraph(
+            f"The City’s reported gross payroll is {money(abs(gap))} {direction} than the seven components combined in {y['year']}. We use the reported gross for payroll totals. See Data checks for the annual differences.",
+            warn=True,
+        )
     b.chart(
         "median",
         "Median gross per payroll row in nominal dollars",
@@ -288,13 +295,14 @@ def main():
 
     b.tab("checks", "Data checks")
     b.paragraph(
-        f"Across the eleven reports, we retained {sum(r['rows'] for r in annual):,} payroll rows. The two repeated headers in 2018 were excluded. Parentheses represent negative amounts. We sum integer cents, preserve reported gross pay and flag absolute differences above $1 between gross and the seven components."
+        f"Across the eleven reports, we retained {sum(r['rows'] for r in annual):,} payroll rows. The two repeated headers in 2018 were excluded. Parentheses represent negative amounts. We sum integer cents, preserve reported gross pay and flag rows where gross and the seven components differ by more than $1. The net difference is reported gross minus the component sum across all rows, including smaller differences. A negative value means the components exceed gross. The source does not explain the discrepancies."
     )
     b.table(
         [
             "Year",
             "Repeated headers",
-            "Differences over $1",
+            "Rows differing by over $1",
+            "Net difference",
             "Overtime above regular",
             "At least $200,000",
         ],
@@ -303,6 +311,7 @@ def main():
                 r["year"],
                 len(r["headers"]),
                 r["gaps"],
+                money(r["gross_less_components"]),
                 r["above_regular"],
                 rate(r["above_200k"]),
             )

@@ -8,11 +8,17 @@ The partial 2026 extract contains 35,230 permits through December 15 with **$13.
 
 ## Counting rules
 
-The [approved permits](https://data.boston.gov/dataset/approved-building-permits) file, `building-permits.csv`, includes issue dates through December 15, 2026. One permit number counts once. Repeated numbers must agree on all analyzed fields. The calculation sums integer cents, retains negative values and flags large values for review. The 2012–2025 series omits earlier years and partial 2026. The issue clock has no offset. ZIP areas approximate neighborhoods. The analysis separates missing occupancy codes from the City’s Other category. The site uses compact labels for large amounts. Hover or switch to the exact amount view to see dollars and cents.
+The [approved permits](https://data.boston.gov/dataset/approved-building-permits) file, `building-permits.csv`, includes issue dates through December 15, 2026. One permit number counts once. Repeated numbers must agree on all analyzed fields. The calculation sums integer cents, retains negative values and flags large values for review. The 2012–2025 series omits earlier years and partial 2026. The issue clock has no offset. ZIP areas approximate neighborhoods. The Dorchester group combines 02121, 02122, 02124 and 02125. The analysis separates missing occupancy codes from the City’s Other category. The site uses compact labels for large amounts. Hover or switch to the exact amount view to see dollars and cents.
 
 The [Zoning Board of Appeal tracker](https://data.boston.gov/dataset/zoning-board-of-appeal-tracker), `zba-tracker.csv`, contains dates through December 10, 2026. Each appeal number (`boa_apno`) counts once. Dates use submission, receipt and final decision in that order of preference. A single appeal can reference several applications, and a tracker row may lack a parent application ID. The 923 dated tracker rows for 2025 include 783 distinct appeals. Appeals remain separate from permit counts.
 
 Nominal declared values can repeat across documents on a project. Between 2019 and 2025, the total rose 12.4% including certificates of occupancy and fell 24.2% without them. Both figures describe sums of declarations. Estimating construction spending requires project-level linkage and review of unusually large entries.
+
+## How sensitive are the totals?
+
+The analysis retains every distinct permit and flags negative declarations and those of at least $1.00B. Each flagged permit is compared with all declarations in its issue year. The $2.10B plumbing permit PL1407060 accounts for 12.6% of the 2022 total. Excluding just that permit would lower the total from $16.63B to $14.53B. Its reported value needs verification.
+
+In 2025, 102 certificates of occupancy formed 51 groups with the same nonblank property ID and positive declaration to the cent. Counting the amount once per group would reduce the total by $552.91M (4.4%), from $12.47B to $11.91B. Distinct work can have the same declared value. This sensitivity check cannot confirm that records are duplicates. The briefing lists the two largest matching amounts and their permit numbers. All differences use the original cents before rounding.
 
 ## Reproduce
 

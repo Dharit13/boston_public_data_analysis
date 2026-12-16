@@ -48,6 +48,7 @@
 <tr><td>Detail</td><td><data value="78994551.73" title="$78,994,551.73">$78.99M</data></td><td>3.2%</td></tr>
 <tr><td>Quinn</td><td><data value="34712946.38" title="$34,712,946.38">$34.71M</data></td><td>1.4%</td></tr>
 </tbody></table></div>
+<p class="callout warn">The City’s reported gross payroll is $3,490.09 higher than the seven components combined in 2025. We use the reported gross for payroll totals. See Data checks for the annual differences.</p>
 <h3>Median gross per payroll row in nominal dollars</h3><div class="chart-box"><canvas id="median" data-currency="USD" role="img" aria-label="Median gross per payroll row in nominal dollars"></canvas></div>
 <p>In 2025 the top 1% of rows by gross pay accounted for 3.66% of payroll. The top tenth accounted for 24.75% and the bottom half for 22.12%. The row-level Gini coefficient was 0.389. Partial-year payments contribute to the spread.</p>
 </section>
@@ -383,19 +384,19 @@
 </tbody></table></div>
 </section>
 <section id="checks" class="tab-panel">
-<p>Across the eleven reports, we retained 257,455 payroll rows. The two repeated headers in 2018 were excluded. Parentheses represent negative amounts. We sum integer cents, preserve reported gross pay and flag absolute differences above $1 between gross and the seven components.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Repeated headers</th><th>Differences over $1</th><th>Overtime above regular</th><th>At least $200,000</th></tr></thead><tbody>
-<tr><td>2015</td><td>0</td><td>0</td><td>31</td><td>1.35%</td></tr>
-<tr><td>2016</td><td>0</td><td>0</td><td>24</td><td>2.35%</td></tr>
-<tr><td>2017</td><td>0</td><td>0</td><td>42</td><td>2.18%</td></tr>
-<tr><td>2018</td><td>2</td><td>0</td><td>44</td><td>2.59%</td></tr>
-<tr><td>2019</td><td>0</td><td>0</td><td>50</td><td>3.21%</td></tr>
-<tr><td>2020</td><td>0</td><td>0</td><td>49</td><td>3.35%</td></tr>
-<tr><td>2021</td><td>0</td><td>0</td><td>65</td><td>3.30%</td></tr>
-<tr><td>2022</td><td>0</td><td>0</td><td>68</td><td>3.32%</td></tr>
-<tr><td>2023</td><td>0</td><td>0</td><td>88</td><td>3.32%</td></tr>
-<tr><td>2024</td><td>0</td><td>1</td><td>76</td><td>9.14%</td></tr>
-<tr><td>2025</td><td>0</td><td>1</td><td>93</td><td>7.56%</td></tr>
+<p>Across the eleven reports, we retained 257,455 payroll rows. The two repeated headers in 2018 were excluded. Parentheses represent negative amounts. We sum integer cents, preserve reported gross pay and flag rows where gross and the seven components differ by more than $1. The net difference is reported gross minus the component sum across all rows, including smaller differences. A negative value means the components exceed gross. The source does not explain the discrepancies.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Year</th><th>Repeated headers</th><th>Rows differing by over $1</th><th>Net difference</th><th>Overtime above regular</th><th>At least $200,000</th></tr></thead><tbody>
+<tr><td>2015</td><td>0</td><td>0</td><td>$0.00</td><td>31</td><td>1.35%</td></tr>
+<tr><td>2016</td><td>0</td><td>0</td><td>$0.00</td><td>24</td><td>2.35%</td></tr>
+<tr><td>2017</td><td>0</td><td>0</td><td>$0.00</td><td>42</td><td>2.18%</td></tr>
+<tr><td>2018</td><td>2</td><td>0</td><td>$0.00</td><td>44</td><td>2.59%</td></tr>
+<tr><td>2019</td><td>0</td><td>0</td><td>$0.00</td><td>50</td><td>3.21%</td></tr>
+<tr><td>2020</td><td>0</td><td>0</td><td>$0.00</td><td>49</td><td>3.35%</td></tr>
+<tr><td>2021</td><td>0</td><td>0</td><td>$0.00</td><td>65</td><td>3.30%</td></tr>
+<tr><td>2022</td><td>0</td><td>0</td><td>$0.00</td><td>68</td><td>3.32%</td></tr>
+<tr><td>2023</td><td>0</td><td>0</td><td>$0.00</td><td>88</td><td>3.32%</td></tr>
+<tr><td>2024</td><td>0</td><td>1</td><td>−$394.64</td><td>76</td><td>9.14%</td></tr>
+<tr><td>2025</td><td>0</td><td>1</td><td>$3,490.09</td><td>93</td><td>7.56%</td></tr>
 </tbody></table></div>
 <p>The inflation adjustment multiplies annual gross by the 2024 national annual average CPI-U and divides by each year’s CPI-U. Medians describe payroll rows and can include part-year pay.</p>
 <p><a href="https://data.boston.gov/dataset/employee-earnings-report">City earnings reports</a> · <a href="https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexannualandsemiannual_table.htm">BLS annual CPI-U</a></p>

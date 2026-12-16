@@ -8,7 +8,7 @@
 
 The City recorded 12,409 result events in 2025. There were 7,019 passes, including 830 passes with minor violations. The 389 events outside the pass/fail calculation include hearings, closures and records where no inspection was required.
 
-In 2022, 7,402 of 19,653 events required no inspection. The pass/fail series contains 11,908 outcomes that year. Mixing the two populations would make the rise in volume and fall in the failure share look much larger.
+The failure share was 38.2% in 2021. In 2022, 4,889 of 11,908 pass/fail outcomes failed (41.1%). Dividing those failures by all 19,653 events would give 24.9%. That denominator includes 7,402 records where no inspection was required.
 
 | Year | All events | No inspection required | Other events | Pass/fail outcomes | Pass | Fail | Failure share |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -56,7 +56,7 @@ Of 5,001 failed outcomes, **3,628 (72.5%)** had a two- or three-star check marke
 
 The busiest hour for recording results began at 11 a.m. Boston time (2,656 events). The clock covers every event, including administrative outcomes. It cannot establish when an inspector arrived, how long a visit took or how many inspectors were needed.
 
-The table shows the eight highest-volume ZIP codes with at least 80 pass/fail outcomes in 2025. ZIP labels approximate neighborhoods. Differences in inspection mix, follow-ups and reporting limit comparisons.
+The table shows the eight highest-volume ZIP codes with at least 80 pass/fail outcomes in 2025. ZIP labels approximate neighborhoods. The Dorchester label covers 02121, 02122, 02124 and 02125. Each ZIP retains its own rate. Differences in inspection mix, follow-ups and reporting limit comparisons.
 
 | ZIP | Approximate area | Outcomes | Failures | Failure share |
 | --- | --- | ---: | ---: | ---: |

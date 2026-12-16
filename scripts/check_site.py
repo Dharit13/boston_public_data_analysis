@@ -290,6 +290,7 @@ def check_viewport(browser, base, width, height):
     )
     page.on("requestfailed", lambda req: errors.append(f"{req.url} {req.failure}"))
     expected = {base + slug + "/" for slug in PAGES}
+    notes = []
     for slug in [""] + PAGES:
         label = f"{width}px /{slug}"
         url = base + (slug + "/" if slug else "")
@@ -310,6 +311,14 @@ def check_viewport(browser, base, width, height):
         counts["links"] += len(links)
         check_layout(page, label)
         if not slug:
+            notes = page.locator(".quality-links a").evaluate_all(
+                "links => links.map(a => a.href)"
+            )
+            require(
+                len(notes) == len(expected)
+                and {link.partition("#tab=")[0] for link in notes} == expected,
+                "Expected a data quality link for each briefing",
+            )
             require(
                 page.locator(".home-card data").first.inner_text() == "$2.46B",
                 "Index dollar display changed",
@@ -352,6 +361,18 @@ def check_viewport(browser, base, width, height):
         counts["tabs"] += len(tabs)
         counts["charts"] += len(charts)
         counts["sorts"] += 2
+    for link in notes:
+        response = page.goto(link, wait_until="load", timeout=30000)
+        require(response.ok and not errors, f"Could not open {link} {errors}")
+        target = link.partition("#tab=")[2]
+        active = page.locator(".tab-panel.active")
+        require(
+            active.is_visible() and active.get_attribute("id") == target,
+            f"Wrong panel for {link}",
+        )
+        check_layout(page, link)
+        check_charts(active, link)
+        counts["quality_links"] += 1
     page.close()
     print(f"{width}×{height} passed", dict(counts), flush=True)
     return counts

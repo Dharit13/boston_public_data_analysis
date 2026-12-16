@@ -123,6 +123,19 @@ class PublishedBriefingTests(unittest.TestCase):
         self.assertNotIn("fetch(", self.canvas)
         self.assertIn("https://dharit13.github.io/boston_public_data_analysis/food-safety/", self.canvas)
 
+    def test_2022_denominator_explanation_matches_results(self):
+        from publish_food import denominator_note
+        note = denominator_note(self.stats)
+        for text in (self.html, self.summary):
+            self.assertIn(note, text)
+            self.assertNotIn("fall in the failure share", text)
+        for label in ("38.2%", "41.1%", "4,889", "11,908", "19,653", "24.9%", "7,402"):
+            self.assertIn(label, note)
+        altered = json.loads(json.dumps(self.stats))
+        spike = next(r for r in altered["by_year"] if r["year"] == 2022)
+        spike.update(events=20_000, not_required=7_749)
+        self.assertIn("24.4%", denominator_note(altered))
+
     def test_public_data_contains_no_named_lists(self):
         for text in [self.data, json.dumps(self.stats), self.canvas, self.summary, self.html]:
             for forbidden in ('"license":', '"address":', '"places_to_avoid":', '"always_pass":',
@@ -165,6 +178,9 @@ class PublishedBriefingTests(unittest.TestCase):
         self.assertEqual(s["y2025"]["fails"], 5001)
         self.assertEqual(s["y2019"]["n"], 9805)
         self.assertEqual(s["quality"]["insp_raw"], s["quality"]["insp_kept_rows"] + s["quality"]["insp_drop"])
+        areas = {r["zip"]: r["neighborhood"] for r in s["fail_rate_zip_year"] if r["year"] == 2025}
+        for code in ("02121", "02122", "02124", "02125"):
+            self.assertEqual(areas[code], "Dorchester")
         for row in s["fail_rate_zip_year"]:
             self.assertEqual(row["fail_rate"], round(100 * row["fails"] / row["inspections"], 1))
         for key in ("y2025", "y2026_ytd"):

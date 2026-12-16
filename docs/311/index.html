@@ -19,9 +19,9 @@
 <div class="stat"><div class="stat-val">191,730</div><div class="stat-label">Legacy cases through 2026-11-10</div></div>
 <div class="stat"><div class="stat-val">105,517</div><div class="stat-label">New-system cases through 2026-12-15</div></div>
 </div>
-<p>Boston moved parking requests to the new system on October 14 and the remaining services on November 5. The two files have different service definitions and identifiers. Their separate counts show the change in coverage, so a drop in legacy records alone cannot establish a drop in citywide demand.</p>
-<h2>In 2025, 87.8% of eligible legacy requests closed on time</h2>
-<p>Boston recorded 276,093 legacy requests opened in 2025. In the September 18, 2026 version of that file, 187,544 had closed with a recorded target. Of those, 164,588 closed on time and 22,956 closed late. Another 65,528 were flagged overdue and still open.</p>
+<p>Boston moved parking requests to the new system on October 14, 2026 and the remaining services on November 5. The two systems overlap and use different service definitions and identifiers. Keep the counts separate. A drop in legacy records alone cannot establish a drop in citywide demand.</p>
+<h2>87.8% of eligible legacy requests opened in 2025 met their deadline</h2>
+<p>Of 276,093 legacy requests opened in 2025, 187,544 had closed with a recorded target in the September 18, 2026 file. This includes 3,905 that closed after 2025. Among all eligible requests, 164,588 closed on time and 22,956 closed late. Another 65,528 were flagged overdue and still open.</p>
 <div class="stats">
 <div class="stat"><div class="stat-val">276,093</div><div class="stat-label">Legacy requests opened in 2025</div></div>
 <div class="stat"><div class="stat-val">87.8%</div><div class="stat-label">On time among closed cases with targets</div></div>
@@ -34,7 +34,7 @@
 <section id="overview" class="tab-panel">
 <h2>Monthly openings during the 2026 transition</h2>
 <h3>2026 openings in months fully covered by both files</h3><div class="chart-box"><canvas id="cTransition" role="img" aria-label="2026 openings in months fully covered by both files"></canvas></div>
-<p>The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-15. The chart omits the final, partial months. The table includes them. A dash means the month is outside the recorded date range.</p>
+<p>The last legacy case opened on 2026-11-10 and the last new-system case on 2026-12-15. The chart covers Jan–Oct, the complete months shared by both files. The table includes the partial months. A dash means the month is outside the recorded date range.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Month in 2026</th><th>Legacy cases</th><th>New-system cases</th></tr></thead><tbody>
 <tr><td>Jan</td><td>28,927</td><td>1,074</td></tr>
 <tr><td>Feb</td><td>30,589</td><td>899</td></tr>
@@ -113,8 +113,8 @@
 </section>
 <section id="department" class="tab-panel">
 <h2>How the deadline calculation works</h2>
-<p>For each legacy request opened in 2025, compare the closing timestamp with the recorded deadline. Closing exactly at the deadline counts as on time. Cases that remain open and closed cases without a target are shown separately. The results describe this snapshot and can change as more cases close.</p>
-<div style="overflow-x:auto"><table><thead><tr><th>Status</th><th>Cases</th><th>In closure rate</th></tr></thead><tbody>
+<p>For each legacy request opened in 2025, compare the closing timestamp with the recorded deadline. Closing exactly at the deadline counts as on time. Cases that remain open and closed cases without a target are shown separately. Of the 187,544 requests in the on-time calculation, 3,905 closed after 2025. The rate can change as more cases close.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Status of requests opened in 2025</th><th>Cases</th><th>In on-time rate</th></tr></thead><tbody>
 <tr><td>Closed on or before target</td><td>164,588</td><td>Yes</td></tr>
 <tr><td>Closed after target</td><td>22,956</td><td>Yes</td></tr>
 <tr><td>Closed without a target</td><td>18,327</td><td>No</td></tr>
@@ -148,7 +148,7 @@
 <h3>Weekday of opening, 2025 legacy requests</h3><div class="chart-box"><canvas id="cWeekday" role="img" aria-label="Weekday of opening, 2025 legacy requests"></canvas></div>
 <h3>Month of opening, 2025 legacy requests</h3><div class="chart-box"><canvas id="cMonth" role="img" aria-label="Month of opening, 2025 legacy requests"></canvas></div>
 <h2>Where requests were recorded</h2>
-<p>The legacy neighborhood field comes from intake. The table excludes the generic Boston label and blank locations. The figures are counts without adjustment for population or reporting rates.</p>
+<p>These are the City’s neighborhood labels at intake. Other briefings group ZIP codes, so the boundaries can differ. The table excludes the generic Boston label and blank locations. The figures are counts without adjustment for population or reporting rates.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Neighborhood</th><th>2025 requests</th></tr></thead><tbody>
 <tr><td>Dorchester</td><td>34,831</td></tr>
 <tr><td>Roxbury</td><td>25,174</td></tr>
@@ -188,8 +188,20 @@
 <tr><td>New system</td><td>109,646</td><td>109,646</td></tr>
 </tbody></table></div>
 <p>The analysis checks IDs within each system and assigns groups by service name. Unmapped labels go to Other. It keeps offset-free legacy times as supplied and converts explicit time zones to Boston time.</p>
-<p>The December new-system export omits the time zone. We assume UTC before converting to Boston time. The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained the same UTC clock value to the second. This assumption can change which month a case falls in near midnight.</p>
-<p><a href="https://data.boston.gov/dataset/311-service-requests">City 311 data</a> · <a href="https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf">New-system data dictionary</a> · <a href="https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub">City transition guide</a> · <a href="https://github.com/Dharit13/boston_public_data_analysis/blob/main/311-service-requests/service_families.json">Service mapping</a></p>
+<p>The December new-system export omits the time zone. We assume UTC before converting to Boston time. The City’s data dictionary shows +00, and all 46,344 IDs shared with the earlier August export retained the same UTC clock value to the second.</p>
+<p>If the new-system timestamps already represented Boston time, 2,197 cases in the 2026 comparison would change calendar date, including 62 that would change month. The annual totals would stay the same.</p>
+<p><a href="https://data.boston.gov/dataset/311-service-requests">City 311 data</a> · <a href="https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323/resource/6e443a5d-8027-41d5-9574-35e8f84b8284/download/311-service-requests-data-dictionary-new-system.pdf">New-system data dictionary</a> · <a href="https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub">City transition guide</a></p>
+<details><summary>Service groups and labels</summary><dl>
+<dt><strong>Parking / vehicles</strong></dt><dd>Parking Enforcement, Abandoned Vehicles, Parking on Front/Back Yards (Illegal Parking), Parking Meter Repairs, Municipal Parking Lot Complaints, Valet Parking Problems, Private Parking Lot Complaints, Abandoned Vehicles - Private Tow, Illegal Yard Parking, Illegal Parking, Abandoned Bicycle, Abandoned Bicycles, Bicycle Racks / Bicycle Parking, Municipal Lots</dd>
+<dt><strong>Sanitation / streets</strong></dt><dd>Requests for Street Cleaning, Improper Storage of Trash (Barrels), Missed Trash/Recycling/Yard Waste/Bulk Item, CE Collection, Needle Pickup, Request for Recycling Cart, Graffiti Removal, Recycling Cart Return, Empty Litter Basket, PWD Graffiti, Overflowing or Un-kept Dumpster, Trash on Vacant Lot, Request for Litter Basket Installation, Litter Basket Maintenance, Recycling Cart Inquiry, Big Buildings Recycling (INTERNAL), Schedule a Bulk Item Pickup, Schedule a Bulk Item Pickup SS, Mattress_Pickup, Illegal Dumping, Litter &amp; Debris, Improper Trash Storage, Trash Placed Out Early, Overflowing Trash, Illegal Graffiti, Park Litter &amp; Debris, Park Overflowing Trash Can, Park Graffiti, Student Move-In (Trash Collection), Missed Waste Pick-up, Illegal Dumping or Disposal, Broken Public Waste Receptacle, Code Enforcement Collection, Request New Public Waste Receptacle, Construction Debris, Illegally Blocked Sidewalk</dd>
+<dt><strong>Housing / ISD</strong></dt><dd>Unsatisfactory Living Conditions, Pest Infestation - Residential, Unsanitary Conditions - Establishment, Unsanitary Conditions - Food, Unsanitary Conditions - Employees, Bed Bugs, Squalid Living Conditions, Lead, Occupying W/Out A Valid CO/CI, Mice Infestation - Residential, Heat - Excessive  Insufficient, Chronic Dampness/Mold, Maintenance Complaint - Residential, No Utilities Residential - Water, No Utilities Residential - Electricity, No Utilities Residential - Gas, Rental Unit Delivery Conditions, Insufficient Heat, No Building Permit or Violation of Permit, Building Maintenance Violations, Building Contractor Complaint, Unsanitary Conditions at Establishment, ISD Emergency Response, Unsafe Structure, Unsatisfactory Utilities - (Electrical, Plumbing) - Res, Adjoining Property Construction, ISD Other, Illegal Use and Occupancy of Property, No Utilities (Electrical, Gas, Water), Exterior Complaint - Residential, Short Term Rental, Illegal Rooming House, Overcrowding, Lead Paint, Work w/out Permit, Building Inspection Request, Unsatisfactory Utilities - Electrical  Plumbing</dd>
+<dt><strong>Parks / trees</strong></dt><dd>Tree Maintenance Requests, Ground Maintenance, Equipment Repair, New Tree Requests, Tree Emergencies, Parks Lighting/Electrical Issues, Park Improvement Requests, Parks General Request, Tree in Park, Cemetery Maintenance Request, Planting, Capital Improvement Long Term, Fallen Tree or Branches, Park Groundskeeping, Tree or Stump Removal, Broken Park Equipment, Park Light Outage, Park Suggestions, Pruning Request, Planting Request, Ballfield Issue, Cemetery Maintenance, Locked Gates</dd>
+<dt><strong>Lights / signs</strong></dt><dd>Sign Repair, Traffic Signal Inspection, Street Light Outages, New Sign  Crosswalk or Pavement Marking, Missing Sign, Requests for Traffic Signal Studies or Reviews, Street Light Knock Downs, Traffic Signal Repair, Illegal Posting of Signs, Sign Shop WO, Street Light Longterm Repair, HP Sign Application New, Street Light Outage, Street Light Other, Street Light Knockdown, General Lighting Request, StreetLight Pole WO, Install New Lighting, Upgrade Existing Lighting, Traffic Signal Request, Missing / Knocked Down Sign, Unauthorized Signage, New / Modified Sign Request, Install New Signal, Request New Markings, Traffic Signal Knockdown, Crosswalk Maintenance, Street Light Electrical Safety, Road Marking Maintenance, Request New Crosswalk, Damaged/Faded Sign, Knocked Down Sign</dd>
+<dt><strong>Animals</strong></dt><dd>Pick up Dead Animal, Rodent Activity, Animal Generic Request, Animal Noise Disturbances, Domestic Animal Issue, Wild Animal Issue, Dead Animal General, Park Dead Animal, Lost Pet, Rat Activity</dd>
+<dt><strong>Snow</strong></dt><dd>Request for Snow Plowing, Misc. Snow Complaint, Request for Snow Plowing (Emergency Responder), City/State Snow Issues, Snow/Ice Control, Snow Plowing, Emergency Responder Snow Plowing, Unshoveled Sidewalk</dd>
+<dt><strong>Fire / CO</strong></dt><dd>Carbon Monoxide, Fire in Food Establishment, Fire Department Request, Smoke / Carbon Monoxide Detector, Fire or Flood in Food Establishment</dd>
+<dt><strong>Road defects</strong></dt><dd>Request for Pothole Repair, Sidewalk Repair (Make Safe), Sidewalk Repair, Sidewalk Cover / Manhole, Pothole Repair (Internal), BWSC Pothole, Highway Maintenance, Sidewalk Repair (Internal), Roadway Repair, Pothole, Missing Manhole Cover</dd>
+</dl></details>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

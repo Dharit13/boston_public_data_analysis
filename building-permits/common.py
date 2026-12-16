@@ -25,7 +25,7 @@ ZIP_NEIGHBORHOOD = {
     "02118": "South End",
     "02119": "Roxbury",
     "02120": "Mission Hill / Roxbury",
-    "02121": "Roxbury / Dorchester",
+    "02121": "Dorchester",
     "02122": "Dorchester",
     "02124": "Dorchester",
     "02125": "Dorchester",

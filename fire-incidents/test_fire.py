@@ -20,7 +20,8 @@ class FireAudit(unittest.TestCase):
         cls.loss = load("fire_issues_loss")
 
     def test_zip_only_and_rollups(self):
-        self.assertEqual(fire.area_for_zip("02121"), "Dorchester")
+        self.assertEqual({z for z in fire.ZIP_NEIGHBORHOOD if fire.area_for_zip(z) == "Dorchester"},
+                         {"02121", "02122", "02124", "02125"})
         for value in ("99999", "", "02138"):
             self.assertEqual(fire.area_for_zip(value), "")
         self.assertEqual(self.stats["y2024"]["n"], 59890)
@@ -67,6 +68,19 @@ class FireAudit(unittest.TestCase):
         self.assertEqual(self.stats["y2025_span"]["n"], periods[0]["n"])
         self.assertEqual(sum(r["n"] for r in self.stats["recent_months"]), sum(r["n"] for r in periods))
 
+    def test_2026_zip_exclusions_reconcile(self):
+        current = self.stats["recent_periods"][-1]
+        excluded = self.stats["unmapped_2026"]
+        self.assertEqual(excluded, {"n": 920, "fires": 50, "loss": 439000, "zero_zip": 725})
+        self.assertEqual(current["source"], current["n"] + excluded["n"])
+        self.assertEqual(current["fires"] + excluded["fires"], 2384)
+        self.assertEqual(current["loss"] + excluded["loss"], 145796986)
+
+    def test_transition_flags_include_non_specific_codes(self):
+        flags = self.stats["transition_1xx"]
+        self.assertEqual(sum(r["n"] for r in flags), self.stats["recent_periods"][1]["fires"])
+        self.assertIn({"code": "135", "description": "Aircraft Emergency", "n": 1}, flags)
+
     def test_large_estimate_retained_and_disclosed(self):
         self.assertEqual(fire.parse_money("$100,000,000"), 100000000)
         current = self.stats["recent_periods"][-1]
@@ -74,6 +88,11 @@ class FireAudit(unittest.TestCase):
         self.assertEqual(current["largest_loss"], 110000000)
         self.assertEqual(current["largest_date"], "2026-06-14")
         self.assertEqual(current["loss"] - current["largest_loss"], 35357986)
+        summary = (HERE / "boston-fire-summary.md").read_text()
+        for title in ("Summary", "2025 and 2026", "Fire types and loss"):
+            section = summary.split(f"\n## {title}\n", 1)[1].split("\n## ", 1)[0]
+            for figure in ("$110.00M", "$145.36M", "75.7%", "$35.36M"):
+                self.assertIn(figure, section)
 
     def test_dollar_charts_retain_exact_values(self):
         data = (HERE.parent / "docs/fire/data.js").read_text()

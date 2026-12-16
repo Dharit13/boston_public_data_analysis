@@ -43,6 +43,46 @@ class PermitsTest(unittest.TestCase):
         self.assertEqual(data["y2026_ytd"]["per_day"], 0.5)
         self.assertEqual(data["y2026_ytd"]["without_certificates"], 75)
 
+    def test_repeated_values_are_a_scenario_after_permit_deduplication(self):
+        self.src.write_text(
+            "permitnumber,issued_date,declared_valuation,permittypedescr,property_id\n"
+            "A,2025-01-01,10.01,Certificate of Occupancy,1\n"
+            "A,2025-01-01,10.01,Certificate of Occupancy,1\n"
+            "B,2025-02-02,10.01,Certificate of Occupancy,1\n"
+            "C,2025-01-03,10.01,Certificate of Occupancy,1\n"
+            "D,2025-01-04,10.01,Certificate of Occupancy,2\n"
+            "E,2025-01-05,10.02,Certificate of Occupancy,1\n"
+            "F,2025-01-06,10.01,Certificate of Occupancy,\n"
+            "G,2025-01-07,10.01,Certificate of Occupancy,\n"
+            "H,2025-01-08,10.01,Building,1\n"
+            "I,2024-01-08,10.01,Certificate of Occupancy,1\n"
+            "J,2025-01-09,0,Certificate of Occupancy,1\n"
+            "K,2025-01-10,0,Certificate of Occupancy,1\n"
+        )
+        rows, qa = load_permits(self.src)
+        stats = briefing_from_rows(rows, [], qa)
+        check = qa["certificate_sensitivity_2025"]
+        self.assertEqual((check["groups"], check["certificates"]), (1, 3))
+        self.assertEqual(check["difference"], 20.02)
+        self.assertEqual(check["scenario_total"], 60.07)
+        self.assertEqual(check["examples"], [{"ids": ["A", "B", "C"], "amount": 10.01}])
+        self.assertEqual(stats["y2025"]["valuation"], 80.09)
+        self.assertEqual(stats["y2025"]["n"], 10)
+
+    def test_flagged_permit_uses_its_own_year_and_exact_cents(self):
+        self.src.write_text(
+            "permitnumber,issued_date,declared_valuation,permittypedescr\n"
+            "X,2022-01-02,1000000000,Electrical Permit\n"
+            "Y,2022-02-01,500000.31,Certificate of Occupancy\n"
+            "Z,2022-02-03,-0.02,Amendment\n"
+            "A,2023-02-01,1750.61,Electrical Permit\n"
+        )
+        _, qa = load_permits(self.src)
+        large, negative = qa["review_values"]
+        self.assertEqual(large["year_total"], 1000500000.29)
+        self.assertEqual(large["year_excluding"], 500000.29)
+        self.assertEqual(negative["year_excluding"], 1000500000.31)
+
     def test_release(self):
         d = json.loads(
             (Path(__file__).parent / "outputs/permits_stats.json").read_text()
@@ -56,7 +96,16 @@ class PermitsTest(unittest.TestCase):
         self.assertEqual(d["quality"]["permit_duplicates"], 13)
         self.assertEqual(d["quality"]["repeated_permit_ids"], 10)
         self.assertEqual(d["quality"]["negative_valuations"], 5)
+        scenario = d["quality"]["certificate_sensitivity_2025"]
+        self.assertEqual((scenario["groups"], scenario["certificates"]), (51, 102))
+        self.assertEqual(scenario["difference"], 552909478)
+        self.assertEqual(scenario["scenario_total"], 11914365988.46)
+        flagged = {r["id"]: r for r in d["quality"]["review_values"]}
+        self.assertEqual(flagged["PL1407060"]["year_excluding"], 14531939203.86)
+        self.assertEqual(flagged["PL1407060"]["year_total"], 16631939203.86)
         self.assertEqual(d["y2025"]["n"], 36774)
+        areas = {row["label"]: row["value"] for row in d["neighborhoods_2025"]}
+        self.assertEqual(areas["Dorchester"], 5740)
         self.assertAlmostEqual(d["y2025"]["valuation"], 12467275466.46)
         self.assertAlmostEqual(d["y2025"]["without_certificates"], 5673082649.15)
         self.assertEqual(d["vs_2019"]["without_certificates_pct"], -24.2)
@@ -134,11 +183,18 @@ class PermitsTest(unittest.TestCase):
             ("12,467,275,466.46", "$12.47B"),
             ("53,405,833.94", "$53.41M"),
             ("87,800,000.00", "$87.80M"),
+            ("552,909,478.00", "$552.91M"),
+            ("14,531,939,203.86", "$14.53B"),
             ("13,513,200,435.28", "$13.51B"),
         ]:
             self.assertIn(f'title="${exact}">{short}</data>', page)
             self.assertIn(short, summary)
             self.assertNotIn(f"${exact}", summary)
+        for text in (page, summary):
+            for label in ("33.5%", "12.6%", "7.4%", "4.4%", "COO1723512", "COO1746817"):
+                self.assertIn(label, text)
+            self.assertIn("−0.0004%", text)
+            self.assertNotIn("−0.000%", text)
         self.assertNotIn("billions of dollars", page)
         self.assertNotIn("millions of dollars", page)
 

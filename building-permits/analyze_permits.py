@@ -17,6 +17,7 @@ ZBA_ID = "0f0fa8c2-87ba-45d6-a876-0d177dd02512"
 COMPLETE_YEARS = list(range(2012, 2026))
 YEAR_MIN = 2006
 YEAR_MAX = 2026
+BILLION_CENTS = 100_000_000_000
 
 OCC_LABEL = {
     "1-2FAM": "1–2 family",
@@ -96,10 +97,30 @@ def _in_span(dt) -> bool:
     return YEAR_MIN <= dt.year <= YEAR_MAX
 
 
+def _certificate_sensitivity(groups, total_cents):
+    """Keep one positive declaration per property/amount group as a scenario only."""
+    repeated = sorted(
+        ((amount, sorted(ids)) for (_, amount), ids in groups.items() if len(ids) > 1),
+        key=lambda item: (-item[0], item[1]),
+    )
+    difference = sum(amount * (len(ids) - 1) for amount, ids in repeated)
+    return {
+        "groups": len(repeated),
+        "certificates": sum(len(ids) for _, ids in repeated),
+        "difference": difference / 100,
+        "scenario_total": (total_cents - difference) / 100,
+        "examples": [
+            {"ids": ids, "amount": amount / 100} for amount, ids in repeated[:2]
+        ],
+    }
+
+
 def load_permits(path: Path) -> tuple[list[dict], dict]:
     quality = Counter()
     seen = {}
     repeated = set()
+    totals = Counter()
+    certificates = defaultdict(list)
     first = last = None
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
         for raw in csv.DictReader(handle):
@@ -133,6 +154,12 @@ def load_permits(path: Path) -> tuple[list[dict], dict]:
                 "neighborhood": ZIP_NEIGHBORHOOD.get(zip5, ""),
                 "ward": strip_null(raw.get("ward", "")),
             }
+            if (
+                dt.year == 2025
+                and item["type"] == "Certificate of Occupancy"
+                and value > 0
+            ):
+                item["property_id"] = strip_null(raw.get("property_id"))
             if number in seen:
                 if seen[number] != item:
                     raise ValueError(f"Conflicting permit records for {number}")
@@ -140,22 +167,30 @@ def load_permits(path: Path) -> tuple[list[dict], dict]:
                 quality["permit_duplicates"] += 1
                 continue
             seen[number] = item
+            totals[dt.year] += value
+            if item.get("property_id"):
+                certificates[item["property_id"], value].append(number)
             quality["permit_kept"] += 1
             if value < 0:
                 quality["negative_valuations"] += 1
-            if value >= 100_000_000_000:
+            if value >= BILLION_CENTS:
                 quality["billion_plus_valuations"] += 1
     out = dict(quality)
     out["repeated_permit_ids"] = len(repeated)
+    out["certificate_sensitivity_2025"] = _certificate_sensitivity(
+        certificates, totals[2025]
+    )
     out["review_values"] = [
         dict(
             id=number,
             year=item["year"],
             amount=item["valuation"] / 100,
+            year_total=totals[item["year"]] / 100,
+            year_excluding=(totals[item["year"]] - item["valuation"]) / 100,
             kind=item["type"],
         )
         for number, item in sorted(seen.items())
-        if item["valuation"] < 0 or item["valuation"] >= 100_000_000_000
+        if item["valuation"] < 0 or item["valuation"] >= BILLION_CENTS
     ]
     if first is not None and last is not None:
         out["permit_min"] = first.date().isoformat()

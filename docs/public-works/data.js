@@ -325,7 +325,7 @@ window.PW = {
       {
         "label": "Tickets",
         "data": [
-          10541,
+          12524,
           4933,
           4402,
           4399,
@@ -405,7 +405,7 @@ window.PW = {
       {
         "label": "Open tickets",
         "data": [
-          21986,
+          26960,
           8131,
           7778,
           7622,

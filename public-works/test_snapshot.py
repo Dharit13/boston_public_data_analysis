@@ -61,8 +61,19 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(quality["citation_exact_dup"], 1)
         self.assertEqual(quality["multiple_case_ids"], 1)
         self.assertEqual(quality["multiple_years"], 1)
+        self.assertEqual(quality["extra_cases_by_year"], {"2025": 1, "2026": 1})
         t = next(t for t in tickets if t["ticket"] == "T1")
         self.assertEqual((t["year"], t["status"], t["fine"]), (2025, "Closed", 65))
+
+    def test_zip_grouping_only_changes_ticket_areas(self):
+        source = (FIX / "pw_citations_sample.csv").read_text().replace("02122", "02121")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tickets.csv"
+            path.write_text(source)
+            tickets, _, _ = load_citations(path)
+        self.assertEqual(next(t for t in tickets if t["ticket"] == "T1")["neighborhood"], "Dorchester")
+        zones, _ = load_workzones(FIX / "pw_workzones_sample.csv")
+        self.assertEqual({z["neighborhood"] for z in zones if z["street"] == "Pine"}, {"Roxbury"})
 
     def test_saved_release_and_311_values(self):
         root = Path(__file__).resolve().parent
@@ -80,6 +91,11 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(data["quality"]["citation_tickets"], 825387)
         self.assertEqual(data["quality"]["citation_raw"], 938064)
         self.assertEqual(data["quality"]["multiple_case_ids"], 155)
+        self.assertEqual(data["quality"]["multiple_years"], 17)
+        extra = data["quality"]["extra_cases_by_year"]
+        self.assertEqual((sum(extra.values()), extra["2025"], extra["2026"]), (170, 14, 41))
+        self.assertEqual(data["neighborhoods_2025"][0], {"label": "Dorchester", "value": 12524})
+        self.assertEqual(data["open_caseload"]["neighborhoods"][0], {"label": "Dorchester", "value": 26960})
         self.assertEqual(data["y2025"]["n"], 63226)
         self.assertEqual(data["quality"]["citation_max"], "2026-12-15")
         self.assertEqual(data["y2026_ytd"]["n"], 62789)

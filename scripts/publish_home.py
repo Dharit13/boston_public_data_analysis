@@ -11,6 +11,22 @@ from briefing import amount_html, amount_text, money
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# The second route for each briefing opens the evidence behind its main caveat.
+QUALITY_NOTES = {
+    "earnings": ("checks", "Gross pay and component differences"),
+    "fire": ("recent", "Reporting gaps and the largest loss estimate"),
+    "crime": ("notes", "Unusually low daily report counts"),
+    "311": ("department", "Which requests count toward the on-time rate"),
+    "vision-zero": ("modes", "How the City counts fatal incidents"),
+    "building-permits": (
+        "values-detail",
+        "Repeated estimates and unusual permit values",
+    ),
+    "food-safety": ("summary", "How administrative events affect the failure rate"),
+    "public-works": ("quality", "Ticket identifiers linked to several cases"),
+}
+
+
 def load(project, filename):
     return json.loads((ROOT / project / "outputs" / (filename + ".json")).read_text())
 
@@ -46,14 +62,14 @@ def briefings():
             "fire",
             "Fire incidents",
             f"Latest partial period · {day(recent_fire['first'])} – {day(recent_fire['last'])}",
-            f"In 2024, {fire['fires']:,} of {fire['n']:,} primary incidents were fires. The 2025 and 2026 files have gaps.",
+            f"In 2024, {fire['fires']:,} of {fire['n']:,} primary incidents in mapped ZIP codes were fires. The 2025 and 2026 files have gaps.",
         ),
         (
             "crime-incidents",
             "crime",
             "Police reports",
             f"Reports through {day(crime['y2026_ytd']['through'])}",
-            f"The 2025 files contain {crime['y2025']['n']:,} distinct report IDs and {crime['shootings']['by_year'][-1]['n']:,} shooting victims. A possible gap affects the March 2024 data.",
+            f"The 2025 files contain {crime['y2025']['n']:,} distinct report IDs and {crime['shootings']['by_year'][-1]['n']:,} shooting victims. Report counts were unusually low on {len(crime['quality']['low_days_2024'])} days in 2024.",
         ),
         (
             "311-service-requests",
@@ -66,8 +82,8 @@ def briefings():
             "vision-zero",
             "vision-zero",
             "Vision Zero",
-            f"Dispatches through {day(vision['date_span']['crashes']['max'])} · Last death recorded {day(vision['date_span']['fatalities']['max'])}",
-            f"Boston recorded {vision['y2025']['n']:,} crash dispatches and {vision['deaths_2025']} traffic deaths in 2025. The two files cover different populations.",
+            f"Dispatches through {day(vision['date_span']['crashes']['max'])} · Last fatal incident {day(vision['date_span']['fatalities']['max'])}",
+            f"Boston recorded {vision['y2025']['n']:,} crash dispatches and {vision['fatal_incidents_2025']} fatal incidents in 2025. Each incident counts once, regardless of the number of people involved.",
         ),
         (
             "building-permits",
@@ -88,7 +104,7 @@ def briefings():
             "public-works",
             "Public Works",
             f"Ticket records through {day(pw['quality']['citation_max'])}",
-            f"The earliest status date places {pw['y2025']['n']:,} non-void tickets in 2025. Across all years, {pw['open_caseload']['n']:,} tickets were open at extraction.",
+            f"The first recorded status places {pw['y2025']['n']:,} non-void tickets in 2025. Across all years, {pw['open_caseload']['n']:,} tickets were open at extraction.",
         ),
     ]
 
@@ -98,11 +114,16 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     cards = []
+    notes = []
     rows = []
     for project, slug, title, coverage, text in briefings():
         cards.append(
             f'<a class="home-card" href="{slug}/"><h2>{escape(title)}</h2>\n'
             f"<p>{amount_html(text)}</p><small>{escape(coverage)}</small></a>"
+        )
+        tab, note = QUALITY_NOTES[slug]
+        notes.append(
+            f'<li><a href="{slug}/#tab={tab}"><strong>{escape(title)}</strong> {escape(note)}</a></li>'
         )
         (summary,) = (ROOT / project).glob("boston-*-summary.md")
         rows.append(
@@ -125,10 +146,16 @@ def main():
 <main class="wrap">
 <h1>Boston public data analysis</h1>
 <p class="subtitle">Eight briefings from City of Boston open data · Data downloaded {day(downloaded)}</p>
-<p>The findings use full years. Each card shows the latest records available. The briefings show partial 2026 figures separately.</p>
+<p>Annual comparisons use full years. The dates on each card show where the files end. Each briefing explains gaps and partial periods.</p>
 <div class="home-cards">
 {chr(10).join(cards)}
 </div>
+<section aria-labelledby="quality">
+<h2 id="quality">Data quality notes</h2>
+<ul class="quality-links">
+{chr(10).join(notes)}
+</ul>
+</section>
 <p class="sources"><a href="https://github.com/Dharit13/boston_public_data_analysis">Methods, source files and tests</a> · <a href="https://data.boston.gov/">Analyze Boston</a></p>
 </main>
 </body>

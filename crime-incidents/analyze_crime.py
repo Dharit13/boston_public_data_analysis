@@ -8,7 +8,9 @@ import json
 import os
 import re
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 from pathlib import Path
+from statistics import median
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("BOSTON_ANALYSIS_OUT", HERE / "outputs"))
@@ -480,6 +482,23 @@ def load_guns() -> dict:
     return {"span": {"min": dmin, "max": dmax}, "last_row": last_row, "by_year": {str(y): v for y, v in sorted(by_year.items())}}
 
 
+def low_report_days(daily, first, last):
+    """Flag low dates against nearby matching weekdays without imputing counts."""
+    flags = []
+    offsets = [timedelta(weeks=w) for w in range(-4, 5) if w]
+    day = first
+    while day <= last:
+        neighbors = [day + delta for delta in offsets]
+        for required in [day, *neighbors]:
+            if required not in daily:
+                raise ValueError(f"Missing report date {required}. Review coverage before publishing.")
+        baseline = median(daily[d] for d in neighbors)
+        if daily[day] < baseline / 2:
+            flags.append({"date": day.isoformat(), "reports": daily[day], "median": baseline})
+        day += timedelta(days=1)
+    return flags
+
+
 def period_counts(reports, victims, shots, year, end_month):
     """Count like calendar windows in three sources without joining different units."""
     start = f"{year}-01-01"
@@ -548,9 +567,12 @@ def main() -> None:
         if r["n_offenses"] > 1:
             multi_year[r["year"]] += 1
 
-    # Three comparable six-day windows expose a persistent reporting gap.
-    march_days = Counter(int(r["date"][8:10]) for r in incidents if r["date"].startswith("2024-03-"))
-    march_windows = [sum(march_days[d] for d in range(start, start + 6)) for start in (1, 8, 15)]
+    # Count each distinct RMS ID once. Include four weeks beyond both year boundaries.
+    daily = Counter(date.fromisoformat(r["date"]) for r in incidents
+                    if "2023-12-04" <= r["date"] <= "2025-01-28")
+    low_days = low_report_days(daily, date(2024, 1, 1), date(2024, 12, 31))
+    march_windows = [sum(daily[date(2024, 3, d)] for d in range(start, start + 6))
+                     for start in (1, 8, 15)]
 
     date_max_2026 = max((r["month"] or 0 for r in incidents if r["year"] == 2026), default=0)
 
@@ -819,7 +841,8 @@ def main() -> None:
             "unique_incidents": len(incidents),
             "multi_offense_incidents": sum(multi_year.values()),
             "march_2024_windows": march_windows,
-            "note": "2015 starts 15 Jun. 2015–2018 are offense-level. Possible undercoverage on March 8–13, 2024. 2026 is partial.",
+            "low_days_2024": low_days,
+            "note": "2015 starts 15 Jun. 2015–2018 are offense-level. Unusually low report counts on February 5 and March 8–14, 2024. 2026 is partial.",
         },
         "date_span": {
             "min_year": min(years_all),

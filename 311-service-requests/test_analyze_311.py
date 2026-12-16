@@ -26,6 +26,25 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual((district["eligible"], district["overdue_pct"]), (2, 50.0))
         self.assertEqual(stats["y2025"]["n"], 5)
 
+    def test_later_closures_count_only_eligible_cases_in_boston_time(self):
+        rows = [
+            legacy(1, flag="OVERDUE", close="2026-01-01 04:00:00+00"),
+            legacy(2, flag="OVERDUE", close="2026-01-01 05:00:00+00"),
+            legacy(3, target="", close="2026-01-02 08:00:00"),
+            legacy(4, "Open", "OVERDUE", close=""),
+        ]
+        sla = briefing_from_rows(rows, {})["on_time_2025"]
+        self.assertEqual((sla["eligible"], sla["eligible_closed_later_year"]), (2, 1))
+
+    def test_clock_sensitivity_respects_explicit_offsets_and_year_boundaries(self):
+        rows = [
+            unify_new({"case_id": "A", "open_date": "2026-04-01 02:00:00"}),
+            unify_new({"case_id": "B", "open_date": "2026-04-01 02:00:00+00"}),
+            unify_new({"case_id": "C", "open_date": "2026-01-01 03:00:00"}),
+        ]
+        sensitivity = briefing_from_rows(rows, {})["transition"]["new_2026_clock"]
+        self.assertEqual(sensitivity, {"changed_dates": 2, "changed_months": 2, "changed_years": 1})
+
     def test_empty_denominator_and_source_flag_disagreement(self):
         stats = briefing_from_rows([legacy(1, "Open", "OVERDUE", close="")], {})
         self.assertIsNone(stats["on_time_2025"]["ontime_pct"])
@@ -90,6 +109,10 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(data["quality"]["new_2025"], 4129)
         self.assertEqual(data["transition"]["new_before_october_2025"], 957)
         self.assertEqual(sla["eligible"], 187544)
+        self.assertEqual(sla["eligible_closed_later_year"], 3905)
+        self.assertEqual(sum(r["eligible_closed_later_year"] for r in data["district_profile_2025"]), 3905)
+        self.assertEqual(data["transition"]["new_2026_clock"],
+                         {"changed_dates": 2197, "changed_months": 62, "changed_years": 0})
         self.assertEqual(sla["overdue"], 22956)
         self.assertEqual(sla["flag_disagreements"], 0)
         self.assertEqual(data["overlap_311"]["y2025_snow_family"], 7297)

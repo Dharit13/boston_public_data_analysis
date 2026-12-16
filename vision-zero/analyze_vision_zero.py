@@ -24,7 +24,8 @@ MODE_ORDER = ["Motor vehicle", "Pedestrian", "Bicycle", "Other"]
 QUALITY_NOTE = (
     "Dispatch timestamps and fatality records use Boston local dates. "
     "Boston EMS changed motor vehicle case identification in June 2024. "
-    "Fatality records have separate jurisdictional exclusions. "
+    "The fatality file counts each incident once, regardless of how many people were involved. "
+    "It has separate jurisdictional exclusions. "
     "Keep the two series separate and treat 2026 as partial."
 )
 
@@ -33,12 +34,20 @@ def mode_of(raw: str) -> str:
     return MODE_LABEL.get(strip_null(raw).lower(), "Other")
 
 
+def street_label(value: str) -> str:
+    # Match the whole name only. Ramps and direction-specific facilities stay separate.
+    label = " ".join(html.unescape(strip_null(value)).split()).title()
+    if label in {"I93", "I-93", "I 93", "I93 Null", "Interstate 93 Null"}:
+        return "Interstate 93"
+    return label
+
+
 def street_of(street: str, xstreet1: str, xstreet2: str) -> str:
-    named = html.unescape(strip_null(street)).title()
+    named = street_label(street)
     if named:
         return named
-    a = html.unescape(strip_null(xstreet1)).title()
-    b = html.unescape(strip_null(xstreet2)).title()
+    a = street_label(xstreet1)
+    b = street_label(xstreet2)
     if a and b:
         return f"{a} & {b}"
     return a or b
@@ -56,6 +65,7 @@ def _unify(raw: dict, ts_field: str) -> dict | None:
         "weekday": dt.weekday(),
         "mode": mode_of(raw.get("mode_type", "")),
         "location_type": strip_null(raw.get("location_type")),
+        "street_original": strip_null(raw.get("street")).title(),
         "street": street_of(
             raw.get("street", ""),
             raw.get("xstreet1", ""),
@@ -143,19 +153,21 @@ def _span(rows: list[dict]) -> dict:
     return {"min": min(dates) if dates else "", "max": max(dates) if dates else ""}
 
 
-def briefing_from_rows(crashes: list[dict], deaths: list[dict], quality: dict) -> dict:
+def briefing_from_rows(
+    crashes: list[dict], fatal_incidents: list[dict], quality: dict
+) -> dict:
     y2019 = [r for r in crashes if r["year"] == 2019]
     y2020 = [r for r in crashes if r["year"] == 2020]
     y2025 = [r for r in crashes if r["year"] == 2025]
     y2026 = [r for r in crashes if r["year"] == 2026]
     crash_years = _count_by(crashes, lambda r: r["year"])
-    death_years = _count_by(deaths, lambda r: r["year"])
-    years_for_by = sorted(set(COMPLETE_YEARS) | set(crash_years) | set(death_years))
+    fatal_years = _count_by(fatal_incidents, lambda r: r["year"])
+    years_for_by = sorted(set(COMPLETE_YEARS) | set(crash_years) | set(fatal_years))
     by_year = [
         {
             "year": y,
             "crashes": crash_years[y],
-            "deaths": death_years[y],
+            "fatal_incidents": fatal_years[y],
         }
         for y in years_for_by
         if y >= 2015
@@ -181,7 +193,7 @@ def briefing_from_rows(crashes: list[dict], deaths: list[dict], quality: dict) -
 
     return {
         "quality": quality_out,
-        "date_span": {"crashes": _span(crashes), "fatalities": _span(deaths)},
+        "date_span": {"crashes": _span(crashes), "fatalities": _span(fatal_incidents)},
         "years": COMPLETE_YEARS,
         "by_year": by_year,
         "stacked": stacked,
@@ -189,10 +201,10 @@ def briefing_from_rows(crashes: list[dict], deaths: list[dict], quality: dict) -
         "y2020": _year_slice(y2020, 2020),
         "y2025": _year_slice(y2025, 2025),
         "y2026_ytd": _year_slice(y2026, 2026),
-        "deaths_2019": sum(1 for r in deaths if r["year"] == 2019),
-        "deaths_2020": sum(1 for r in deaths if r["year"] == 2020),
-        "deaths_2025": sum(1 for r in deaths if r["year"] == 2025),
-        "deaths_2026_ytd": sum(1 for r in deaths if r["year"] == 2026),
+        "fatal_incidents_2019": fatal_years[2019],
+        "fatal_incidents_2020": fatal_years[2020],
+        "fatal_incidents_2025": fatal_years[2025],
+        "fatal_incidents_2026_ytd": fatal_years[2026],
         "hour_2025": [
             _count_by(y2025, lambda r: r["hour"]).get(h, 0) for h in range(24)
         ],
@@ -203,22 +215,32 @@ def briefing_from_rows(crashes: list[dict], deaths: list[dict], quality: dict) -
             _count_by(y2025, lambda r: r["month"]).get(m, 0) for m in range(1, 13)
         ],
         "modes_2025": _top(_count_by(y2025, lambda r: r["mode"]), 8),
-        "deaths_modes_2025": _top(
-            _count_by([r for r in deaths if r["year"] == 2025], lambda r: r["mode"]),
-            8,
-        ),
-        "deaths_modes": _top(
+        "fatal_modes_2025": _top(
             _count_by(
-                [r for r in deaths if r["year"] in COMPLETE_YEARS], lambda r: r["mode"]
+                [r for r in fatal_incidents if r["year"] == 2025], lambda r: r["mode"]
             ),
             8,
+        ),
+        "fatal_modes": _top(
+            _count_by(
+                [r for r in fatal_incidents if r["year"] in COMPLETE_YEARS],
+                lambda r: r["mode"],
+            ),
+            8,
+        ),
+        "i93_labels_2025": dict(
+            Counter(
+                r["street_original"] or "Cross street"
+                for r in y2025
+                if r["street"] == "Interstate 93"
+            )
         ),
         "streets_2025": _top(_count_by(y2025, lambda r: r["street"]), 12),
         "location_2025": _top(_count_by(y2025, lambda r: r["location_type"]), 8),
         "vs_2019": {
             "crashes_pct": round(100.0 * (n25 - n19) / n19, 1) if n19 else 0.0,
-            "deaths_2019": sum(1 for r in deaths if r["year"] == 2019),
-            "deaths_2025": sum(1 for r in deaths if r["year"] == 2025),
+            "fatal_incidents_2019": fatal_years[2019],
+            "fatal_incidents_2025": fatal_years[2025],
         },
     }
 
@@ -231,9 +253,9 @@ def main() -> None:
     print(f"fetch {fat_path.name}", flush=True)
     download_dump(FAT_ID, fat_path)
     crashes, cq = load_crashes(crash_path)
-    deaths, fq = load_fatalities(fat_path)
-    briefing = briefing_from_rows(crashes, deaths, {**cq, **fq})
-    if not crashes or not deaths or cq.get("crash_drop") or fq.get("fat_drop"):
+    fatal_incidents, fq = load_fatalities(fat_path)
+    briefing = briefing_from_rows(crashes, fatal_incidents, {**cq, **fq})
+    if not crashes or not fatal_incidents or cq.get("crash_drop") or fq.get("fat_drop"):
         raise ValueError("Empty input or invalid timestamps. Review source coverage.")
     (OUT / "vision_zero_stats.json").write_text(json.dumps(briefing, indent=2))
     print(
@@ -245,8 +267,8 @@ def main() -> None:
                 "y2020": briefing["y2020"],
                 "y2025": briefing["y2025"],
                 "y2026_ytd": briefing["y2026_ytd"],
-                "deaths_2019": briefing["deaths_2019"],
-                "deaths_2025": briefing["deaths_2025"],
+                "fatal_incidents_2019": briefing["fatal_incidents_2019"],
+                "fatal_incidents_2025": briefing["fatal_incidents_2025"],
                 "vs_2019": briefing["vs_2019"],
             },
             indent=2,

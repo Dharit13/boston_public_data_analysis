@@ -6,53 +6,91 @@
     "negative_valuations": 5,
     "permit_duplicates": 13,
     "repeated_permit_ids": 10,
+    "certificate_sensitivity_2025": {
+      "groups": 51,
+      "certificates": 102,
+      "difference": 552909478.0,
+      "scenario_total": 11914365988.46,
+      "examples": [
+        {
+          "ids": [
+            "COO1723512",
+            "COO1746817"
+          ],
+          "amount": 175826712.0
+        },
+        {
+          "ids": [
+            "COO1649895",
+            "COO1682023"
+          ],
+          "amount": 87800000.0
+        }
+      ]
+    },
     "review_values": [
       {
         "id": "A1530627",
         "year": 2023,
         "amount": 1308023100.0,
+        "year_total": 17662926266.12,
+        "year_excluding": 16354903166.12,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "A613433",
         "year": 2016,
         "amount": -250000.0,
+        "year_total": 8822435139.92,
+        "year_excluding": 8822685139.92,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "A687464",
         "year": 2017,
         "amount": -900000.0,
+        "year_total": 10869255026.81,
+        "year_excluding": 10870155026.81,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "A748553",
         "year": 2017,
         "amount": -1000000.0,
+        "year_total": 10869255026.81,
+        "year_excluding": 10870255026.81,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "A771335",
         "year": 2018,
         "amount": -40000.0,
+        "year_total": 10066262877.04,
+        "year_excluding": 10066302877.04,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "A781148",
         "year": 2018,
         "amount": -200000.0,
+        "year_total": 10066262877.04,
+        "year_excluding": 10066462877.04,
         "kind": "Amendment to a Long Form"
       },
       {
         "id": "PL1407060",
         "year": 2022,
         "amount": 2100000000.0,
+        "year_total": 16631939203.86,
+        "year_excluding": 14531939203.86,
         "kind": "Plumbing Permit"
       },
       {
         "id": "SF119339",
         "year": 2012,
         "amount": 1831615075.0,
+        "year_total": 5468218165.64,
+        "year_excluding": 3636603090.64,
         "kind": "Short Form Bldg Permit"
       }
     ],
@@ -665,7 +703,7 @@
   "neighborhoods_2025": [
     {
       "label": "Dorchester",
-      "value": 4776
+      "value": 5740
     },
     {
       "label": "Back Bay / Bay Village",

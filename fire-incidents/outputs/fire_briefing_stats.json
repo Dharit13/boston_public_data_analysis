@@ -269,6 +269,64 @@
       "largest_date": "2026-12-09"
     }
   ],
+  "unmapped_2026": {
+    "n": 920,
+    "fires": 50,
+    "loss": 439000.0,
+    "zero_zip": 725
+  },
+  "transition_1xx": [
+    {
+      "code": "111",
+      "description": "Room and Contents Fire",
+      "n": 11
+    },
+    {
+      "code": "111",
+      "description": "Structural Involvement",
+      "n": 2
+    },
+    {
+      "code": "113",
+      "description": "Confined Cooking / Appliance Fire",
+      "n": 73
+    },
+    {
+      "code": "131",
+      "description": "Vehicle Fire - Passenger",
+      "n": 2
+    },
+    {
+      "code": "132",
+      "description": "Vehicle Fire - Commercial",
+      "n": 2
+    },
+    {
+      "code": "135",
+      "description": "Aircraft Emergency",
+      "n": 1
+    },
+    {
+      "code": "141",
+      "description": "Vegetation / Grass Fire",
+      "n": 3
+    },
+    {
+      "code": "151",
+      "description": "Trash / Rubbish Fire",
+      "n": 5
+    },
+    {
+      "code": "154",
+      "description": "Dumpster / Other Outdoor Container Fire",
+      "n": 1
+    },
+    {
+      "code": "160",
+      "description": "Other Outside Fire",
+      "n": 3
+    }
+  ],
   "system_change": "2025-12-18",
   "jan_feb": {
     "2024": {

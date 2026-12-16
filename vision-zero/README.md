@@ -9,11 +9,15 @@ We downloaded the City's December 14, 2026 releases on December 16. The [manifes
 | City dataset | Local file | Unit |
 | --- | --- | --- |
 | [Crash records](https://data.boston.gov/dataset/vision-zero-crash-records) | `vision-zero-crashes.csv` | One recorded dispatch |
-| [Fatality records](https://data.boston.gov/dataset/vision-zero-fatality-records) | `vision-zero-fatalities.csv` | One recorded traffic death |
+| [Fatality records](https://data.boston.gov/dataset/vision-zero-fatality-records) | `vision-zero-fatalities.csv` | One recorded fatal incident |
 
 The analysis converts offset-aware timestamps to America/New_York before extracting all calendar fields. It checks for missing or unparseable dates. Annual comparisons cover 2015–2025. The 2026 files are incomplete and the two series have different last dates.
 
-The 2025 extract contains 3,412 dispatches. The busiest local hour began at 5 p.m. with 210 dispatches. The revised fatality file records 13 deaths, including 10 pedestrians. The files have different coverage. Boston EMS changed motor vehicle case identification in June 2024, and the fatality data have jurisdictional exclusions. The series cannot support a death rate per dispatch. Street counts lack exposure denominators.
+The 2025 extract contains 3,412 dispatches. The busiest local hour began at 5 p.m. with 210 dispatches. The City counts each fatal incident once regardless of the number of people involved. Of the 13 recorded fatal incidents in 2025, 10 had pedestrian mode (76.9%). These records cannot establish how many people died. The files have different coverage. Boston EMS changed motor vehicle case identification in June 2024, and the fatality data have jurisdictional exclusions. The series cannot support a fatal-incident rate per dispatch. Street counts lack exposure denominators.
+
+In 2025 the primary street field includes 106 records labeled Interstate 93 and 26 labeled I93. The location table combines them under Interstate 93 (132). Exact variants of the road name are standardized, including on cross streets. Ramp names and intersections remain separate. Dispatch locations can differ from crash locations.
+
+The derived JSON uses `fatal_incidents` for the annual counts, `fatal_incidents_YYYY` for individual years and `fatal_modes` for incident classifications. The original City filename is unchanged.
 
 ## Reproduce
 

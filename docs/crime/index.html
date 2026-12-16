@@ -21,9 +21,9 @@
 <div class="stat"><div class="stat-val">4,340</div><div class="stat-label">Reports mentioning shoplifting in 2025</div></div>
 </div>
 <p>The public police file contains 81,225 reports in 2025, a change of −6.8% from 2019. The separate shooting file recorded 190 victims in 2019 and 120 in 2025 (−36.8%). One shooting can injure several people. These two measures describe different events.</p>
-<p>From January through November, the report count rose from 74,987 in 2025 to 77,622 in 2026 (+3.5%). Recorded shooting victims fell from 114 to 107. The latest dates differ across files, so the comparison ends in November.</p>
-<p class="callout warn">Possible gap in the police records. March 8–13, 2024 has just 89 reports, compared with 1,267 on March 1–6 and 1,424 on March 15–20. The analysis keeps the reported values. Changes involving 2024 may reflect missing records.</p>
-<h3>Police report IDs by year · possible gap in 2024</h3><div class="chart-box"><canvas id="cVol" role="img" aria-label="Police report IDs by year · possible gap in 2024"></canvas></div>
+<p>From January through November, the report count rose from 74,987 in 2025 to 77,622 in 2026 (+3.5%). Sick or medical reports accounted for 1,841 of the 2,635 additional reports (69.9%). The change in total reports cannot establish a change in crime. The separate shooting file recorded 114 victims in those months in 2025 and 107 in 2026.</p>
+<p class="callout warn">On 8 dates in 2024, report counts fell below half the median for nearby matching weekdays. February 5 had 60 reports, March 8–13 had 89 combined and March 14 had 87. These low counts could reflect reporting gaps. The analysis keeps the published counts and makes no adjustment for possible omissions.</p>
+<h3>Police report IDs by year · possible gaps in 2024</h3><div class="chart-box"><canvas id="cVol" role="img" aria-label="Police report IDs by year · possible gaps in 2024"></canvas></div>
 <h3>Shooting victims by outcome</h3><div class="chart-box"><canvas id="cShootStack" role="img" aria-label="Shooting victims by outcome"></canvas></div>
 <p>In 2025, D4 South End recorded the most reports (12,771). B3 recorded the most shooting victims (37). District totals reflect reporting patterns and activity. Population, visitors and time spent in each area also affect comparisons.</p>
 </section>
@@ -206,7 +206,19 @@
 <p>The final recovery file row is dated 2026-12-15. The last two rows have no reported counts. The table uses the last date with data in each file. All four series exclude 2026 from annual comparisons.</p>
 <h2>How reports were counted</h2>
 <p>The RMS extracts contained 975,640 rows and 933,567 distinct report IDs, including partial 2015 and 2026. Of these, 31,269 IDs had more than one offense row. The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.</p>
-<p class="callout warn">Possible gap in the police records. March 8–13, 2024 has just 89 reports, compared with 1,267 on March 1–6 and 1,424 on March 15–20. The analysis keeps the reported values. Changes involving 2024 may reflect missing records.</p>
+<h2>Unusually low daily report counts in 2024</h2>
+<p>For each of the 366 days, we compared its report count with the median of the four preceding and four following occurrences of that weekday. This includes dates in late 2023 and early 2025 for days near the year boundaries. The table shows days below half the comparison median. This check cannot establish whether records are missing.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Weekday</th><th>Report IDs</th><th>Same-weekday median</th><th>Share of median</th></tr></thead><tbody>
+<tr><td>2024-02-05</td><td>Mon</td><td>60</td><td>197.5</td><td>30.4%</td></tr>
+<tr><td>2024-03-08</td><td>Fri</td><td>8</td><td>234.5</td><td>3.4%</td></tr>
+<tr><td>2024-03-09</td><td>Sat</td><td>13</td><td>206.0</td><td>6.3%</td></tr>
+<tr><td>2024-03-10</td><td>Sun</td><td>13</td><td>180.5</td><td>7.2%</td></tr>
+<tr><td>2024-03-11</td><td>Mon</td><td>16</td><td>234.5</td><td>6.8%</td></tr>
+<tr><td>2024-03-12</td><td>Tue</td><td>17</td><td>213.5</td><td>8.0%</td></tr>
+<tr><td>2024-03-13</td><td>Wed</td><td>22</td><td>214.5</td><td>10.3%</td></tr>
+<tr><td>2024-03-14</td><td>Thu</td><td>87</td><td>212.0</td><td>41.0%</td></tr>
+</tbody></table></div>
+<p class="callout warn">March 8–13, 2024 had 89 reports in six days. The same weekdays one week earlier (March 1–6) had 1,267 reports and one week later (March 15–20) had 1,424. All published reports remain in the annual totals.</p>
 <p>Reports and victims cannot establish staffing needs or quantify hours saved by redirecting calls. That requires dispatch records, assignment durations, eligibility rules and outcomes. Payroll is analyzed separately.</p>
 <p><a href="https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system">City RMS metadata and exclusions</a> · <a href="https://data.boston.gov/dataset/shootings">Shooting victim reports and publication delay</a> · <a href="https://data.boston.gov/dataset/shots-fired">Shots-fired reports and publication delay</a> · <a href="https://data.boston.gov/dataset/boston-police-department-firearm-recovery-counts">Daily recovery counts</a> · <a href="https://www.boston.gov/departments/analytics-team/data-boston-police-department">BPD definitions and dashboards</a> · <a href="https://dharit13.github.io/boston_public_data_analysis/earnings/">Employee earnings</a></p>
 </section>
