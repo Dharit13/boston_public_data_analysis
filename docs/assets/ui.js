@@ -49,9 +49,43 @@ function lineChart(id, labels, series, opts) {
   });
 }
 
+// Use the canvas font metrics to keep long axis labels within the plot on phones.
+// The underlying category labels stay intact for accessible data and tooltips.
+function wrapTick(ctx, label, width) {
+  const lines = [];
+  let line = "";
+  for (const word of String(label).split(/\s+/)) {
+    const next = line ? line + " " + word : word;
+    if (line && ctx.measureText(next).width > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = next;
+    }
+  }
+  lines.push(line);
+  return lines;
+}
+
 function barChart(id, labels, series, opts) {
   const ctx = document.getElementById(id);
   if (!ctx) return;
+  const horizontal = !!opts?.horizontal;
+  const ticks = {};
+  if (horizontal) {
+    const drawing = ctx.getContext("2d");
+    drawing.save();
+    drawing.font = "12px " + Chart.defaults.font.family;
+    const width = Math.max(100, Math.min(260, window.innerWidth * 0.33));
+    const lines = labels.map(label => wrapTick(drawing, label, width));
+    drawing.restore();
+    ticks.autoSkip = false;
+    ticks.callback = value => lines[value];
+    const rowHeight = 16 * Math.max(...lines.map(label => label.length)) + 8;
+    ctx.parentElement.style.minHeight = (56 + labels.length * rowHeight) + "px";
+  } else if (series.length > 4) {
+    ctx.parentElement.classList.add("tall");
+  }
   new Chart(ctx, {
     type: "bar",
     data: {
@@ -70,7 +104,7 @@ function barChart(id, labels, series, opts) {
       plugins: { legend: { display: series.length > 1 } },
       scales: {
         x: { stacked: !!(opts && opts.stacked), beginAtZero: true },
-        y: { stacked: !!(opts && opts.stacked), beginAtZero: true },
+        y: { stacked: !!opts?.stacked, beginAtZero: true, ticks, max: opts?.max },
       },
     },
   });
@@ -134,7 +168,7 @@ function applyTableSort(table) {
   const dir = table.dataset.sortDir === "desc" ? -1 : 1;
   const tbody = table.tBodies[0];
   if (!tbody || Number.isNaN(col)) return;
-  table._sorting = true;
+
   table.querySelectorAll("thead th").forEach((th, i) => {
     th.classList.toggle("sort-asc", i === col && dir === 1);
     th.classList.toggle("sort-desc", i === col && dir === -1);
@@ -160,21 +194,40 @@ function applyTableSort(table) {
     }
     return a.idx - b.idx;
   });
-  rows.forEach((r) => tbody.appendChild(r.tr));
-  table._sorting = false;
+  // A MutationObserver runs after the current stack. Do not enqueue mutations
+  // when rows are already ordered, including after the observer's own sort.
+  if (rows.some((row, index) => row.idx !== index)) {
+    tbody.replaceChildren(...rows.map(row => row.tr));
+  }
 }
 
 function bindSortableTables() {
+  if (!document.querySelector("table thead")) return;
   document.querySelectorAll(".tabs").forEach((tabs) => {
     if (tabs.nextElementSibling && tabs.nextElementSibling.classList.contains("sort-hint")) return;
     const hint = document.createElement("p");
     hint.className = "sort-hint";
-    hint.textContent = "Click any column header to sort. Click again to reverse (A→Z / low→high, then Z→A / high→low).";
+    hint.textContent = "Select a column heading to sort. Select again to reverse.";
     tabs.after(hint);
   });
   document.querySelectorAll("table").forEach((table) => {
     if (table.dataset.sortable === "1") return;
+    const viewport = document.createElement("div");
+    viewport.className = "table-scroll";
+    viewport.setAttribute("role", "region");
+    viewport.setAttribute("aria-label", table.caption?.textContent || "Scrollable table");
+    viewport.tabIndex = 0;
+    table.before(viewport);
+    viewport.append(table);
+    if (!table.tHead || !table.tBodies.length) return;
     table.dataset.sortable = "1";
+    table.querySelectorAll("thead th").forEach(th => th.tabIndex = 0);
+    table.addEventListener("keydown", (event) => {
+      if (event.target.matches("thead th") && ["Enter", " "].includes(event.key)) {
+        event.preventDefault();
+        event.target.click();
+      }
+    });
     table.addEventListener("click", (e) => {
       const th = e.target.closest("th");
       if (!th || !table.querySelector("thead").contains(th)) return;
@@ -188,7 +241,6 @@ function bindSortableTables() {
     const tbody = table.tBodies[0];
     if (tbody) {
       new MutationObserver(() => {
-        if (table._sorting) return;
         if (table.dataset.sortCol != null) applyTableSort(table);
       }).observe(tbody, { childList: true });
     }

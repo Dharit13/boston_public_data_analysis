@@ -1,0 +1,14 @@
+businessname,licenseno,result,resultdttm,violation,viol_level,violdesc,viol_status,city,zip
+Pizza,L1,HE_Fail,2019-05-01T12:00:00,13-2-304/402.11,*,Clean Cloths Hair Restraint,Fail,Boston,02108
+Pizza,L1,HE_Fail,2019-05-01T12:00:00,22-4-601/602.11,**,Food Contact Surfaces Clean,Fail,Boston,02108
+Pizza,L1,HE_Fail,2019-05-01T12:00:00,M-2-103.11,***,PIC Performing Duties,Fail,Boston,02108
+Cafe,L2,HE_Pass,2019-06-01T10:00:00,,,,,Boston,02119
+Cafe,L2,HE_Pass,2020-04-01T10:00:00,,,,,Boston,02119
+Deli,L3,HE_Fail,2025-02-01T11:00:00,13-2-304/402.11,*,Clean Cloths Hair Restraint,Fail,Boston,02119
+Deli,L3,HE_Fail,2025-02-01T11:00:00,22-4-601/602.11,**,Food Contact Surfaces Clean,Fail,Boston,02119
+Bakery,L4,HE_Pass,2025-07-01T09:00:00,,,,,Boston,02108
+Shop,L5,HE_Filed,2025-08-01T09:00:00,,,,,Boston,02134
+Walls,L9,HE_Fail,2025-09-01T09:00:00,21-1-3-304.14,*,Wiping Cloths Use Limitation,Fail,Boston,02119
+Food,L6,HE_Pass,2026-03-01T09:00:00,,,,,Boston,02130
+NoDate,L7,HE_Fail,,13-2-304/402.11,*,Clean Cloths Hair Restraint,Fail,Boston,02119
+Old,L8,HE_Pass,2012-03-15T09:00:00,,,,,Boston,02109

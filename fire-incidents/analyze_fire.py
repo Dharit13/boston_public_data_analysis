@@ -10,19 +10,13 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
+from itertools import chain
+from math import isfinite
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("BOSTON_ANALYSIS_OUT", HERE / "outputs"))
 DOWNLOADS = Path(os.environ.get("BOSTON_DATA_DIR", Path.home() / "Downloads"))
 OUT.mkdir(parents=True, exist_ok=True)
-
-BOSTON_ZIPS = {
-    "02108", "02109", "02110", "02111", "02113", "02114", "02115", "02116",
-    "02118", "02119", "02120", "02121", "02122", "02124", "02125", "02126",
-    "02127", "02128", "02129", "02130", "02131", "02132", "02134", "02135",
-    "02136", "02163", "02199", "02201", "02203", "02205", "02210", "02215",
-    "02222", "02283", "02284",
-}
 
 ZIP_NEIGHBORHOOD = {
     "02108": "Beacon Hill / Downtown",
@@ -60,21 +54,27 @@ ZIP_NEIGHBORHOOD = {
     "02222": "Financial District / Waterfront",
 }
 
-SECTION_NEIGHBORHOOD = {
-    "EB": "East Boston",
-    "CH": "Charlestown",
-    "BO": "Downtown / Central",
-    "SB": "South Boston",
-    "DO": "Dorchester",
-    "RX": "Roxbury",
-    "JP": "Jamaica Plain",
-    "RS": "Roslindale",
-    "WR": "West Roxbury",
-    "HP": "Hyde Park",
-    "MT": "Mattapan",
-    "BR": "Allston-Brighton",
-    "RE": "Readville",
+ROLLUP = {
+    "Roxbury / Dorchester": "Dorchester",
+    "Mission Hill / Roxbury": "Roxbury",
+    "Allston": "Allston-Brighton",
+    "Brighton": "Allston-Brighton",
+    "Fenway / Longwood": "Fenway / Longwood / Kenmore",
+    "Fenway / Kenmore": "Fenway / Longwood / Kenmore",
+    "Beacon Hill / Downtown": "Downtown core",
+    "Downtown / North End": "Downtown core",
+    "Financial District / Waterfront": "Downtown core",
+    "Chinatown / Leather District": "Downtown core",
+    "North End": "Downtown core",
+    "West End / Beacon Hill": "Downtown core",
 }
+
+
+def area_for_zip(zip5: str) -> str:
+    """Exclude unmapped ZIPs, even when a city section or neighborhood is present."""
+    name = ZIP_NEIGHBORHOOD.get(zip5, "")
+    return ROLLUP.get(name, name)
+
 
 SERIES_LABEL = {
     "1": "Fire",
@@ -176,7 +176,7 @@ def parse_money(raw: str) -> float | None:
         value = float(raw)
     except ValueError:
         return None
-    if value < 0 or value > 50_000_000:
+    if not isfinite(value) or value < 0 or value > 50_000_000:
         return None
     return value
 
@@ -185,7 +185,7 @@ def parse_code(raw: str) -> str:
     raw = strip_null(raw).upper()
     if not raw or raw in {"NNN", "UUU", "XXX"}:
         return ""
-    if raw.isdigit() and 100 <= int(raw) <= 999:
+    if len(raw) == 3 and raw.isdigit() and 100 <= int(raw) <= 999:
         return raw.zfill(3)
     if raw.isdigit() and 1 <= int(raw) <= 99:
         return ""
@@ -212,32 +212,6 @@ def load_code_map(path: Path) -> dict[str, str]:
     return mapping
 
 
-def neighborhood_for(row: dict) -> str:
-    z = row.get("zip", "")
-    if z in ZIP_NEIGHBORHOOD:
-        return ZIP_NEIGHBORHOOD[z]
-    named = strip_null(row.get("neighborhood", ""))
-    if named and named.lower() not in {"boston", "null"}:
-        aliases = {
-            "Allston-Brighton": "Allston-Brighton",
-            "Hyde Park": "Hyde Park",
-            "Roxbury": "Roxbury",
-            "Jamaica Plain": "Jamaica Plain",
-            "South Boston": "South Boston",
-            "Dorchester": "Dorchester",
-            "West Roxbury": "West Roxbury",
-            "East Boston": "East Boston",
-            "Charlestown": "Charlestown",
-            "Mattapan": "Mattapan",
-            "Roslindale": "Roslindale",
-        }
-        return aliases.get(named, named)
-    section = strip_null(row.get("city_section", "")).upper()
-    if section in SECTION_NEIGHBORHOOD:
-        return SECTION_NEIGHBORHOOD[section]
-    return ""
-
-
 def series_of(code: str) -> str:
     if not code:
         return ""
@@ -252,12 +226,11 @@ def property_group(code: str) -> str:
     return "Unknown"
 
 
-def load_legacy(path: Path, year_hint: int) -> list[dict]:
-    rows = []
+def load_legacy(path: Path):
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
         reader = csv.DictReader(handle)
         for raw in reader:
-            rows.append({
+            yield {
                 "incident_number": strip_null(raw.get("Incident Number")),
                 "exposure_number": strip_null(raw.get("Exposure Number")) or "0",
                 "alarm_date": strip_null(raw.get("Alarm Date")),
@@ -273,17 +246,14 @@ def load_legacy(path: Path, year_hint: int) -> list[dict]:
                 "property_use": strip_null(raw.get("Property Use")),
                 "property_description": strip_null(raw.get("Property Description")),
                 "street_name": strip_null(raw.get("Street Name")),
-                "source_year": year_hint,
-            })
-    return rows
+            }
 
 
-def load_modern(path: Path) -> list[dict]:
-    rows = []
+def load_modern(path: Path):
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
         reader = csv.DictReader(handle)
         for raw in reader:
-            rows.append({
+            yield {
                 "incident_number": strip_null(raw.get("incident_number")),
                 "exposure_number": strip_null(raw.get("exposure_number")) or "0",
                 "alarm_date": strip_null(raw.get("alarm_date")),
@@ -299,23 +269,23 @@ def load_modern(path: Path) -> list[dict]:
                 "property_use": strip_null(raw.get("property_use")),
                 "property_description": strip_null(raw.get("property_description")),
                 "street_name": strip_null(raw.get("street_name")),
-                "source_year": None,
-            })
-    return rows
+            }
 
 
-def main() -> None:
+def load_primaries():
+    """One cleaning path for the overview, area and loss outputs."""
     incident_codes = load_code_map(DOWNLOADS / "incident-type-code-list.csv")
     property_codes = load_code_map(DOWNLOADS / "property-use-code-list.csv")
 
-    raw_rows = []
-    raw_rows.extend(load_legacy(DOWNLOADS / "2012-bostonfireincidentopendata.csv", 2012))
-    raw_rows.extend(load_legacy(DOWNLOADS / "2013-bostonfireincidentopendata.csv", 2013))
-    raw_rows.extend(load_modern(DOWNLOADS / "tmpm7euesbm.csv"))
+    raw_rows = chain(
+        load_legacy(DOWNLOADS / "2012-bostonfireincidentopendata.csv"),
+        load_legacy(DOWNLOADS / "2013-bostonfireincidentopendata.csv"),
+        load_modern(DOWNLOADS / "tmpm7euesbm.csv"),
+    )
 
     quality = Counter()
-    seen_keys: set[tuple[str, str]] = set()
-    kept = []
+    seen_keys: set[tuple[str, int]] = set()
+    primaries = []
 
     for row in raw_rows:
         quality["raw"] += 1
@@ -337,7 +307,7 @@ def main() -> None:
         if prop_loss is None or cont_loss is None:
             quality["drop_bad_loss"] += 1
             continue
-        exp = re.sub(r"\D", "", row["exposure_number"]) or "0"
+        exp = int(re.sub(r"\D", "", row["exposure_number"]) or "0")
         key = (inc, exp)
         if key in seen_keys:
             quality["drop_duplicate"] += 1
@@ -348,16 +318,13 @@ def main() -> None:
         if district and not district.isdigit():
             district = ""
 
-        zip_ok = zip5 in BOSTON_ZIPS
-        in_boston = zip_ok or bool(strip_null(row["city_section"])) or (
-            strip_null(row["neighborhood"]).lower() not in {"", "null", "boston"} and zip5 != "99999"
-        )
-        if zip5 == "99999":
-            quality["flag_placeholder_zip"] += 1
-            in_boston = False
-        if zip5 and not zip_ok:
-            quality["flag_non_boston_zip"] += 1
-
+        quality["kept"] += 1
+        if exp:
+            quality["kept_exposures"] += 1
+            continue
+        area = area_for_zip(zip5)
+        if not area:
+            quality["unmapped_zip_primaries"] += 1
         cleaned = {
             "incident_number": inc,
             "exposure": int(exp),
@@ -378,20 +345,21 @@ def main() -> None:
             "district": district,
             "city_section": strip_null(row["city_section"]).upper(),
             "zip": zip5,
-            "zip_ok": zip_ok,
-            "in_boston": in_boston,
+            "neighborhood": area,
             "street_name": strip_null(row["street_name"]).title(),
         }
-        cleaned["neighborhood"] = neighborhood_for({**row, "zip": zip5, "city_section": cleaned["city_section"], "neighborhood": row["neighborhood"]})
-        if not cleaned["neighborhood"] and zip_ok:
-            cleaned["neighborhood"] = ZIP_NEIGHBORHOOD.get(zip5, "")
-        kept.append(cleaned)
-        quality["kept"] += 1
-        if exp != "0":
-            quality["kept_exposures"] += 1
+        primaries.append(cleaned)
+    return primaries, quality
 
-    primaries = [r for r in kept if r["exposure"] == 0]
-    boston = [r for r in primaries if r["in_boston"]]
+
+def mapped_primaries():
+    rows, _ = load_primaries()
+    return [r for r in rows if r["neighborhood"]]
+
+
+def main() -> None:
+    primaries, quality = load_primaries()
+    boston = [r for r in primaries if r["neighborhood"]]
     complete_years = [r for r in boston if r["year"] < 2025]
     y2024 = [r for r in boston if r["year"] == 2024]
     y2012 = [r for r in boston if r["year"] == 2012]
@@ -409,7 +377,6 @@ def main() -> None:
     by_series_2012 = count_by(y2012, lambda r: r["series"])
 
     fires_2024 = [r for r in y2024 if r["series"] == "Fire"]
-    fires_all = [r for r in complete_years if r["series"] == "Fire"]
     building_fires_2024 = [r for r in y2024 if r["incident_type"] == "111"]
     cooking_2024 = [r for r in y2024 if r["incident_type"] == "113"]
     false_2024 = [r for r in y2024 if r["series"] == "False alarm / false call"]
@@ -461,7 +428,7 @@ def main() -> None:
     by_wd_2024 = count_by(y2024, lambda r: r["weekday"])
     by_month_2024 = count_by(y2024, lambda r: r["month"])
 
-    # Neighborhood: prefer city_section mapping for 2014+, zip for earlier
+    # The area rollup is identical in the overview and timeline.
     nb_2024 = count_by([r for r in y2024 if r["neighborhood"]], lambda r: r["neighborhood"])
     nb_fire_2024 = count_by([r for r in fires_2024 if r["neighborhood"]], lambda r: r["neighborhood"])
     nb_building_2024 = count_by([r for r in building_fires_2024 if r["neighborhood"]], lambda r: r["neighborhood"])
@@ -470,13 +437,12 @@ def main() -> None:
     district_2024 = count_by([r for r in y2024 if r["district"]], lambda r: f"District {r['district']}")
     district_fire = count_by([r for r in fires_2024 if r["district"]], lambda r: f"District {r['district']}")
 
-    type_2024 = count_by(y2024, lambda r: f"{r['incident_type']} {r['incident_desc'][:42].rstrip()}")
-    fire_types_2024 = count_by(fires_2024, lambda r: f"{r['incident_type']} {r['incident_desc'][:42].rstrip()}")
+    type_2024 = count_by(y2024, lambda r: f"{r['incident_type']} {r['incident_desc'].rstrip()}")
+    fire_types_2024 = count_by(fires_2024, lambda r: f"{r['incident_type']} {r['incident_desc'].rstrip()}")
     prop_2024 = count_by(y2024, lambda r: r["property_group"])
     prop_fire = count_by(fires_2024, lambda r: r["property_group"])
     prop_desc_fire = count_by(fires_2024, lambda r: r["property_desc"][:48] or "Unknown")
 
-    residential_codes = {"419", "429", "400", "439", "449", "459", "460", "462", "464"}
     mf_2024 = [r for r in y2024 if r["property_use"] == "429"]
     sf_2024 = [r for r in y2024 if r["property_use"] == "419"]
 
@@ -498,7 +464,6 @@ def main() -> None:
     # Quality by year
     q_year = Counter(r["year"] for r in primaries)
     boston_year = Counter(r["year"] for r in boston)
-    zip_ok_year = Counter(r["year"] for r in primaries if r["zip_ok"])
     nb_year = Counter(r["year"] for r in primaries if r["neighborhood"])
 
     max_2025 = max((r["date"] for r in y2025), default="")
@@ -517,7 +482,6 @@ def main() -> None:
         if r["district"]:
             dist_series[r["district"]][r["series"]] += 1
 
-    nb_service = count_by([r for r in service_2024 if r["neighborhood"]], lambda r: r["neighborhood"])
     nb_profile = []
     for label, n in nb_2024.most_common(18):
         fires_n = nb_fire_2024.get(label, 0)
@@ -533,7 +497,7 @@ def main() -> None:
             "false_pct": round(100.0 * false_n / n, 1) if n else 0,
         })
 
-    service_types = count_by(service_2024, lambda r: f"{r['incident_type']} {r['incident_desc'][:42].rstrip()}")
+    service_types = count_by(service_2024, lambda r: f"{r['incident_type']} {r['incident_desc'].rstrip()}")
     cooking_mf = sum(1 for r in cooking_2024 if r["property_use"] == "429")
     cooking_sf = sum(1 for r in cooking_2024 if r["property_use"] == "419")
     bldg_mf = sum(1 for r in building_fires_2024 if r["property_use"] == "429")
@@ -542,7 +506,18 @@ def main() -> None:
     quiet_hour = min(range(24), key=lambda h: by_hour_2024.get(h, 0))
     fire_peak = max(range(24), key=lambda h: by_hour_fire.get(h, 0))
 
+    jan_feb = {}
+    for y in (2024, 2025):
+        subset = [r for r in boston if r["year"] == y and r["month"] <= 2]
+        jan_feb[y] = {
+            "n": len(subset),
+            "fires": sum(r["series"] == "Fire" for r in subset),
+            "building": sum(r["incident_type"] == "111" for r in subset),
+            "service": sum(r["series"] == "Service call" for r in subset),
+            "false": sum(r["series"] == "False alarm / false call" for r in subset),
+        }
     briefing = {
+        "jan_feb": jan_feb,
         "quality": dict(quality),
         "raw_total": quality["raw"],
         "kept_total": quality["kept"],
@@ -622,10 +597,10 @@ def main() -> None:
         "cooking_by_year": [{"year": y, "value": cooking_all[y]} for y in years_sorted if y < 2025],
         "confined_by_year": [{"year": y, "value": confined_structure[y]} for y in years_sorted if y < 2025],
         "geo_coverage": {
-            "zip_ok_2024": zip_ok_year[2024],
+            "zip_ok_2024": boston_year[2024],
             "nb_2024": nb_year[2024],
             "n_2024": q_year[2024],
-            "zip_ok_2012": zip_ok_year[2012],
+            "zip_ok_2012": boston_year[2012],
             "nb_2012": nb_year[2012],
         },
         "district_series_2024": {

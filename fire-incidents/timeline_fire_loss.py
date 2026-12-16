@@ -5,115 +5,26 @@ from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict
-from pathlib import Path
-
-from analyze_fire import (
-    DOWNLOADS,
-    OUT,
-    load_code_map,
-    load_legacy,
-    load_modern,
-    neighborhood_for,
-    parse_code,
-    parse_date,
-    parse_money,
-    parse_zip,
-    property_group,
-    series_of,
-    strip_null,
-    BOSTON_ZIPS,
-    ZIP_NEIGHBORHOOD,
-)
-
-ROLLUP = {
-    "Roxbury / Dorchester": "Dorchester",
-    "Mission Hill / Roxbury": "Roxbury",
-    "Allston": "Allston-Brighton",
-    "Brighton": "Allston-Brighton",
-    "Fenway / Longwood": "Fenway / Longwood / Kenmore",
-    "Fenway / Kenmore": "Fenway / Longwood / Kenmore",
-    "Beacon Hill / Downtown": "Downtown core",
-    "Downtown / North End": "Downtown core",
-    "Financial District / Waterfront": "Downtown core",
-    "Chinatown / Leather District": "Downtown core",
-    "North End": "Downtown core",
-    "West End / Beacon Hill": "Downtown core",
-}
-
-
-def area_of(nb: str) -> str:
-    return ROLLUP.get(nb, nb)
-
-
-def clean():
-    rows = []
-    rows.extend(load_legacy(DOWNLOADS / "2012-bostonfireincidentopendata.csv", 2012))
-    rows.extend(load_legacy(DOWNLOADS / "2013-bostonfireincidentopendata.csv", 2013))
-    rows.extend(load_modern(DOWNLOADS / "tmpm7euesbm.csv"))
-    codes = load_code_map(DOWNLOADS / "incident-type-code-list.csv")
-    seen = set()
-    kept = []
-    for row in rows:
-        inc = row["incident_number"]
-        if not inc:
-            continue
-        dt = parse_date(row["alarm_date"])
-        if dt is None or not (2012 <= dt.year <= 2025):
-            continue
-        code = parse_code(row["incident_type"])
-        if not code:
-            continue
-        zip5 = parse_zip(row["zip"])
-        if zip5 not in BOSTON_ZIPS:
-            continue
-        prop_loss = parse_money(row["estimated_property_loss"])
-        cont_loss = parse_money(row["estimated_content_loss"])
-        if prop_loss is None or cont_loss is None:
-            continue
-        exp = "".join(ch for ch in (row["exposure_number"] or "0") if ch.isdigit()) or "0"
-        key = (inc, exp)
-        if key in seen or exp != "0":
-            continue
-        seen.add(key)
-        nb = neighborhood_for({**row, "zip": zip5, "city_section": strip_null(row["city_section"]).upper()})
-        if not nb:
-            nb = ZIP_NEIGHBORHOOD.get(zip5, "")
-        area = area_of(nb)
-        if not area:
-            continue
-        kept.append(
-            {
-                "year": dt.year,
-                "area": area,
-                "series": series_of(code),
-                "code": code,
-                "desc": (strip_null(row["incident_description"]) or codes.get(code, "")).rstrip(),
-                "prop_group": property_group(parse_code(row["property_use"]) or strip_null(row["property_use"])),
-                "prop_loss": prop_loss,
-                "cont_loss": cont_loss,
-                "loss": prop_loss + cont_loss,
-            }
-        )
-    return kept
+from analyze_fire import OUT, mapped_primaries
 
 
 def main() -> None:
-    data = clean()
+    data = mapped_primaries()
     fires = [r for r in data if r["series"] == "Fire"]
     complete = [r for r in fires if r["year"] < 2025]
     complete_all = [r for r in data if r["year"] < 2025]
     years = list(range(2012, 2025))
 
-    type_tot = Counter(f"{r['code']} {r['desc'][:42]}" for r in complete)
+    type_tot = Counter(f"{r['incident_type']} {r['incident_desc'][:42]}" for r in complete)
     type_year = defaultdict(Counter)
     for r in complete:
-        type_year[r["code"]][r["year"]] += 1
+        type_year[r["incident_type"]][r["year"]] += 1
 
     # Common across areas: in how many areas is this type top-3 fire type?
-    areas = sorted({r["area"] for r in complete})
+    areas = sorted({r["neighborhood"] for r in complete})
     area_types = defaultdict(Counter)
     for r in complete:
-        area_types[r["area"]][r["code"]] += 1
+        area_types[r["neighborhood"]][r["incident_type"]] += 1
     area_top3 = defaultdict(set)
     for area, c in area_types.items():
         for code, _ in c.most_common(3):
@@ -130,7 +41,7 @@ def main() -> None:
 
     code_label = {}
     for r in complete:
-        code_label.setdefault(r["code"], f"{r['code']} {r['desc'][:42]}")
+        code_label.setdefault(r["incident_type"], f"{r['incident_type']} {r['incident_desc'][:42]}")
 
     # Fire family buckets
     def family(code: str) -> str:
@@ -148,31 +59,31 @@ def main() -> None:
             return "Other outside fire"
         return "Other fire"
 
-    fam_tot = Counter(family(r["code"]) for r in complete)
+    fam_tot = Counter(family(r["incident_type"]) for r in complete)
     fam_year = defaultdict(Counter)
     fam_loss = Counter()
     for r in complete:
-        fam_year[family(r["code"])][r["year"]] += 1
-        fam_loss[family(r["code"])] += r["loss"]
+        fam_year[family(r["incident_type"])][r["year"]] += 1
+        fam_loss[family(r["incident_type"])] += r["total_loss"]
 
-    prop_fire = Counter(r["prop_group"] for r in complete)
+    prop_fire = Counter(r["property_group"] for r in complete)
 
     # Loss
     loss_year = defaultdict(lambda: {"dollars": 0.0, "events": 0, "prop": 0.0, "cont": 0.0, "fire_dollars": 0.0, "bldg_dollars": 0.0})
     for r in complete_all:
         b = loss_year[r["year"]]
-        if r["loss"] > 0:
-            b["dollars"] += r["loss"]
+        if r["total_loss"] > 0:
+            b["dollars"] += r["total_loss"]
             b["events"] += 1
             b["prop"] += r["prop_loss"]
             b["cont"] += r["cont_loss"]
         if r["series"] == "Fire":
-            b["fire_dollars"] += r["loss"]
-        if r["code"] == "111":
-            b["bldg_dollars"] += r["loss"]
+            b["fire_dollars"] += r["total_loss"]
+        if r["incident_type"] == "111":
+            b["bldg_dollars"] += r["total_loss"]
 
     y2025 = [r for r in data if r["year"] == 2025]
-    loss_2025 = sum(r["loss"] for r in y2025)
+    loss_2025 = sum(r["total_loss"] for r in y2025)
     fire_2025 = sum(1 for r in y2025 if r["series"] == "Fire")
 
     total_loss = sum(loss_year[y]["dollars"] for y in years)
@@ -187,18 +98,17 @@ def main() -> None:
     loss_code = Counter()
     fire_loss_code = Counter()
     for r in complete_all:
-        loss_area[r["area"]] += r["loss"]
-        if r["loss"] > 0:
-            loss_code[r["code"]] += r["loss"]
+        loss_area[r["neighborhood"]] += r["total_loss"]
+        if r["total_loss"] > 0:
+            loss_code[r["incident_type"]] += r["total_loss"]
         if r["series"] == "Fire":
-            fire_loss_code[r["code"]] += r["loss"]
+            fire_loss_code[r["incident_type"]] += r["total_loss"]
 
     # Cooking vs building share of fires by year
-    cook_year = [sum(1 for r in complete if r["year"] == y and r["code"] == "113") for y in years]
-    bldg_year = [sum(1 for r in complete if r["year"] == y and r["code"] == "111") for y in years]
+    cook_year = [sum(1 for r in complete if r["year"] == y and r["incident_type"] == "113") for y in years]
+    bldg_year = [sum(1 for r in complete if r["year"] == y and r["incident_type"] == "111") for y in years]
     fire_n_year = [sum(1 for r in complete if r["year"] == y) for y in years]
 
-    top_codes = [c for c, _ in type_tot.most_common(8)]
     # map top codes to yearly series
     # extract code from "113 Cooking..."
     top_code_ids = []
@@ -263,6 +173,7 @@ def main() -> None:
         "total_cont": round(total_cont),
         "total_fire_loss": round(total_fire_loss),
         "total_bldg_loss": round(total_bldg_loss),
+        "total_cooking_loss": round(fire_loss_code["113"]),
         "total_loss_events": total_events,
         "loss_area": [(a, round(v)) for a, v in loss_area.most_common(12)],
         "loss_code": [(code_label.get(c, c), round(v)) for c, v in fire_loss_code.most_common(8)],

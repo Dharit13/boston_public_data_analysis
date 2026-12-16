@@ -1,0 +1,9 @@
+case_no,ticket_no,status_dttm,status,code,value,description,violation_street,violation_zip
+CE1,T1,2025-01-23 07:01:00,Open,27b,50,Occupying City prop wo permit,Maple,02122
+CE1,T1,2025-01-23 07:01:00,Open,24,15,Overgrown Weeds On Property,Maple,02122
+CE1,T1,2025-01-23 07:01:00,Open,24,15,Overgrown Weeds On Property,Maple,02122
+CE2,T2,2025-05-15 13:30:00,Closed,1,25,Improper storage trash: res,Pine,02124
+CE3,T3,2019-06-05 08:20:00,Closed,1,25,Improper storage trash: res,Oak,02124
+CE4,T4,2026-01-03 09:30:00,Open,17a,50,Failure clear sidewalk - snow,Spruce,02125
+CE5,T5,2025-07-03 10:00:00,Void,3,100,Overfilling of barrel/dumpster,Elm,02125
+CE6,,2025-07-05 12:30:00,Closed,1,25,Improper storage trash: res,Elm,02125

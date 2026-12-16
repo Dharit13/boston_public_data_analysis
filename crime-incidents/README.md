@@ -1,57 +1,30 @@
-# Boston Police incidents (2016–2025)
+# Boston police reports and shooting victims
 
-Cleaned Boston Police RMS incident reports. **One row per incident number.** 2025 is the last complete year. Shootings, shots fired, and gun recoveries run through mid-August 2026 on the briefing.
+[Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/crime/) · [Written analysis](boston-police-summary.md) · [Derived data](outputs/crime_briefing_stats.json)
 
-Headline: the department is still busy; Boston is **not more violent than 2019**. Do not use **2020** as a baseline. Do not thin **B2 / B3 / C11** because the citywide shooting count fell.
+The August 28, 2026 snapshot contains **81,162 distinct RMS report IDs in 2025**. The shooting file records **120 victims in 2025**. B2, B3 and C11 account for 84 of those victims (70%). B3 had the most victims in 2022, 2023 and 2025.
 
-**Live briefing:** [https://dharit13.github.io/boston_public_data_analysis/crime/](https://dharit13.github.io/boston_public_data_analysis/crime/)
+## Interpreting the measures
 
-**Written summary:** [boston-police-summary.md](boston-police-summary.md)
+- **RMS reports** cover the public incident file. The 2016–2025 trend excludes partial 2015 and 2026. March 8–13, 2024 has 89 reports, compared with 1,267 and 1,424 in the same six weekdays a week earlier and later. Possible missing records remain unfilled.
+- **Selected offenses** use a custom description and code rule for homicide, sex offenses, robbery, aggravated assault and kidnapping. The change in this flag measures published reports. City exclusions and a reporting-system transition limit comparisons. The [City description](https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system) and [BPD Part One report](https://police.boston.gov/wp-content/uploads/2026/12/Pages-from-Weekly-Crime-Overview_-12-13-26.pdf#page=1) explain the difference in coverage.
+- **Report grouping** assigns a primary offense by the hierarchy in [analyze_crime.py](analyze_crime.py), breaking ties by description. The 2015–2018 files contain multiple rows for some IDs. The supplied year, hour and weekday columns govern reporting time. Description flags such as shoplifting and sick assist scan every row for that report and may overlap.
+- **Shooting victims** count people recorded in the separate shooting extract. The 2015–2025 totals, demographics and district shares exclude 2026. The shots-fired file counts rows and distinct incident IDs separately. The recovery file provides daily citywide totals. See [BPD definitions](https://www.boston.gov/departments/analytics-team/data-boston-police-department).
+- The data have no officer hours, staffing requirements or dispatch costs. See the [earnings analysis](../employee-earnings/) for payroll measures.
 
-## 2025 headline
+## Reproduce
 
-| | |
-| --- | ---: |
-| Unique incidents | 81,162 (222 a day) |
-| Serious violence share | 2.7% |
-| Serious violence vs 2016 | 3,756 → 2,213 (−41%) |
-| Shooting victims vs 2019 | 190 → 120 (−37%) |
-| 2020 COVID | reports 70,894 (−19%) · 274 victims (+44%) |
-| Investigate person + sick assist | 18,653 (23% of reports) |
-| Shoplifting vs 2016 | 2,453 → 4,340 (+77%) |
-| Share of shooting victims in B2+B3+C11 | 72% (84 of 120 in 2025) |
-| BPD overtime, 2025 payroll | $102M (56% of all city OT) |
+Run from this folder with Python 3.11 or later and the standard library. Put the saved City extracts in `~/Downloads` or set `BOSTON_DATA_DIR`. The [source manifest](../sources.json) identifies the snapshot. A newer release may contain revisions.
 
-D4 (South End / Back Bay) is #1 for **volume** since 2023. B2 is #1 for **shootings every year**.
-
-## What’s on the live page
-
-1. **Summary** — five findings
-2. **Overview** — demand, 2019/2020/2025 comparison, mix, 2016→2025 change table
-3. **Department** — clock, sick-assist / investigate / shoplifting, 2024 types, shoplifting streets, district table
-4. **Guns** — victims (fatal/non-fatal), shots fired, district map, core-district share, recoveries, race/gender, 2026 YTD
-5. **City / Mayor** — volume vs guns, who was #1 each year, Roxbury mix, policy asks
-6. **Public** — plain language for residents
-7. **Efficiency / OT** — peer practices (online reporting, co-response, vacancy math), what to move off sworn tape
-8. **Notes** — row counts and classification caveats
-
-## Files in this folder
-
-| File | Role |
-| --- | --- |
-| [boston-police-summary.md](boston-police-summary.md) | Full written findings |
-| `analyze_crime.py` | Clean RMS + shooting/recovery files → `outputs/crime_briefing_stats.json` |
-| [canvases/boston-police-city-briefing.canvas.tsx](canvases/boston-police-city-briefing.canvas.tsx) | Original Cursor canvas |
-
-```bash
+```sh
 python3 analyze_crime.py
+python3 publish.py
+python3 -m unittest discover -s .
 ```
 
-Raw CSVs default to `~/Downloads` (`$BOSTON_DATA_DIR`). Outputs go to `./outputs` (or `$BOSTON_ANALYSIS_OUT`). Python 3 standard library only.
+To rebuild only the [Pages files](../docs/crime/) and written summary from tracked JSON, run `python3 publish.py`. Use `python3 publish.py --check` to verify the tracked versions without writing. Setting `BOSTON_ANALYSIS_OUT` sends results to that directory and stages generated Pages and Markdown under it. The publisher uses the [shared renderer](../scripts/briefing.py).
 
-## Source files (not in this repo)
-
-Yearly RMS extracts (Analyze Boston download names as used in the script):
+## Frozen input filenames
 
 | Years | File |
 | --- | --- |
@@ -65,21 +38,10 @@ Yearly RMS extracts (Analyze Boston download names as used in the script):
 | 2022 | `tmpdfeo3qy2.csv` |
 | 2023–2026 YTD | `tmpxjuw4lyi.csv` |
 
-Plus:
+Three additional extracts cover shootings and recoveries.
 
 - `tmptxprphg5.csv` — shooting victims
 - `tmpk63d1583.csv` — shots fired
 - `tmp2o7bnkk5.csv` — gun recoveries
 
-## Cleaning rules (short)
-
-2015–2018 files list one row per offense; we keep one incident and assign the most serious offense. 2019+ is already one row per incident. UCR Part and offense-group fields go blank after 2018, so mix is classified from description and code. Midnight hour is inflated by unknown times. Shootings are **victims** (one incident can have several). Crime-gun recoveries are daily citywide totals, not geocoded.
-
-| Check | Count |
-| --- | ---: |
-| Raw RMS rows | 947,034 |
-| Unique incidents after collapse | 904,961 |
-| 2016–2025 complete years | 806,206 |
-| 2025 incidents | 81,162 |
-| Shooting victims (separate file) | 2,250 |
-| Shots-fired incidents | 9,533 |
+The Cursor Canvas is a generated chart preview. After updating the Pages files, run [publish_canvases.py](../scripts/publish_canvases.py) from the repository root to refresh it. The written analysis and interactive page include the full methodology and coverage notes.

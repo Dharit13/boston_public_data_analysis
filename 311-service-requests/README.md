@@ -1,71 +1,30 @@
-# Boston 311 service requests (2016–2026 YTD)
+# Boston 311 service requests
 
-Cleaned Analyze Boston 311 Service Requests. **Legacy annual files are the citywide series.** A parallel **NEW SYSTEM** file starts October 2025 — do not add the two. 2020 is COVID — not a baseline. 2026 is year-to-date through 30 August.
+[Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/311/) · [Written findings](boston-311-summary.md) · [City data and transition notice](https://data.boston.gov/dataset/311-service-requests)
 
-Headline: 311 is **busier than 2019**. The 2025 drop on the legacy file is a CRM split, not fewer complaints. 59% of 2025 is sanitation or parking. 32% of cases closed overdue.
+The briefing follows requests opened in the legacy system from 2016 through 2025. It shows partial 2026 separately. The saved August 31, 2026 extracts contain openings through August 29 in Boston time. The new file starts August 1, 2025. Its service coverage changed in stages, as the [City's transition guide](https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub) explains.
 
-**Live briefing:** [https://dharit13.github.io/boston_public_data_analysis/311/](https://dharit13.github.io/boston_public_data_analysis/311/)
+## Definitions
 
-**Written summary:** [boston-311-summary.md](boston-311-summary.md)
+- The unit is one request ID within one system. A repeat ID stops the run for investigation. Rows missing an ID or parseable opening date are counted as exclusions. The two systems are reported separately.
+- Timestamps with an offset are converted to America/New_York before extracting the date, year or hour. Legacy timestamps without offsets retain their supplied clock times. A partial year uses the inclusive span from January 1 through the final local date in its own system.
+- The on-time rate uses requests opened in 2025 that were closed by the snapshot with both a closing timestamp and a recorded target. The numerator counts closing times at or before the target. The analysis checks the timestamps against the City's flag. Open overdue requests use the published flag and stay outside this rate. District figures use the same definitions.
+- [Service groups](service_families.json) are analyst-defined. The program matches exact service labels after case and whitespace normalization. The legacy field is type, falling back to reason. The new system uses service name. Unmatched labels go to Other. This map assigns unshoveled sidewalks to Snow, roadway repairs to Road defects, and bulk pickups and illegal dumping to Sanitation / streets. Changes in category coverage can affect annual comparisons.
+- Counts by place use the intake geography. A repeated location can be an administrative address. No population or workload adjustment is applied.
 
-## 2025 headline
+## Reproduce
 
-| | |
-| --- | ---: |
-| Legacy cases | 276,093 (756 a day) |
-| vs 2019 | +8.8% (253,782 → 276,093) |
-| 2023 peak, then 2024 | 307,791 → 306,756 |
-| On time / overdue | 187,812 / 88,281 · 68% on time |
-| Sanitation + parking | 59% (96,796 + 65,615) |
-| Parking enforcement | 60,632 · #1 type |
-| NEW SYSTEM (Oct 2025–) | 46,436 (4,132 in 2025 · 42,304 in 2026 YTD) |
-| 2026 YTD legacy (through 30 Aug) | 172,886 (717 a day) |
+Run from this directory with Python 3.11 or newer and an installed IANA time-zone database. The analysis reads the 11 files named `311-legacy-{year}.csv` for 2016 through 2026 and `311-new-system.csv`. Resource IDs are in [analyze_311.py](analyze_311.py). The default source directory is `~/Downloads`. Set `BOSTON_DATA_DIR` to use another directory. Missing files are downloaded from Analyze Boston. The City revises past years, so reproducing the published totals requires the same extracts.
 
-Do **not** add 276,093 + 46,436 as one citywide 2025 total.
-
-## What’s on the live page
-
-1. **Summary** — six findings
-2. **Overview** — demand, mix, 2019→2025 change, dual-system footnote
-3. **Department** — clock, SLA, types, repeat streets, NEW SYSTEM 2026 mix
-4. **City / Mayor** — volume vs 2019, neighborhoods, districts, policy asks
-5. **Public** — plain language for residents
-6. **Notes** — row counts and cleaning rules
-
-## Files in this folder
-
-| File | Role |
-| --- | --- |
-| [boston-311-summary.md](boston-311-summary.md) | Full written findings |
-| `analyze_311.py` | Unify legacy + NEW SYSTEM → `outputs/311_briefing_stats.json` |
-| `common.py` | Download skip-if-exists, date parse, null strip |
-| [canvases/boston-311-city-briefing.canvas.tsx](canvases/boston-311-city-briefing.canvas.tsx) | Original Cursor canvas |
-
-```bash
-# default input dir is ~/Downloads; override with BOSTON_DATA_DIR
+```sh
 python3 analyze_311.py
+python3 publish.py
+python3 -m unittest discover -v
+python3 publish.py --check
 ```
 
-Outputs go to `./outputs` (or `$BOSTON_ANALYSIS_OUT`). Python 3 standard library only.
+The [analysis output](outputs/311_briefing_stats.json) supplies the written summary, the page and its charts. The Public Works comparison reads its 311 values from this output. Regenerate that project after updating 311.
 
-## Source files (not in this repo)
+For an isolated replay set `BOSTON_ANALYSIS_OUT` to a separate directory before running the scripts. JSON files go there and publication creates the corresponding project and docs subdirectories. The check command compares the result with the tracked briefing. Review dates, coverage and category changes before publishing a later release.
 
-Analyze Boston dataset `311-service-requests`. Scripts look for:
-
-| Year | File |
-| --- | --- |
-| 2016–2026 YTD | `311-legacy-{year}.csv` |
-| NEW SYSTEM (Oct 2025–) | `311-new-system.csv` |
-
-If a dump URL 404s, the script falls back to the dataset resource download.
-
-## Cleaning rules (short)
-
-Kept every row with an incident id and a parseable open date. Type family uses whole-word matches so `tree` is not `street` and `ice` is not `services`. `Transportation - Traffic Division` is not automatically parking. 2026 is YTD through 30 Aug 2026. Date span on file: 2016-01-01 to 2026-08-30.
-
-| Check | Count |
-| --- | ---: |
-| Legacy raw / kept | 2,819,637 / 2,819,637 |
-| NEW SYSTEM raw / kept | 46,436 / 46,436 |
-| 2025 legacy | 276,093 |
-| NEW SYSTEM calendar 2025 | 4,132 |
+The [standalone TSX preview](canvases/boston-311-city-briefing.canvas.tsx) uses the same chart data as the page. After publishing to the tracked docs directory, regenerate it with `python3 ../scripts/publish_canvases.py --project 311`. Add `--check` to verify it without writing.

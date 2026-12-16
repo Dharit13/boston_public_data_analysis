@@ -1,16 +1,432 @@
 window.VZ = {
-  years: ["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],
-  crashes: [4098,4362,4529,4372,4354,3346,3913,3302,3536,3459,3411],
-  deaths: [20,21,14,10,11,14,15,10,11,16,14],
-  mv: [2814,3045,3366,3265,3292,2653,3318,2610,2558,2628,2584],
-  ped: [782,894,772,682,697,398,356,449,588,465,571],
-  bike: [502,423,391,425,365,295,239,243,390,366,256],
-  hours: ["12a","1","2","3","4","5","6","7","8","9","10","11","12p","1","2","3","4","5","6","7","8","9","10","11"],
-  hour2025: [174,176,131,131,113,108,80,67,53,52,85,104,156,158,148,181,154,178,177,208,188,212,202,175],
-  months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
-  month2025: [233,217,237,282,309,254,307,355,321,314,298,284],
-  weekdays: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-  weekday2025: [487,469,488,457,535,518,457],
-  streetLabels: ["Washington St","Interstate 93","Blue Hill Ave","Dorchester Ave","Hyde Park Ave","Massachusetts Ave","River St","Centre St"],
-  street2025: [111,106,78,47,37,34,34,33],
+  "dispatches": {
+    "kind": "line",
+    "labels": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "series": [
+      {
+        "label": "Dispatches",
+        "data": [
+          4103,
+          4360,
+          4531,
+          4369,
+          4350,
+          3348,
+          3911,
+          3301,
+          3539,
+          3455,
+          3412
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": false
+    }
+  },
+  "fatalities": {
+    "kind": "bar",
+    "labels": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "series": [
+      {
+        "label": "Deaths",
+        "data": [
+          20,
+          21,
+          14,
+          10,
+          11,
+          14,
+          15,
+          10,
+          11,
+          16,
+          13
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": false
+    }
+  },
+  "mix": {
+    "kind": "bar",
+    "labels": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "series": [
+      {
+        "label": "Motor vehicle",
+        "data": [
+          2818,
+          3043,
+          3369,
+          3261,
+          3289,
+          2655,
+          3315,
+          2610,
+          2561,
+          2624,
+          2585
+        ],
+        "color": "#75b5ff"
+      },
+      {
+        "label": "Pedestrian",
+        "data": [
+          783,
+          893,
+          772,
+          683,
+          696,
+          398,
+          357,
+          448,
+          588,
+          465,
+          571
+        ],
+        "color": "#f89e7e"
+      },
+      {
+        "label": "Bicycle",
+        "data": [
+          502,
+          424,
+          390,
+          425,
+          365,
+          295,
+          239,
+          243,
+          390,
+          366,
+          256
+        ],
+        "color": "#66c997"
+      }
+    ],
+    "options": {
+      "stacked": true,
+      "zero": true,
+      "horizontal": false
+    }
+  },
+  "modes_2025": {
+    "kind": "bar",
+    "labels": [
+      "Motor vehicle",
+      "Pedestrian",
+      "Bicycle"
+    ],
+    "series": [
+      {
+        "label": "Dispatches",
+        "data": [
+          2585,
+          571,
+          256
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": true
+    }
+  },
+  "deaths_modes_2025": {
+    "kind": "bar",
+    "labels": [
+      "Pedestrian",
+      "Motor vehicle"
+    ],
+    "series": [
+      {
+        "label": "Deaths",
+        "data": [
+          10,
+          3
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": true
+    }
+  },
+  "deaths_modes": {
+    "kind": "bar",
+    "labels": [
+      "Pedestrian",
+      "Motor vehicle",
+      "Bicycle"
+    ],
+    "series": [
+      {
+        "label": "Deaths",
+        "data": [
+          91,
+          53,
+          11
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": true
+    }
+  },
+  "hour": {
+    "kind": "bar",
+    "labels": [
+      "00:00",
+      "01:00",
+      "02:00",
+      "03:00",
+      "04:00",
+      "05:00",
+      "06:00",
+      "07:00",
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00"
+    ],
+    "series": [
+      {
+        "label": "Dispatches",
+        "data": [
+          113,
+          84,
+          86,
+          63,
+          43,
+          62,
+          96,
+          123,
+          163,
+          157,
+          147,
+          166,
+          160,
+          182,
+          187,
+          207,
+          192,
+          210,
+          207,
+          176,
+          163,
+          161,
+          136,
+          128
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": false
+    }
+  },
+  "weekday": {
+    "kind": "bar",
+    "labels": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "series": [
+      {
+        "label": "Dispatches",
+        "data": [
+          472,
+          484,
+          475,
+          468,
+          554,
+          514,
+          445
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": false
+    }
+  },
+  "month": {
+    "kind": "bar",
+    "labels": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "series": [
+      {
+        "label": "Dispatches",
+        "data": [
+          236,
+          217,
+          235,
+          284,
+          308,
+          252,
+          310,
+          354,
+          320,
+          314,
+          299,
+          283
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": false
+    }
+  },
+  "location_2025": {
+    "kind": "bar",
+    "labels": [
+      "Street",
+      "Intersection",
+      "Other"
+    ],
+    "series": [
+      {
+        "label": "Dispatches",
+        "data": [
+          1859,
+          1384,
+          169
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": true
+    }
+  },
+  "streets_2025": {
+    "kind": "bar",
+    "labels": [
+      "Washington St",
+      "Interstate 93",
+      "Blue Hill Ave",
+      "Dorchester Ave",
+      "Hyde Park Ave",
+      "Massachusetts Ave",
+      "River St",
+      "Centre St",
+      "Columbia Rd",
+      "William T Morrissey Blvd",
+      "Tremont St",
+      "I93"
+    ],
+    "series": [
+      {
+        "label": "Dispatches",
+        "data": [
+          111,
+          106,
+          78,
+          47,
+          37,
+          34,
+          34,
+          33,
+          33,
+          30,
+          29,
+          26
+        ],
+        "color": "#75b5ff"
+      }
+    ],
+    "options": {
+      "stacked": false,
+      "zero": true,
+      "horizontal": true
+    }
+  }
 };

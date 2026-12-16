@@ -4,10 +4,11 @@ import json
 import unittest
 from pathlib import Path
 
+from audit_pw_dump import CITATION_CSV
 from analyze_public_works import briefing_from_rows, load_citations, load_workzones, parse_fine
 
 FIX = Path(__file__).parent / "fixtures"
-DUMP = Path("/Users/dhshah/Downloads/pw-code-enforcement-violations.csv")
+DUMP = CITATION_CSV
 
 
 class CollapseTests(unittest.TestCase):
@@ -35,8 +36,8 @@ class CollapseTests(unittest.TestCase):
         self.assertNotEqual(b["open_caseload"]["n"], b["y2025"]["n"])
         fam = {x["label"]: x["value"] for x in b["families_2025"]}
         self.assertIn("Trash storage", fam)
-        self.assertEqual(b["workzones"]["jobs"], 3)
-        self.assertEqual(b["workzones"]["locations"], 4)
+        self.assertEqual(b["workzones"]["identifiers"], 3)
+        self.assertEqual(b["workzones"]["rows"], 4)
 
 
 class IsolationTests(unittest.TestCase):

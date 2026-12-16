@@ -1,0 +1,283 @@
+"""Smoke-test the local Pages site with Playwright and Chromium.
+
+Run from any folder with python3 scripts/check_site.py after installing Playwright
+and its Chromium browser. PLAYWRIGHT_CHROMIUM_EXECUTABLE can select a local binary.
+The HTML loads Chart.js from the same CDN used by the published site.
+"""
+
+from collections import Counter
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+DOCS = Path(__file__).resolve().parents[1] / "docs"
+PAGES = [
+    "earnings",
+    "fire",
+    "crime",
+    "311",
+    "vision-zero",
+    "building-permits",
+    "food-safety",
+    "public-works",
+]
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        if self.path == "/favicon.ico":
+            self.send_response(204)
+            self.end_headers()
+        else:
+            super().do_GET()
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+def check_sort(panel, label):
+    """Exercise the first populated table with a comparable numeric column."""
+    tables = panel.locator("table[data-sortable='1']")
+    for table in tables.all():
+        col = table.evaluate(r"""table => {
+            const cells = [...table.tBodies[0].rows];
+            return [...table.tHead.rows[0].cells].findIndex((_, i) => {
+              const values = cells.map(row => row.cells[i]?.textContent.trim() || "");
+              return values.every(v => /^-?[0-9][0-9,]*(\.[0-9]+)?%?$/.test(v))
+                && new Set(values).size > 1;
+            });
+        }""")
+        if col < 0:
+            continue
+        header = table.locator("thead th").nth(col)
+
+        def numbers():
+            values = table.locator(f"tbody td:nth-child({col + 1})").all_text_contents()
+            return [float(v.strip().replace(",", "").rstrip("%")) for v in values]
+
+        initial = numbers()
+        header.click()
+        require(
+            header.get_attribute("aria-sort") == "ascending"
+            and numbers() == sorted(initial),
+            f"{label} click sort failed in column {col}",
+        )
+        header.press("Enter")
+        require(
+            header.get_attribute("aria-sort") == "descending"
+            and numbers() == sorted(initial, reverse=True),
+            f"{label} keyboard sort failed in column {col}",
+        )
+        return True
+    return False
+
+
+def check_layout(page, label):
+    # The tab click schedules chart resizing on the next animation frame.
+    page.evaluate(
+        "() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))"
+    )
+    width, content = page.evaluate("[innerWidth, document.documentElement.scrollWidth]")
+    require(content <= width, f"{label} overflows viewport by {content - width}px")
+
+
+def check_charts(panel, label):
+    return panel.locator("canvas").evaluate_all(
+        """(canvases, label) => canvases.map(canvas => {
+        const chart = window.Chart?.getChart(canvas);
+        const { width, height } = canvas.getBoundingClientRect();
+        const error = message => { throw Error(label + " " + canvas.id + ": " + message); };
+        if (!chart) error("Chart.js did not initialize");
+        if (!canvas.id || !width || !height || !chart.width || !chart.height) error("empty canvas");
+        const { labels, datasets } = chart.data;
+        if (!labels?.length || !datasets.length) error("missing data");
+        if (chart.chartArea.width < 60 || chart.chartArea.height < 55) error("plot area too small");
+        if (chart.options.indexAxis === 'y') {
+            const axis = chart.scales.y;
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.font = "12px " + Chart.defaults.font.family;
+            for (const tick of axis.ticks) {
+                for (const line of [tick.label].flat()) {
+                    if (ctx.measureText(line).width > axis.width) error("label clipped: " + line);
+                }
+            }
+            ctx.restore();
+        }
+        for (const series of datasets) {
+            if (series.data.length !== labels.length) error("labels and series differ in length");
+            if (!series.data.some(Number.isFinite) || series.data.some(v => v !== null && !Number.isFinite(v))) {
+                error("invalid series " + series.label);
+            }
+        }
+        return canvas.id;
+    })""",
+        label,
+    )
+
+
+def check_filters(page, slug, key):
+    if slug == "food-safety" and key == "places":
+        # Exercise all 4 time windows × 14 category choices, including the aggregate.
+        seen = page.evaluate("""() => {
+          const time=document.querySelector('#placeYear'), category=document.querySelector('#placeCategory');
+          let checked=0;
+          for (const year of time.options) {
+            time.value=year.value;
+            time.dispatchEvent(new Event('change'));
+            for (const item of category.options) {
+              category.value=item.value;
+              category.dispatchEvent(new Event('change'));
+              const w=S.place_windows[time.value];
+              const expected=category.value ? w.by_category[category.value] : w;
+              for (const [id, field] of [['activeCount','active_with_outcomes'],['passCount','always_pass_n'],['repeatCount','repeat_n']]) {
+                if (document.getElementById(id).textContent !== expected[field].toLocaleString('en-US')) {
+                  throw Error('Unexpected food result for ' + year.text + ' ' + item.text);
+                }
+              }
+              checked++;
+            }
+          }
+          return checked;
+        }""")
+        require(seen == 56, "Food filter options differ from the audited snapshot")
+    elif slug == "earnings" and key == "earners":
+        seen = page.evaluate("""() => {
+          const unit=document.getElementById('unit');
+          for (const option of unit.options) {
+            unit.value=option.value;
+            unit.dispatchEvent(new Event('change'));
+            const rows=document.querySelector('#earners tbody').rows;
+            const expected=window.earningsLookup[unit.value];
+            if (rows.length!==expected.length ||
+                [...rows].some((r,i)=>r.cells[0].textContent!==expected[i].n ||
+                                r.cells[3].textContent!==dollars(expected[i].tot))) {
+              throw Error('Incorrect payroll display for ' + unit.value);
+            }
+          }
+          return unit.options.length;
+        }""")
+        require(seen == 230, "Earnings unit count differs from the audited snapshot")
+        page.locator("#earners th").nth(3).click()
+        page.select_option("#unit", "Citywide")
+        page.wait_for_function("""() => [...document.querySelectorAll('#earners tbody tr')].every(
+          (r,i,rows) => !i || parseSortValue(rows[i-1].cells[3].textContent,true).n <=
+          parseSortValue(r.cells[3].textContent,true).n)""")
+    elif slug == "earnings" and key in {"departments", "changes", "overtime"}:
+        panel = page.locator(".tab-panel.active")
+        search = panel.locator("input.search-group")
+        search.fill("boston police")
+        # The search field directly precedes the table's outer wrapper.
+        visible = search.evaluate("""el => [...el.nextElementSibling.querySelectorAll('tbody tr')]
+            .filter(row => !row.hidden).map(row => row.cells[0].textContent)""")
+        require(visible == ["Boston Police Department"], f"Search failed on {key}")
+        search.fill("")
+
+
+def check_viewport(browser, base, width, height):
+    counts = Counter()
+    page = browser.new_page(viewport={"width": width, "height": height})
+    page.set_default_timeout(8000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on(
+        "console", lambda msg: errors.append(msg.text) if msg.type == "error" else None
+    )
+    page.on("requestfailed", lambda req: errors.append(f"{req.url} {req.failure}"))
+    expected = {base + slug + "/" for slug in PAGES}
+    for slug in [""] + PAGES:
+        label = f"{width}px /{slug}"
+        url = base + (slug + "/" if slug else "")
+        response = page.goto(url, wait_until="load", timeout=30000)
+        require(
+            response.ok and page.locator("h1").is_visible(), f"{label} could not load"
+        )
+        require(not errors, f"{label} {errors}")
+        counts["pages"] += 1
+        links = page.locator(".nav a" if slug else ".home-card").evaluate_all(
+            "links => links.map(a => a.href)"
+        )
+        targets = expected | {base} if slug else expected
+        require(
+            set(links) == targets and len(links) == len(targets),
+            f"{label} navigation mismatch {set(links) ^ targets}",
+        )
+        counts["links"] += len(links)
+        check_layout(page, label)
+        if not slug:
+            continue
+        tabs = page.locator(".tab-btn").all()
+        require(
+            len(tabs) == page.locator(".tab-panel").count() > 0,
+            f"{label} panels and tabs differ",
+        )
+        sorted_once = False
+        visited = set()
+        charts = []
+        for tab in tabs:
+            key = tab.get_attribute("data-tab")
+            where = f"{label} #{key}"
+            tab.click()
+            active = page.locator(".tab-panel.active")
+            require(
+                active.count() == 1
+                and active.is_visible()
+                and active.get_attribute("id") == key,
+                f"{where} not activated",
+            )
+            check_filters(page, slug, key)
+            check_layout(page, where)
+            charts.extend(check_charts(active, where))
+            if not sorted_once:
+                sorted_once = check_sort(active, where)
+            require(not errors, f"{where} {errors}")
+            visited.add(key)
+        require(len(visited) == len(tabs), f"{label} duplicate tab targets")
+        require(sorted_once, f"{label} no sortable numeric table found")
+        require(
+            len(charts) == len(set(charts)) == page.locator("canvas").count() > 0,
+            f"{label} missing or duplicate chart IDs",
+        )
+        counts["tabs"] += len(tabs)
+        counts["charts"] += len(charts)
+        counts["sorts"] += 2
+    page.close()
+    print(f"{width}×{height} passed", dict(counts), flush=True)
+    return counts
+
+
+def main():
+    with ThreadingHTTPServer(
+        ("127.0.0.1", 0), partial(Handler, directory=str(DOCS))
+    ) as server:
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            base = f"http://127.0.0.1:{server.server_port}/"
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(
+                    executable_path=os.getenv("PLAYWRIGHT_CHROMIUM_EXECUTABLE")
+                )
+                try:
+                    totals = Counter()
+                    for width, height in [(1440, 900), (390, 844)]:
+                        totals.update(check_viewport(browser, base, width, height))
+                    print("All desktop and mobile checks passed", dict(totals))
+                finally:
+                    browser.close()
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+if __name__ == "__main__":
+    main()

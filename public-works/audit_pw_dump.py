@@ -31,6 +31,7 @@ def citation_identity(row: dict) -> str:
 def exact_dup_key(row: dict) -> tuple:
     return (
         citation_identity(row),
+        strip_null(row.get("case_no")),
         strip_null(row.get("code")),
         strip_null(row.get("status")),
         strip_null(row.get("status_dttm")),
@@ -147,7 +148,7 @@ def audit_snow_routes(path: Path) -> dict:
                 names.add(name)
     return {
         "raw_rows": raw,
-        "named_segments": len(names),
+        "street_names": len(names),
         "grain": "Named snow-emergency route segment, not a plow run.",
     }
 
@@ -171,10 +172,10 @@ def main() -> None:
         "streetlights": streetlights,
         "snow_routes": snow,
         "collapse_rules": {
-            "exact_dup": "Drop rows sharing ticket/case, code, status, status_dttm, value.",
+            "exact_dup": "Drop repeated combinations of ticket identity, case, code, status, status time and amount.",
             "volume": "Unique ticket_no (case_no if ticket empty).",
-            "issue_year": "min(status_dttm) per ticket.",
-            "open_caseload": "Latest status Open; never mixed into year-pill n.",
+            "first_observed_year": "Earliest status_dttm per ticket identity, including reused IDs.",
+            "open_caseload": "Count latest Open status separately. Open wins ties.",
             "void": "Exclude from volume, fines, and street lists.",
         },
     }

@@ -1,69 +1,24 @@
-# Boston approved building permits (+ ZBA), 2006–2026 YTD
+# Boston building permits and zoning appeals
 
-Cleaned Analyze Boston Approved Building Permits and Zoning Board of Appeal Decisions. **These are two files — do not add ZBA cases into the permit year series.** 2020 is COVID — not a baseline. **2026 is not a full year** (permits through 29 August; ZBA through 28 August). After-hours construction is **not** in this briefing.
+[Written findings](boston-building-permits-summary.md) · [Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/building-permits/) · [Derived results](outputs/permits_stats.json)
 
-Headline: permit **counts fell versus 2019**. Declared **valuation did not**. 2025 permits **36,801** vs **45,291** in 2019 (**−18.7%**). Declared valuation **$12.46B** vs **$11.09B** (**+12.4%**). Erect/New Construction is **210** of those permits — not a “new buildings” family.
+## Counting rules
 
-**Live briefing:** [https://dharit13.github.io/boston_public_data_analysis/building-permits/](https://dharit13.github.io/boston_public_data_analysis/building-permits/)
+The [approved permits](https://data.boston.gov/dataset/approved-building-permits) file, `building-permits.csv`, includes issue dates through August 29, 2026. One permit number counts once. Repeated numbers must agree on all analyzed fields. The calculation sums integer cents, retains negative values and flags large values for review. The 2012–2025 series omits earlier years and partial 2026. The issue clock has no offset. ZIP areas approximate neighborhoods.
 
-**Written summary:** [boston-building-permits-summary.md](boston-building-permits-summary.md)
+The [Zoning Board of Appeal tracker](https://data.boston.gov/dataset/zoning-board-of-appeal-tracker), `zba-tracker.csv`, contains dates through August 28, 2026. Each appeal number (`boa_apno`) counts once. Dates use submission, receipt and final decision in that order of preference. A single appeal can reference several applications, and a tracker row may lack a parent application ID. The 906 dated tracker rows for 2025 include 783 distinct appeals. Appeals remain separate from permit counts.
 
-## 2025 headline
+Nominal declared values can repeat across documents on a project. Between 2019 and 2025, the total rose 12.4% including certificates of occupancy and fell 24.2% without them. Both figures describe sums of declarations. Estimating construction spending requires project-level linkage and review of unusually large entries.
 
-| | |
-| --- | ---: |
-| Issued permits | 36,801 (100.8 a day) |
-| vs 2019 permits | −18.7% (45,291 → 36,801) |
-| Declared valuation | $12.46B (+12.4% vs 2019 $11.09B) |
-| Erect/New Construction | 210 of 36,801 |
-| Peak issued hour | 3 p.m. (4,577) · quietest 7 a.m. (28) |
-| Heaviest weekday | Tuesday 8,115 · Sunday 174 |
-| 2026 YTD permits (through 29 Aug) | 24,086 (99.9 a day) |
-| ZBA dated cases (separate file) | 906 vs 1,616 in 2019 |
+## Reproduce
 
-Do **not** add 36,801 permits + 906 ZBA cases. Neighborhood on the permit chart is ZIP via the Fire ZIP map — Dorchester is 02122+02124+02125.
+Use Python 3.11 or later. From this directory, set `BOSTON_DATA_DIR` to the folder with the two [pinned extracts](../sources.json). The default is `~/Downloads`. Missing inputs are downloaded from the City, where newer files may differ. Set `BOSTON_ANALYSIS_OUT` to redirect a trial run.
 
-## What’s on the live page
-
-1. **Summary** — six findings
-2. **Overview** — permit vs valuation series, type and occupancy mix
-3. **Department** — issuance clock, ZIP neighborhoods, status
-4. **City / Mayor** — policy asks and the ZBA footnote
-5. **Public** — plain language for residents
-6. **Notes** — row counts and cleaning rules
-
-## Files in this folder
-
-| File | Role |
-| --- | --- |
-| [boston-building-permits-summary.md](boston-building-permits-summary.md) | Full written findings |
-| `analyze_permits.py` | Clean permits + ZBA → `outputs/permits_stats.json` |
-| `common.py` | Download skip-if-exists, date parse, ZIP neighborhood map |
-| [canvases/boston-building-permits.canvas.tsx](canvases/boston-building-permits.canvas.tsx) | Original Cursor canvas |
-
-```bash
-# default input dir is ~/Downloads; override with BOSTON_DATA_DIR
+~~~sh
 python3 analyze_permits.py
-```
+python3 publish.py
+python3 -m unittest discover -v
+python3 publish.py --check
+~~~
 
-Outputs go to `./outputs` (or `$BOSTON_ANALYSIS_OUT`). Python 3 standard library only.
-
-## Source files (not in this repo)
-
-Analyze Boston datasets. Scripts look for:
-
-| File | Dataset |
-| --- | --- |
-| `building-permits.csv` | Approved Building Permits (`6ddcd912-32a0-43df-9908-63574f8c7e77`) |
-| `zba-tracker.csv` | Zoning Board of Appeal Decisions (`0f0fa8c2-87ba-45d6-a876-0d177dd02512`) |
-
-## Cleaning rules (short)
-
-Drop `issued_date` that fail to parse or fall outside 2006–2026. Occupancy and ZBA decisions are **exact codes**, not substrings (`Communication` is not Commercial). ZBA date is submitted, then received, then final_decision_date. Complete permit years are 2012–2025. Dump span: permits 2006-09-26 to 2026-08-29; ZBA 2013-01-31 to 2026-08-28.
-
-| Check | Count |
-| --- | ---: |
-| Permits raw / kept | 661,589 / 661,589 |
-| ZBA raw / kept | 16,394 / 16,392 |
-| 2025 permits | 36,801 |
-| 2025 ZBA dated cases | 906 |
+The publisher reads saved JSON. The [root rebuild](../README.md) also verifies source hashes and regenerates the Canvas preview.

@@ -1,32 +1,21 @@
-# GitHub Pages site
+# Maintaining the Boston briefings
 
-The live briefings are static HTML under this folder. GitHub Pages is set to serve `/docs` from `main`.
+GitHub Pages serves this directory from the default branch. Preview a review branch locally with `python3 -m http.server 8000 --directory docs` from the repository root. Open [the local index](http://localhost:8000/) to see that checkout.
 
-**https://dharit13.github.io/boston_public_data_analysis/**
+## Regenerate
 
-| Path | Briefing |
-| --- | --- |
-| [index.html](index.html) | Hub |
-| [earnings/](earnings/) | Employee earnings 2015–2025 |
-| [fire/](fire/) | Fire incidents 2012–2024 |
-| [crime/](crime/) | Police incidents 2016–2025 |
-| [311/](311/) | 311 service requests 2016–2026 YTD |
-| [vision-zero/](vision-zero/) | Vision Zero crashes and fatalities 2015–2026 YTD |
-| [building-permits/](building-permits/) | Approved building permits 2006–2026 YTD |
-| [food-safety/](food-safety/) | Food establishment inspections 2006–2026 YTD |
-| [public-works/](public-works/) | Public Works Code Enforcement tickets 2008–2026 YTD |
+The eight project directories contain the analysis code, JSON results and publishers. [The root index](../README.md) links to every written summary and source note. To update all pages and summaries using saved results, run the following from the root.
 
-Charts use [Chart.js](https://www.chartjs.org/) from a CDN. Series live in each folder’s `data.js`. Shared CSS/JS: `assets/style.css`, `assets/ui.js`.
+~~~sh
+python3 scripts/rebuild.py --publish-only
+python3 scripts/rebuild.py --publish-only --check
+python3 -m unittest discover -v
+python3 scripts/check_site.py
+~~~
 
-These pages are the public analysis. Markdown writeups (for reading on GitHub without opening Pages) live next to each project:
+- Edit [the shared renderer](../scripts/briefing.py), project publishers and [the food template](../food-safety/briefing.html.in) to change generated content. [The home publisher](../scripts/publish_home.py) also renders the findings table in the root README.
+- [Styles](assets/style.css) and [browser behavior](assets/ui.js) are shared. Chart.js 4.4.1 loads from jsDelivr. The earnings lookup uses [this source](../employee-earnings/lookup.js).
+- [The Canvas generator](../scripts/publish_canvases.py) builds seven standalone previews from the same chart series. The food publisher builds its own aggregate preview.
+- The Playwright check exercises all tabs, charts, navigation, sorting, filters and page width at desktop and phone sizes. Install the browser using the instructions in the root README.
 
-- [../employee-earnings/boston-earnings-summary.md](../employee-earnings/boston-earnings-summary.md)
-- [../fire-incidents/boston-fire-summary.md](../fire-incidents/boston-fire-summary.md)
-- [../crime-incidents/boston-police-summary.md](../crime-incidents/boston-police-summary.md)
-- [../311-service-requests/boston-311-summary.md](../311-service-requests/boston-311-summary.md)
-- [../vision-zero/boston-vision-zero-summary.md](../vision-zero/boston-vision-zero-summary.md)
-- [../building-permits/boston-building-permits-summary.md](../building-permits/boston-building-permits-summary.md)
-- [../food-safety/boston-food-safety-summary.md](../food-safety/boston-food-safety-summary.md)
-- [../public-works/boston-public-works-summary.md](../public-works/boston-public-works-summary.md)
-
-Do not put raw City CSVs here.
+Keep raw downloads out of this directory. Verify the source manifest and rerun the full analysis before publishing a different snapshot.

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import unittest
+from functools import lru_cache
 from pathlib import Path
 
 import analyze_food
@@ -39,8 +40,9 @@ from analyze_food import (
     viol_star,
     zip5_of,
 )
+from common import DOWNLOADS, ZIP_NEIGHBORHOOD
+
 CAT_VARIETY = "Variety / general merchandise"
-from common import ZIP_NEIGHBORHOOD
 
 REPO = Path(__file__).parent
 FIX = Path(__file__).parent / "fixtures"
@@ -1078,15 +1080,24 @@ class PlaceWindowTests(unittest.TestCase):
         )
 
 
+DUMP = DOWNLOADS / "food-establishment-inspections.csv"
+
+
+@lru_cache(maxsize=1)
+def detail_for_testing():
+    # Keep identifiable records in memory only. Synthetic data exercises the
+    # same window and category paths on machines without the full dump.
+    source = DUMP if DUMP.is_file() else FIX / "food_places_inspections.csv"
+    rows, quality = load_inspections(source)
+    return briefing_from_rows(rows, [], quality)
+
+
 class PublishedListQualityTests(unittest.TestCase):
-    """Guardrails on the rebuilt citywide briefing JSON."""
+    """Guardrails on the license records before public aggregation."""
 
     @classmethod
     def setUpClass(cls):
-        path = REPO / "food_stats.json"
-        if not path.is_file():
-            raise unittest.SkipTest(f"missing {path}")
-        cls.stats = json.loads(path.read_text())
+        cls.stats = detail_for_testing()
 
     def _window_lists(self, win: dict) -> tuple[list[dict], list[dict]]:
         always = list(win["always_pass"])
@@ -1142,360 +1153,6 @@ class PublishedListQualityTests(unittest.TestCase):
                 self.assertEqual(always_hit[0]["category"], "Hospital")
         self.assertIn("Hospital", self.stats["place_windows"]["2025"]["by_category"])
         self.assertEqual(self.stats["ranking_labels"], list(RANKING_ORDER))
-
-
-CANVASES = Path(
-    "/Users/dhshah/.cursor/projects/"
-    "Users-dhshah-fullsend-fullsend-demo-target-github-workflows-boston-data/canvases"
-)
-
-
-class CanvasLayoutTests(unittest.TestCase):
-    def test_food_stats_json_lives_next_to_python(self):
-        self.assertTrue((REPO / "food_stats.json").is_file())
-
-    def test_food_canvas_matches_sidecar_pattern(self):
-        tsx = CANVASES / "boston-food-safety.canvas.tsx"
-        sidecar = CANVASES / "boston-food-safety.canvas.data.json"
-        self.assertTrue(tsx.is_file(), f"missing canvas {tsx}")
-        self.assertTrue(sidecar.is_file(), f"missing sidecar {sidecar}")
-
-    def test_food_canvas_openable_from_workspace(self):
-        path = REPO / "canvases" / "boston-food-safety.canvas.tsx"
-        self.assertTrue(path.exists(), f"file not found: {path}")
-        sidecar = REPO / "canvases" / "boston-food-safety.canvas.data.json"
-        self.assertTrue(sidecar.exists(), f"file not found: {sidecar}")
-
-    def test_canvas_tracks_briefing_json_labels(self):
-        import json
-        import re
-
-        text = (CANVASES / "boston-food-safety.canvas.tsx").read_text()
-        stats = json.loads((REPO / "food_stats.json").read_text())
-        self.assertNotIn("Five findings", text)
-        self.assertNotIn("Six findings", text)
-        self.assertIn("Seven findings", text)
-        self.assertNotIn("fetch(", text)
-        self.assertIn("12,414", text)
-        self.assertIn("10,116", text)
-        self.assertIn("40.3%", text)
-        self.assertIn("3,347", text)
-        self.assertIn("HE_Fail", text)
-        self.assertIn("not a full year", text.lower())
-        self.assertIn("one row per violation", text.lower())
-        self.assertIn("Do not count a license row as an inspection.", text)
-        self.assertIn("4 p.m.", text)
-        self.assertIn("Wednesday", text)
-        self.assertIn("02125", text)
-        self.assertIn("52.2%", text)
-        self.assertIn("19,648", text)
-        self.assertIn("COVID", text)
-        self.assertIn("2020", text)
-        self.assertIn("Eating & Drinking", text)
-        self.assertIn("Dorchester", text)
-        self.assertIn("02122", text)
-        self.assertIn("02124", text)
-        self.assertIn("Analyze Boston Food Establishment Inspections", text)
-        self.assertIn("Active Food Establishment Licenses", text)
-        self.assertIn("resultdttm", text)
-        self.assertIn("8,894", text)
-        self.assertIn("37.0%", text)
-        self.assertIn("+22.7%", text)
-        self.assertIn("HE_FailExt", text)
-        self.assertIn("HE_Filed", text)
-        self.assertIn("Controlling Pests", text)
-        self.assertIn("not RentSmart", text)
-        pass_n = next(x["value"] for x in stats["results_2025"] if x["label"] == "HE_Pass")
-        pass_share = round(100.0 * pass_n / stats["y2025"]["n"], 1)
-        self.assertEqual(pass_share, 49.9)
-        self.assertLess(pass_share, 50.0)
-        self.assertIn("49.9%", text)
-        self.assertNotIn("Most 2025 inspections pass", text)
-        self.assertNotIn("not office-open days", text)
-        self.assertNotIn("not ISD public-counter days", text)
-        self.assertNotIn("hair-restraint", text.lower())
-        self.assertIn("restaurants can be inspected", text.lower())
-        self.assertIn("Saturday is 66", text)
-        nb_mix = text.split("Top ZIP neighborhoods, 2025 inspections", 1)[1].split(
-            "Highest 2025 fail share", 1
-        )[0]
-        self.assertNotIn("tone:", nb_mix)
-        viol_mix = text.split("Top 2025 violation descriptions", 1)[1].split(
-            "function SectionClock", 1
-        )[0]
-        self.assertNotIn("tone:", viol_mix)
-        results_pie = text.split("2025 inspection results", 1)[1].split(
-            "2025 violation star levels", 1
-        )[0]
-        self.assertIn('tone: "success"', results_pie)
-        self.assertIn('tone: "danger"', results_pie)
-        self.assertIn('tone: "warning"', results_pie)
-        stars_pie = text.split("2025 violation star levels", 1)[1].split(
-            "Fail counts beside inspections", 1
-        )[0]
-        self.assertIn('tone: "info"', stars_pie)
-        self.assertIn('tone: "warning"', stars_pie)
-        self.assertIn('tone: "danger"', stars_pie)
-        license_pie = text.split("Active licenses by category", 1)[1].split(
-            "function SectionPlaces", 1
-        )[0]
-        self.assertNotIn("tone:", license_pie)
-
-        def const_ints(name: str) -> list[int]:
-            match = re.search(rf"const {name} = \[\s*(.*?)\s*\];", text, re.S)
-            self.assertIsNotNone(match, name)
-            return [int(part.strip()) for part in match.group(1).split(",") if part.strip()]
-
-        def const_floats(name: str) -> list[float]:
-            match = re.search(rf"const {name} = \[\s*(.*?)\s*\];", text, re.S)
-            self.assertIsNotNone(match, name)
-            return [float(part.strip()) for part in match.group(1).split(",") if part.strip()]
-
-        self.assertEqual(
-            const_ints("INSPECTIONS"),
-            [row["inspections"] for row in stats["by_year"] if row["year"] <= 2025],
-        )
-        self.assertEqual(
-            const_ints("FAILS"),
-            [row["fails"] for row in stats["by_year"] if row["year"] <= 2025],
-        )
-        self.assertEqual(
-            const_floats("FAIL_RATE"),
-            [row["fail_rate"] for row in stats["by_year"] if row["year"] <= 2025],
-        )
-        self.assertEqual(const_ints("HOUR_2025"), stats["hour_2025"])
-        self.assertEqual(const_ints("MONTH_2025"), stats["month_2025"])
-        self.assertEqual(const_ints("WEEKDAY_2025"), stats["weekday_2025"])
-        self.assertEqual(
-            const_ints("NB_2025"),
-            [x["value"] for x in stats["neighborhoods_2025"][:12]],
-        )
-        self.assertEqual(
-            const_ints("VIOL_2025"),
-            [x["value"] for x in stats["violdesc_2025"][:6]],
-        )
-        zip_fail = [
-            round(x["fail_rate"], 1)
-            for x in sorted(
-                [
-                    r
-                    for r in stats["fail_rate_zip_year"]
-                    if r["year"] == 2025 and r["inspections"] >= 80
-                ],
-                key=lambda r: (-r["fail_rate"], -r["inspections"]),
-            )[:8]
-        ]
-        self.assertEqual(const_floats("ZIP_FAIL_RATE"), zip_fail)
-        self.assertEqual(stats["y2025"]["n"], 12414)
-        self.assertEqual(stats["y2019"]["n"], 10116)
-        self.assertEqual(stats["y2025"]["fail_rate"], 40.3)
-        self.assertEqual(stats["active_licenses"], 3347)
-        self.assertEqual(stats["vs_2019"]["insp_pct"], 22.7)
-        self.assertNotIn("licenses", stats["by_year"][0])
-
-        self.assertIn("Places", text)
-        self.assertIn("places-year", text)
-        self.assertIn("places-category", text)
-        self.assertIn("2026 YTD", text)
-        self.assertIn("at least 2 inspections", text)
-        self.assertNotIn("at least 3 inspections", text)
-        self.assertIn("Ice cream", text)
-        self.assertIn("Pharmacy", text)
-        self.assertIn("Grocery", text)
-        self.assertIn("Other / unclassified", text)
-        self.assertIn("word-boundary", text)
-        self.assertIn("same window", text.lower())
-        self.assertNotIn("Two fails in the same year are not a repeat", text)
-        self.assertIn("major fail", text.lower())
-        self.assertIn("HE_NotReq", text)
-        self.assertIn("not counting HE_NotReq", text)
-        self.assertIn("web pages only help classify", text.lower())
-        self.assertIn("Go Fresh 365", text)
-        self.assertIn("places-category", text)
-        self.assertNotIn("Places to avoid", text)
-        self.assertNotIn("places to avoid", text)
-        self.assertNotIn("don't eat here", text.lower())
-        self.assertNotIn("dont eat here", text.lower())
-        self.assertNotIn("hit list", text.lower())
-        self.assertIn("RANKING_LABELS", text)
-        self.assertIn("CAUTIOUS_N", text)
-        self.assertIn("Be cautious — repeated major fails", text)
-        self.assertIn("Mass General Hospital Cafe", text)
-        self.assertIn('category: "Hospital"', text)
-        self.assertIn("Last fail", text)
-        self.assertIn("Minor-only", text)
-        self.assertIn("our severity split", text.lower())
-        self.assertIn("not an official", text.lower())
-        self.assertIn("4,035", text)
-        self.assertIn("80.7%", text)
-        self.assertIn("Wiping Cloths", text)
-        self.assertIn("Last fail", text)
-        self.assertIn("Minor-only", text)
-        sev = stats["fail_severity"]["y2025"]
-        self.assertEqual(sev["major"], 4035)
-        self.assertEqual(sev["minor_only"], 889)
-        self.assertEqual(sev["fails"], 5003)
-        self.assertEqual(sev["major_share"], 80.7)
-        wiping = [x["label"] for x in sev["top_minor"]]
-        self.assertTrue(any("Wiping Cloths" in lab for lab in wiping))
-        self.assertFalse(
-            any("Wiping Cloths" in x["label"] for x in sev["top_major"])
-        )
-        self.assertEqual(
-            stats["repeat_across_years"]["places"][0]["last_fail_severity"],
-            "major",
-        )
-        for p in stats["repeat_across_years"]["places"]:
-            self.assertEqual(p["last_fail_severity"], "major", p["name"])
-        self.assertIn("not an official ISD", text)
-        self.assertIn("Mayor’s Food Court", text)
-        self.assertIn("kitchen and cafeteria", text)
-        self.assertIn("not extra ISD license types", text)
-        self.assertIn("Ice cream", stats["place_windows"]["2025"]["by_category"])
-        self.assertIn("Ice cream", stats["repeat_across_years"]["by_category"])
-        self.assertIn("names are cleaned", text)
-        self.assertIn("Variety / general merchandise", text)
-        self.assertIn("not a City cuisine", text)
-        self.assertIn("School Street is not School", text)
-        self.assertIn("Atlantic Fish Company", text)
-        self.assertIn("A @ Time", text)
-        self.assertIn("EAST @ WEST", text)
-        self.assertIn("Ben &amp; Jerry", text)
-        self.assertIn("generic dining", text)
-        self.assertIn("not Company", text)
-        self.assertEqual(
-            const_ints("CODED_FOOD_DRINKS"),
-            [row["Food and drinks"] for row in stats["category_by_year"]],
-        )
-        self.assertEqual(
-            const_ints("CODED_TAKEOUT"),
-            [row["Take-out"] for row in stats["category_by_year"]],
-        )
-        self.assertEqual(
-            const_ints("CODED_RETAIL"),
-            [row["Retail food"] for row in stats["category_by_year"]],
-        )
-        self.assertEqual(
-            const_ints("CODED_MOBILE"),
-            [row["Mobile food"] for row in stats["category_by_year"]],
-        )
-        self.assertEqual(
-            const_ints("ALWAYS_PASS_N"),
-            [
-                stats["place_windows"][k]["always_pass_n"]
-                for k in ("2019", "2024", "2025", "2026_ytd")
-            ],
-        )
-        self.assertEqual(
-            const_ints("CAUTIOUS_N"),
-            [
-                stats["place_windows"][k]["repeat_n"]
-                for k in ("2019", "2024", "2025", "2026_ytd")
-            ],
-        )
-        self.assertGreater(
-            len(stats["place_windows"]["2025"]["places_to_avoid"]),
-            0,
-        )
-        self.assertIn(
-            "Hospital",
-            stats["place_windows"]["2025"]["by_category"],
-        )
-        self.assertIn(
-            "Variety / general merchandise",
-            stats["place_windows"]["2025"]["by_category"],
-        )
-        self.assertEqual(
-            stats["repeat_across_years"]["places"][0]["name"],
-            "Go Fresh 365",
-        )
-        self.assertIn(2026, stats["repeat_across_years"]["years"])
-        self.assertGreaterEqual(stats["repeat_across_years"]["repeat_n"], 1)
-        self.assertIn("Take-out", stats["repeat_across_years"]["by_category"])
-
-        def assert_no_citywide_storefront(places, where):
-            for p in places:
-                disp = p.get("address_display", "")
-                self.assertNotRegex(
-                    disp,
-                    r"(?i)1\s+CITYWIDE(\s+ST)?\b",
-                    f"{where}: {p}",
-                )
-                if "CITYWIDE" in p.get("address", "").upper():
-                    self.assertTrue(
-                        disp.startswith("Mobile (citywide)"),
-                        f"{where}: {p}",
-                    )
-                    self.assertNotIn("02128", disp)
-
-        for key, win in stats["place_windows"].items():
-            assert_no_citywide_storefront(win["always_pass"], f"{key} always_pass")
-            assert_no_citywide_storefront(
-                win["places_to_avoid"], f"{key} places_to_avoid"
-            )
-            for lab, block in win["by_category"].items():
-                self.assertIn(lab, RANKING_CATS)
-                assert_no_citywide_storefront(
-                    block["always_pass"], f"{key} {lab}"
-                )
-                assert_no_citywide_storefront(
-                    block.get("places_to_avoid", []), f"{key} {lab} avoid"
-                )
-        assert_no_citywide_storefront(
-            stats["repeat_across_years"]["places"], "repeat places"
-        )
-        for lab, block in stats["repeat_across_years"]["by_category"].items():
-            assert_no_citywide_storefront(block["places_to_avoid"], f"avoid {lab}")
-        overlay_order = [
-            "Ice cream",
-            "Cultural / attraction",
-            "Hospital",
-            "Hotel",
-            "School",
-            "Cafe",
-            "Pharmacy",
-            "Grocery",
-            "Variety / general merchandise",
-            "Food and drinks",
-            "Take-out",
-            "Retail food",
-            "Mobile food",
-            "Other / unclassified",
-        ]
-
-        def overlay_counts(window: str) -> list[int]:
-            by_label = {
-                x["label"]: x["inspections"]
-                for x in stats["place_windows"][window]["category_n"]
-            }
-            return [by_label.get(lab, 0) for lab in overlay_order]
-
-        self.assertEqual(const_ints("OVERLAY_2019"), overlay_counts("2019"))
-        self.assertEqual(const_ints("OVERLAY_2024"), overlay_counts("2024"))
-        self.assertEqual(const_ints("OVERLAY_2025"), overlay_counts("2025"))
-        self.assertEqual(const_ints("OVERLAY_2026"), overlay_counts("2026_ytd"))
-        coded_mix = text.split("Coded license category mix, 2012–2025", 1)[1].split(
-            "Name overlays on top of coded categories", 1
-        )[0]
-        self.assertNotIn("tone:", coded_mix)
-        self.assertIn(
-            "1 CITYWIDE ST is ISD’s placeholder for mobile licenses, not a shared physical address",
-            text,
-        )
-        self.assertNotIn("mobile rows often use 1 CITYWIDE ST", text)
-        self.assertIn(
-            "a license on be-cautious in this window cannot also be always-pass",
-            text,
-        )
-        self.assertNotIn(
-            "BM3:BON ME RED and Chubby Chickpea stay on the multi-year major-fail list; they are not on 2024 always-pass because HE_NotReq visits do not count",
-            text,
-        )
-        self.assertIn("placeAddress(", text)
-        self.assertIn("addressDisplay", text)
-
-
-DUMP = Path("/Users/dhshah/Downloads/food-establishment-inspections.csv")
 
 
 class DumpNameQualityTests(unittest.TestCase):
@@ -1589,10 +1246,7 @@ class DumpPlaceWindowAuditTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        path = REPO / "food_stats.json"
-        if not path.is_file():
-            raise unittest.SkipTest(f"missing {path}")
-        cls.stats = json.loads(path.read_text())
+        cls.stats = detail_for_testing()
 
     def test_empty_intersection_every_year_and_category(self):
         windows = self.stats["place_windows"]
@@ -1618,6 +1272,8 @@ class DumpPlaceWindowAuditTests(unittest.TestCase):
                     self.assertEqual(p["last_fail_severity"], "major", p["name"])
                 for p in block["always_pass"]:
                     self.assertEqual(p["fails"], 0, p)
+                    self.assertEqual(p["other_events"], 0, p)
+                    self.assertEqual(p["passes"], p["inspections"], p)
                     self.assertGreaterEqual(p["inspections"], ALWAYS_PASS_MIN, p)
 
     def test_hyde_park_dollar_tree_is_variety_not_retail_food(self):

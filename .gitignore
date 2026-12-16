@@ -9,3 +9,9 @@ node_modules/
 data/raw/
 *.csv
 *.xlsx
+
+# Small synthetic test data only. Never commit downloaded City files.
+!*/fixtures/*.csv
+graphify-out/
+.ruff_cache/
+.pytest_cache/

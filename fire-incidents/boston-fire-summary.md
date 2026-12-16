@@ -1,175 +1,218 @@
-# Boston Fire Department — incident analysis, 2012–2024
+# Boston fire incidents and estimated losses
 
-Written briefing from cleaned BFD primary incidents. Interactive charts and department/efficiency tables: [live page](https://dharit13.github.io/boston_public_data_analysis/fire/). Reproducible from `analyze_fire.py`, `timeline_areas.py`, and `timeline_fire_loss.py`.
+Primary incidents in mapped Boston ZIP codes · 2012–2024 · August 27, 2026 snapshot
 
-**Headline:** We are busier. Boston is not burning more. Responses **+61%** since 2012. Fires **−34%**. Building fires **−28%**. Four in five 2024 runs were service calls or false alarms.
+[Interactive charts](https://dharit13.github.io/boston_public_data_analysis/fire/) · [Reproduction instructions](README.md)
 
----
+## Summary
 
-## 2024 at a glance
+- **59,890** Primary incidents in 2024
+- **3,697** Fires in 2024
+- **352** Building fires in 2024
+- **$44.88M** 2024 estimated loss, all incidents
 
-| | |
-| --- | ---: |
-| Boston primary incidents | 60,096 (164 a day) |
-| Share that were fires | 6.2% |
-| Fires | 3,716 |
-| Building fires (NFIRS 111) | 354 |
-| False alarms | 21,752 (36% of runs) |
-| Public service (553) | 18,214 |
-| Estimated loss, 2012–2024 | $572M |
-| Years Dorchester led fires | 13 / 13 |
+Boston Fire recorded 37,290 primary incidents in 2012 and 59,890 in 2024 (+60.6%). Fires changed from 5,609 to 3,697 (−34.1%). Building fires fell from 491 to 352 (−28.3%).
 
-2025 is **not** a complete incident year. The extract has January–February, 1–10 March, and 19–31 December (11,480 Boston primaries on file). Do not annualize that into a 2025 total. January–February 2025 vs the same two months in 2024 is the fair comparison. Calendar **2025 payroll** is complete and is used on the Efficiency / OT tab.
+Service calls and false alarms made up 79.4% of 2024 incidents. Fires accounted for 6.2%. These figures describe recorded incidents, which can involve multiple crews or vehicles.
 
----
+All charts use the same ZIP rule. The saved file contains 9,776 mapped primary incidents from 2025-01-01 through 2025-03-10. Annual charts stop at 2024.
 
-## Demand is up. Fire is not what grew.
+## Incident trends
 
-After a 2020 dip, volume climbed through 2024. Service calls nearly tripled. False alarms rose 77%. Fires are at a 13-year low.
+| Year | Primary incidents | Service calls | False alarms | Fires | Building fires | Confined cooking |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2012 | 37,290 | 9,147 | 12,264 | 5,609 | 491 | 3,319 |
+| 2013 | 39,356 | 10,000 | 13,598 | 5,751 | 479 | 3,453 |
+| 2014 | 40,975 | 10,852 | 13,997 | 5,638 | 448 | 3,536 |
+| 2015 | 46,147 | 13,422 | 14,794 | 5,935 | 427 | 3,440 |
+| 2016 | 45,871 | 11,632 | 15,281 | 5,976 | 474 | 3,398 |
+| 2017 | 46,119 | 11,721 | 15,899 | 5,433 | 405 | 3,431 |
+| 2018 | 49,183 | 14,275 | 17,564 | 4,782 | 378 | 3,124 |
+| 2019 | 48,694 | 14,213 | 17,977 | 4,445 | 374 | 2,880 |
+| 2020 | 43,758 | 13,629 | 15,856 | 4,591 | 361 | 2,599 |
+| 2021 | 48,062 | 16,308 | 17,767 | 3,862 | 369 | 2,289 |
+| 2022 | 53,174 | 19,702 | 19,381 | 4,284 | 348 | 2,304 |
+| 2023 | 57,952 | 25,027 | 20,740 | 3,827 | 304 | 2,290 |
+| 2024 | 59,890 | 25,853 | 21,675 | 3,697 | 352 | 2,174 |
 
-| Category | 2012 | 2024 | Change |
-| --- | ---: | ---: | ---: |
-| All incidents | 37,290 | 60,096 | +61% |
-| Service call share | 24.5% | 43.1% | +183% count |
-| False alarm share | 32.9% | 36.2% | +77% count |
-| Fire share | 15.0% | 6.2% | −34% count |
-| Building fire (111) | 491 | 354 | −28% |
-| Hazardous condition | 10.0% | 3.5% | −43% count |
+### The mix of recorded incidents in 2024
 
-### January–February 2025 vs 2024 (complete months only)
+| Incident group | Incidents | Share |
+| --- | --- | --- |
+| Service call | 25,853 | 43.2% |
+| False alarm / false call | 21,675 | 36.2% |
+| Good intent | 6,299 | 10.5% |
+| Fire | 3,697 | 6.2% |
+| Hazardous condition | 2,128 | 3.6% |
+| Special incident | 196 | 0.3% |
+| Explosion / overpressure (no fire) | 34 | 0.1% |
+| Severe weather | 8 | 0.0% |
 
-| Category | Jan–Feb 2024 | Jan–Feb 2025 | Change |
-| --- | ---: | ---: | ---: |
-| Boston primaries | 8,661 | 8,521 | −2% |
-| Fires | 564 (6.5%) | 601 (7.1%) | +37 |
-| False alarm | 3,159 (36.5%) | 3,187 (37.4%) | same mix |
-| Service call | 3,677 (42.5%) | 3,373 (39.6%) | −8% |
-| Public service (553) | 2,382 | 2,298 | −4% |
-| Building fire (111) | 59 | 51 | −8 |
+### January and February only
 
-The mix did not change. The seats did (see overtime below).
+The first two months are present in both years. The 2024 period had 60 days, including leap day, and 2025 had 59. Daily averages were 144.3 and 144.4 primary incidents respectively. March 2025 is incomplete.
 
----
+| Measure | Jan–Feb 2024 | Jan–Feb 2025 | Count change |
+| --- | --- | --- | --- |
+| Primary incidents | 8,661 | 8,521 | −1.6% |
+| Service calls | 3,677 | 3,373 | −8.3% |
+| False alarms | 3,159 | 3,187 | +0.9% |
+| Fires | 564 | 601 | +6.6% |
+| Building fires | 59 | 51 | −13.6% |
 
-## Thirteen years, one neighborhood
+## Timing and types
 
-ZIP-mapped Dorchester (02121 Grove Hall, 02122, 02124, 02125) is **#1 for fires and for volume in every year 2012–2024**, and in every 2025 window on file.
+In 2024, the most common alarm hour began at 11:00. Among fires it began at 18:00. Recorded alarm times provide no measure of time on scene.
 
-| | |
-| --- | ---: |
-| Dorchester fires, 2012–2024 | 14,566 |
-| Building fires | 1,519 (29% of Boston) |
-| Estimated loss in Dorchester | $172M |
-| Share of city runs / fires | 18% / 23% |
+| Frequent incident types in 2024 | Count |
+| --- | --- |
+| 553 Public service | 18,160 |
+| 745 Alarm system activation, no fire - unintentional | 5,958 |
+| 600 Good intent call, Other | 4,100 |
+| 743 Smoke detector activation, no fire - unintentional | 4,075 |
+| 714 Central station, malicious false alarm | 2,815 |
+| 554 Assist invalid | 2,581 |
+| 735 Alarm system sounded due to malfunction | 2,346 |
+| 113 Cooking fire, confined to container | 2,174 |
+| 733 Smoke detector activation due to malfunction | 1,376 |
+| 552 Police matter | 1,177 |
+| 522 Water or steam leak | 941 |
+| 715 Local alarm system, malicious false alarm | 928 |
 
-Fires there are falling (1,178 in 2012 → 830 in 2024). The **rank** is not. Districts 7, 8, and 12 are the fire-share districts. District 4 (Back Bay / Fenway / South End) is the volume district (10,737 runs in 2024, 5.6% fire).
+### False alarms by street and ZIP
 
----
+A street and ZIP can contain many buildings. These counts cannot identify a repeatedly malfunctioning alarm or a responsible owner.
 
-## Cooking is the common fire. Building fire is the costly one.
+| Street and ZIP | 2024 false alarms |
+| --- | --- |
+| Commonwealth (02215) | 215 |
+| Broadway (02127) | 195 |
+| Huntington (02115) | 191 |
+| Boylston (02116) | 184 |
+| Centre (02130) | 181 |
+| Harrison (02118) | 181 |
+| River (02126) | 168 |
+| Washington (02135) | 167 |
+| Newbury (02116) | 157 |
+| Commonwealth (02135) | 156 |
 
-Confined cooking (113) is **38,237** fires — **60%** of all fires, and **#1 in all 16 neighborhoods**. Those stay in the pan ($6.3M estimated loss). Building fires are **8%** of fires and **90%** of the dollars.
+### District totals
 
-| Fire family | Fires 2012–2024 | Share | Est. loss |
-| --- | ---: | ---: | ---: |
-| Cooking / confined (mostly 113) | 40,841 | 64% | $6.3M |
-| Outside trash / dumpster | 6,474 | 10% | $0.5M |
-| Brush / grass / vegetation | 6,136 | 10% | $1.2M |
-| Building / structure | 5,548 | 9% | $516M |
-| Vehicle | 2,936 | 5% | $33M |
+| District | 2024 incidents | Fires | Fire share | Service calls | False alarms |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2,875 | 160 | 5.6% | 1,336 | 986 |
+| 3 | 7,778 | 272 | 3.5% | 3,619 | 2,807 |
+| 4 | 10,737 | 605 | 5.6% | 4,120 | 4,376 |
+| 6 | 5,859 | 328 | 5.6% | 2,708 | 1,982 |
+| 7 | 7,545 | 496 | 6.6% | 3,329 | 2,604 |
+| 8 | 4,138 | 334 | 8.1% | 1,760 | 1,413 |
+| 9 | 8,695 | 566 | 6.5% | 3,497 | 3,302 |
+| 10 | 3,298 | 238 | 7.2% | 1,899 | 796 |
+| 11 | 4,829 | 329 | 6.8% | 1,745 | 2,146 |
+| 12 | 4,135 | 369 | 8.9% | 1,840 | 1,263 |
 
-Cooking 3,319 → 2,174. Building 491 → 354. The rank never flipped. In 2024, 1,030 of 2,180 cooking fires were in multifamily housing.
+Another 1 2024 incidents have no numeric district.
 
-### Building fires by neighborhood (code 111)
+## ZIP areas
 
-| Area | Building fires | Share | #1 years | Est. loss |
-| --- | ---: | ---: | ---: | ---: |
-| Dorchester | 1,519 | 29% | 13 of 13 | $162M |
-| Roxbury | 509 | 10% | 0 | $36M |
-| Allston-Brighton | 407 | 8% | 0 | $42M |
-| Jamaica Plain | 348 | 7% | 0 | $15M |
-| Downtown core | 336 | 6% | 0 | $29M |
-| East Boston | 289 | 6% | 0 | $50M |
+Dorchester recorded the most fires in 13 of 13 years. Its fire count changed from 1,178 to 830. The Dorchester group combines 02121, 02122, 02124 and 02125. ZIP groups approximate neighborhoods. Use counts for recorded volume. Comparing individual risk would require population or building exposures.
 
-East Boston is 6% of count and ~10% of dollars. Dorchester never fell below 92 building fires in a year; no other area ever reached 54.
+| ZIP area · 2012–2024 | Incidents | Fires | Building fires | Confined cooking | All loss |
+| --- | --- | --- | --- | --- | --- |
+| Dorchester | 112,703 | 14,566 | 1,519 | 8,570 | $172.49M |
+| Downtown core | 74,878 | 4,533 | 336 | 2,604 | $34.22M |
+| Roxbury | 53,828 | 6,222 | 509 | 3,876 | $39.32M |
+| Fenway / Longwood / Kenmore | 51,756 | 6,620 | 271 | 4,834 | $43.66M |
+| Allston-Brighton | 48,119 | 5,957 | 407 | 3,621 | $43.75M |
+| South End | 46,618 | 3,876 | 205 | 2,758 | $13.30M |
+| Back Bay / Bay Village | 36,042 | 2,783 | 149 | 1,841 | $33.89M |
+| Jamaica Plain | 32,450 | 3,356 | 348 | 1,788 | $16.61M |
+| South Boston | 30,764 | 2,561 | 217 | 1,475 | $20.76M |
+| East Boston | 28,625 | 2,704 | 289 | 1,305 | $52.51M |
+| Mattapan | 22,546 | 3,025 | 261 | 1,998 | $26.69M |
+| West Roxbury | 18,167 | 1,668 | 137 | 837 | $13.69M |
+| Hyde Park | 18,138 | 2,318 | 223 | 1,266 | $21.86M |
+| Roslindale | 16,717 | 1,688 | 194 | 760 | $18.98M |
+| Charlestown | 15,742 | 1,337 | 100 | 477 | $13.65M |
+| Seaport / Fort Point | 9,378 | 616 | 45 | 227 | $6.90M |
 
----
+| Year | Most primary incidents | Count | Most fires | Fires |
+| --- | --- | --- | --- | --- |
+| 2012 | Dorchester | 6,750 | Dorchester | 1,178 |
+| 2013 | Dorchester | 7,313 | Dorchester | 1,229 |
+| 2014 | Dorchester | 7,332 | Dorchester | 1,294 |
+| 2015 | Dorchester | 8,193 | Dorchester | 1,379 |
+| 2016 | Dorchester | 8,852 | Dorchester | 1,335 |
+| 2017 | Dorchester | 8,544 | Dorchester | 1,247 |
+| 2018 | Dorchester | 8,534 | Dorchester | 1,147 |
+| 2019 | Dorchester | 8,476 | Dorchester | 1,049 |
+| 2020 | Dorchester | 8,093 | Dorchester | 1,107 |
+| 2021 | Dorchester | 9,123 | Dorchester | 892 |
+| 2022 | Dorchester | 9,742 | Dorchester | 990 |
+| 2023 | Dorchester | 10,832 | Dorchester | 889 |
+| 2024 | Dorchester | 10,919 | Dorchester | 830 |
 
-## What the houses actually run on (2024)
+## Fire types and loss
 
-Top codes are not fires.
+- **$572.29M** All estimated loss, 2012–2024
+- **$559.81M** Loss on fire incidents
+- **$513.94M** Building fires (111)
+- **$5.15M** Confined cooking (113)
 
-| Code | Type | Count |
-| --- | --- | ---: |
-| 553 | Public service | 18,214 |
-| 745 | Alarm activation, no fire | 5,978 |
-| 600 | Good intent, other | 4,117 |
-| 743 | Smoke detector, no fire | 4,089 |
-| 714 | Malicious false alarm | 2,821 |
-| 554 | Assist invalid | 2,593 |
-| 735 | Alarm malfunction | 2,358 |
-| 113 | Cooking fire, confined | 2,180 |
+Confined cooking fires (113) accounted for 38,237 of 63,830 fires (59.9%) and $5.15M in estimated loss. The larger confined group (113–118) includes 40,841 fires and $6.29M in loss. The table below uses that larger group.
 
-Repeat false-alarm corridors: Commonwealth 02215 (215), Broadway 02127 (195), Huntington 02115 (191), Boylston 02116 (184). Peak **all-calls** is 11 a.m. Peak **fires** is 6–7 p.m. (cooking). Still in the hazard pile: 425 carbon monoxide incidents and 392 gas leaks.
+Of 2,174 confined cooking fires in 2024, 1,029 were in multifamily dwellings. Across all 13 years, 5,210 building fires (111) accounted for 89.8% of all estimated loss. The broader structure group also includes codes 110 and 112.
 
----
+| Fire group · 2012–2024 | Fires | Fire share | Estimated loss |
+| --- | --- | --- | --- |
+| Confined / contained fire (mostly cooking) | 40,841 | 64.0% | $6.29M |
+| Building / structure fire | 5,548 | 8.7% | $516.04M |
+| Outside trash / dumpster | 6,474 | 10.1% | $0.55M |
+| Vegetation / brush / grass | 6,136 | 9.6% | $1.21M |
+| Vehicle fire | 2,936 | 4.6% | $33.39M |
+| Other outside fire | 1,039 | 1.6% | $0.89M |
+| Other fire | 856 | 1.3% | $1.44M |
 
-## Loss
+Estimated loss combines reported property and contents damage in nominal dollars. 18,380 incidents recorded positive amounts. Estimates may be incomplete and differ from insurance payments.
 
-NFIRS estimated property plus contents — officer’s figure, not insurance. 18,380 incidents reported any dollars. **$572M** through 2024; plus $8.1M in 2025 on file (incomplete year). 2017 ($75M) is a few large building fires, not a new baseline.
+| Year | Positive loss records | All loss | Fire loss | Building fire loss |
+| --- | --- | --- | --- | --- |
+| 2012 | 2,409 | $53.28M | $53.12M | $49.65M |
+| 2013 | 2,185 | $48.03M | $36.79M | $33.69M |
+| 2014 | 2,033 | $38.57M | $38.44M | $34.63M |
+| 2015 | 1,934 | $28.64M | $28.48M | $25.03M |
+| 2016 | 1,745 | $47.78M | $47.65M | $43.36M |
+| 2017 | 1,393 | $74.68M | $74.31M | $71.04M |
+| 2018 | 1,165 | $35.73M | $35.71M | $32.81M |
+| 2019 | 1,059 | $51.23M | $51.18M | $46.80M |
+| 2020 | 991 | $34.76M | $34.75M | $32.56M |
+| 2021 | 917 | $38.68M | $38.62M | $35.85M |
+| 2022 | 985 | $41.10M | $41.03M | $37.20M |
+| 2023 | 785 | $34.95M | $34.89M | $29.96M |
+| 2024 | 779 | $44.88M | $44.83M | $41.35M |
 
-Building fires (111) $514M (90%). Vehicle $33M. Cooking / confined $6.3M. Property (vs contents) is 84% of the $572M.
+## Sources and coverage
 
----
+### Which records enter the analysis
 
-## Overtime and efficiency (2025 payroll)
+| Cleaning step | Records |
+| --- | --- |
+| Source incident rows | 641,615 |
+| Excluded without a three-digit numeric incident code | 9,706 |
+| Duplicate incident and exposure pairs removed | 19 |
+| Retained before exposure filter | 631,890 |
+| Secondary exposures excluded | 305 |
+| Primary incidents | 631,585 |
+| Unmapped or missing ZIP excluded | 5,338 |
+| Mapped primaries through March 10, 2025 | 626,247 |
+| Mapped primaries in 2012–2024 | 616,471 |
 
-There is no official “world’s most efficient fire department.” Tokyo, London, FDNY, and UK brigades that get praised for productivity do three things: send only the force the call type needs, stop going to unconfirmed commercial automatic alarms in daylight, and stop covering vacancies with overtime as the default.
+The analysis uses three-digit National Fire Incident Reporting System (NFIRS) codes. Some local codes contain letters, including drills and other activities. Those records fall outside the selected code format. A primary has exposure number zero. Only ZIP codes in the published mapping qualify, even if a city section is present.
 
-| | |
-| --- | ---: |
-| BFD people, 2025 earnings | 1,805 (down from 1,919 in 2024) |
-| Gross | $317M |
-| Overtime | $49.9M (15.8% of BFD pay, 27% of city OT) |
-| Injured pay | $16.0M |
-| Median firefighter regular | $134k |
-| People with some OT | 1,658 of 1,805 |
-| People at $50k+ OT | 241 |
+The saved 2025 extract ends on 2025-03-10 with 698 fires and $6.46M in estimated loss across all mapped incidents. The City documents a coding change in December 2025. Later extracts must be checked separately before combining periods.
 
-2025 retro is $0.1M — unlike 2024, this OT line is not mixed with contract catch-up. About 202 names left the 2024 file; 88 are new.
+### Decisions that need more evidence
 
-London’s published AFA rule (no auto-dispatch to unconfirmed commercial automatic fire alarms 07:00–20:30; always attend sleeping risk and any 999 that reports fire) cut ~10,000 attendances a year. Boston ordinance 11-5A.5 starts fines on the 4th malfunction in a half-year at $50 then $200 — too small to change a campus system. UK cost recovery is on the order of $560 per appliance-hour from the 4th commercial false alarm in 12 months.
+The incident file has limited EMS coverage. Evaluating staffing, dispatch changes or overtime savings requires crew assignments, durations, simultaneous calls, safety outcomes and labor costs. Employee earnings are a separate series.
 
-**Hire into fire-share districts (7, 8, 9, 12), not into District 4 to chase alarms.** Change the dispatch rule there. 50 firefighters at regular (~$6.7M) vs the same hours on OT (~$10.1M) is about $3.4M less — only if they take seats that are today filled by callback.
-
----
-
-## Decisions for the Mayor and Council
-
-1. **Do not trade fire companies for the mix shift.** Building fires are down, not gone: 354 in 2024, $41.5M that year, $514M over 13 years. A 6% fire rate is not a staffing formula.
-2. **Put a price on chronic automatic alarms.** 21,752 false alarms in 2024. Inspection, repair orders, escalating fees after repeated unintentional activations.
-3. **Decide what public service belongs to Fire.** 18,214 code-553 runs plus 2,593 assist-invalid. Some is life-safety. Much is lockouts, water, and lift assists that 311, EMS, or a community team could take.
-4. **Fund cooking-fire prevention first in Dorchester.** Then Roxbury, Allston-Brighton, and Mattapan — not a citywide pamphlet drop.
-
----
-
-## What was cleaned
-
-Five source files: 2012 and 2013 BFD extracts, the 2014–2025 open-data file, an updated extract that adds 19–31 December 2025, plus NFIRS incident-type and property-use lists. Kept: valid incident number, parseable date, three-digit incident type, non-negative loss under $50M.
-
-| Quality check | Records |
-| --- | ---: |
-| Raw rows (all files) | 641,615 |
-| Kept after cleaning | 631,890 |
-| Dropped — invalid incident type | 9,706 |
-| Dropped — duplicate incident + exposure | 19 |
-| Primary incidents (exposure 0) | 631,585 |
-| Boston geography used here | 628,291 |
-| 2024 Boston primaries | 60,096 |
-| 2025 Boston primaries on file | 11,480 |
-
-2012–2013 neighborhood field is blank; geography is zip-mapped. City section “BO” was not used because it collapses Back Bay, Fenway, South End, and downtown. Boston EMS is a separate system. Estimated loss is not an audited total. 19–31 December 2025 uses different close codes, so mix tables use January–February only.
-
-## Source
-
-[Analyze Boston](https://data.boston.gov/) BFD incident files. Typical local names: `2012-bostonfireincidentopendata.csv`, `2013-bostonfireincidentopendata.csv`, `tmpm7euesbm.csv`, `incident-type-code-list.csv`, `property-use-code-list.csv`. See [README.md](README.md) to rerun the scripts.
+[City fire incident data and code lists](https://data.boston.gov/dataset/fire-incident-reporting) · [City release metadata](https://data.boston.gov/api/3/action/package_show?id=fire-incident-reporting) · [Employee earnings](https://dharit13.github.io/boston_public_data_analysis/earnings/)

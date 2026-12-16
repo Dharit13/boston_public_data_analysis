@@ -2,6 +2,7 @@
 """Clean food establishment inspections and active licenses; produce briefing stats."""
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
@@ -17,6 +18,7 @@ COMPLETE_YEARS = list(range(2012, 2026))
 YEAR_MIN = 2006
 YEAR_MAX = 2026
 
+PASS_RESULTS = frozenset({"HE_Pass", "HE_Filed"})
 FAIL_RESULTS = frozenset({
     "HE_Fail",
     "HE_FailExt",
@@ -187,41 +189,13 @@ _VARIETY_GM_EXACT_RE = re.compile(r"(?ix)^(?:targets?|wal\s*marts?)$")
 _GM_STORE_SUFFIX_RE = re.compile(r"(?ix)^(store|storeno|no|depot|t\d|\d)")
 
 QUALITY_NOTE = (
-    "Food establishment inspections and active food licenses are separate "
-    "files. Do not count a license row as an inspection. The inspection dump "
-    "is one row per violation; this briefing collapses to one inspection per "
-    "license number and result timestamp. Drop rows with no resultdttm. "
-    "Complete years are 2012–2025. 2026 is year-to-date through 28 August — "
-    "not a full year. 2020 is COVID. Fail is the exact result codes HE_Fail, "
-    "HE_FailExt, Fail, Failed, and HE_FAILNOR — not a substring. HE_Filed is "
-    "not a fail. Star levels are exact *, **, ***. Fail severity is our split "
-    "from viol_level on a failed visit — not an official ISD “major failure” "
-    "label, and not the letter grade on the door: major if the visit has ** or "
-    "*** (critical / foodborne-critical), minor-only if starred violations are "
-    "only * (non-critical; wiping cloths stay minor), mixed counts as major "
-    "(worst-on-visit). HE_TSOP / HE_VolClos / HE_Closure are severe operational "
-    "results, counted separately from fail codes. Display names strip trailing Inc/LLC/Corp/Ltd, "
-    "not Company/Co in a trade name, and strip @ only when it is a location "
-    "suffix (street, hospital, hotel, college). Ice cream, pharmacy, "
-    "grocery, and variety/general-merchandise overlays are not City license "
-    "types. ISD licensecat RF remains Retail Food (packaged food); leftover "
-    "Retail food after overlays is other packaged retail, not pharmacy, "
-    "grocery, or variety/general merchandise (NAICS 455219 / 455211: dollar "
-    "chains, Five Below, Big Lots, Target, Walmart). Place lists skip "
-    "HE_NotReq: it is not counted as an inspection for always-pass or "
-    "cautious tables. Always-pass and be-cautious in a Places view use "
-    "the same year window. Ranking pills include ice cream, cafe, pharmacy, "
-    "grocery, variety/general merchandise, food and drinks, take-out, "
-    "retail food, mobile food, and Hospital, School, Cultural / attraction, "
-    "and Hotel. Always-pass "
-    "is an Active license, zero fails, and at least two real visits in "
-    "that window. Be cautious is an Active license with at least two "
-    "major fails (** or *** on a fail visit) in that same window; "
-    "minor-only * repeats are excluded. A license number cannot appear "
-    "on both lists in the same view. Institution kitchens are cafeteria "
-    "inspection records, not a rating of the hospital or a skip list. "
-    "Variety stores are general merchandise with a food department "
-    "(NAICS 455219 / 455211), not grocers."
+    "Group result rows by license and local timestamp to the second, retaining UTC offsets. "
+    "Boston time applies to offset-aware timestamps. Keep naive timestamps as supplied. "
+    "Conflicting results at the same key are flagged and excluded from pass/fail comparisons. "
+    "Pass/fail outcomes use HE_Pass and HE_Filed for passes, and HE_Fail, HE_FailExt, "
+    "Fail, Failed and HE_FAILNOR for failures. Other results remain in the event counts. "
+    "Aggregate license histories use status at extraction. Active licenses in the separate "
+    "snapshot have a different scope. Name-based categories are analytical overlays."
 )
 
 
@@ -281,27 +255,13 @@ def is_fail(raw: str) -> bool:
 
 
 def is_place_visit(row) -> bool:
-    """Collapsed visits that count on always-pass / cautious lists.
-
-    HE_NotReq is still a citywide result code; it is not an inspection of the
-    kitchen for place lists.
-    """
-    if isinstance(row, dict):
-        result = strip_null(row.get("result", ""))
-    else:
-        result = strip_null(row)
-    return result != "HE_NotReq"
+    """Return true for an affirmative pass or a reported failure."""
+    result = strip_null(row.get("result", "") if isinstance(row, dict) else row)
+    return result in PASS_RESULTS or result in FAIL_RESULTS
 
 
 def fail_severity(stars: dict) -> str:
-    """Worst-on-visit class for a failed inspection. Our mapping, not ISD's.
-
-    Analyze Boston does not publish a viol_level dictionary. The dump's
-    Food Code suffixes line up with Boston's three grading bands:
-    * = non-critical / Core (C) / 2 points (walls, wiping cloths);
-    ** = critical / Priority Foundation (Pf) / 7 points (pests, date marking);
-    *** = foodborne-critical / Priority (P) / 10 points (hot/cold holding).
-    """
+    """Maximum star band among rows explicitly marked Fail on a failed event."""
     if stars.get("**") or stars.get("***"):
         return SEV_MAJOR
     if stars.get("*"):
@@ -671,7 +631,7 @@ def _is_major_fail_row(row: dict) -> bool:
 def _roll_places(rows: list[dict]) -> dict[str, dict]:
     by: dict[str, dict] = {}
     for row in rows:
-        if not is_place_visit(row):
+        if row.get("result") == "HE_NotReq":
             continue
         key = _place_key(row)
         rec = by.get(key)
@@ -688,13 +648,20 @@ def _roll_places(rows: list[dict]) -> dict[str, dict]:
                 "inspections": 0,
                 "fails": 0,
                 "major_fails": 0,
+                "passes": 0,
+                "other_events": 0,
                 "last_fail_dt": "",
                 "last_fail_severity": "",
             }
             by[key] = rec
         if row.get("licstatus") == ACTIVE_STATUS:
             rec["licstatus"] = ACTIVE_STATUS
+        if not is_place_visit(row):
+            rec["other_events"] += 1
+            continue
         rec["inspections"] += 1
+        if row["result"] in PASS_RESULTS:
+            rec["passes"] += 1
         if row["fail"]:
             rec["fails"] += 1
             if _is_major_fail_row(row):
@@ -724,6 +691,8 @@ def _public_place(rec: dict, extra: tuple[str, ...] = ()) -> dict:
         "license",
         "category",
         "inspections",
+        "passes",
+        "other_events",
         "fails",
         "fail_rate",
     ) + extra
@@ -751,7 +720,8 @@ def _split_window_lists(places: list[dict]) -> tuple[list[dict], list[dict]]:
         p
         for p in ranked
         if p["fails"] == 0
-        and p["inspections"] >= ALWAYS_PASS_MIN
+        and p["other_events"] == 0
+        and p["passes"] >= ALWAYS_PASS_MIN
         and _license_id(p) not in cautious_ids
     ]
     always.sort(key=lambda p: (-p["inspections"], p["name"].lower()))
@@ -766,13 +736,12 @@ def place_lists_for_window(places: list[dict]) -> dict:
     for lab in RANKING_ORDER:
         subset = [p for p in places if p["category"] == lab]
         cat_always, cat_cautious = _split_window_lists(subset)
-        if not cat_always and not cat_cautious:
-            continue
         by_category[lab] = {
             "always_pass": [_public_place(p) for p in cat_always[:10]],
             "places_to_avoid": [
                 _public_place(p, extra=extra) for p in cat_cautious[:10]
             ],
+            "active_with_outcomes": sum(_is_active_place(p) and p["inspections"] > 0 for p in subset),
             "always_pass_n": len(cat_always),
             "repeat_n": len(cat_cautious),
         }
@@ -806,6 +775,10 @@ def _window_payload(by: dict[str, dict], ytd: bool) -> dict:
         "always_pass": [_public_place(p) for p in always[:10]],
         "repeat_offenders": [],
         "places_to_avoid": [_public_place(p, extra=extra) for p in cautious[:10]],
+        "active_with_outcomes": sum(
+            _is_active_place(p) and p["inspections"] > 0 and p["category"] in RANKING_CATS
+            for p in places
+        ),
         "always_pass_n": len(always),
         "repeat_n": len(cautious),
         "category_n": category_n,
@@ -814,7 +787,7 @@ def _window_payload(by: dict[str, dict], ytd: bool) -> dict:
 
 
 def _insp_key(licenseno: str, business: str, dt) -> tuple:
-    who = licenseno or business
+    who = ("license", licenseno) if licenseno else ("business", business)
     return (who, dt.isoformat(timespec="seconds"))
 
 
@@ -823,7 +796,11 @@ def load_inspections(path: Path) -> tuple[list[dict], dict]:
     groups: dict[tuple, dict] = {}
     first = last = None
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
-        for raw in csv.DictReader(handle):
+        reader = csv.DictReader(handle)
+        required = {"resultdttm", "licenseno", "result", "viol_status", "viol_level", "zip"}
+        if missing := required - set(reader.fieldnames or []):
+            raise ValueError(f"Missing inspection columns: {sorted(missing)}")
+        for raw in reader:
             quality["insp_raw"] += 1
             dt = parse_dt(raw.get("resultdttm", ""))
             if dt is None or not (YEAR_MIN <= dt.year <= YEAR_MAX):
@@ -836,6 +813,8 @@ def load_inspections(path: Path) -> tuple[list[dict], dict]:
                 last = dt
             licenseno = strip_null(raw.get("licenseno", ""))
             business = strip_null(raw.get("businessname", ""))
+            if not licenseno:
+                quality["missing_license"] += 1
             key = _insp_key(licenseno, business, dt)
             zip5 = zip5_of(raw.get("zip", ""))
             star = viol_star(raw.get("viol_level", ""))
@@ -856,8 +835,10 @@ def load_inspections(path: Path) -> tuple[list[dict], dict]:
                     "licstatus": strip_null(raw.get("licstatus", "")),
                     "zip": zip5,
                     "neighborhood": ZIP_NEIGHBORHOOD.get(zip5, ""),
+                    "source_timestamp": raw["resultdttm"],
                     "resultdttm": dt.isoformat(timespec="seconds"),
                     "n_viol": 0,
+                    "all_stars": Counter(),
                     "stars": {"*": 0, "**": 0, "***": 0},
                     "violdesc": Counter(),
                     "violdesc_star": {
@@ -867,17 +848,25 @@ def load_inspections(path: Path) -> tuple[list[dict], dict]:
                     },
                 }
             rec = groups[key]
+            if rec["result"] != strip_null(raw.get("result")):
+                rec["result"] = "Conflicting results"
+                rec["fail"] = False
             if has_viol:
                 rec["n_viol"] += 1
+            failed_check = strip_null(raw.get("viol_status")) == "Fail"
             if star:
-                rec["stars"][star] += 1
+                rec["all_stars"][star] += 1
+                if failed_check:
+                    rec["stars"][star] += 1
             desc = strip_null(raw.get("violdesc", ""))
             if desc:
                 rec["violdesc"][desc] += 1
-                if star:
+                if star and failed_check:
                     rec["violdesc_star"][star][desc] += 1
     rows = list(groups.values())
     quality["insp_kept"] = len(rows)
+    quality["conflicting_results"] = sum(r["result"] == "Conflicting results" for r in rows)
+    quality["events_without_violation"] = sum(r["n_viol"] == 0 for r in rows)
     out = dict(quality)
     if first is not None and last is not None:
         out["insp_min"] = first.date().isoformat()
@@ -889,8 +878,15 @@ def load_licenses(path: Path) -> tuple[list[dict], dict]:
     quality = Counter()
     rows: list[dict] = []
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
-        for raw in csv.DictReader(handle):
+        reader = csv.DictReader(handle)
+        required = {"licstatus", "licensecat", "zip"}
+        if missing := required - set(reader.fieldnames or []):
+            raise ValueError(f"Missing license columns: {sorted(missing)}")
+        for raw in reader:
             quality["lic_raw"] += 1
+            if strip_null(raw.get("licstatus")) != ACTIVE_STATUS:
+                quality["lic_inactive"] += 1
+                continue
             zip5 = zip5_of(raw.get("zip", ""))
             rows.append({
                 "business": strip_null(raw.get("businessname", "")),
@@ -905,7 +901,7 @@ def load_licenses(path: Path) -> tuple[list[dict], dict]:
 
 
 def _top(counter: Counter, n: int) -> list[dict]:
-    return [{"label": k, "value": v} for k, v in counter.most_common(n) if k]
+    return [{"label": k, "value": v} for k, v in sorted(counter.items(), key=lambda kv: (-kv[1], kv[0])) if k][:n]
 
 
 def _severity_block(visits: list[dict]) -> dict:
@@ -929,12 +925,11 @@ def _severity_block(visits: list[dict]) -> dict:
         minor_desc.update(minor_seen)
     ops = Counter(r["result"] for r in visits if r["result"] in SEVERE_OPS)
     by_category = []
+    categories = defaultdict(list)
+    for row in fails:
+        categories[categorize(row["business"], row["licensecat"])].append(row)
     for lab in OVERLAY_ORDER:
-        subset = [
-            r
-            for r in fails
-            if categorize(r["business"], r["licensecat"]) == lab
-        ]
+        subset = categories[lab]
         if not subset:
             continue
         cb = Counter(fail_severity(r["stars"]) for r in subset)
@@ -950,6 +945,9 @@ def _severity_block(visits: list[dict]) -> dict:
     return {
         "fails": n,
         "major": major,
+        "major_including_passed_checks": sum(
+            fail_severity(r["all_stars"]) == SEV_MAJOR for r in fails
+        ),
         "minor_only": minor,
         "unstarred": unst,
         "major_share": round(100.0 * major / n, 1) if n else 0.0,
@@ -969,35 +967,30 @@ def _severity_block(visits: list[dict]) -> dict:
 
 
 SEVERITY_RULE = (
-    "A failed inspection is major if it has at least one ** or *** "
-    "violation (critical / foodborne-critical on Boston’s 7- and 10-point "
-    "bands); minor-only if starred violations are only * (non-critical / "
-    "2 points — walls, wiping cloths, labels). Mixed visits count as major "
-    "(worst-on-visit). Unstarred fails have no * / ** / ***. Analyze Boston "
-    "does not publish a star dictionary; this is our mapping from viol_level "
-    "plus Food Code (C)/(Pf)/(P) suffixes in the dump, aligned to ISD grading "
-    "and Mayor’s Food Court language. It is not an official ISD “major "
-    "failure” label. Letter grade is still on the door. HE_TSOP / HE_VolClos "
-    "/ HE_Closure are severe operational results, not fail codes. HE_Filed "
-    "is not a fail."
+    "On a failed outcome, count only rows with viol_status = Fail. A two- or three-star "
+    "viol_level on any such row puts the event in the higher band. One-star only and "
+    "no failed starred check are separate. This is not an official ISD rating. "
+    "The data do not establish when individual check statuses were last changed."
 )
-
 REPEAT_ACROSS_WINDOW = "2012–2026 · methods appendix · not a Places year pill"
 REPEAT_ACROSS_RULE = (
-    "Places always-pass and be-cautious use the same window. This career "
-    "rollup is not mixed with a year pill. It lists ranking categories "
-    "with a major "
-    "fail (** or ***) in at least two calendar "
-    "years. Institution kitchens stay on this appendix with the same math; "
-    "they are cafeteria records, not a skip-the-hospital list. Minor-only repeats "
-    "(* only — walls, wiping cloths) are excluded. Two major fails in the "
-    "same year count as one year. Ranked by years with a major fail, then "
-    "major-fail count. Severity is viol_level on the collapsed visit, not "
-    "an official ISD avoid list. Web pages only help classify ice cream, "
-    "grocery, and variety/general-merchandise names; they are not inspection "
-    "outcomes. HE_NotReq is not "
-    "counted as an inspection on these lists."
+    "Active at extraction, with a two- or three-star failed check on a failed "
+    "outcome in at least two calendar years. Repeats in the same year count once."
 )
+
+
+def _year_summary(events: list[dict]) -> dict:
+    codes = Counter(r["result"] for r in events)
+    passed = sum(codes[k] for k in PASS_RESULTS)
+    failed = sum(codes[k] for k in FAIL_RESULTS)
+    n = passed + failed
+    return {
+        "events": len(events), "n": n, "passes": passed, "fails": failed,
+        "fail_rate": round(100 * failed / n, 1) if n else None,
+        "not_required": codes["HE_NotReq"],
+        "other": len(events) - n - codes["HE_NotReq"],
+        "results": dict(sorted(codes.items())),
+    }
 
 
 def _days_in_year(year: int) -> int:
@@ -1010,27 +1003,18 @@ def briefing_from_rows(
     licenses: list[dict],
     quality: dict,
 ) -> dict:
-    y2019 = [r for r in inspections if r["year"] == 2019]
-    y2020 = [r for r in inspections if r["year"] == 2020]
-    y2025 = [r for r in inspections if r["year"] == 2025]
-    y2026 = [r for r in inspections if r["year"] == 2026]
-    year_counts = Counter(r["year"] for r in inspections)
-    fail_year = Counter(r["year"] for r in inspections if r["fail"])
-
-    by_year = [
-        {
-            "year": y,
-            "inspections": year_counts[y],
-            "fails": fail_year[y],
-            "fail_rate": round(100.0 * fail_year[y] / year_counts[y], 1) if year_counts[y] else 0.0,
-        }
-        for y in COMPLETE_YEARS
-    ]
+    events_by_year = defaultdict(list)
+    for r in inspections:
+        events_by_year[r["year"]].append(r)
+    years = {year: _year_summary(events_by_year[year]) for year in [*COMPLETE_YEARS, YEAR_MAX]}
+    outcomes = [r for r in inspections if is_place_visit(r)]
+    y2025, y2026 = events_by_year[2025], events_by_year[2026]
+    by_year = [{"year": y, "inspections": years[y]["n"], **years[y]} for y in COMPLETE_YEARS]
 
     zip_year_n: dict[tuple[int, str], int] = Counter()
     zip_year_fail: dict[tuple[int, str], int] = Counter()
     zip_nb: dict[str, str] = {}
-    for r in inspections:
+    for r in outcomes:
         if r["year"] not in COMPLETE_YEARS or not r["zip"]:
             continue
         key = (r["year"], r["zip"])
@@ -1056,28 +1040,21 @@ def briefing_from_rows(
     stars_2025 = Counter()
     violdesc_2025 = Counter()
     for r in y2025:
-        for star, n in r["stars"].items():
+        for star, n in r["all_stars"].items():
             stars_2025[star] += n
         violdesc_2025.update(r["violdesc"])
 
-    n19 = len(y2019)
-    n25 = len(y2025)
-    quality_out = dict(quality)
-    quality_out["note"] = QUALITY_NOTE
-
-    last = quality.get("insp_max", "")
-    y2026_days = 240  # 1 Jan–28 Aug 2026
-    if last:
-        try:
-            end = date.fromisoformat(last)
-            if end.year == 2026:
-                y2026_days = (end - date(2026, 1, 1)).days + 1
-        except ValueError:
-            pass
+    n19, n25 = years[2019]["n"], years[2025]["n"]
+    quality_out = {**quality, "note": QUALITY_NOTE}
+    years[2025]["per_day"] = round(n25 / _days_in_year(2025), 1)
+    if y2026:
+        last_day = date.fromisoformat(quality["insp_max"])
+        days = (last_day - date(2026, 1, 1)).days + 1
+        years[2026]["per_day"] = round(years[2026]["n"] / days, 1)
 
     place_windows = {}
     for year in PLACE_DETAIL_YEARS:
-        subset = [r for r in inspections if r["year"] == year]
+        subset = events_by_year[year]
         payload = _window_payload(_roll_places(subset), ytd=False)
         payload["year"] = year
         place_windows[str(year)] = payload
@@ -1154,7 +1131,7 @@ def briefing_from_rows(
     repeat_across = {
         "window": REPEAT_ACROSS_WINDOW,
         "rule": REPEAT_ACROSS_RULE,
-        "years": list(range(YEAR_MIN, YEAR_MAX + 1)),
+        "years": list(range(2012, YEAR_MAX + 1)),
         "repeat_n": len(across_places),
         "places": [
             _public_place(p, extra=("years_failed", "last_fail_severity"))
@@ -1166,7 +1143,7 @@ def briefing_from_rows(
     category_by_year = []
     for year in COMPLETE_YEARS:
         coded_n = Counter()
-        for row in inspections:
+        for row in outcomes:
             if row["year"] != year:
                 continue
             coded_n[CODED_CAT.get(row["licensecat"].upper(), CAT_OTHER)] += 1
@@ -1183,25 +1160,14 @@ def briefing_from_rows(
         "quality": quality_out,
         "years": COMPLETE_YEARS,
         "by_year": by_year,
-        "y2019": {"n": n19, "fails": sum(1 for r in y2019 if r["fail"])},
-        "y2020": {"n": len(y2020), "fails": sum(1 for r in y2020 if r["fail"])},
-        "y2025": {
-            "n": n25,
-            "fails": sum(1 for r in y2025 if r["fail"]),
-            "fail_rate": round(
-                100.0 * sum(1 for r in y2025 if r["fail"]) / n25, 1
-            ) if n25 else 0.0,
-            "per_day": round(n25 / _days_in_year(2025), 1) if n25 else 0.0,
-        },
-        "y2026_ytd": {
-            "n": len(y2026),
-            "fails": sum(1 for r in y2026 if r["fail"]),
-            "per_day": round(len(y2026) / max(y2026_days, 1), 1) if y2026 else 0.0,
-        },
+        "y2019": years[2019],
+        "y2020": years[2020],
+        "y2025": years[2025],
+        "y2026_ytd": years[2026],
         "hour_2025": [Counter(r["hour"] for r in y2025).get(h, 0) for h in range(24)],
         "weekday_2025": [Counter(r["weekday"] for r in y2025).get(d, 0) for d in range(7)],
         "month_2025": [Counter(r["month"] for r in y2025).get(m, 0) for m in range(1, 13)],
-        "results_2025": _top(Counter(r["result"] for r in y2025), 12),
+        "results_2025": _top(Counter(r["result"] or "Missing" for r in y2025), len(y2025)),
         "levels_2025": [
             {"label": star, "value": stars_2025[star]}
             for star in STAR_LEVELS
@@ -1213,7 +1179,7 @@ def briefing_from_rows(
             "y2025": _severity_block(y2025),
             "y2026_ytd": _severity_block(y2026),
         },
-        "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025), 12),
+        "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025 if is_place_visit(r)), 12),
         "fail_rate_zip_year": fail_rate_zip_year,
         "active_licenses": len(licenses),
         "license_cats": _top(Counter(r["licensecat"] for r in licenses), 8),
@@ -1221,15 +1187,9 @@ def briefing_from_rows(
         "vs_2019": {
             "n2019": n19,
             "n2025": n25,
-            "insp_pct": round(100.0 * (n25 - n19) / n19, 1) if n19 else 0.0,
-            "fail_pct": round(
-                100.0
-                * (
-                    (sum(1 for r in y2025 if r["fail"]) / n25 if n25 else 0.0)
-                    - (sum(1 for r in y2019 if r["fail"]) / n19 if n19 else 0.0)
-                ),
-                1,
-            ),
+            "insp_pct": round(100 * (n25 - n19) / n19, 1) if n19 else None,
+            "fail_change_pp": round(100 * (years[2025]["fails"] / n25 - years[2019]["fails"] / n19), 1)
+            if n19 and n25 else None,
         },
         "place_windows": place_windows,
         "repeat_across_years": repeat_across,
@@ -1238,58 +1198,45 @@ def briefing_from_rows(
     }
 
 
+def public_summary(briefing: dict) -> dict:
+    """Publish cohort sizes, never names, addresses or lists of businesses."""
+    def counts(block):
+        return {k: block[k] for k in ("active_with_outcomes", "always_pass_n", "repeat_n")}
+
+    windows = {}
+    for key, win in briefing["place_windows"].items():
+        windows[key] = {
+            **counts(win), "year": win["year"], "ytd": win["ytd"],
+            "min_pass_inspections": win["min_pass_inspections"],
+            "min_major_fails": win["min_major_fails"],
+            "category_n": win["category_n"],
+            "by_category": {k: counts(v) for k, v in win["by_category"].items()},
+        }
+    career = briefing["repeat_across_years"]
+    return {
+        **briefing, "place_windows": windows,
+        "repeat_across_years": {k: career[k] for k in ("window", "rule", "years", "repeat_n")},
+    }
+
+
 def main() -> None:
-    insp_path = DOWNLOADS / "food-establishment-inspections.csv"
-    lic_path = DOWNLOADS / "active-food-licenses.csv"
-    print(f"fetch {insp_path.name}", flush=True)
-    download_dump(INSPECT_ID, insp_path)
-    print(f"fetch {lic_path.name}", flush=True)
-    download_dump(LICENSE_ID, lic_path)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--publish", action="store_true",
+                        help="Also refresh the local Pages data and written summary")
+    args = parser.parse_args()
+    insp_path = download_dump(INSPECT_ID, DOWNLOADS / "food-establishment-inspections.csv")
+    lic_path = download_dump(LICENSE_ID, DOWNLOADS / "active-food-licenses.csv")
     inspections, iq = load_inspections(insp_path)
     licenses, lq = load_licenses(lic_path)
-    briefing = briefing_from_rows(inspections, licenses, {**iq, **lq})
-    (OUT / "food_stats.json").write_text(json.dumps(briefing, indent=2))
-    print(json.dumps({
-        "quality": briefing["quality"],
-        "y2019": briefing["y2019"],
-        "y2020": briefing["y2020"],
-        "y2025": briefing["y2025"],
-        "y2026_ytd": briefing["y2026_ytd"],
-        "vs_2019": briefing["vs_2019"],
-        "results_2025": briefing["results_2025"],
-        "levels_2025": briefing["levels_2025"],
-        "violdesc_2025": briefing["violdesc_2025"][:6],
-        "fail_severity": {
-            "y2025": briefing["fail_severity"]["y2025"],
-            "y2026_ytd": {
-                k: briefing["fail_severity"]["y2026_ytd"][k]
-                for k in (
-                    "fails",
-                    "major",
-                    "minor_only",
-                    "unstarred",
-                    "major_share",
-                )
-            },
-        },
-        "neighborhoods_2025": briefing["neighborhoods_2025"][:8],
-        "active_licenses": briefing["active_licenses"],
-        "license_cats": briefing["license_cats"],
-    }, indent=2))
-    print("\nby_year", briefing["by_year"])
-    print("\nplace_windows", {
-        k: {
-            "ytd": w["ytd"],
-            "always_pass_n": w["always_pass_n"],
-            "repeat_n": w["repeat_n"],
-        }
-        for k, w in briefing["place_windows"].items()
-    })
-    print(
-        "repeat_across",
-        briefing["repeat_across_years"]["window"],
-        briefing["repeat_across_years"]["places"][0]["name"],
-    )
+    if not inspections or not licenses:
+        raise ValueError("Input contains no dated events or no active licenses")
+    stats = public_summary(briefing_from_rows(inspections, licenses, {**iq, **lq}))
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "food_stats.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+    if args.publish:
+        from publish_food import publish
+        publish(stats)
+    print(json.dumps({k: stats[k] for k in ("quality", "y2019", "y2025", "y2026_ytd", "vs_2019")}, indent=2))
 
 
 if __name__ == "__main__":

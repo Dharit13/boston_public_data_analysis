@@ -1,77 +1,40 @@
-# Boston Public Works (Code Enforcement tickets + snapshots), 2008–2026 YTD
+# Boston Public Works
 
-Cleaned Analyze Boston Public Works Violations, Active Work Zones, Streetlight Locations, and Snow Emergency Routes. **The year chart is unique Code Enforcement tickets, not raw rows, not 311 requests, and not work orders.** Boston does not publish a Cartegraph work-order history on Analyze Boston. 2020 is COVID — not a baseline. **2026 is year-to-date** (through 1 September), not a 13th bar. Work zones, streetlights (2016 inventory), and snow routes are snapshots — do not mix them into citation `by_year`.
+[Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/public-works/) · [Written findings](boston-public-works-summary.md) · [Ticket statistics](outputs/pw_stats.json) · [Source audit](outputs/pw_dump_audit.json)
 
-Headline: the live Public Works **event** dump is tickets, mostly trash storage. 2025 tickets **63,226** vs **46,214** in 2019 (**+36.8%**). Trash storage is on **50,587** of those tickets (**80.0%**). Open caseload is **116,431** — a separate snapshot.
+The September 1, 2026 snapshot covers Code Enforcement citation status times from June 14, 2008 through September 1, 2026. The full-year chart covers 2012–2025. Tickets, open caseload, work-zone entries, streetlights, snow routes and 311 requests each have their own counting unit.
 
-**Live briefing:** [https://dharit13.github.io/boston_public_data_analysis/public-works/](https://dharit13.github.io/boston_public_data_analysis/public-works/)
+## Counting rules
 
-**Written summary:** [boston-public-works-summary.md](boston-public-works-summary.md)
+1. Use ticket number as the identity, falling back to case number when absent. Drop repeated combinations of identity, case number, code, status, status time and amount. Exclude an entire identity if any of its rows is void.
+2. Use the earliest valid status timestamp as a proxy for issuance. The source timestamps have no offset and retain their supplied clock time. Some ticket numbers link to multiple case numbers or years. They remain grouped and are counted in the quality checks. This can undercount distinct citations. Open status uses the latest timestamp, with Open taking precedence on ties.
+3. Count each ticket once per code family and use the first observed amount for each ticket and code. Families can overlap. Assessed fines do not establish collections. [The mapping](pw_code_table.json) groups codes by subject. Unknown codes fall into Other. ZIP-based area labels are approximations.
+4. Keep every work-zone row in the category and neighborhood charts. A permit string can occur at multiple sites and can have conflicting categories. Count distinct nonblank permit strings separately. Flag blank values and apparent placeholders such as SINKHOLE, STATE PERMIT and EMER- followed by zeroes or no digits. The frozen date is tied to the release's SHA-256 digest. Later downloads record a retrieval date and digest in a sibling metadata file. Other cached files without matching metadata have an unknown retrieval date.
+5. Streetlight points are a 2016 inventory. Count each snow-route row as a segment and count distinct street names separately. [The 311 briefing](../311-service-requests/boston-311-summary.md) supplies the comparison values.
 
-## 2025 headline
+## Source files
 
-| | |
-| --- | ---: |
-| Unique tickets issued | 63,226 (173.2 a day) |
-| vs 2019 tickets | +36.8% (46,214 → 63,226) |
-| Trash-storage family | 50,587 of 63,226 (80.0%) |
-| Code 1, improper storage trash: res | 39,697 |
-| Assessed fines | $4.05 million |
-| Open caseload (snapshot) | 116,431 |
-| 2026 YTD (through 1 Sep) | 44,684 (183.1 a day) |
-| Active work-zone permits (1 Sep 2026) | 810 (907 locations) |
-
-Do **not** add 63,226 tickets + 11,064 pothole-repair requests + 810 work-zone jobs. Neighborhood on the citation chart is ZIP via the Fire ZIP map — Dorchester is 02122+02124+02125.
-
-## What’s on the live page
-
-1. **Summary** — five findings; 311 overlap table
-2. **Overview** — ticket year series, families, codes, fines, open caseload
-3. **Place** — 2025 issued tickets by neighborhood and street name (not a career list)
-4. **Clock** — `status_dttm` hour, weekday, month
-5. **Construction** — work-zone snapshot, 2016 streetlights, snow routes
-6. **Quality** — collapse grain, leftover codes, clock isolation
-
-## Files in this folder
-
-| File | Role |
+| Filename | City resource |
 | --- | --- |
-| [boston-public-works-summary.md](boston-public-works-summary.md) | Full written findings |
-| `analyze_public_works.py` | Collapse citations + snapshots → `outputs/pw_stats.json` |
-| `audit_pw_dump.py` | Dump audit (`pw_dump_audit.json`) |
-| `build_pw_code_table.py` | Generated `pw_code_table.json` from dump clusters |
-| `test_analyze_public_works.py` / `test_audit_pw_dump.py` | Unit tests (`python3 -m unittest`) |
-| `common.py` | Download skip-if-exists, date parse, ZIP neighborhood map |
-| [canvases/boston-public-works.canvas.tsx](canvases/boston-public-works.canvas.tsx) | Original Cursor canvas |
+| `pw-code-enforcement-violations.csv` | [Code Enforcement violations](https://data.boston.gov/api/3/action/resource_show?id=90ed3816-5e70-443c-803d-9a71f44470be) |
+| `pw-active-work-zones.csv` | [Active work zones](https://data.boston.gov/api/3/action/resource_show?id=36fcf981-e414-4891-93ea-f5905cec46fc) |
+| `pw-streetlight-locations.csv` | [Streetlight locations](https://data.boston.gov/api/3/action/resource_show?id=c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5) |
+| `pw-snow-emergency-routes.csv` | [Snow emergency routes](https://data.boston.gov/api/3/action/resource_show?id=a7a4ca31-f0fe-451d-be73-89fcc52ea0d2) |
 
-```bash
-# default input dir is ~/Downloads; override with BOSTON_DATA_DIR
+## Reproduce
+
+Use Python 3.11 or newer with an installed IANA time-zone database. Run from this directory after rebuilding 311 if its source changed. Set `BOSTON_DATA_DIR` to use a source folder other than `~/Downloads`. Scripts retrieve missing files from the City. A fresh download can differ from this frozen release.
+
+```sh
+python3 audit_pw_dump.py
 python3 analyze_public_works.py
+python3 publish.py
+python3 -m unittest discover -v
+python3 publish.py --check
 ```
 
-Outputs go to `./outputs` (or `$BOSTON_ANALYSIS_OUT`). Python 3 standard library only.
+The tests include synthetic fixtures and optional checks against a downloaded citation file. The page, charts and written findings are generated from the two JSON files in `outputs`. The default code-family table is tracked. Use `python3 build_pw_code_table.py` when reviewing a new release with new codes.
 
-## Source files (not in this repo)
+For an isolated replay, set `BOSTON_ANALYSIS_OUT` to a separate directory for both 311 and Public Works. The analysis looks there first for the 311 comparison and otherwise uses the tracked 311 output. Publication writes below that directory. The check command compares the result against the tracked briefing. Review source dates and category changes before publishing a later release.
 
-Analyze Boston datasets. Scripts look for:
-
-| File | Dataset |
-| --- | --- |
-| `pw-code-enforcement-violations.csv` | Public Works Violations (`90ed3816-5e70-443c-803d-9a71f44470be`) |
-| `pw-active-work-zones.csv` | Public Works Active Work Zones (`36fcf981-e414-4891-93ea-f5905cec46fc`) |
-| `pw-streetlight-locations.csv` | Streetlight Locations (`c2fcc1e3-c38f-44ad-a0cf-e5ea2a6585b5`) |
-| `pw-snow-emergency-routes.csv` | Snow Emergency Routes (`a7a4ca31-f0fe-451d-be73-89fcc52ea0d2`) |
-
-## Cleaning rules (short)
-
-Drop exact-duplicate citation rows (same ticket/case, code, status, `status_dttm`, value). Volume is unique `ticket_no` (fallback `case_no`) after Void is removed. Issue year is `min(status_dttm)` per ticket. Open caseload is latest status Open — never added into `by_year`. Families come from `pw_code_table.json`, not a regex. Work zones collapse to `Permit`. Streetlights are a 2016 inventory, not outages. Complete citation years are 2012–2025. Dump span: citations 2008-06-14 to 2026-09-01.
-
-| Check | Count |
-| --- | ---: |
-| Citation rows raw / unique tickets (identity) | 916,375 / 807,528 |
-| Volume after Void out | 807,282 |
-| Exact-duplicate rows dropped | 386 |
-| 2025 raw rows → tickets | 73,219 → 63,226 |
-| Open caseload | 116,431 |
-| Active work-zone permits / locations | 810 / 907 |
-| Streetlight points (2016) | 74,065 |
+The [standalone TSX preview](canvases/boston-public-works.canvas.tsx) uses the same chart data as the page. After publishing to the tracked docs directory, regenerate it with `python3 ../scripts/publish_canvases.py --project public-works`. Add `--check` to verify it without writing.

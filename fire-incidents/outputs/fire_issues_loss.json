@@ -568,6 +568,7 @@
   "total_cont": 89615627,
   "total_fire_loss": 559808633,
   "total_bldg_loss": 513940576,
+  "total_cooking_loss": 5145569,
   "total_loss_events": 18380,
   "loss_area": [
     [

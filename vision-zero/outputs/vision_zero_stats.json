@@ -1,19 +1,19 @@
 {
   "quality": {
-    "crash_raw": 44343,
-    "crash_kept": 44343,
-    "fat_raw": 161,
-    "fat_kept": 161,
-    "note": "Vision Zero crashes and fatalities are separate files. 2026 crashes run through 1 July \u2014 not a full year. Compare 2025 to 2019, not 2020. BPD RMS MV crash/traffic is a different count and will not match."
+    "crash_raw": 45863,
+    "crash_kept": 45863,
+    "fat_raw": 159,
+    "fat_kept": 159,
+    "note": "Dispatch timestamps and fatality records use Boston local dates. Boston EMS changed motor vehicle case identification in June 2024. Fatality records have separate jurisdictional exclusions. Keep the two series separate and treat 2026 as partial."
   },
   "date_span": {
     "crashes": {
       "min": "2015-01-01",
-      "max": "2026-07-01"
+      "max": "2026-10-31"
     },
     "fatalities": {
-      "min": "2015-01-22",
-      "max": "2026-05-15"
+      "min": "2015-01-21",
+      "max": "2026-09-29"
     }
   },
   "years": [
@@ -32,63 +32,63 @@
   "by_year": [
     {
       "year": 2015,
-      "crashes": 4098,
+      "crashes": 4103,
       "deaths": 20
     },
     {
       "year": 2016,
-      "crashes": 4362,
+      "crashes": 4360,
       "deaths": 21
     },
     {
       "year": 2017,
-      "crashes": 4529,
+      "crashes": 4531,
       "deaths": 14
     },
     {
       "year": 2018,
-      "crashes": 4372,
+      "crashes": 4369,
       "deaths": 10
     },
     {
       "year": 2019,
-      "crashes": 4354,
+      "crashes": 4350,
       "deaths": 11
     },
     {
       "year": 2020,
-      "crashes": 3346,
+      "crashes": 3348,
       "deaths": 14
     },
     {
       "year": 2021,
-      "crashes": 3913,
+      "crashes": 3911,
       "deaths": 15
     },
     {
       "year": 2022,
-      "crashes": 3302,
+      "crashes": 3301,
       "deaths": 10
     },
     {
       "year": 2023,
-      "crashes": 3536,
+      "crashes": 3539,
       "deaths": 11
     },
     {
       "year": 2024,
-      "crashes": 3459,
+      "crashes": 3455,
       "deaths": 16
     },
     {
       "year": 2025,
-      "crashes": 3411,
-      "deaths": 14
+      "crashes": 3412,
+      "deaths": 13
     },
     {
       "year": 2026,
-      "crashes": 1661,
-      "deaths": 5
+      "crashes": 3184,
+      "deaths": 4
     }
   ],
   "stacked": {
@@ -109,30 +109,30 @@
       {
         "name": "Motor vehicle",
         "data": [
-          2814,
-          3045,
-          3366,
-          3265,
-          3292,
-          2653,
-          3318,
+          2818,
+          3043,
+          3369,
+          3261,
+          3289,
+          2655,
+          3315,
           2610,
-          2558,
-          2628,
-          2584
+          2561,
+          2624,
+          2585
         ]
       },
       {
         "name": "Pedestrian",
         "data": [
-          782,
-          894,
+          783,
+          893,
           772,
-          682,
-          697,
+          683,
+          696,
           398,
-          356,
-          449,
+          357,
+          448,
           588,
           465,
           571
@@ -142,8 +142,8 @@
         "name": "Bicycle",
         "data": [
           502,
-          423,
-          391,
+          424,
+          390,
           425,
           365,
           295,
@@ -157,18 +157,18 @@
     ]
   },
   "y2019": {
-    "n": 4354,
+    "n": 4350,
     "per_day": 11.9,
-    "peak_hour": 21,
-    "quiet_hour": 8,
+    "peak_hour": 17,
+    "quiet_hour": 4,
     "modes": [
       {
         "label": "Motor vehicle",
-        "value": 3292
+        "value": 3289
       },
       {
         "label": "Pedestrian",
-        "value": 697
+        "value": 696
       },
       {
         "label": "Bicycle",
@@ -177,14 +177,14 @@
     ]
   },
   "y2020": {
-    "n": 3346,
+    "n": 3348,
     "per_day": 9.1,
-    "peak_hour": 22,
-    "quiet_hour": 9,
+    "peak_hour": 17,
+    "quiet_hour": 4,
     "modes": [
       {
         "label": "Motor vehicle",
-        "value": 2653
+        "value": 2655
       },
       {
         "label": "Pedestrian",
@@ -197,14 +197,14 @@
     ]
   },
   "y2025": {
-    "n": 3411,
+    "n": 3412,
     "per_day": 9.3,
-    "peak_hour": 21,
-    "quiet_hour": 9,
+    "peak_hour": 17,
+    "quiet_hour": 4,
     "modes": [
       {
         "label": "Motor vehicle",
-        "value": 2584
+        "value": 2585
       },
       {
         "label": "Pedestrian",
@@ -217,82 +217,82 @@
     ]
   },
   "y2026_ytd": {
-    "n": 1661,
-    "per_day": 9.1,
-    "peak_hour": 21,
-    "quiet_hour": 9,
+    "n": 3184,
+    "per_day": 10.5,
+    "peak_hour": 15,
+    "quiet_hour": 4,
     "modes": [
       {
         "label": "Motor vehicle",
-        "value": 1322
+        "value": 2468
       },
       {
         "label": "Pedestrian",
-        "value": 246
+        "value": 483
       },
       {
         "label": "Bicycle",
-        "value": 93
+        "value": 233
       }
     ]
   },
   "deaths_2019": 11,
   "deaths_2020": 14,
-  "deaths_2025": 14,
-  "deaths_2026_ytd": 5,
+  "deaths_2025": 13,
+  "deaths_2026_ytd": 4,
   "hour_2025": [
-    174,
-    176,
-    131,
-    131,
     113,
-    108,
-    80,
-    67,
-    53,
-    52,
-    85,
-    104,
-    156,
-    158,
-    148,
-    181,
-    154,
-    178,
-    177,
-    208,
-    188,
-    212,
-    202,
-    175
+    84,
+    86,
+    63,
+    43,
+    62,
+    96,
+    123,
+    163,
+    157,
+    147,
+    166,
+    160,
+    182,
+    187,
+    207,
+    192,
+    210,
+    207,
+    176,
+    163,
+    161,
+    136,
+    128
   ],
   "weekday_2025": [
-    487,
-    469,
-    488,
-    457,
-    535,
-    518,
-    457
+    472,
+    484,
+    475,
+    468,
+    554,
+    514,
+    445
   ],
   "month_2025": [
-    233,
+    236,
     217,
-    237,
-    282,
-    309,
-    254,
-    307,
-    355,
-    321,
+    235,
+    284,
+    308,
+    252,
+    310,
+    354,
+    320,
     314,
-    298,
-    284
+    299,
+    283
   ],
   "modes_2025": [
     {
       "label": "Motor vehicle",
-      "value": 2584
+      "value": 2585
     },
     {
       "label": "Pedestrian",
@@ -306,7 +306,7 @@
   "deaths_modes_2025": [
     {
       "label": "Pedestrian",
-      "value": 11
+      "value": 10
     },
     {
       "label": "Motor vehicle",
@@ -316,7 +316,7 @@
   "deaths_modes": [
     {
       "label": "Pedestrian",
-      "value": 92
+      "value": 91
     },
     {
       "label": "Motor vehicle",
@@ -362,7 +362,7 @@
     },
     {
       "label": "Columbia Rd",
-      "value": 32
+      "value": 33
     },
     {
       "label": "William T Morrissey Blvd",
@@ -371,12 +371,16 @@
     {
       "label": "Tremont St",
       "value": 29
+    },
+    {
+      "label": "I93",
+      "value": 26
     }
   ],
   "location_2025": [
     {
       "label": "Street",
-      "value": 1858
+      "value": 1859
     },
     {
       "label": "Intersection",
@@ -388,8 +392,8 @@
     }
   ],
   "vs_2019": {
-    "crashes_pct": -21.7,
+    "crashes_pct": -21.6,
     "deaths_2019": 11,
-    "deaths_2025": 14
+    "deaths_2025": 13
   }
 }

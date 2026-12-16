@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Clean Vision Zero crash and fatality files and produce briefing stats."""
+
 from __future__ import annotations
 
 import csv
@@ -21,9 +22,10 @@ MODE_LABEL = {
 }
 MODE_ORDER = ["Motor vehicle", "Pedestrian", "Bicycle", "Other"]
 QUALITY_NOTE = (
-    "Vision Zero crashes and fatalities are separate files. 2026 crashes run "
-    "through 1 July — not a full year. Compare 2025 to 2019, not 2020. "
-    "BPD RMS MV crash/traffic is a different count and will not match."
+    "Dispatch timestamps and fatality records use Boston local dates. "
+    "Boston EMS changed motor vehicle case identification in June 2024. "
+    "Fatality records have separate jurisdictional exclusions. "
+    "Keep the two series separate and treat 2026 as partial."
 )
 
 
@@ -93,7 +95,11 @@ def load_fatalities(path: Path) -> tuple[list[dict], dict]:
 
 
 def _top(counter: Counter, n: int = 12) -> list[dict]:
-    return [{"label": k, "value": v} for k, v in counter.most_common(n) if k]
+    return [
+        {"label": k, "value": v}
+        for k, v in sorted(counter.items(), key=lambda x: (-x[1], x[0]))
+        if k
+    ][:n]
 
 
 def _days_in_year(year: int) -> int:
@@ -187,16 +193,24 @@ def briefing_from_rows(crashes: list[dict], deaths: list[dict], quality: dict) -
         "deaths_2020": sum(1 for r in deaths if r["year"] == 2020),
         "deaths_2025": sum(1 for r in deaths if r["year"] == 2025),
         "deaths_2026_ytd": sum(1 for r in deaths if r["year"] == 2026),
-        "hour_2025": [_count_by(y2025, lambda r: r["hour"]).get(h, 0) for h in range(24)],
-        "weekday_2025": [_count_by(y2025, lambda r: r["weekday"]).get(d, 0) for d in range(7)],
-        "month_2025": [_count_by(y2025, lambda r: r["month"]).get(m, 0) for m in range(1, 13)],
+        "hour_2025": [
+            _count_by(y2025, lambda r: r["hour"]).get(h, 0) for h in range(24)
+        ],
+        "weekday_2025": [
+            _count_by(y2025, lambda r: r["weekday"]).get(d, 0) for d in range(7)
+        ],
+        "month_2025": [
+            _count_by(y2025, lambda r: r["month"]).get(m, 0) for m in range(1, 13)
+        ],
         "modes_2025": _top(_count_by(y2025, lambda r: r["mode"]), 8),
         "deaths_modes_2025": _top(
             _count_by([r for r in deaths if r["year"] == 2025], lambda r: r["mode"]),
             8,
         ),
         "deaths_modes": _top(
-            _count_by([r for r in deaths if r["year"] in COMPLETE_YEARS], lambda r: r["mode"]),
+            _count_by(
+                [r for r in deaths if r["year"] in COMPLETE_YEARS], lambda r: r["mode"]
+            ),
             8,
         ),
         "streets_2025": _top(_count_by(y2025, lambda r: r["street"]), 12),
@@ -219,18 +233,25 @@ def main() -> None:
     crashes, cq = load_crashes(crash_path)
     deaths, fq = load_fatalities(fat_path)
     briefing = briefing_from_rows(crashes, deaths, {**cq, **fq})
+    if not crashes or not deaths or cq.get("crash_drop") or fq.get("fat_drop"):
+        raise ValueError("Empty input or invalid timestamps. Review source coverage.")
     (OUT / "vision_zero_stats.json").write_text(json.dumps(briefing, indent=2))
-    print(json.dumps({
-        "quality": briefing["quality"],
-        "date_span": briefing["date_span"],
-        "y2019": briefing["y2019"],
-        "y2020": briefing["y2020"],
-        "y2025": briefing["y2025"],
-        "y2026_ytd": briefing["y2026_ytd"],
-        "deaths_2019": briefing["deaths_2019"],
-        "deaths_2025": briefing["deaths_2025"],
-        "vs_2019": briefing["vs_2019"],
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "quality": briefing["quality"],
+                "date_span": briefing["date_span"],
+                "y2019": briefing["y2019"],
+                "y2020": briefing["y2020"],
+                "y2025": briefing["y2025"],
+                "y2026_ytd": briefing["y2026_ytd"],
+                "deaths_2019": briefing["deaths_2019"],
+                "deaths_2025": briefing["deaths_2025"],
+                "vs_2019": briefing["vs_2019"],
+            },
+            indent=2,
+        )
+    )
     print("\nby_year", briefing["by_year"])
     print("\nmodes_2025", briefing["modes_2025"])
     print("\nstreets_2025", briefing["streets_2025"][:8])

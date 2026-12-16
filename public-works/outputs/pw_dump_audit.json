@@ -3,7 +3,7 @@
     "raw_rows": 916375,
     "unique_tickets": 807528,
     "multi_code_tickets": 100993,
-    "exact_dup_rows": 386,
+    "exact_dup_rows": 377,
     "void_tickets": 246,
     "null_ticket_rows": 72,
     "closed_and_open_tickets": 41,
@@ -266,14 +266,14 @@
   },
   "snow_routes": {
     "raw_rows": 736,
-    "named_segments": 214,
+    "street_names": 214,
     "grain": "Named snow-emergency route segment, not a plow run."
   },
   "collapse_rules": {
-    "exact_dup": "Drop rows sharing ticket/case, code, status, status_dttm, value.",
+    "exact_dup": "Drop repeated combinations of ticket identity, case, code, status, status time and amount.",
     "volume": "Unique ticket_no (case_no if ticket empty).",
-    "issue_year": "min(status_dttm) per ticket.",
-    "open_caseload": "Latest status Open; never mixed into year-pill n.",
+    "first_observed_year": "Earliest status_dttm per ticket identity, including reused IDs.",
+    "open_caseload": "Count latest Open status separately. Open wins ties.",
     "void": "Exclude from volume, fines, and street lists."
   }
 }

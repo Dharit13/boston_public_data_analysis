@@ -103,3 +103,25 @@ input, select {
 .home-card:hover { border-color: #599ce7; }
 .home-card h2 { margin: 0 0 8px; color: #599ce7; }
 p { margin-bottom: 12px; color: #ccc; }
+
+/* Keep the page at viewport width. Only wide tables scroll horizontally. */
+.table-scroll { max-width: 100%; min-width: 0; overflow-x: auto; margin-bottom: 16px; }
+.table-scroll > table { margin-bottom: 4px; }
+.grid-2 > *, .grid-3 > *, .stats > *, .tab-panel, .chart-box { min-width: 0; }
+.wrap { overflow-wrap: anywhere; }
+.table-scroll td { overflow-wrap: normal; }
+.caption, .sort-hint, .stat-label, .tab-blurb, th { color: #aaa; }
+:focus-visible { outline: 2px solid #8dc6ff; outline-offset: 2px; }
+.chart-box canvas { max-width: 100%; }
+@media (max-width: 600px) {
+  body { padding: 16px 12px 44px; }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .nav a, .tab-btn { padding: 8px 10px; }
+  .stat-val { font-size: 1.12rem; }
+  .chart-box { padding: 8px 6px; }
+  .table-scroll { scrollbar-width: thin; }
+  th, td { padding: 8px 6px; }
+}
+.home-card { display: flex; flex-direction: column; }
+.home-card small { color: #aaa; margin-top: auto; }
+.sources { margin-top: 28px; }

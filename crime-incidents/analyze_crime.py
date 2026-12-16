@@ -8,7 +8,6 @@ import json
 import os
 import re
 from collections import Counter, defaultdict
-from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -49,9 +48,11 @@ FAMILY_RANK = {
     "Sex offense": 1,
     "Robbery": 2,
     "Aggravated assault": 3,
+    "Kidnapping": 3,
+    "Enforcement / warrants": 15,
     "Burglary": 4,
     "Auto theft": 5,
-    "Simple assault": 6,
+    "Simple assault, threats or harassment": 6,
     "Larceny": 7,
     "Drugs": 8,
     "Weapons": 9,
@@ -65,26 +66,30 @@ FAMILY_RANK = {
 }
 
 WORKLOAD = {
-    "Homicide": "Violence",
-    "Sex offense": "Violence",
-    "Robbery": "Violence",
-    "Aggravated assault": "Violence",
-    "Simple assault": "Violence",
+    "Homicide": "Selected offenses, assaults and threats",
+    "Sex offense": "Selected offenses, assaults and threats",
+    "Robbery": "Selected offenses, assaults and threats",
+    "Aggravated assault": "Selected offenses, assaults and threats",
+    "Kidnapping": "Selected offenses, assaults and threats",
+    "Enforcement / warrants": "Other crime and enforcement",
+    "Simple assault, threats or harassment": "Selected offenses, assaults and threats",
     "Burglary": "Property crime",
     "Auto theft": "Property crime",
     "Larceny": "Property crime",
     "Vandalism / fraud": "Property crime",
     "Drugs": "Drugs",
-    "Weapons": "Other crime",
+    "Weapons": "Other crime and enforcement",
     "MV crash / traffic": "Motor vehicle",
-    "Medical / sick assist": "Non-crime service",
-    "Verbal dispute": "Non-crime service",
-    "Investigate": "Non-crime service",
-    "Other service": "Non-crime service",
+    "Medical / sick assist": "Service and administrative",
+    "Verbal dispute": "Service and administrative",
+    "Investigate": "Service and administrative",
+    "Other service": "Service and administrative",
     "Other": "Other",
 }
 
-SERIOUS_VIOLENCE = {
+# Custom flag on public reports. Coverage and units differ from BPD Part One.
+SELECTED_OFFENSES = {
+    "Kidnapping",
     "Homicide",
     "Sex offense",
     "Robbery",
@@ -208,7 +213,7 @@ def classify(desc: str, code: str) -> str:
         return "Robbery"
 
     if "KIDNAPPING" in d or "ABDUCTION" in d:
-        return "Aggravated assault"
+        return "Kidnapping"
     if "AGGRAVATED" in d or "A&B HANDGUN" in d or "A&B KNIFE" in d:
         return "Aggravated assault"
     if c in {"413", "401", "402", "403", "404", "411", "412", "421", "422", "423", "431"}:
@@ -247,13 +252,13 @@ def classify(desc: str, code: str) -> str:
         return "Weapons"
 
     if any(k in d for k in ("ASSAULT SIMPLE", "ASSAULT - SIMPLE", "SIMPLE ASSAULT")):
-        return "Simple assault"
+        return "Simple assault, threats or harassment"
     if "A&B" in d and "AGGRAVATED" not in d:
-        return "Simple assault"
+        return "Simple assault, threats or harassment"
     if c in {"801", "802"}:
-        return "Simple assault"
+        return "Simple assault, threats or harassment"
     if "THREATS" in d or "HARASSMENT" in d or "INTIMIDAT" in d:
-        return "Simple assault"
+        return "Simple assault, threats or harassment"
 
     if "ARSON" in d:
         return "Vandalism / fraud"
@@ -276,6 +281,8 @@ def classify(desc: str, code: str) -> str:
     if c.isdigit() and (3800 <= int(c) <= 3841 or 2100 <= int(c) <= 2110 or 2900 <= int(c) <= 2940):
         return "MV crash / traffic"
 
+    if "WARRANT" in d or "TRESPASS" in d:
+        return "Enforcement / warrants"
     if "VERBAL DISPUTE" in d or c == "3301":
         return "Verbal dispute"
 
@@ -294,7 +301,6 @@ def classify(desc: str, code: str) -> str:
             "SERVICE TO OTHER",
             "FIRE REPORT",
             "ANIMAL INCIDENT",
-            "TRESPASS",
         )
     ):
         return "Other service"
@@ -349,6 +355,7 @@ def load_offense_rows() -> tuple[list[dict], dict]:
                 rows.append({
                     "incident": inc,
                     "year": year,
+                    "date": strip_null(raw.get("OCCURRED_ON_DATE"))[:10],
                     "month": parse_month(raw),
                     "hour": parse_hour(raw),
                     "weekday": parse_weekday(raw),
@@ -386,6 +393,7 @@ def collapse_incidents(offense_rows: list[dict]) -> list[dict]:
         incidents.append({
             "incident": inc,
             "year": year,
+            "date": primary["date"],
             "month": primary["month"],
             "hour": primary["hour"],
             "weekday": primary["weekday"],
@@ -487,12 +495,18 @@ def year_list(counter: Counter, years: list[int]) -> list[int]:
 def main() -> None:
     offense_rows, quality = load_offense_rows()
     incidents = collapse_incidents(offense_rows)
-    shootings = load_shootings()
-    shots = load_shots()
+    if len(incidents) != len({r["incident"] for r in incidents}):
+        raise ValueError("Report IDs span multiple years. Reconcile them before publication.")
+    all_victims = load_shootings()
+    all_shots = load_shots()
+    shootings = [r for r in all_victims if 2015 <= r["year"] <= 2025]
+    shots = [r for r in all_shots if 2015 <= r["year"] <= 2025]
+    victims_ytd = [r for r in all_victims if r["year"] == 2026]
+    shots_ytd = [r for r in all_shots if r["year"] == 2026]
     guns = load_guns()
 
     years_all = sorted({r["year"] for r in incidents})
-    full_years = [y for y in years_all if y not in {2015, 2026}]
+    full_years = list(range(2016, 2026))
     y2024 = [r for r in incidents if r["year"] == 2024]
     y2025 = [r for r in incidents if r["year"] == 2025]
     y2016 = [r for r in incidents if r["year"] == 2016]
@@ -500,17 +514,17 @@ def main() -> None:
 
     by_year = count_by(incidents, lambda r: r["year"])
     offense_by_year = count_by(offense_rows, lambda r: r["year"])
+    del offense_rows
     multi_year = Counter()
     for r in incidents:
         if r["n_offenses"] > 1:
             multi_year[r["year"]] += 1
 
-    dates = []
-    for r in incidents:
-        pass
-    # date span from offense rows via year/month is enough; pull raw dates from files for quality
-    date_min = min((f"{r['year']}-{r['month']:02d}" if r["month"] else f"{r['year']}") for r in incidents)
-    date_max_2026 = max((r["month"] or 0) for r in incidents if r["year"] == 2026)
+    # Three comparable six-day windows expose a persistent reporting gap.
+    march_days = Counter(int(r["date"][8:10]) for r in incidents if r["date"].startswith("2024-03-"))
+    march_windows = [sum(march_days[d] for d in range(start, start + 6)) for start in (1, 8, 15)]
+
+    date_max_2026 = max((r["month"] or 0 for r in incidents if r["year"] == 2026), default=0)
 
     year_workload = defaultdict(Counter)
     year_family = defaultdict(Counter)
@@ -534,11 +548,11 @@ def main() -> None:
         year_family[y][r["family"]] += 1
         if r["district"]:
             year_district[y][r["district"]] += 1
-        if r["workload"] == "Violence":
+        if r["workload"] == "Selected offenses, assaults and threats":
             year_violence[y] += 1
-        if r["family"] in SERIOUS_VIOLENCE:
+        if r["family"] in SELECTED_OFFENSES:
             year_serious[y] += 1
-        if r["workload"] == "Non-crime service":
+        if r["workload"] == "Service and administrative":
             year_service[y] += 1
         if r["workload"] == "Property crime":
             year_property[y] += 1
@@ -562,12 +576,12 @@ def main() -> None:
             year_rms_shoot[y] += 1
 
     workload_order = [
-        "Non-crime service",
+        "Service and administrative",
         "Motor vehicle",
         "Property crime",
-        "Violence",
+        "Selected offenses, assaults and threats",
         "Drugs",
-        "Other crime",
+        "Other crime and enforcement",
         "Other",
     ]
     stacked = {
@@ -594,9 +608,9 @@ def main() -> None:
     viol_district_year = defaultdict(Counter)
     serious_district_year = defaultdict(Counter)
     for r in incidents:
-        if r["district"] and r["workload"] == "Violence":
+        if r["district"] and r["workload"] == "Selected offenses, assaults and threats":
             viol_district_year[r["year"]][r["district"]] += 1
-        if r["district"] and r["family"] in SERIOUS_VIOLENCE:
+        if r["district"] and r["family"] in SELECTED_OFFENSES:
             serious_district_year[r["year"]][r["district"]] += 1
 
     for row in leaders:
@@ -611,15 +625,18 @@ def main() -> None:
             row["serious"] = n
 
     def clock_for(rows):
-        hour_all = [count_by(rows, lambda r: r["hour"]).get(h, 0) for h in range(24)]
-        hour_viol = [count_by([r for r in rows if r["workload"] == "Violence"], lambda r: r["hour"]).get(h, 0) for h in range(24)]
+        hours = Counter(r["hour"] for r in rows)
+        broad_hours = Counter(r["hour"] for r in rows if r["workload"] == "Selected offenses, assaults and threats")
+        hour_all = [hours[h] for h in range(24)]
+        hour_viol = [broad_hours[h] for h in range(24)]
         wd_map = {d: i for i, d in enumerate(WEEKDAYS)}
         weekday = [0] * 7
         for r in rows:
             i = wd_map.get(r["weekday"])
             if i is not None:
                 weekday[i] += 1
-        month = [count_by(rows, lambda r: r["month"]).get(m, 0) for m in range(1, 13)]
+        months = Counter(r["month"] for r in rows)
+        month = [months[m] for m in range(1, 13)]
         peak = max(range(1, 24), key=lambda h: hour_all[h])
         quiet = min(range(1, 24), key=lambda h: hour_all[h])
         viol_peak = max(range(1, 24), key=lambda h: hour_viol[h])
@@ -635,9 +652,9 @@ def main() -> None:
 
     def district_profile_for(rows):
         dist = count_by([r for r in rows if r["district"]], lambda r: r["district"])
-        dist_viol = count_by([r for r in rows if r["district"] and r["workload"] == "Violence"], lambda r: r["district"])
-        dist_serious = count_by([r for r in rows if r["district"] and r["family"] in SERIOUS_VIOLENCE], lambda r: r["district"])
-        dist_service = count_by([r for r in rows if r["district"] and r["workload"] == "Non-crime service"], lambda r: r["district"])
+        dist_viol = count_by([r for r in rows if r["district"] and r["workload"] == "Selected offenses, assaults and threats"], lambda r: r["district"])
+        dist_serious = count_by([r for r in rows if r["district"] and r["family"] in SELECTED_OFFENSES], lambda r: r["district"])
+        dist_service = count_by([r for r in rows if r["district"] and r["workload"] == "Service and administrative"], lambda r: r["district"])
         dist_shop = count_by([r for r in rows if r["district"] and r["shoplifting"]], lambda r: r["district"])
         profile = []
         for d, n in dist.most_common():
@@ -667,11 +684,11 @@ def main() -> None:
                 continue
             key = f"{r['street']} ({r['district']})"
             street[key] += 1
-            if r["workload"] == "Violence":
+            if r["workload"] == "Selected offenses, assaults and threats":
                 street_viol[key] += 1
             if r["shoplifting"]:
                 street_shop[key] += 1
-            if r["workload"] == "Non-crime service":
+            if r["workload"] == "Service and administrative":
                 street_service[key] += 1
         return street, street_viol, street_shop, street_service
 
@@ -708,6 +725,7 @@ def main() -> None:
     workload_2024 = count_by(y2024, lambda r: r["workload"])
     desc_2025 = count_by(y2025, lambda r: r["desc"] or "Unknown")
     family_2025 = count_by(y2025, lambda r: r["family"])
+    matched = Counter(r["family"] for r in y2025 if "2025-01-01" <= r["date"] <= "2025-12-13")
     workload_2025 = count_by(y2025, lambda r: r["workload"])
     family_2016 = count_by(y2016, lambda r: r["family"])
     workload_2016 = count_by(y2016, lambda r: r["workload"])
@@ -747,11 +765,7 @@ def main() -> None:
 
     # 2026 YTD
     y2026 = [r for r in incidents if r["year"] == 2026]
-    y2025_to_aug = [r for r in y2025 if r["month"] and r["month"] <= 8]
 
-    peak_hour = clock_2025["peak_hour"]
-    quiet_hour = clock_2025["quiet_hour"]
-    viol_peak = clock_2025["violence_peak_hour"]
 
     b2b3c11_2024 = sum(dist_2024[d] for d in ("B2", "B3", "C11"))
     b2b3c11_viol = sum(dist_viol[d] for d in ("B2", "B3", "C11"))
@@ -766,7 +780,8 @@ def main() -> None:
             **quality,
             "unique_incidents": len(incidents),
             "multi_offense_incidents": sum(multi_year.values()),
-            "note": "2015 starts 15 Jun. 2015–2018 files are offense-level; collapsed to one incident. 2026 through mid-August.",
+            "march_2024_windows": march_windows,
+            "note": "2015 starts 15 Jun. 2015–2018 are offense-level. Possible undercoverage on March 8–13, 2024. 2026 is partial.",
         },
         "date_span": {
             "min_year": min(years_all),
@@ -851,6 +866,7 @@ def main() -> None:
         },
         "y2025": {
             "n": n2025,
+            "through_dec13": {name: matched[name] for name in sorted(SELECTED_OFFENSES)},
             "per_day": round(n2025 / 365, 1),
             "violence": year_violence[2025],
             "serious": year_serious[2025],
@@ -861,6 +877,8 @@ def main() -> None:
             "invest_person": year_invest_p[2025],
             "invest_property": year_invest_pr[2025],
             "sick": year_sick[2025],
+            "sick_police": sum(r["sick"] and "POLICE" in r["desc"].upper() for r in y2025),
+            "sick_or_investigate": sum(r["sick"] or r["investigate_person"] for r in y2025),
             "towed": year_towed[2025],
             "verbal": year_verbal[2025],
             "drugs": year_drugs[2025],
@@ -887,10 +905,15 @@ def main() -> None:
         "y2026_ytd": {
             "n": len(y2026),
             "through_month": date_max_2026,
-            "n_2025_through_aug": len(y2025_to_aug),
-            "violence": sum(1 for r in y2026 if r["workload"] == "Violence"),
-            "serious": sum(1 for r in y2026 if r["family"] in SERIOUS_VIOLENCE),
-            "service": sum(1 for r in y2026 if r["workload"] == "Non-crime service"),
+            "through": max((r["date"] for r in y2026), default=None),
+            "victims": len(victims_ytd),
+            "victims_fatal": sum(r["type"] == "Fatal" for r in victims_ytd),
+            "victims_through": max((r["date"] for r in victims_ytd), default=None),
+            "shots_rows": len(shots_ytd),
+            "shots_through": max((r["date"] for r in shots_ytd), default=None),
+            "violence": sum(1 for r in y2026 if r["workload"] == "Selected offenses, assaults and threats"),
+            "serious": sum(1 for r in y2026 if r["family"] in SELECTED_OFFENSES),
+            "service": sum(1 for r in y2026 if r["workload"] == "Service and administrative"),
             "shop": sum(1 for r in y2026 if r["shoplifting"]),
             "sick": sum(1 for r in y2026 if r["sick"]),
             "invest_person": sum(1 for r in y2026 if r["investigate_person"]),
@@ -923,39 +946,36 @@ def main() -> None:
                 "min": min(r["date"] for r in shootings),
                 "max": max(r["date"] for r in shootings),
             },
-            "by_year": [{"year": y, "n": shoot_year[y], "fatal": shoot_fatal[y], "nonfatal": shoot_nonfatal[y]} for y in range(2015, 2027) if shoot_year[y]],
+            "by_year": [{"year": y, "n": shoot_year[y], "fatal": shoot_fatal[y], "nonfatal": shoot_nonfatal[y]} for y in range(2015, 2026)],
             "districts": [{"label": district_label(d), "value": n} for d, n in shoot_dist.most_common()],
             "core_b2_b3_c11": shoot_core_all,
             "core_share": pct(shoot_core_all, len(shootings)),
             "core_by_year": shoot_core_year,
+            "leaders": [
+                {"year": y, "district": d, "n": n}
+                for y, totals in sorted(shoot_dist_year.items())
+                for d, n in sorted(totals.items()) if n == max(totals.values())
+            ],
             "race": top(shoot_race, 8),
             "gender": top(shoot_gender, 6),
             "area_series": {district_label(d): [shoot_dist_year[y][d] for y in range(2015, 2026)] for d in ("B2", "B3", "C11", "E13", "E18", "D4")},
         },
         "shots_fired": {
             "n": len(shots),
+            "distinct_ids": len({r["incident"] for r in shots if r["incident"]}),
             "ballistics": shots_ballistics,
             "span": {
                 "min": min(r["date"] for r in shots),
                 "max": max(r["date"] for r in shots),
             },
-            "by_year": [{"year": y, "n": shots_year[y]} for y in range(2015, 2027) if shots_year[y]],
+            "by_year": [
+                {"year": y, "n": shots_year[y],
+                 "distinct_ids": len({r["incident"] for r in shots if r["year"] == y and r["incident"]})}
+                for y in range(2015, 2026)
+            ],
             "districts": [{"label": district_label(d), "value": n} for d, n in shots_dist.most_common()],
         },
         "guns": guns,
-        "payroll_2025": {
-            "people": 3094,
-            "gross_m": 534,
-            "ot_m": 102,
-            "median_k": 179,
-            "attrition_pct": 18.8,
-            "ot_share_of_city": round(100 * 102 / 183, 1),
-        },
-        "payroll_2024": {
-            "people": 3491,
-            "gross_m": 578,
-            "note": "2024 roster bulge and retro year — not a new normal",
-        },
     }
 
     (OUT / "crime_briefing_stats.json").write_text(json.dumps(briefing, indent=2))

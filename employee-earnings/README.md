@@ -1,75 +1,27 @@
-# Employee earnings (CY 2015–2025)
+# Boston employee earnings
 
-City of Boston employee earnings reports, cleaned onto one schema (**257,457** person-year rows). Teaching and school sites are rolled into **Education**. There is **no employee ID**; people are matched on a normalized name.
+[Written findings](boston-earnings-summary.md) · [Interactive briefing](https://dharit13.github.io/boston_public_data_analysis/earnings/) · [Derived results](outputs/earnings_stats.json)
 
-**Live briefing:** [https://dharit13.github.io/boston_public_data_analysis/earnings/](https://dharit13.github.io/boston_public_data_analysis/earnings/)
+## Sources and interpretation
 
-**Written summary:** [boston-earnings-summary.md](boston-earnings-summary.md) — citywide series, departments, hires, tenure, ZIPs, overtime, cleaning notes, and what the data cannot support.
+The [City payroll reports](https://data.boston.gov/dataset/employee-earnings-report) cover calendar years 2015–2025. The exact filenames, sizes and SHA-256 digests are in the [source manifest](../sources.json). All eleven reports agreed byte for byte with the December 2026 downloads. The 2023 workbook requires openpyxl.
 
-Re-audited **28 August 2026** against the source reports.
+The 2025 report contains 25,397 payroll rows with $2,455,548,218.85 gross pay. The [department crosswalk](department_map.json) groups school units under Education in the 2024 and 2025 comparisons. It preserves other department labels. The 75 groups outside the ten largest account for $300,278,339.25 (12.23%). The interactive lookup shows citywide and education totals as ranked payments alongside each original reporting unit.
 
-## 2025 headline
+- The analysis drops repeated header lines, parses accounting parentheses as negative amounts and sums integer cents. Medians use payroll rows and can fall halfway between cents. Reported gross remains the reference amount. The summary counts component discrepancies above $1 separately.
+- A name key contains lowercase ASCII letters and digits after stripping other characters. Different people can share a key and names can change. Comparisons between years describe keys appearing and disappearing. The department comparison also captures transfers.
+- The inflation calculation uses national annual averages from the [BLS CPI-U table](https://www.bls.gov/regions/mid-atlantic/data/consumerpriceindexannualandsemiannual_table.htm). Values in 2024 dollars equal gross times 313.689 divided by that year's index. The 2025 index is 321.943.
+- The reporting-unit lookup includes at most 20 payroll rows per list. Pay can include partial years, multiple duties and one-time payments. The files cannot establish exact employee counts, hours worked or full-year salaries.
 
-| | |
-| --- | ---: |
-| Gross payroll | $2.46B |
-| People | 25,397 |
-| Median gross | $90.6k |
-| Overtime | $183M |
-| Education (teaching rollup) | 12,806 people · $1.09B · 44.6% of pay |
-| Police | 3,094 · $534M · median $179k · OT $102M |
-| Fire | 1,805 · $317M · median $175k · OT $50M |
+## Reproduce
 
-Education + Police + Fire = **79% of 2025 payroll**. Police + Fire are 19% of people, 35% of pay, and **83% of overtime**. All 20 citywide top earners are BPD.
+Install the [analysis dependencies](../requirements.txt). From this directory, set `BOSTON_DATA_DIR` to the directory containing the eleven source files. The default is `~/Downloads`. Set `BOSTON_ANALYSIS_OUT` to direct a trial run to a separate directory.
 
-Treat **2024** as a contract-catch-up year: retro $114M, share ≥ $200k 3.3% → 9.1% → 7.6%, police headcount 3,011 → 3,491 → 3,094.
+~~~sh
+python3 analyze_earnings.py
+python3 publish.py
+python3 -m unittest discover -v
+python3 publish.py --check
+~~~
 
-## What’s on the live page
-
-Tabs match the analysis, not a teaser:
-
-1. **Summary** — 2015→2025 table, payroll mix, hire/tenure/ZIP/concentration one-liners
-2. **Citywide** — payroll (nominal and 2024 $), headcount, median, year-by-year, paycheck mix, 2024 vs 2023/2025
-3. **Departments** — searchable 85-department table (people, pay, median, OT), 2015→2025 name map
-4. **Who gets paid** — ZIP neighborhoods, concentration/Gini, Education titles, Police/Fire, MBTA caveat
-5. **Top earners** — picker for citywide + every department and school site (~230 lists)
-6. **New hires** — arrivals vs departures, rates, 2015 cohort remaining, 2025 hire/attrition by department
-7. **Overtime** — city OT $183M, 93 people with OT above regular, Police OT/detail/headcount, every-department OT table
-8. **Notes** — file quality by year, encodings, what not to conclude
-
-## Files in this folder
-
-| File | Role |
-| --- | --- |
-| [boston-earnings-summary.md](boston-earnings-summary.md) | Full written findings |
-| [canvases/boston-employee-earnings.canvas.tsx](canvases/boston-employee-earnings.canvas.tsx) | Original Cursor canvas (does not render on GitHub) |
-| Live HTML | `docs/earnings/` at the repo root (GitHub Pages) |
-
-## Source files (not in this repo)
-
-Place the City’s published files in `$BOSTON_DATA_DIR` or `~/Downloads`:
-
-| Year | File |
-| --- | --- |
-| 2015 | `employee-earnings-report-2015.csv` |
-| 2016 | `employee-earnings-report-2016.csv` |
-| 2017 | `employee-earnings-report-2017.csv` |
-| 2018 | `employeeearningscy18full.csv` |
-| 2019 | `allemployeescy2019_feb19_20final-all.csv` |
-| 2020 | `city-of-boston-calendar-year-2020-earnings.csv` |
-| 2021 | `employee-earnings-report-2021.csv` |
-| 2022 | `finalconsolidatedcy22earnings_feb2023.xlsx-sheet1.csv` |
-| 2023 | `employee-earnings-report-2023.xlsx` |
-| 2024 | `employee_earnings_report_2024.csv` |
-| 2025 | `employee-earnings-report-2025.csv` |
-
-Inflation uses BLS CPI-U; 2025 CPI is an approximate annualized figure.
-
-## Definitions that matter
-
-- **Education** = 144 instructional units (school sites, Teaching & Learning, Special Education, adult/alternative, substitutes). Food & Nutrition, Transportation, Facilities, and BPS police stay **outside** that rollup.
-- **Transportation** on the city file is mostly BPS `Cab Monitor` (median $33.7k). **MBTA is not on this file.**
-- A **new hire** is a normalized name on this year’s city file that was not on last year’s. Returning after a gap counts as a hire.
-- Dollars are calendar-year **gross**, not W-2, FTE, or budget. Overtime is dollars, not hours.
-
-Two labels corrected on re-audit: people with overtime above regular pay are **93** (not 80); Boston-proper ZIP share is **67%** (not 69%).
+The publisher reads saved JSON. Edit [the lookup logic](lookup.js) here and regenerate the site. Follow the [root instructions](../README.md) for all charts, including the Canvas preview.

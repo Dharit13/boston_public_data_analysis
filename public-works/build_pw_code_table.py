@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from audit_pw_dump import citation_identity, exact_dup_key
 from common import DOWNLOADS, OUT, strip_null
 
 REPO = Path(__file__).resolve().parent
-TABLE_PATH = REPO / "pw_code_table.json"
+TABLE_PATH = (OUT if "BOSTON_ANALYSIS_OUT" in os.environ else REPO) / "pw_code_table.json"
 CITATION_CSV = DOWNLOADS / "pw-code-enforcement-violations.csv"
 
 # Codes from the dump; family labels from boston.gov Code Enforcement.

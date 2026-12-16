@@ -1,0 +1,158 @@
+"""Publish the police charts and text from the same dated results."""
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "scripts"))
+from briefing import Briefing, DAYS, HOURS, MONTHS, change, pct  # noqa: E402
+
+
+def main():
+    b = Briefing(HERE, "crime", "Boston police reports and shooting victims",
+                 "Reports from 2016–2025 and shooting records from 2015–2025 · August 28, 2026 snapshot")
+    data = b.load("crime_briefing_stats")
+    y, q, partial = data["y2025"], data["quality"], data["y2026_ytd"]
+    s, shots = data["shootings"], data["shots_fired"]
+    years = data["years"]
+    victim_years = [r["year"] for r in s["by_year"]]
+    totals = {r["year"]: r["n"] for r in s["by_year"]}
+    by_year = {r["year"]: r for r in s["core_by_year"]}
+    last = by_year[2025]
+    lead = {r["year"]: r for r in s["leaders"]}
+    districts = data["district_profile_2025"]
+    before, gap, after = q["march_2024_windows"]
+    warning = (f"Possible gap in the police records. March 8–13, 2024 has just {gap:,} reports, "
+               f"compared with {before:,} on March 1–6 and {after:,} on March 15–20. "
+               "The analysis keeps the reported values. Changes involving 2024 may reflect missing records.")
+
+    b.tab("summary", "Summary")
+    b.stats([(y["n"], "Distinct police report IDs in 2025"), (last["n"], "Shooting victims in 2025"),
+             (pct(last["core"], last["n"]), "Victims in B2, B3 and C11 in 2025"),
+             (y["shop"], "Reports mentioning shoplifting in 2025")])
+    b.paragraph(f"The public police file contains {y['n']:,} reports in 2025, a change of "
+                f"{change(data['volume'][3], y['n'])} from 2019. The separate shooting file recorded "
+                f"{totals[2019]} victims in 2019 and {totals[2025]} in 2025 ({change(totals[2019], totals[2025])}). "
+                "One shooting can injure several people. These two measures describe different events.")
+    b.paragraph(warning, warn=True)
+    b.chart("cVol", "Police report IDs by year · possible gap in 2024", years, {"Reports": data["volume"]})
+    b.chart("cShootStack", "Shooting victims by outcome", victim_years,
+            {"Nonfatal": [r["nonfatal"] for r in s["by_year"]], "Fatal": [r["fatal"] for r in s["by_year"]]},
+            kind="bar", stacked=True)
+    b.paragraph(f"In 2025, {districts[0]['district']} recorded the most reports ({districts[0]['incidents']:,}). "
+                f"{lead[2025]['district']} recorded the most shooting victims ({lead[2025]['n']}). "
+                "District totals reflect reporting patterns and activity. Population, visitors and time spent in each area also affect comparisons.")
+
+    b.tab("overview", "Report trends")
+    b.paragraph("These are public records management system (RMS) reports. The City excludes some incidents and reporting practices changed. "
+                "The file switches from multiple offenses per report through 2018 to one published row per report from 2019. "
+                "Use caution when comparing offense groups across that boundary.")
+    b.table(["Year", "Reports", "Selected offenses", "Service and admin", "Shoplifting", "Sick or medical", "Investigate person"],
+            zip(years, data["volume"], data["year_serious"], data["year_service"], data["year_shop"],
+                data["year_sick"], data["year_invest_person"]))
+    b.heading("What the selected offense count measures")
+    b.paragraph("The analysis flags reports classified as homicide, a sex offense, robbery, aggravated assault or kidnapping. "
+                f"The custom count went from {data['year_serious'][0]:,} in 2016 to {y['serious']:,} in 2025 "
+                f"({change(data['year_serious'][0], y['serious'])}). The public records have limited coverage. "
+                "This change cannot establish a citywide change in violence or safety.", warn=True)
+    b.chart("cSelected", "Reports matching the custom offense rule", years, {"Selected offenses": data["year_serious"]})
+    matched = y["through_dec13"]
+    b.paragraph(f"From January 1 through December 13, 2025, the public extract yielded {matched['Sex offense']} reports classified "
+                f"as sex offenses and {matched['Aggravated assault']:,} classified as aggravated assault. "
+                "BPD’s preliminary Part One table lists 151 rapes or attempts and 2,405 aggravated assaults for those dates. "
+                "The official table has different coverage and counting rules.")
+    b.links({"BPD Part One comparison, page 1": "https://police.boston.gov/wp-content/uploads/2026/12/Pages-from-Weekly-Crime-Overview_-12-13-26.pdf#page=1"})
+    b.chart("cMix", "One primary report group per report ID", years,
+            {row["name"]: row["data"] for row in data["stacked"]["series"]}, kind="bar", stacked=True)
+    b.table(["2025 report group", "Reports", "Share of reports"],
+            ((r["label"], r["value"], pct(r["value"], y["n"])) for r in y["workload"]))
+    b.paragraph("Service and administrative reports include investigations, medical assistance, verbal disputes and other service records. "
+                "Warrants and trespassing fall under enforcement. The broader assault group also includes threats and harassment.")
+    b.chart("cWorkload", "Descriptions mentioned in reports · flags can overlap", years,
+            {"Sick or medical": data["year_sick"], "Investigate person": data["year_invest_person"], "Shoplifting": data["year_shop"]})
+    b.paragraph(f"In 2025, {y['sick_or_investigate']:,} reports mentioned a sick or medical assist or an investigation of a person. "
+                f"The {y['sick']:,} sick or medical flags include {y['sick_police']:,} police medical records. "
+                "These counts cannot establish how many assignments another agency could handle.")
+
+    b.tab("department", "Timing and types")
+    b.paragraph(f"The 2025 RMS hour field has {data['hour_2025'][0]:,} reports in the midnight hour. "
+                "Unknown times may contribute to that spike. Excluding midnight, all reports peak in the hour beginning "
+                f"{HOURS[y['peak_hour']]} and the broader assault and threat group peaks at {HOURS[y['violence_peak_hour']]}. "
+                "The clock records occurrence hours as supplied by BPD. Officer dispatch and work duration are unavailable.")
+    b.chart("cHourAll", "2025 reports by recorded hour, including midnight", HOURS, {"Reports": data["hour_2025"]}, kind="bar")
+    b.chart("cHourViol", "2025 selected offenses, assaults and threats by recorded hour", HOURS,
+            {"Reports": data["hour_violence_2025"]}, kind="bar")
+    b.chart("cWeek", "2025 reports by weekday", DAYS, {"Reports": data["weekday_2025"]}, kind="bar")
+    b.chart("cMonth", "2025 reports by month", MONTHS, {"Reports": data["month_2025"]}, kind="bar")
+    b.table(["Most frequent primary descriptions in 2025", "Reports"],
+            ((r["label"], r["value"]) for r in y["top_desc"]))
+    b.heading("Shoplifting reports by street and district")
+    b.paragraph("A street can span many addresses. Listed locations may be places of reporting.")
+    b.table(["Street and district", "2025 shoplifting reports"], ((r["label"], r["value"]) for r in data["repeat_shop_streets"]))
+
+    b.tab("city", "Districts")
+    b.paragraph("District labels use a familiar neighborhood for orientation. Police district boundaries and neighborhood boundaries differ.")
+    b.chart("cAreaVol", "Report volume in the five districts with the most reports in 2025", years,
+            {r["district"]: data["area_volume"][r["district"]] for r in districts[:5]})
+    b.table(["District", "2025 reports", "Selected offenses", "Service and admin", "Shoplifting"],
+            ((r["district"], r["incidents"], r["serious"], r["service"], r["shoplifting"]) for r in districts))
+    b.paragraph(f"Another {y['n'] - sum(r['incidents'] for r in districts):,} reports lack a recognized district. "
+                "Shoplifting is a description flag, so the columns can overlap.")
+    b.chart("cShootArea", "Shooting victims in the six highest-count districts across 2015–2025", victim_years, s["area_series"])
+    b.table(["Year", "Most reports", "Reports", "Most shooting victims", "Victims"],
+            ((r["year"], r["volume_district"], r["volume"], lead[r["year"]]["district"], lead[r["year"]]["n"])
+             for r in data["leaders"] if r["year"] in years))
+    b3_years = [str(r["year"]) for r in s["leaders"] if r["district"] == "B3"]
+    b.paragraph("B3 led in shooting victims in " + ", ".join(b3_years[:-1]) + " and " + b3_years[-1]
+                + ". District counts alone cannot determine staffing levels or response times.")
+
+    b.tab("guns", "Shooting records")
+    b.paragraph(f"Across 2015–2025, the file records {s['n']:,} victims, including {s['fatal']:,} fatalities. "
+                f"B2, B3 and C11 account for {s['core_b2_b3_c11']:,} ({s['core_share']}%). "
+                f"In 2025 the same districts account for {last['core']} of {last['n']} ({last['share']:.0f}%).")
+    b.chart("cCore", "Share of shooting victims in B2, B3 and C11 (%)", victim_years, {"Percent": [r["share"] for r in s["core_by_year"]]})
+    b.table(["Year", "Victims", "Fatal", "B2, B3, C11", "Share", "Shots-fired rows", "Distinct shots-fired IDs"],
+            ((v["year"], v["n"], v["fatal"], c["core"], pct(c["core"], v["n"]), t["n"], t["distinct_ids"])
+             for v, c, t in zip(s["by_year"], s["core_by_year"], shots["by_year"], strict=True)))
+    b.paragraph(f"The separate shots-fired file covers reports of gunfire without a struck victim. Its {shots['n']:,} rows contain "
+                f"{shots['distinct_ids']:,} distinct IDs in 2015–2025. Repeated IDs can represent duplicates or differing records. "
+                "The counts remain separate.")
+    b.chart("cShots", "Shots-fired records without a struck victim", victim_years,
+            {"Distinct IDs": [r["distinct_ids"] for r in shots["by_year"]]}, kind="bar")
+    shot_rows = {r["label"]: r["value"] for r in shots["districts"]}
+    b.table(["District · 2015–2025", "Victims", "Victim share", "Shots-fired rows"],
+            ((r["label"], r["value"], pct(r["value"], s["n"]), shot_rows[r["label"]]) for r in s["districts"]))
+    b.heading("Victims in the 2015–2025 file")
+    for key in ("race", "gender"):
+        b.table(["Recorded " + key, "Victims", "Share of all victims"],
+                ((r["label"], r["value"], pct(r["value"], s["n"])) for r in s[key]))
+    b.paragraph(f"The multi-victim flag appears on {s['multi_victim']:,} victim rows. Each table includes unknown values. "
+                "These are descriptive counts. Risk comparisons require appropriate population and exposure measures.")
+    guns = data["guns"]["by_year"]
+    b.chart("cGuns", "Citywide firearm recoveries by reported category", years,
+            {name: [guns[str(year)][key] for year in years] for key, name in
+             [("crime", "Crime"), ("safeguard", "Safeguard"), ("buyback", "Buyback")]}, kind="bar", stacked=True)
+    b.paragraph("Recovery totals come from a separate daily file. They cannot establish the prevalence of firearms or the cause of a change in shootings.")
+
+    b.tab("notes", "Sources and coverage")
+    b.heading("Partial 2026 extracts")
+    b.table(["Measure", "Last recorded date", "Count"],
+            [("RMS reports", partial["through"], partial["n"]), ("Shooting victims", partial["victims_through"], partial["victims"]),
+             ("Shots-fired rows", partial["shots_through"], partial["shots_rows"]),
+             ("Crime firearm recoveries", data["guns"]["span"]["max"], guns["2026"]["crime"])])
+    b.paragraph("The last observed dates differ by source. All four series exclude 2026 from annual comparisons.")
+    b.heading("How reports were counted")
+    b.paragraph(f"The RMS extracts contained {q['raw']:,} rows and {q['unique_incidents']:,} distinct report IDs, including partial 2015 and 2026. "
+                f"Of these, {q['multi_offense_incidents']:,} IDs had more than one offense row. "
+                "The code prioritizes one offense using an explicit hierarchy and preserves separate flags for every matching description. "
+                "The 2016–2025 window uses the supplied calendar year field and includes reports with missing or external districts.")
+    b.paragraph(warning, warn=True)
+    b.paragraph("Reports and victims cannot establish staffing needs or quantify hours saved by redirecting calls. "
+                "That requires dispatch records, assignment durations, eligibility rules and outcomes. Payroll is analyzed separately.")
+    b.links({"City RMS metadata and exclusions": "https://data.boston.gov/api/3/action/package_show?id=crime-incident-reports-august-2015-to-date-source-new-system",
+             "BPD definitions and dashboards": "https://www.boston.gov/departments/analytics-team/data-boston-police-department",
+             "Employee earnings": "https://dharit13.github.io/boston_public_data_analysis/earnings/"})
+    b.write("boston-police-summary.md")
+
+
+if __name__ == "__main__":
+    main()

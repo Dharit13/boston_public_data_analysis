@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import csv
 import json
+import hashlib
+import re
 from collections import Counter, defaultdict
 from datetime import date, datetime
 from pathlib import Path
@@ -30,34 +32,12 @@ YEAR_MIN = 2008
 YEAR_MAX = 2026
 
 QUALITY_NOTE = (
-    "The live Public Works event file is Code Enforcement tickets, not work "
-    "orders and not 311 requests. Collapse exact-duplicate rows; one ticket "
-    "can carry two codes. Volume is unique tickets after Void is removed. "
-    "Issue year is min(status_dttm). Open caseload is a separate snapshot and "
-    "must not be added into a year-pill street list. 2020 is COVID — not a "
-    "baseline. 2026 is year-to-date through the dump max date. Work zones and "
-    "streetlight points are snapshots, not a year series. Streetlight Locations "
-    "is a 2016 inventory; outages are 311. Traffic signals are BTD, not DPW. "
-    "Boston does not publish Cartegraph work-order history on Analyze Boston. "
-    "Do not add 311 counts into citation by_year."
+    "Group by ticket number, falling back to case number when absent. Exclude identities with any Void. "
+    "Reused ticket numbers stay grouped and are flagged. Dates use the first observed status timestamp, "
+    "a proxy for issuance. Open means latest status Open, including ties. "
+    "The work-zone charts count all source rows, including multiple sites per permit. "
+    "Separate snapshots and 311 requests from ticket totals."
 )
-
-OVERLAP_311_DEFAULT = {
-    "caption": (
-        "311 is resident requests. This briefing’s year chart is Code Enforcement "
-        "tickets. Pothole repair requests, streetlight outages, and most snow work "
-        "are not in the citation file. Boston does not publish Cartegraph work orders "
-        "on Analyze Boston."
-    ),
-    "y2025_pothole_repair_requests": 11064,
-    "y2025_improper_trash_storage_requests": 20083,
-    "y2025_ce_collection_requests": 18653,
-    "y2025_street_cleaning_requests": 20917,
-    "y2025_lights_signs_family": 17103,
-    "y2025_snow_family": 819,
-    "y2025_n": 276093,
-    "source": "311_briefing_stats.json Session 1",
-}
 
 
 def parse_fine(raw: str) -> float:
@@ -67,8 +47,8 @@ def parse_fine(raw: str) -> float:
     text = text.replace("$", "").replace(",", "")
     try:
         return float(text)
-    except ValueError:
-        return 0.0
+    except ValueError as exc:
+        raise ValueError(f"Invalid citation amount: {raw!r}") from exc
 
 
 def zip5_of(raw: str) -> str:
@@ -83,10 +63,9 @@ def zip5_of(raw: str) -> str:
 def _load_table() -> list[dict]:
     if TABLE_PATH.is_file():
         return json.loads(TABLE_PATH.read_text())
-    sample = REPO / "fixtures" / "pw_code_table_sample.json"
-    if sample.is_file():
-        return json.loads(sample.read_text())
-    return []
+    # An isolated replay may omit the optional table rebuild. Use the reviewed
+    # release mapping in that case, never a synthetic fixture.
+    return json.loads((REPO / "pw_code_table.json").read_text())
 
 
 _TABLE = _load_table()
@@ -97,31 +76,11 @@ def family_of(code: str, description: str) -> str:
 
 
 def _overlap_311() -> dict:
-    facts = dict(OVERLAP_311_DEFAULT)
+    # Replays may point both analyses at the same isolated output directory.
     path = OUT / "311_briefing_stats.json"
     if not path.is_file():
-        return facts
-    stats = json.loads(path.read_text())
-    y2025 = stats.get("y2025") or {}
-    if y2025.get("n") is not None:
-        facts["y2025_n"] = y2025["n"]
-    types = {row["label"]: row["value"] for row in stats.get("top_types_2025") or [] if row.get("label")}
-    families = {row["label"]: row["value"] for row in stats.get("families_2025") or [] if row.get("label")}
-    mapping = {
-        "y2025_pothole_repair_requests": "Request for Pothole Repair",
-        "y2025_improper_trash_storage_requests": "Improper Storage of Trash (Barrels)",
-        "y2025_ce_collection_requests": "CE Collection",
-        "y2025_street_cleaning_requests": "Requests for Street Cleaning",
-    }
-    for key, label in mapping.items():
-        if label in types:
-            facts[key] = types[label]
-    if "Lights / signs" in families:
-        facts["y2025_lights_signs_family"] = families["Lights / signs"]
-    if "Snow" in families:
-        facts["y2025_snow_family"] = families["Snow"]
-    facts["source"] = "311_briefing_stats.json Session 1"
-    return facts
+        path = REPO.parent / "311-service-requests" / "outputs" / path.name
+    return json.loads(path.read_text())["overlap_311"]
 
 
 def _days_in_year(year: int) -> int:
@@ -140,7 +99,7 @@ def _per_day(n: int, year: int, last: str) -> float:
 
 
 def _top(counter: Counter, n: int = 12) -> list[dict]:
-    return [{"label": k, "value": v} for k, v in counter.most_common(n) if k]
+    return [{"label": k, "value": v} for k, v in counter.most_common() if k][:n]
 
 
 def _in_span(dt: datetime) -> bool:
@@ -168,6 +127,8 @@ def load_citations(path: Path) -> tuple[list[dict], list[dict], dict]:
     tickets: list[dict] = []
     charges: list[dict] = []
     for ident, rows in grouped.items():
+        if len({r["case_no"] for r in rows if strip_null(r.get("case_no"))}) > 1:
+            quality["multiple_case_ids"] += 1
         statuses = [strip_null(r.get("status")) for r in rows]
         if any(s.lower() == "void" for s in statuses):
             quality["void_tickets"] += 1
@@ -181,7 +142,12 @@ def load_citations(path: Path) -> tuple[list[dict], list[dict], dict]:
         if not dated:
             quality["citation_drop"] += 1
             continue
-        issued = min(dt for dt, _row in dated)
+        # Use a stable tie-breaker for the address and the first value per ticket/code.
+        if len(dated) > 1:
+            dated.sort(key=lambda pair: (pair[0], pair[1].get("case_no", ""), pair[1].get("_id", "")))
+        issued = dated[0][0]
+        if issued.year != dated[-1][0].year:
+            quality["multiple_years"] += 1
         latest_dt = max(dt for dt, _row in dated)
         latest_status = ""
         for dt, row in dated:
@@ -247,33 +213,46 @@ def load_citations(path: Path) -> tuple[list[dict], list[dict], dict]:
     return tickets, charges, out
 
 
+# The frozen retrieval date is pinned to the exact bytes verified in the release.
+WORKZONE_SNAPSHOT = {
+    "10affaf38833ddb484587b24ea0ad05889142af34519371b0d9b6211c8d12913": "2026-09-01",
+}
+
+
 def load_workzones(path: Path) -> tuple[list[dict], dict]:
-    quality: Counter = Counter()
-    jobs: dict[str, dict] = {}
-    with path.open(newline="", encoding="utf-8", errors="replace") as handle:
+    """Count sites at source-row grain and audit agreement across permit strings."""
+    rows = []
+    categories = defaultdict(set)
+    neighborhoods = defaultdict(set)
+    placeholders = blanks = 0
+    with path.open(newline="", encoding="utf-8-sig") as handle:
         for raw in csv.DictReader(handle):
-            quality["workzone_raw"] += 1
             permit = strip_null(raw.get("Permit") or raw.get("permit"))
-            cat = _norm_cat(raw.get("Project_Category") or raw.get("project_category") or "")
-            if not cat:
-                cat = "Unspecified"
-            nb = strip_null(raw.get("Neighborhood"))
-            if permit and permit not in jobs:
-                jobs[permit] = {
-                    "permit": permit,
-                    "category": cat,
-                    "neighborhood": nb,
-                    "street": strip_null(raw.get("Street")),
-                    "status": strip_null(raw.get("Status")),
-                }
-            quality["workzone_cat_" + cat] += 1
-    as_of = ""
-    if path.is_file():
-        as_of = datetime.fromtimestamp(path.stat().st_mtime).date().isoformat()
-    out = dict(quality)
-    out["workzone_jobs"] = len(jobs)
-    out["workzone_as_of"] = as_of
-    return list(jobs.values()), out
+            cat = _norm_cat(raw.get("Project_Category") or raw.get("project_category") or "") or "Unspecified"
+            nb = strip_null(raw.get("Neighborhood")) or "Unspecified"
+            if permit:
+                categories[permit].add(cat)
+                neighborhoods[permit].add(nb)
+                if re.fullmatch(r"SINKHOLE|STATE PERMIT|EMER-0*", permit, re.IGNORECASE):
+                    placeholders += 1
+            else:
+                blanks += 1
+            rows.append({"permit": permit, "category": cat, "neighborhood": nb,
+                         "street": strip_null(raw.get("Street"))})
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    as_of = WORKZONE_SNAPSHOT.get(digest)
+    sidecar = path.with_suffix(".retrieval.json")
+    if as_of is None and sidecar.is_file():
+        meta = json.loads(sidecar.read_text())
+        if meta["sha256"] == digest:
+            as_of = date.fromisoformat(meta["retrieved"]).isoformat()
+    return rows, {
+        "workzone_raw": len(rows), "workzone_identifiers": len(categories),
+        "workzone_blank_rows": blanks, "workzone_placeholder_rows": placeholders,
+        "workzone_multiple_categories": sum(len(v) > 1 for v in categories.values()),
+        "workzone_multiple_neighborhoods": sum(len(v) > 1 for v in neighborhoods.values()),
+        "workzone_as_of": as_of, "workzone_sha256": digest,
+    }
 
 
 def load_streetlights(path: Path) -> tuple[list[dict], dict]:
@@ -298,7 +277,7 @@ def load_snow_routes(path: Path) -> tuple[list[dict], dict]:
             if name:
                 names.add(name)
     out = dict(quality)
-    out["snow_named_segments"] = len(names)
+    out["snow_street_names"] = len(names)
     return [], out
 
 
@@ -368,7 +347,8 @@ def briefing_from_rows(
     open_rows = [r for r in tickets if r["status"].lower() == "open"]
     wz_cat = Counter(w["category"] for w in workzones)
     wz_nb = Counter(w["neighborhood"] for w in workzones)
-    as_of = quality.get("workzone_as_of") or ""
+    def breakdown(counter):
+        return [{"label": k, "value": v} for k, v in sorted(counter.items(), key=lambda pair: (-pair[1], pair[0]))]
     light_n = quality.get("streetlight_n") or len(lights)
     snow_n = quality.get("snow_raw") or 0
 
@@ -413,11 +393,15 @@ def briefing_from_rows(
             "neighborhoods": _top(Counter(r["neighborhood"] for r in open_rows), 8),
         },
         "workzones": {
-            "jobs": len(workzones),
-            "locations": quality.get("workzone_raw") or 0,
-            "as_of": as_of,
-            "categories": _top(wz_cat, 12),
-            "neighborhoods": _top(wz_nb, 12),
+            "rows": len(workzones),
+            "identifiers": quality.get("workzone_identifiers", 0),
+            "blank_rows": quality.get("workzone_blank_rows", 0),
+            "placeholder_rows": quality.get("workzone_placeholder_rows", 0),
+            "multiple_categories": quality.get("workzone_multiple_categories", 0),
+            "multiple_neighborhoods": quality.get("workzone_multiple_neighborhoods", 0),
+            "as_of": quality.get("workzone_as_of"),
+            "categories": breakdown(wz_cat),
+            "neighborhoods": breakdown(wz_nb),
         },
         "streetlights": {
             "n": light_n,
@@ -428,7 +412,7 @@ def briefing_from_rows(
         },
         "snow_routes": {
             "n": snow_n,
-            "named_segments": quality.get("snow_named_segments") or 0,
+            "street_names": quality.get("snow_street_names") or 0,
             "grain": "Named snow-emergency route segment, not a plow run.",
         },
         "overlap_311": _overlap_311(),
@@ -476,8 +460,8 @@ def main() -> None:
         "top_codes_2025": briefing["top_codes_2025"][:6],
         "neighborhoods_2025": briefing["neighborhoods_2025"][:8],
         "workzones": {
-            "jobs": briefing["workzones"]["jobs"],
-            "locations": briefing["workzones"]["locations"],
+            "identifiers": briefing["workzones"]["identifiers"],
+            "rows": briefing["workzones"]["rows"],
             "as_of": briefing["workzones"]["as_of"],
             "categories": briefing["workzones"]["categories"],
         },

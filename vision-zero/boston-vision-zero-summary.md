@@ -1,62 +1,131 @@
-# Boston Vision Zero — city briefing, 2015–2026 YTD
+# Boston crash dispatches and traffic deaths
 
-Written briefing from cleaned Analyze Boston Vision Zero Crash Records and Fatality Records. Interactive charts: [live page](https://dharit13.github.io/boston_public_data_analysis/vision-zero/). Reproducible from `analyze_vision_zero.py`.
+2015–2025 · Boston local time · December 14, 2026 City releases downloaded December 16
 
-**Headline:** Crashes are down versus 2019. Traffic deaths are not. Vision Zero recorded **3,411** crashes in 2025 against **4,354** in 2019 (**−21.7%**). Deaths were **14** against **11**. Pedestrians were **16.7%** of crashes and **11 of 14** deaths. **2020 is COVID.** **2026 is not a full year.** These two files are not Boston Police RMS.
+[Interactive charts](https://dharit13.github.io/boston_public_data_analysis/vision-zero/) · [Reproduction instructions](README.md)
 
----
+## Overview
 
-## 2025 at a glance
+- **3,412** dispatch records in 2025
+- **9.3** dispatches per day
+- **13** recorded traffic deaths in 2025
+- **−21.6%** dispatch change since 2019
 
-| | |
-| --- | ---: |
-| Crashes | 3,411 (9.3 a day) |
-| Deaths | 14 |
-| vs 2019 crashes | −21.7% (4,354 → 3,411) |
-| Motor vehicle / pedestrian / bicycle | 2,584 / 571 / 256 |
-| Pedestrian deaths | 11 of 14 |
-| Peak hour | 9 p.m. (212) |
-| 2026 YTD crashes (through 1 Jul) | 1,661 (9.1 a day) |
+Boston recorded 4,350 crash dispatches in 2019 and 3,412 in 2025. Boston EMS changed how it identified motor vehicle cases in June 2024. That break limits what the decline can tell us about road safety.
 
----
+| Year | Dispatches | Traffic deaths |
+| --- | --- | --- |
+| 2015 | 4,103 | 20 |
+| 2016 | 4,360 | 21 |
+| 2017 | 4,531 | 14 |
+| 2018 | 4,369 | 10 |
+| 2019 | 4,350 | 11 |
+| 2020 | 3,348 | 14 |
+| 2021 | 3,911 | 15 |
+| 2022 | 3,301 | 10 |
+| 2023 | 3,539 | 11 |
+| 2024 | 3,455 | 16 |
+| 2025 | 3,412 | 13 |
 
-## Crashes fell versus 2019. Deaths did not.
+## Travel modes
 
-Use **2019** as the last normal pre-COVID year, not 2020. Crashes peaked at **4,529** in 2017, then **4,372** in 2018 and **4,354** in 2019. 2025 is 3,411 — 9.3 a day.
+### Dispatches by mode in 2025
 
-Crashes fell **23.2%** in 2020 (4,354 → 3,346) while deaths rose (11 → 14). Compare 2025 to 2019, then show 2020 as the shock.
+| Category | Dispatches |
+| --- | --- |
+| Motor vehicle | 2,585 |
+| Pedestrian | 571 |
+| Bicycle | 256 |
 
-2026 is not a full year. Crashes run through **1 July 2026** (1,661 YTD). Fatalities run through **15 May 2026** (5 deaths). Do not annualize either figure.
+Pedestrians accounted for 10 of 13 recorded deaths (76.9%). The fatality file has narrower jurisdictional coverage, including exclusions for State Police cases. Dividing deaths by dispatches would combine different populations.
 
-Do not add 14 deaths into 3,411 crashes. They are separate files.
+### Recorded deaths by mode in 2025
 
-### How the mix changed, 2019 → 2025
+| Category | Deaths |
+| --- | --- |
+| Pedestrian | 10 |
+| Motor vehicle | 3 |
 
-| Measure | 2019 | 2025 | Change |
-| --- | ---: | ---: | ---: |
-| All crashes | 4,354 | 3,411 | −21.7% |
-| Deaths | 11 | 14 | +3 |
-| Motor vehicle crashes | 3,292 | 2,584 | −21.5% |
-| Pedestrian crashes | 697 | 571 | −18.1% |
-| Bicycle crashes | 365 | 256 | −29.9% |
-| Pedestrian share of deaths | 8 of 11 | 11 of 14 | still most |
+### Recorded deaths by mode across 2015–2025
 
-Across complete years 2015–2025, pedestrians are **92 of 156** deaths. 2025 crash mix: motor vehicle **75.8%**, pedestrian **16.7%**, bicycle **7.5%**. `mode_type` is an exact datastore code (`mv` / `ped` / `bike`); motor-vehicle deaths are not split into drivers, passengers, or motorcyclists.
+| Category | Deaths |
+| --- | --- |
+| Pedestrian | 91 |
+| Motor vehicle | 53 |
+| Bicycle | 11 |
 
----
+## Dispatch times
 
-## When crashes happen
+In 2025 the busiest hour started at 17:00 with 210 dispatches. The quietest started at 04:00 with 43. Fri had the largest weekday count (554). These are dispatch times. The files do not establish the precise crash time or staffing needs.
 
-2025 demand peaks at **9 p.m. (212)**. Overnight/morning trough is **9 a.m. (52)** — the opposite clock from 311 (8 a.m. open). Friday is heaviest (**535**). **Thursday and Sunday** are lightest (**457** each). Tuesday is 469, not the trough. August is the peak month (**355**); February is lightest (**217**).
+| Boston hour | Dispatches |
+| --- | --- |
+| 00:00 | 113 |
+| 01:00 | 84 |
+| 02:00 | 86 |
+| 03:00 | 63 |
+| 04:00 | 43 |
+| 05:00 | 62 |
+| 06:00 | 96 |
+| 07:00 | 123 |
+| 08:00 | 163 |
+| 09:00 | 157 |
+| 10:00 | 147 |
+| 11:00 | 166 |
+| 12:00 | 160 |
+| 13:00 | 182 |
+| 14:00 | 187 |
+| 15:00 | 207 |
+| 16:00 | 192 |
+| 17:00 | 210 |
+| 18:00 | 207 |
+| 19:00 | 176 |
+| 20:00 | 163 |
+| 21:00 | 161 |
+| 22:00 | 136 |
+| 23:00 | 128 |
 
----
+| Weekday | Dispatches |
+| --- | --- |
+| Mon | 472 |
+| Tue | 484 |
+| Wed | 475 |
+| Thu | 468 |
+| Fri | 554 |
+| Sat | 514 |
+| Sun | 445 |
 
-## Where 2025 crashes were recorded
+| Month | Dispatches |
+| --- | --- |
+| Jan | 236 |
+| Feb | 217 |
+| Mar | 235 |
+| Apr | 284 |
+| May | 308 |
+| Jun | 252 |
+| Jul | 310 |
+| Aug | 354 |
+| Sep | 320 |
+| Oct | 314 |
+| Nov | 299 |
+| Dec | 283 |
 
-Street names are as recorded. Blank street fields at intersections are filled from the two cross streets. Interstate 93 is in this file as a named location.
+## Locations
 
-| Street | 2025 crashes |
-| --- | ---: |
+Street names come from the primary field when available, then the reported cross streets. The counts reflect exposure, road length and reporting patterns. A risk comparison would need traffic volumes.
+
+### 2025 dispatches by location type
+
+| Category | Dispatches |
+| --- | --- |
+| Street | 1,859 |
+| Intersection | 1,384 |
+| Other | 169 |
+
+### Most frequent street labels in 2025
+
+| Category | Dispatches |
+| --- | --- |
 | Washington St | 111 |
 | Interstate 93 | 106 |
 | Blue Hill Ave | 78 |
@@ -65,28 +134,17 @@ Street names are as recorded. Blank street fields at intersections are filled fr
 | Massachusetts Ave | 34 |
 | River St | 34 |
 | Centre St | 33 |
-| Columbia Rd | 32 |
+| Columbia Rd | 33 |
 | William T Morrissey Blvd | 30 |
 | Tremont St | 29 |
+| I93 | 26 |
 
-Location type as recorded: street **1,858** · intersection **1,384** · other **169**.
+## Coverage and sources
 
----
+The two files contain 45,863 dispatch records and 159 fatality records including partial 2026. We convert each timestamp to America/New_York before computing calendar fields, including daylight saving time.
 
-## BPD RMS is not Vision Zero
+The last 2026 dispatch is dated 2026-10-31 (3,184 records this year). The last recorded death is dated 2026-09-29 (4 this year). These are the last dates observed in each file. Both partial series are excluded from the annual charts.
 
-BPD recorded **13,138** MV crash / traffic incidents in 2025 (leaving-scene, OUI, crash, and other traffic). Vision Zero recorded **3,411** crashes. They **will not match**. Do not brief them as one number.
+City releases can revise past years. The earlier extract listed 14 deaths in 2025, including 11 pedestrians. These charts use the December revision throughout.
 
----
-
-## What this file is not
-
-| Rule | Why it matters |
-| --- | --- |
-| Crashes kept 44,343 of 44,343 | No timestamp drop. Span 2015-01-01 to 2026-07-01. |
-| Fatalities kept 161 of 161 | A separate file. Span 2015-01-22 to 2026-05-15. |
-| 2026 is not a full year | Crashes through 1 Jul (1,661). Deaths through 15 May (5). |
-| Compare 2025 to 2019, not 2020 | COVID year. Crashes −23.2%; deaths 11 → 14. |
-| Do not add RMS 13,138 to Vision Zero 3,411 | Different files. They will not match. |
-
-Source: Analyze Boston datasets vision-zero-crash-records and vision-zero-fatality-records · dumps pulled 31 Aug 2026.
+[City crash dispatch metadata](https://data.boston.gov/dataset/vision-zero-crash-records) · [City fatality metadata](https://data.boston.gov/dataset/vision-zero-fatality-records)

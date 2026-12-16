@@ -1,77 +1,196 @@
-# Boston 311 — city briefing, 2016–2026 YTD
+# Boston 311 service requests
 
-Written briefing from cleaned Analyze Boston 311 Service Requests. Interactive charts: [live page](https://dharit13.github.io/boston_public_data_analysis/311/). Reproducible from `analyze_311.py`.
+Cases opened from 2016 through partial 2026. The City moved services to a new system in stages. Annual comparisons use the legacy files.
 
-**Headline:** 311 is busier than 2019. The 2025 drop is a system change, not fewer complaints. Legacy cases **253,782 → 276,093 (+8.8%)**. Peak year is **2023 (307,791)**. **59%** of 2025 is sanitation or parking. **32%** closed overdue. A parallel NEW SYSTEM file starts October 2025 — **do not add the two.** **2020 is COVID.**
+[Interactive charts](https://dharit13.github.io/boston_public_data_analysis/311/) · [Reproduction instructions](README.md)
 
----
+## Summary
 
-## 2025 at a glance
+### Of the closed requests with a deadline, 87.8% met it
 
-| | |
-| --- | ---: |
-| Legacy cases | 276,093 (756 a day) |
-| Closed on time | 68% (187,812 / 88,281 overdue) |
-| Sanitation + parking | 59% |
-| Parking enforcement | 60,632 · #1 type |
-| Dorchester | 34,831 · #1 neighborhood |
-| NEW SYSTEM (Oct 2025–) | 46,436 |
-| 2026 YTD legacy (through 30 Aug) | 172,886 (717 a day) |
+Boston recorded 276,093 legacy requests opened in 2025. By the snapshot, 187,515 had closed with a recorded target. Of those, 164,579 closed on time and 22,936 closed late. Another 65,345 remained open past their target.
 
----
+- **276,093** Legacy requests opened in 2025
+- **87.8%** On time among closed cases with targets
+- **70,252** Still open in the snapshot
+- **4,132** New-system requests opened in 2025
 
-## Volume peaked in 2023. 2025 is a CRM split.
+The legacy file recorded +8.8% compared with 2019 and −10.0% compared with 2024. Changes in service coverage make it impossible to tell from these totals alone how demand changed across Boston.
 
-Use **2019** as the last normal pre-COVID year, not 2020. Legacy 311 climbed from 210,483 in 2016 to 307,791 in 2023, then held 306,756 in 2024. 2025 is 276,093 on the legacy file — 8.8% above 2019, about 10% below the 2023 peak.
+### What the two systems cover
 
-December is the lightest month (16,574). The Oct CRM split is **part** of that drop, not the whole story: NEW SYSTEM 2025 is only 4,132 cases, and seasonal demand falls after August (28,933).
+| Period | Legacy cases | New-system cases |
+| --- | --- | --- |
+| 2025 | 276,093 | 4,132 |
+| Through 2026-08-29 | 172,886 | 42,304 |
 
-311 dipped only **3%** in 2020 (253,782 → 246,165). Housing / ISD rose 4,330 → 5,506. Compare 2025 to 2019, then show 2020 as the shock.
+Each system uses its own identifiers and service names. The totals have not been reconciled across systems. The last day in the extract may be incomplete.
 
-A NEW SYSTEM file starts in October 2025 (4,132 that year, 42,304 in 2026 YTD, 46,436 in all). Parks, trees, and some other types moved. Parking enforcement stayed on the legacy file. Adding 276,093 + 46,436 is not a citywide total.
+## Volume
 
-### How the job changed, 2019 → 2025 (legacy)
+### The legacy series peaked in 2023
 
-| Category | 2019 | 2025 | Change |
-| --- | ---: | ---: | ---: |
-| All cases | 253,782 | 276,093 | +8.8% |
-| Sanitation / streets | 76,662 | 96,796 | +26% |
-| Parking / vehicles | 47,211 | 65,615 | +39% |
-| Road defects | 30,155 | 24,725 | −18% |
-| Lights / signs | 21,713 | 17,103 | −21% |
-| Parks / trees | 15,871 | 14,766 | −7% (2024 was 19,715) |
-| Housing / ISD | 4,330 | 5,250 | +21% |
+The legacy series reached 307,791 requests in 2023. From 2024 to 2025 the count fell by 30,663. January through September accounted for 21,884 of that difference, or 71.4%.
 
-Parks/trees 2024→2025 is the Oct CRM split (NEW SYSTEM 2026 already has 5,932 parks/trees), not fewer trees.
+| Year | Legacy requests | Change from prior year |
+| --- | --- | --- |
+| 2016 | 210,483 | — |
+| 2017 | 245,475 | +16.6% |
+| 2018 | 257,610 | +4.9% |
+| 2019 | 253,782 | −1.5% |
+| 2020 | 246,165 | −3.0% |
+| 2021 | 269,665 | +9.5% |
+| 2022 | 272,931 | +1.2% |
+| 2023 | 307,791 | +12.8% |
+| 2024 | 306,756 | −0.3% |
+| 2025 | 276,093 | −10.0% |
 
----
+### Compare matching months and services
 
-## When cases open, and whether they close on time
+The new file starts on 2025-08-01 and includes 957 cases before October 2025. Different services moved at different times. The following table holds the months and legacy service labels fixed. It cannot adjust for changes in reporting.
 
-2025 demand peaks at **8 a.m. (23,430)**. Overnight trough is **4 a.m. (1,404)**. Tuesday is heaviest (46,984); Sunday is lightest (27,633) — 41% below Tuesday. August is the peak month; December is the lightest.
+| January–September | 2024 | 2025 | Change |
+| --- | --- | --- | --- |
+| Parking Enforcement | 47,638 | 46,630 | −2.1% |
+| Requests for Street Cleaning | 17,837 | 16,120 | −9.6% |
+| Request for Pothole Repair | 9,559 | 9,844 | +3.0% |
+| Tree Maintenance Requests | 7,479 | 4,317 | −42.3% |
 
-**68%** on time (187,812). **88,281** overdue. Charlestown (A15) has the worst overdue share at **44.5%** on the smallest district volume (7,721). D4 South End is the volume district (52,999) with 26.3% overdue.
+Three bulk-item and mattress pickup labels accounted for 27,772 legacy records in 2024 and 0 in 2025. Their disappearance from this file tells us nothing about how often residents needed a pickup.
 
----
+## Services
 
-## What the desks close
+### Sanitation and parking accounted for 60.1% of 2025 legacy requests
 
-Parking enforcement is #1 (60,632). Street cleaning, trash barrels, and CE collection follow. Needle pickup is **11,689** — not a rounding error.
+The same service list applies across years. Unshoveled sidewalks count as snow requests. Road defects include roadway, sidewalk and pothole repairs. Fire hydrant requests are in Other.
 
-Dorchester leads neighborhood volume (34,831). D4 leads by police district because it covers more than one neighborhood.
+| Legacy service group | 2019 | 2025 | Share of 2025 |
+| --- | --- | --- | --- |
+| Sanitation / streets | 93,761 | 100,342 | 36.3% |
+| Parking / vehicles | 47,211 | 65,615 | 23.8% |
+| Other | 24,978 | 28,477 | 10.3% |
+| Road defects | 23,958 | 19,111 | 6.9% |
+| Lights / signs | 23,323 | 17,336 | 6.3% |
+| Animals | 9,598 | 15,463 | 5.6% |
+| Parks / trees | 15,871 | 14,766 | 5.3% |
+| Housing / ISD | 6,384 | 7,656 | 2.8% |
+| Snow | 8,602 | 7,297 | 2.6% |
+| Fire / CO | 96 | 30 | 0.0% |
 
-Parking stayed on the old CRM in 2026: **46,546** parking on legacy YTD vs **44** on NEW SYSTEM.
+### Most common legacy services in 2025
 
----
-
-## What this file is not
-
-| Rule | Why it matters |
+| Service | Requests |
 | --- | --- |
-| Legacy 2016–2026 YTD kept 2,819,637 of 2,819,637 | No date/id drop |
-| NEW SYSTEM kept 46,436 of 46,436 | Parallel CRM from Oct 2025 |
-| 2026 is YTD through 30 Aug | Not a full year |
-| Do not add 2025 legacy + NEW SYSTEM | Double-count trap |
-| Compare 2025 to 2019, not 2020 | COVID year |
+| Parking Enforcement | 60,632 |
+| Requests for Street Cleaning | 20,917 |
+| Improper Storage of Trash (Barrels) | 20,083 |
+| CE Collection | 18,653 |
+| Needle Pickup | 11,689 |
+| Request for Pothole Repair | 11,064 |
+| Missed Trash/Recycling/Yard Waste/Bulk Item | 9,972 |
+| Poor Conditions of Property | 9,063 |
+| Pick up Dead Animal | 8,699 |
+| Sidewalk Repair (Make Safe) | 6,707 |
+| Unshoveled Sidewalk | 6,478 |
+| Sign Repair | 6,398 |
+| Rodent Activity | 5,225 |
+| Tree Maintenance Requests | 4,713 |
+| Abandoned Vehicles | 4,706 |
 
-Source: Analyze Boston dataset `311-service-requests` · dumps pulled 31 Aug 2026 · date span 2016-01-01 to 2026-08-30.
+The new system recorded 42,304 cases in partial 2026. It covers a different mix of services than the legacy system, so its distribution cannot be interpreted as the citywide mix.
+
+## Timeliness
+
+### How the deadline calculation works
+
+For each legacy request opened in 2025, compare the closing timestamp with the recorded deadline. Closing exactly at the deadline counts as on time. Cases that remain open and closed cases without a target are shown separately. The results describe this snapshot and can change as more cases close.
+
+| Status | Cases | In closure rate |
+| --- | --- | --- |
+| Closed on or before target | 164,579 | Yes |
+| Closed after target | 22,936 | Yes |
+| Closed without a target | 18,326 | No |
+| Open and flagged overdue | 65,345 | No |
+| Other open cases | 4,907 | No |
+| Other or incomplete status | 0 | No |
+
+The timestamp comparison disagreed with the published on-time flag for 0 of 187,515 eligible closures.
+
+### How deadlines varied across police districts
+
+E18 Hyde Park had the highest late share among eligible closures (20.9%). Differences in case mix, unresolved cases and target coverage limit comparisons between districts.
+
+| District | All cases | Closed with target | Closed late | Late share | Open overdue |
+| --- | --- | --- | --- | --- | --- |
+| D4 South End | 52,999 | 32,525 | 3,023 | 9.3% | 10,907 |
+| A1 Downtown | 33,507 | 22,678 | 2,068 | 9.1% | 8,660 |
+| C6 South Boston | 28,804 | 16,887 | 1,613 | 9.6% | 9,886 |
+| D14 Brighton | 25,379 | 18,542 | 2,084 | 11.2% | 5,943 |
+| C11 Dorchester | 25,306 | 18,189 | 2,275 | 12.5% | 5,596 |
+| B2 Roxbury | 23,537 | 16,845 | 2,125 | 12.6% | 4,611 |
+| A7 East Boston | 17,484 | 12,143 | 1,102 | 9.1% | 4,788 |
+| E13 Jamaica Plain | 16,683 | 11,604 | 2,077 | 17.9% | 3,687 |
+| E5 West Roxbury | 16,212 | 11,570 | 2,112 | 18.3% | 3,629 |
+| B3 Mattapan | 14,973 | 11,185 | 1,544 | 13.8% | 2,887 |
+| E18 Hyde Park | 11,697 | 9,178 | 1,917 | 20.9% | 1,923 |
+| A15 Charlestown | 7,721 | 4,727 | 810 | 17.1% | 2,627 |
+| Unknown | 1,791 | 1,442 | 186 | 12.9% | 201 |
+
+## Time and place
+
+### When residents and staff opened requests
+
+The busiest opening hour in 2025 began at 08:00 Boston time, with 23,430 legacy cases. These timestamps record intake. They cannot measure staff time or the duration of the underlying problem.
+
+### Where requests were recorded
+
+The legacy neighborhood field comes from intake. The table excludes the generic Boston label and blank locations. The figures are counts without adjustment for population or reporting rates.
+
+| Neighborhood | 2025 requests |
+| --- | --- |
+| Dorchester | 34,831 |
+| Roxbury | 25,174 |
+| South End | 22,455 |
+| South Boston / South Boston Waterfront | 22,015 |
+| Allston / Brighton | 21,874 |
+| East Boston | 17,487 |
+| Downtown / Financial District | 16,146 |
+| Jamaica Plain | 15,975 |
+| Back Bay | 15,398 |
+| Greater Mattapan | 9,955 |
+| Roslindale | 9,601 |
+| Hyde Park | 9,513 |
+
+### Most frequent location labels
+
+A repeated address can be a shared intake location. Multiple cases can refer to one condition.
+
+| Recorded location and neighborhood | 2025 requests |
+| --- | --- |
+| 391-397 Congress St (Boston) | 377 |
+| 1138-1138 Washington St (South End) | 360 |
+| 1 City Hall Plz (Boston) | 271 |
+| 77 Chandler St (South End) | 257 |
+| 79 Chandler St (South End) | 173 |
+| 1 City Hall Plz (Downtown / Financial District) | 171 |
+| 4-6 Greendale Rd (Greater Mattapan) | 156 |
+| 62 Kirkwood Rd (Allston / Brighton) | 152 |
+| 544P Massachusetts Ave (Roxbury) | 147 |
+| Intersection Public Alley No. 414 & Public Alley No. 415 (Back Bay) | 143 |
+| 307 Foster St (Allston / Brighton) | 141 |
+| 446-456 W Broadway (South Boston / South Boston Waterfront) | 138 |
+
+## Sources
+
+### Source coverage
+
+The saved release uses the August 31, 2026 extracts. The recorded opening dates span 2016-01-01 to 2026-08-29 in Boston. The 2026 counts are partial.
+
+| Files | Raw rows | Rows with ID and date |
+| --- | --- | --- |
+| Legacy annual files | 2,819,637 | 2,819,637 |
+| New system | 46,436 | 46,436 |
+
+The analysis checks for repeated identifiers separately within each system. It preserves legacy wall times and converts timestamps with explicit offsets to America/New_York before grouping them. Service groups are analyst-defined. Unmapped types are included in Other.
+
+[City 311 data](https://data.boston.gov/dataset/311-service-requests) · [City transition guide](https://docs.google.com/document/d/e/2PACX-1vQ9ExKIGyrLJeyVUO92qNw0Cbj5m6Sz2IAATdBgYiAGW69Wuv7dk10PHUPR7UdawGt_e89q9VhxH-I0/pub) · [Service mapping](https://github.com/Dharit13/boston_public_data_analysis/blob/main/311-service-requests/service_families.json)

@@ -5,60 +5,26 @@ from __future__ import annotations
 import csv
 import html
 import json
-import re
 import urllib.error
-import urllib.request
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-from common import DOWNLOADS, OUT, download_dump, parse_dt, strip_null
+from common import DOWNLOADS, OUT, download_dump, download_file, parse_dt, strip_null
 
-FAMILY_RULES = (
-    (("parking", "abandoned veh"), "Parking / vehicles"),
-    (("needle", "trash", "litter", "graffiti", "dumpster", "street cleaning", "ce collection", "recycling"), "Sanitation / streets"),
-    (("housing", "unsanitary", "living condition", "pest", "bed bug", "lead", "occupying"), "Housing / ISD"),
-    (("tree", "park"), "Parks / trees"),
-    (("light", "street light", "sign", "signal"), "Lights / signs"),
-    (("animal", "dog", "rodent"), "Animals"),
-    (("snow", "ice"), "Snow"),
-    (("fire", "smoke", "carbon monoxide"), "Fire / CO"),
-    (("sidewalk", "pothole", "highway"), "Road defects"),
-)
-
-# Short keys match as words so "tree" is not "street" and "ice" is not "services".
-_WORD_KEYS = {
-    "tree": r"trees?",
-    "park": r"parks?",
-    "ice": r"ice",
-    "sign": r"signs?",
-    "light": r"lights?",
-    "snow": r"snow",
-    "fire": r"fires?",
-    "lead": r"lead",
-    "dog": r"dogs?",
+SERVICE_GROUPS = json.loads(Path(__file__).with_name("service_families.json").read_text())
+SERVICE_FAMILY = {
+    " ".join(service.casefold().split()): group
+    for group, services in SERVICE_GROUPS.items()
+    for service in services
 }
-
-UNIFIED_KEYS = (
-    "incident", "source_system", "dt", "year", "month", "hour", "weekday",
-    "closed_dt", "on_time", "status", "subject", "type", "family",
-    "department", "neighborhood", "district", "street", "zip",
-)
-
-
-def _key_in_blob(blob: str, key: str) -> bool:
-    pattern = _WORD_KEYS.get(key)
-    if pattern:
-        return re.search(rf"(?<![a-z]){pattern}(?![a-z])", blob) is not None
-    return key in blob
+if len(SERVICE_FAMILY) != sum(map(len, SERVICE_GROUPS.values())):
+    raise ValueError("A service name is assigned more than once")
 
 
 def family_of(subject: str, typ: str) -> str:
-    blob = f"{subject} {typ}".lower()
-    for keys, label in FAMILY_RULES:
-        if any(_key_in_blob(blob, k) for k in keys):
-            return label
-    return "Other"
+    """Classify the service itself, avoiding broad matches against agency names."""
+    return SERVICE_FAMILY.get(" ".join(typ.casefold().split()), "Other")
 
 
 def _street(raw: str) -> str:
@@ -82,10 +48,16 @@ def unify_legacy(raw: dict) -> dict | None:
     subject = strip_null(raw.get("subject"))
     typ = strip_null(raw.get("type")) or strip_null(raw.get("reason"))
     closed = parse_dt(raw.get("closed_dt", ""))
+    target = parse_dt(raw.get("sla_target_dt", ""))
+    # Compare at source precision before truncating anything for display.
+    met_target = closed <= target if closed and target else None
     return {
         "incident": inc,
         "source_system": "legacy",
+        "met_target": met_target,
+        "has_target": target is not None,
         "dt": dt.isoformat(timespec="seconds"),
+        "source_open": raw.get("open_dt") or raw.get("open_date"),
         "year": dt.year,
         "month": dt.month,
         "hour": dt.hour,
@@ -116,6 +88,7 @@ def unify_new(raw: dict) -> dict | None:
         "incident": inc,
         "source_system": "new",
         "dt": dt.isoformat(timespec="seconds"),
+        "source_open": raw.get("open_dt") or raw.get("open_date"),
         "year": dt.year,
         "month": dt.month,
         "hour": dt.hour,
@@ -134,37 +107,35 @@ def unify_new(raw: dict) -> dict | None:
     }
 
 
-def load_unified(legacy_paths: list[Path], new_paths: list[Path]) -> tuple[list[dict], dict]:
-    quality = Counter()
-    rows: list[dict] = []
-    for path in legacy_paths:
-        with path.open(newline="", encoding="utf-8", errors="replace") as handle:
-            for raw in csv.DictReader(handle):
-                quality["legacy_raw"] += 1
-                row = unify_legacy(raw)
-                if row is None:
-                    quality["legacy_drop"] += 1
-                    continue
-                quality["legacy_kept"] += 1
-                rows.append(row)
-    for path in new_paths:
-        with path.open(newline="", encoding="utf-8", errors="replace") as handle:
-            for raw in csv.DictReader(handle):
-                quality["new_raw"] += 1
-                row = unify_new(raw)
-                if row is None:
-                    quality["new_drop"] += 1
-                    continue
-                quality["new_kept"] += 1
-                rows.append(row)
-    return rows, dict(quality)
+def load_unified(legacy_paths, new_paths, quality):
+    """Read one request at a time. Repeated IDs need review before publication."""
+    for source, paths, parse in (("legacy", legacy_paths, unify_legacy), ("new", new_paths, unify_new)):
+        seen = set()
+        for path in paths:
+            with path.open(newline="", encoding="utf-8-sig") as handle:
+                reader = csv.DictReader(handle)
+                required = {"case_enquiry_id", "open_dt", "case_status", "closed_dt", "sla_target_dt", "on_time", "type"} if source == "legacy" else {"case_id", "open_date", "service_name"}
+                missing = required.difference(reader.fieldnames or [])
+                if missing:
+                    raise ValueError(f"{path.name} missing columns: {sorted(missing)}")
+                for raw in reader:
+                    quality[source + "_raw"] += 1
+                    row = parse(raw)
+                    if row is None:
+                        quality[source + "_drop"] += 1
+                        continue
+                    if row["incident"] in seen:
+                        raise ValueError(f"Duplicate {source} ID in {path.name}: {row['incident']}")
+                    seen.add(row["incident"])
+                    quality[source + "_kept"] += 1
+                    yield row
 
 
 COMPLETE_YEARS = list(range(2016, 2026))
-FAMILY_ORDER = [label for _, label in FAMILY_RULES] + ["Other"]
+FAMILY_ORDER = [*SERVICE_GROUPS, "Other"]
 QUALITY_NOTE = (
-    "Oct 2025 CRM split. Do not add legacy 2025 + NEW SYSTEM as one citywide "
-    "total without a footnote. Compare 2025 vs 2019, not vs 2020."
+    "Coverage changed by service during migration. Report legacy and new-system volumes separately. "
+    "Times with offsets are converted to Boston time. Legacy wall times are unchanged."
 )
 DATASET_DOWNLOAD = (
     "https://data.boston.gov/dataset/8048697b-ad64-4bfc-b090-ee00169f2323"
@@ -220,152 +191,139 @@ def _days_in_year(year: int) -> int:
     return 366 if leap else 365
 
 
-def _per_day(rows: list[dict], year: int) -> float:
-    n = len(rows)
-    if not n:
-        return 0.0
-    if year >= 2026:
-        last = max((r["dt"][:10] for r in rows if r.get("dt")), default="")
-        if last:
-            end = date.fromisoformat(last)
-            span = (end - date(year, 1, 1)).days + 1
-            return round(n / max(span, 1), 1)
-    return round(n / _days_in_year(year), 1)
-
-
-def _count_by(rows: list[dict], keyfn) -> Counter:
-    return Counter(keyfn(r) for r in rows)
-
-
-def _year_slice(rows: list[dict], year: int) -> dict:
-    n = len(rows)
-    families = _count_by(rows, lambda r: r["family"])
-    hours = _count_by(rows, lambda r: r["hour"])
-    peak = max(range(24), key=lambda h: hours.get(h, 0)) if n else 0
-    quiet = min(range(24), key=lambda h: hours.get(h, 0)) if n else 0
+def _sla(rows):
+    counts = Counter()
+    for row in rows:
+        status = row["status"].casefold()
+        if status == "open":
+            counts["open"] += 1
+            counts["open_overdue"] += row["on_time"] == "OVERDUE"
+        elif status != "closed" or not row["closed_dt"]:
+            counts["unscored"] += 1
+        elif not row["has_target"]:
+            counts["closed_no_target"] += 1
+        else:
+            met = row["met_target"]
+            counts["ontime" if met else "overdue"] += 1
+            counts["flag_disagreements"] += row["on_time"] != ("ONTIME" if met else "OVERDUE")
+    eligible = counts["ontime"] + counts["overdue"]
     return {
-        "n": n,
-        "per_day": _per_day(rows, year),
-        "peak_hour": peak,
-        "quiet_hour": quiet,
-        "families": _top(families, 12),
+        **{key: counts[key] for key in ("ontime", "overdue", "open", "open_overdue",
+                                       "closed_no_target", "unscored", "flag_disagreements")},
+        "eligible": eligible,
+        "ontime_pct": round(100 * counts["ontime"] / eligible, 1) if eligible else None,
+        "overdue_pct": round(100 * counts["overdue"] / eligible, 1) if eligible else None,
     }
 
 
-def briefing_from_rows(rows: list[dict], quality: dict) -> dict:
-    legacy = [r for r in rows if r["source_system"] == "legacy"]
-    new_rows = [r for r in rows if r["source_system"] == "new"]
-    y2019 = [r for r in legacy if r["year"] == 2019]
-    y2020 = [r for r in legacy if r["year"] == 2020]
-    y2025 = [r for r in legacy if r["year"] == 2025]
-    y2026 = [r for r in legacy if r["year"] == 2026]
-    new_2026 = [r for r in new_rows if r["year"] == 2026]
+def briefing_from_rows(rows, quality: dict) -> dict:
+    # Keep detail only for the cohort used in district and SLA calculations.
+    volumes = Counter()
+    families = defaultdict(Counter)
+    hours = defaultdict(Counter)
+    last_day = {}
+    first_day = {}
+    before_october = Counter()
+    comparison = {name: Counter() for name in ("Parking Enforcement", "Requests for Street Cleaning",
+                                                "Request for Pothole Repair", "Tree Maintenance Requests")}
+    bulk_labels = {"Schedule a Bulk Item Pickup", "Schedule a Bulk Item Pickup SS", "Mattress_Pickup"}
+    bulk = Counter()
+    types = Counter()
+    y2025 = []
+    for row in rows:
+        source, year = row["source_system"], row["year"]
+        key = source, year
+        day = row["dt"][:10]
+        first_day[key] = min(first_day.get(key, day), day)
+        last_day[key] = max(last_day.get(key, day), day)
+        volumes[key] += 1
+        families[key][row["family"]] += 1
+        hours[key][row["hour"]] += 1
+        if row["month"] < 10:
+            before_october[key] += 1
+            if source == "legacy" and year in (2024, 2025) and row["type"] in comparison:
+                comparison[row["type"]][year] += 1
+        if source == "legacy" and row["type"] in bulk_labels:
+            bulk[year] += 1
+        if key == ("legacy", 2025):
+            y2025.append(row)
+            types[row["type"] or "Unknown"] += 1
 
-    dates = [r["dt"][:10] for r in rows if r.get("dt")]
-    date_span = {
-        "min": min(dates) if dates else "",
-        "max": max(dates) if dates else "",
-    }
-
-    by_year_counts = _count_by(legacy, lambda r: r["year"])
-    by_year_new = _count_by(new_rows, lambda r: r["year"])
-    years_for_by = sorted(set(COMPLETE_YEARS) | {2026} | set(by_year_counts) | set(by_year_new))
-    by_year = [
-        {
-            "year": y,
-            "incidents": by_year_counts[y],
-            "legacy": by_year_counts[y],
-            "new": by_year_new[y],
+    def year_slice(source, year):
+        key = source, year
+        n = volumes[key]
+        span = _days_in_year(year)
+        if year >= 2026 and n:
+            span = (date.fromisoformat(last_day[key]) - date(year, 1, 1)).days + 1
+        return {
+            "n": n, "per_day": round(n / span, 1) if n else None,
+            "last_day": last_day.get(key),
+            "peak_hour": max(range(24), key=lambda h: hours[key][h]) if n else None,
+            "quiet_hour": min(range(24), key=lambda h: hours[key][h]) if n else None,
+            "families": _top(families[key]),
         }
-        for y in years_for_by
-        if y >= 2016
-    ]
 
-    year_family = defaultdict(Counter)
-    for r in legacy:
-        if r["year"] in COMPLETE_YEARS:
-            year_family[r["year"]][r["family"]] += 1
-    stacked = {
-        "years": COMPLETE_YEARS,
-        "series": [
-            {"name": name, "data": [year_family[y][name] for y in COMPLETE_YEARS]}
-            for name in FAMILY_ORDER
-            if any(year_family[y][name] for y in COMPLETE_YEARS)
-        ],
-    }
-
-    hour_2025 = [_count_by(y2025, lambda r: r["hour"]).get(h, 0) for h in range(24)]
-    weekday_2025 = [_count_by(y2025, lambda r: r["weekday"]).get(d, 0) for d in range(7)]
-    month_2025 = [_count_by(y2025, lambda r: r["month"]).get(m, 0) for m in range(1, 13)]
-    neighborhoods_2025 = _top(_count_by([r for r in y2025 if r["neighborhood"]], lambda r: r["neighborhood"]), 15)
-    families_2025 = _top(_count_by(y2025, lambda r: r["family"]), 12)
-    top_types_2025 = _top(_count_by(y2025, lambda r: r["type"] or r["subject"] or "Unknown"), 15)
-
-    ontime = sum(1 for r in y2025 if r["on_time"] == "ONTIME")
-    overdue = sum(1 for r in y2025 if r["on_time"] == "OVERDUE")
-    unknown = len(y2025) - ontime - overdue
-    known = ontime + overdue
-    on_time_2025 = {
-        "ontime": ontime,
-        "overdue": overdue,
-        "unknown": unknown,
-        "ontime_pct": round(100.0 * ontime / known, 1) if known else 0.0,
-    }
-
-    dist = _count_by([r for r in y2025 if r["district"]], lambda r: r["district"])
-    dist_overdue = _count_by(
-        [r for r in y2025 if r["district"] and r["on_time"] == "OVERDUE"],
-        lambda r: r["district"],
-    )
-    dist_sanitation = _count_by(
-        [r for r in y2025 if r["district"] and r["family"] == "Sanitation / streets"],
-        lambda r: r["district"],
-    )
-    district_profile_2025 = []
-    for code, n in dist.most_common():
-        od = dist_overdue.get(code, 0)
-        district_profile_2025.append({
-            "district": _district_label(code),
-            "code": code,
-            "incidents": n,
-            "overdue": od,
-            "overdue_pct": round(100.0 * od / n, 1) if n else 0,
-            "sanitation": dist_sanitation.get(code, 0),
-        })
-
+    district_rows = defaultdict(list)
     streets = Counter()
-    for r in y2025:
-        if r["street"] and r["neighborhood"]:
-            streets[f"{r['street']} ({r['neighborhood']})"] += 1
-        elif r["street"]:
-            streets[r["street"]] += 1
-    repeat_streets_2025 = _top(streets, 12)
+    for row in y2025:
+        district_rows[row["district"]].append(row)
+        if row["street"]:
+            suffix = f" ({row['neighborhood']})" if row["neighborhood"] else ""
+            streets[row["street"] + suffix] += 1
+    districts = [
+        {"district": _district_label(code) or "Unknown", "code": code, "incidents": len(group),
+         "sanitation": sum(r["family"] == "Sanitation / streets" for r in group), **_sla(group)}
+        for code, group in sorted(district_rows.items(), key=lambda x: -len(x[1]))
+    ]
+    def clock(field, bins):
+        counts = Counter(r[field] for r in y2025)
+        return [counts[i] for i in bins]
 
-    quality_out = dict(quality)
-    quality_out["note"] = QUALITY_NOTE
-    quality_out["new_all"] = len(new_rows)
-    quality_out["new_2025"] = sum(1 for r in new_rows if r["year"] == 2025)
-
+    f25 = families["legacy", 2025]
     return {
-        "quality": quality_out,
-        "date_span": date_span,
+        "quality": {**quality, "note": QUALITY_NOTE, "new_all": sum(n for (s, _), n in volumes.items() if s == "new"),
+                    "new_2025": volumes["new", 2025]},
+        "date_span": {"min": min(first_day.values(), default=""), "max": max(last_day.values(), default="")},
+        "transition": {
+            "comparable_jan_sep": [
+                {"name": name, "y2024": counts[2024], "y2025": counts[2025]}
+                for name, counts in comparison.items()
+            ],
+            "bulk_labels_2024": bulk[2024], "bulk_labels_2025": bulk[2025],
+            "first_new_day": min((v for (s, _), v in first_day.items() if s == "new"), default=None),
+            "new_before_october_2025": before_october["new", 2025],
+            "legacy_jan_sep_2024": before_october["legacy", 2024],
+            "legacy_jan_sep_2025": before_october["legacy", 2025],
+        },
         "years": COMPLETE_YEARS,
-        "by_year": by_year,
-        "stacked": stacked,
-        "y2019": _year_slice(y2019, 2019),
-        "y2020": _year_slice(y2020, 2020),
-        "y2025": _year_slice(y2025, 2025),
-        "y2026_ytd": _year_slice(y2026, 2026),
-        "hour_2025": hour_2025,
-        "weekday_2025": weekday_2025,
-        "month_2025": month_2025,
-        "neighborhoods_2025": neighborhoods_2025,
-        "families_2025": families_2025,
-        "top_types_2025": top_types_2025,
-        "on_time_2025": on_time_2025,
-        "district_profile_2025": district_profile_2025,
-        "repeat_streets_2025": repeat_streets_2025,
-        "new_system_2026": _year_slice(new_2026, 2026),
+        "by_year": [
+            {"year": y, "incidents": volumes["legacy", y], "legacy": volumes["legacy", y], "new": volumes["new", y]}
+            for y in sorted(set(COMPLETE_YEARS) | {2026} | {y for _, y in volumes})
+        ],
+        "stacked": {
+            "years": COMPLETE_YEARS,
+            "series": [{"name": name, "data": [families["legacy", y][name] for y in COMPLETE_YEARS]}
+                       for name in FAMILY_ORDER],
+        },
+        "y2019": year_slice("legacy", 2019), "y2020": year_slice("legacy", 2020),
+        "y2025": year_slice("legacy", 2025), "y2026_ytd": year_slice("legacy", 2026),
+        "hour_2025": clock("hour", range(24)), "weekday_2025": clock("weekday", range(7)),
+        "month_2025": clock("month", range(1, 13)),
+        "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025 if r["neighborhood"]), 15),
+        "families_2025": _top(f25), "top_types_2025": _top(types, 15),
+        "on_time_2025": _sla(y2025), "district_profile_2025": districts,
+        "repeat_streets_2025": _top(streets),
+        "new_system_2026": year_slice("new", 2026),
+        "overlap_311": {
+            "caption": "The 311 counts are legacy requests opened in 2025. Keep them separate from citations.",
+            "source": "311-service-requests/outputs/311_briefing_stats.json",
+            "y2025_n": len(y2025),
+            "y2025_pothole_repair_requests": types["Request for Pothole Repair"],
+            "y2025_improper_trash_storage_requests": types["Improper Storage of Trash (Barrels)"],
+            "y2025_ce_collection_requests": types["CE Collection"],
+            "y2025_street_cleaning_requests": types["Requests for Street Cleaning"],
+            "y2025_lights_signs_family": f25["Lights / signs"], "y2025_snow_family": f25["Snow"],
+        },
     }
 
 
@@ -377,13 +335,7 @@ def fetch_311(resource_id: str, dest: Path) -> Path:
             dest.unlink()
         url = DATASET_DOWNLOAD.format(id=resource_id)
         dest.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(url, timeout=300) as handle, dest.open("wb") as out:
-            while True:
-                chunk = handle.read(1024 * 1024)
-                if not chunk:
-                    break
-                out.write(chunk)
-        return dest
+        return download_file(url, dest)
 
 
 def main() -> None:
@@ -396,7 +348,8 @@ def main() -> None:
     new_dest = DOWNLOADS / "311-new-system.csv"
     print(f"fetch {new_dest.name}", flush=True)
     fetch_311(NEW_IDS["new"], new_dest)
-    rows, quality = load_unified(legacy_paths, [new_dest])
+    quality = Counter()
+    rows = load_unified(legacy_paths, [new_dest], quality)
     briefing = briefing_from_rows(rows, quality)
     (OUT / "311_briefing_stats.json").write_text(json.dumps(briefing, indent=2))
     print(json.dumps({

@@ -5,6 +5,9 @@ import os
 import urllib.request
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BOSTON = ZoneInfo("America/New_York")
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(os.environ.get("BOSTON_ANALYSIS_OUT", HERE / "outputs"))
@@ -29,9 +32,12 @@ def parse_dt(raw: str) -> datetime | None:
         return None
     raw = raw.replace("Z", "+00:00")
     try:
-        return datetime.fromisoformat(raw.replace(" ", "T", 1)).replace(tzinfo=None)
+        stamp = datetime.fromisoformat(raw.replace(" ", "T", 1))
     except ValueError:
         return None
+    if stamp.tzinfo is None:
+        raise ValueError("Vision Zero timestamps require an explicit offset")
+    return stamp.astimezone(BOSTON)
 
 
 def download_dump(resource_id: str, dest: Path, opener=urllib.request.urlopen) -> Path:

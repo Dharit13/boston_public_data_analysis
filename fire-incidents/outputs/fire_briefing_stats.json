@@ -1,17 +1,32 @@
 {
+  "jan_feb": {
+    "2024": {
+      "n": 8661,
+      "fires": 564,
+      "building": 59,
+      "service": 3677,
+      "false": 3159
+    },
+    "2025": {
+      "n": 8521,
+      "fires": 601,
+      "building": 51,
+      "service": 3373,
+      "false": 3187
+    }
+  },
   "quality": {
     "raw": 641615,
     "kept": 631890,
-    "flag_non_boston_zip": 5328,
+    "unmapped_zip_primaries": 5338,
     "drop_bad_incident_type": 9706,
     "kept_exposures": 305,
-    "flag_placeholder_zip": 103,
     "drop_duplicate": 19
   },
   "raw_total": 641615,
   "kept_total": 631890,
   "primaries": 631585,
-  "boston_primaries": 628291,
+  "boston_primaries": 626247,
   "dropped": 9725,
   "drop_rate": 1.52,
   "date_span": {
@@ -21,7 +36,7 @@
   "y2025_span": {
     "min": "2025-01-01",
     "max": "2025-03-10",
-    "n": 9810
+    "n": 9776
   },
   "by_year": [
     {
@@ -34,51 +49,51 @@
     },
     {
       "year": 2014,
-      "incidents": 41058
+      "incidents": 40975
     },
     {
       "year": 2015,
-      "incidents": 46332
+      "incidents": 46147
     },
     {
       "year": 2016,
-      "incidents": 46039
+      "incidents": 45871
     },
     {
       "year": 2017,
-      "incidents": 46255
+      "incidents": 46119
     },
     {
       "year": 2018,
-      "incidents": 49360
+      "incidents": 49183
     },
     {
       "year": 2019,
-      "incidents": 48862
+      "incidents": 48694
     },
     {
       "year": 2020,
-      "incidents": 43946
+      "incidents": 43758
     },
     {
       "year": 2021,
-      "incidents": 48274
+      "incidents": 48062
     },
     {
       "year": 2022,
-      "incidents": 53428
+      "incidents": 53174
     },
     {
       "year": 2023,
-      "incidents": 58185
+      "incidents": 57952
     },
     {
       "year": 2024,
-      "incidents": 60096
+      "incidents": 59890
     },
     {
       "year": 2025,
-      "incidents": 9810
+      "incidents": 9776
     }
   ],
   "stacked": {
@@ -104,18 +119,18 @@
         "data": [
           12264,
           13598,
-          14032,
-          14874,
-          15336,
-          15953,
-          17640,
-          18044,
-          15927,
-          17835,
-          19494,
-          20807,
-          21752,
-          3717
+          13997,
+          14794,
+          15281,
+          15899,
+          17564,
+          17977,
+          15856,
+          17767,
+          19381,
+          20740,
+          21675,
+          3707
         ]
       },
       {
@@ -123,18 +138,18 @@
         "data": [
           9147,
           10000,
-          10867,
-          13458,
-          11669,
-          11740,
-          14308,
-          14249,
-          13686,
-          16373,
-          19772,
-          25126,
-          25931,
-          3819
+          10852,
+          13422,
+          11632,
+          11721,
+          14275,
+          14213,
+          13629,
+          16308,
+          19702,
+          25027,
+          25853,
+          3808
         ]
       },
       {
@@ -142,18 +157,18 @@
         "data": [
           6406,
           6290,
-          7063,
-          8233,
-          7717,
-          8305,
-          8426,
-          8618,
-          6874,
-          7679,
-          7132,
-          5742,
-          6326,
-          1063
+          7051,
+          8199,
+          7688,
+          8285,
+          8395,
+          8585,
+          6848,
+          7625,
+          7092,
+          5711,
+          6299,
+          1055
         ]
       },
       {
@@ -161,18 +176,18 @@
         "data": [
           3746,
           3591,
-          3282,
-          3625,
-          3923,
-          3750,
-          3868,
-          3260,
-          2627,
-          2283,
-          2484,
-          2362,
-          2132,
-          459
+          3276,
+          3615,
+          3899,
+          3733,
+          3851,
+          3243,
+          2615,
+          2274,
+          2472,
+          2348,
+          2128,
+          457
         ]
       },
       {
@@ -180,18 +195,18 @@
         "data": [
           5609,
           5751,
-          5651,
-          5960,
-          5996,
-          5455,
-          4798,
-          4458,
-          4612,
-          3878,
-          4298,
-          3842,
-          3716,
-          700
+          5638,
+          5935,
+          5976,
+          5433,
+          4782,
+          4445,
+          4591,
+          3862,
+          4284,
+          3827,
+          3697,
+          698
         ]
       },
       {
@@ -221,12 +236,12 @@
           14,
           15,
           20,
-          33,
+          32,
           33,
           11,
           59,
           29,
-          11,
+          8,
           21,
           8,
           1
@@ -237,18 +252,18 @@
         "data": [
           51,
           62,
-          91,
+          89,
           126,
-          1320,
-          972,
-          252,
-          185,
-          127,
+          1317,
+          969,
+          248,
+          183,
+          126,
           157,
-          193,
-          245,
-          197,
-          45
+          191,
+          238,
+          196,
+          44
         ]
       }
     ]
@@ -264,51 +279,51 @@
     },
     {
       "year": 2014,
-      "value": 5651
+      "value": 5638
     },
     {
       "year": 2015,
-      "value": 5960
+      "value": 5935
     },
     {
       "year": 2016,
-      "value": 5996
+      "value": 5976
     },
     {
       "year": 2017,
-      "value": 5455
+      "value": 5433
     },
     {
       "year": 2018,
-      "value": 4798
+      "value": 4782
     },
     {
       "year": 2019,
-      "value": 4458
+      "value": 4445
     },
     {
       "year": 2020,
-      "value": 4612
+      "value": 4591
     },
     {
       "year": 2021,
-      "value": 3878
+      "value": 3862
     },
     {
       "year": 2022,
-      "value": 4298
+      "value": 4284
     },
     {
       "year": 2023,
-      "value": 3842
+      "value": 3827
     },
     {
       "year": 2024,
-      "value": 3716
+      "value": 3697
     },
     {
       "year": 2025,
-      "value": 700
+      "value": 698
     }
   ],
   "year_false": [
@@ -322,51 +337,51 @@
     },
     {
       "year": 2014,
-      "value": 14032
+      "value": 13997
     },
     {
       "year": 2015,
-      "value": 14874
+      "value": 14794
     },
     {
       "year": 2016,
-      "value": 15336
+      "value": 15281
     },
     {
       "year": 2017,
-      "value": 15953
+      "value": 15899
     },
     {
       "year": 2018,
-      "value": 17640
+      "value": 17564
     },
     {
       "year": 2019,
-      "value": 18044
+      "value": 17977
     },
     {
       "year": 2020,
-      "value": 15927
+      "value": 15856
     },
     {
       "year": 2021,
-      "value": 17835
+      "value": 17767
     },
     {
       "year": 2022,
-      "value": 19494
+      "value": 19381
     },
     {
       "year": 2023,
-      "value": 20807
+      "value": 20740
     },
     {
       "year": 2024,
-      "value": 21752
+      "value": 21675
     },
     {
       "year": 2025,
-      "value": 3717
+      "value": 3707
     }
   ],
   "year_building": [
@@ -380,15 +395,15 @@
     },
     {
       "year": 2014,
-      "value": 449
+      "value": 448
     },
     {
       "year": 2015,
-      "value": 428
+      "value": 427
     },
     {
       "year": 2016,
-      "value": 476
+      "value": 474
     },
     {
       "year": 2017,
@@ -404,7 +419,7 @@
     },
     {
       "year": 2020,
-      "value": 362
+      "value": 361
     },
     {
       "year": 2021,
@@ -412,15 +427,15 @@
     },
     {
       "year": 2022,
-      "value": 350
+      "value": 348
     },
     {
       "year": 2023,
-      "value": 305
+      "value": 304
     },
     {
       "year": 2024,
-      "value": 354
+      "value": 352
     },
     {
       "year": 2025,
@@ -440,58 +455,58 @@
     },
     {
       "year": 2014,
-      "dollars": 38581187,
-      "events": 2038
+      "dollars": 38568995,
+      "events": 2033
     },
     {
       "year": 2015,
-      "dollars": 28891130,
-      "events": 1942
+      "dollars": 28637490,
+      "events": 1934
     },
     {
       "year": 2016,
-      "dollars": 47865402,
-      "events": 1753
+      "dollars": 47781692,
+      "events": 1745
     },
     {
       "year": 2017,
-      "dollars": 74734026,
-      "events": 1396
+      "dollars": 74681726,
+      "events": 1393
     },
     {
       "year": 2018,
-      "dollars": 35736759,
-      "events": 1169
+      "dollars": 35728559,
+      "events": 1165
     },
     {
       "year": 2019,
-      "dollars": 51233851,
-      "events": 1062
+      "dollars": 51228849,
+      "events": 1059
     },
     {
       "year": 2020,
-      "dollars": 34883222,
-      "events": 995
+      "dollars": 34758722,
+      "events": 991
     },
     {
       "year": 2021,
-      "dollars": 38689338,
-      "events": 921
+      "dollars": 38677838,
+      "events": 917
     },
     {
       "year": 2022,
-      "dollars": 42199970,
-      "events": 988
+      "dollars": 41095470,
+      "events": 985
     },
     {
       "year": 2023,
-      "dollars": 34950469,
-      "events": 789
+      "dollars": 34949348,
+      "events": 785
     },
     {
       "year": 2024,
-      "dollars": 44983092,
-      "events": 783
+      "dollars": 44875092,
+      "events": 779
     },
     {
       "year": 2025,
@@ -500,23 +515,23 @@
     }
   ],
   "y2024": {
-    "n": 60096,
-    "fires": 3716,
-    "building_fires": 354,
-    "cooking": 2180,
-    "false_alarms": 21752,
-    "service": 25931,
-    "hazard": 2132,
-    "loss": 44983092,
-    "loss_events": 783,
-    "loss_building": 41454745,
-    "multifamily": 15384,
-    "one_two_family": 4493,
-    "per_day": 164.2,
-    "cooking_mf": 1030,
-    "cooking_sf": 152,
+    "n": 59890,
+    "fires": 3697,
+    "building_fires": 352,
+    "cooking": 2174,
+    "false_alarms": 21675,
+    "service": 25853,
+    "hazard": 2128,
+    "loss": 44875092,
+    "loss_events": 779,
+    "loss_building": 41353745,
+    "multifamily": 15340,
+    "one_two_family": 4480,
+    "per_day": 163.6,
+    "cooking_mf": 1029,
+    "cooking_sf": 151,
     "bldg_mf": 175,
-    "bldg_sf": 70,
+    "bldg_sf": 69,
     "peak_hour": 11,
     "quiet_hour": 4,
     "fire_peak_hour": 18
@@ -530,27 +545,27 @@
   "mix_2024": [
     {
       "label": "Service call",
-      "value": 25931
+      "value": 25853
     },
     {
       "label": "False alarm / false call",
-      "value": 21752
+      "value": 21675
     },
     {
       "label": "Good intent",
-      "value": 6326
+      "value": 6299
     },
     {
       "label": "Fire",
-      "value": 3716
+      "value": 3697
     },
     {
       "label": "Hazardous condition",
-      "value": 2132
+      "value": 2128
     },
     {
       "label": "Special incident",
-      "value": 197
+      "value": 196
     },
     {
       "label": "Explosion / overpressure (no fire)",
@@ -596,10 +611,10 @@
     }
   ],
   "share_2024": {
-    "Service call": 43.1,
+    "Service call": 43.2,
     "False alarm / false call": 36.2,
     "Good intent": 10.5,
-    "Hazardous condition": 3.5,
+    "Hazardous condition": 3.6,
     "Fire": 6.2,
     "Special incident": 0.3,
     "Explosion / overpressure (no fire)": 0.1,
@@ -618,39 +633,39 @@
   "top_types_2024": [
     {
       "label": "553 Public service",
-      "value": 18214
+      "value": 18160
     },
     {
-      "label": "745 Alarm system activation, no fire - uninten",
-      "value": 5978
+      "label": "745 Alarm system activation, no fire - unintentional",
+      "value": 5958
     },
     {
       "label": "600 Good intent call, Other",
-      "value": 4117
+      "value": 4100
     },
     {
-      "label": "743 Smoke detector activation, no fire - unint",
-      "value": 4089
+      "label": "743 Smoke detector activation, no fire - unintentional",
+      "value": 4075
     },
     {
       "label": "714 Central station, malicious false alarm",
-      "value": 2821
+      "value": 2815
     },
     {
       "label": "554 Assist invalid",
-      "value": 2593
+      "value": 2581
     },
     {
       "label": "735 Alarm system sounded due to malfunction",
-      "value": 2358
+      "value": 2346
     },
     {
       "label": "113 Cooking fire, confined to container",
-      "value": 2180
+      "value": 2174
     },
     {
-      "label": "733 Smoke detector activation due to malfuncti",
-      "value": 1379
+      "label": "733 Smoke detector activation due to malfunction",
+      "value": 1376
     },
     {
       "label": "552 Police matter",
@@ -658,45 +673,45 @@
     },
     {
       "label": "522 Water or steam leak",
-      "value": 943
+      "value": 941
     },
     {
       "label": "715 Local alarm system, malicious false alarm",
-      "value": 933
+      "value": 928
     }
   ],
   "top_fire_types_2024": [
     {
       "label": "113 Cooking fire, confined to container",
-      "value": 2180
+      "value": 2174
     },
     {
       "label": "111 Building fire",
-      "value": 354
+      "value": 352
     },
     {
       "label": "151 Outside rubbish, trash or waste fire",
-      "value": 291
+      "value": 289
     },
     {
       "label": "142 Brush or brush-and-grass mixture fire",
-      "value": 167
+      "value": 166
     },
     {
       "label": "131 Passenger vehicle fire",
-      "value": 135
+      "value": 134
     },
     {
       "label": "118 Trash or rubbish fire, contained",
-      "value": 123
+      "value": 122
     },
     {
       "label": "143 Grass fire",
       "value": 94
     },
     {
-      "label": "154 Dumpster or other outside trash receptacle",
-      "value": 84
+      "label": "154 Dumpster or other outside trash receptacle fire",
+      "value": 83
     },
     {
       "label": "150 Outside rubbish fire, Other",
@@ -708,104 +723,112 @@
     }
   ],
   "hour_2024": [
-    1753,
-    1538,
-    1331,
-    1119,
-    1033,
-    1197,
-    1461,
-    1962,
-    2535,
-    2904,
-    3266,
-    3645,
-    3532,
-    3392,
-    3388,
-    3240,
-    3429,
-    3163,
-    3190,
-    3099,
-    2878,
-    2618,
-    2436,
-    1987
+    1746,
+    1534,
+    1326,
+    1112,
+    1029,
+    1193,
+    1458,
+    1956,
+    2524,
+    2889,
+    3255,
+    3641,
+    3519,
+    3383,
+    3383,
+    3227,
+    3418,
+    3151,
+    3179,
+    3087,
+    2862,
+    2612,
+    2426,
+    1980
   ],
   "hour_fire_2024": [
     100,
     66,
-    45,
+    44,
     40,
     43,
-    43,
+    42,
     59,
     81,
     107,
-    156,
-    160,
+    155,
+    159,
     184,
+    222,
+    222,
+    228,
     223,
-    224,
-    229,
-    223,
-    237,
     235,
-    286,
-    279,
-    226,
-    204,
-    146,
-    120
+    234,
+    285,
+    278,
+    225,
+    203,
+    144,
+    118
   ],
   "weekday_2024": [
-    8657,
-    8911,
-    8678,
-    8726,
-    8791,
-    8422,
-    7911
+    8628,
+    8882,
+    8652,
+    8696,
+    8763,
+    8385,
+    7884
   ],
   "month_2024": [
-    4737,
-    3953,
-    4473,
-    4335,
-    4953,
-    5492,
-    5717,
-    5687,
-    5302,
-    5415,
-    4881,
-    5151
+    4721,
+    3940,
+    4458,
+    4323,
+    4932,
+    5470,
+    5695,
+    5666,
+    5288,
+    5400,
+    4859,
+    5138
   ],
   "neighborhoods_2024": [
     {
       "label": "Dorchester",
-      "value": 8366
+      "value": 10919
+    },
+    {
+      "label": "Downtown core",
+      "value": 7109
+    },
+    {
+      "label": "Roxbury",
+      "value": 5804
     },
     {
       "label": "South End",
       "value": 4791
     },
     {
-      "label": "Roxbury",
-      "value": 4198
+      "label": "Allston-Brighton",
+      "value": 4669
+    },
+    {
+      "label": "Fenway / Longwood / Kenmore",
+      "value": 4422
     },
     {
       "label": "Back Bay / Bay Village",
       "value": 3209
     },
     {
-      "label": "Brighton",
-      "value": 3131
-    },
-    {
       "label": "Jamaica Plain",
-      "value": 3114
+      "value": 3106
     },
     {
       "label": "South Boston",
@@ -813,15 +836,7 @@
     },
     {
       "label": "East Boston",
-      "value": 2902
-    },
-    {
-      "label": "Roxbury / Dorchester",
-      "value": 2553
-    },
-    {
-      "label": "Fenway / Longwood",
-      "value": 2421
+      "value": 2878
     },
     {
       "label": "Mattapan",
@@ -829,33 +844,45 @@
     },
     {
       "label": "West Roxbury",
-      "value": 2008
-    },
-    {
-      "label": "Fenway / Kenmore",
-      "value": 2001
-    },
-    {
-      "label": "West End / Beacon Hill",
-      "value": 1896
+      "value": 1934
     },
     {
       "label": "Hyde Park",
       "value": 1847
+    },
+    {
+      "label": "Charlestown",
+      "value": 1536
+    },
+    {
+      "label": "Roslindale",
+      "value": 1458
     }
   ],
   "neighborhoods_fire_2024": [
     {
       "label": "Dorchester",
-      "value": 649
+      "value": 830
+    },
+    {
+      "label": "Roxbury",
+      "value": 356
+    },
+    {
+      "label": "Allston-Brighton",
+      "value": 320
+    },
+    {
+      "label": "Fenway / Longwood / Kenmore",
+      "value": 308
+    },
+    {
+      "label": "Downtown core",
+      "value": 242
     },
     {
       "label": "Mattapan",
       "value": 241
-    },
-    {
-      "label": "Brighton",
-      "value": 230
     },
     {
       "label": "South End",
@@ -863,61 +890,53 @@
     },
     {
       "label": "Jamaica Plain",
-      "value": 198
+      "value": 197
     },
     {
       "label": "Hyde Park",
       "value": 193
     },
     {
-      "label": "Roxbury",
-      "value": 189
-    },
-    {
-      "label": "Roxbury / Dorchester",
-      "value": 181
-    },
-    {
       "label": "South Boston",
       "value": 177
     },
     {
-      "label": "Fenway / Longwood",
-      "value": 169
-    },
-    {
-      "label": "Mission Hill / Roxbury",
-      "value": 167
-    },
-    {
       "label": "East Boston",
-      "value": 161
+      "value": 160
+    },
+    {
+      "label": "Back Bay / Bay Village",
+      "value": 120
     }
   ],
   "neighborhoods_building_2024": [
     {
       "label": "Dorchester",
-      "value": 71
+      "value": 92
+    },
+    {
+      "label": "Roxbury",
+      "value": 40
+    },
+    {
+      "label": "Allston-Brighton",
+      "value": 30
     },
     {
       "label": "Jamaica Plain",
       "value": 30
     },
     {
-      "label": "Roxbury",
+      "label": "Downtown core",
       "value": 27
-    },
-    {
-      "label": "Brighton",
-      "value": 25
     },
     {
       "label": "Mattapan",
       "value": 23
     },
     {
-      "label": "Roxbury / Dorchester",
-      "value": 21
+      "label": "Fenway / Longwood / Kenmore",
+      "value": 20
     },
     {
       "label": "Hyde Park",
@@ -928,26 +947,38 @@
       "value": 14
     },
     {
-      "label": "East Boston",
-      "value": 13
-    },
-    {
       "label": "Roslindale",
       "value": 13
     },
     {
-      "label": "Fenway / Longwood",
-      "value": 13
+      "label": "East Boston",
+      "value": 12
     },
     {
-      "label": "Mission Hill / Roxbury",
-      "value": 13
+      "label": "South End",
+      "value": 10
     }
   ],
   "neighborhoods_false_2024": [
     {
       "label": "Dorchester",
-      "value": 2778
+      "value": 3835
+    },
+    {
+      "label": "Downtown core",
+      "value": 2562
+    },
+    {
+      "label": "Allston-Brighton",
+      "value": 2058
+    },
+    {
+      "label": "Fenway / Longwood / Kenmore",
+      "value": 2026
+    },
+    {
+      "label": "Roxbury",
+      "value": 1964
     },
     {
       "label": "Back Bay / Bay Village",
@@ -958,51 +989,53 @@
       "value": 1374
     },
     {
-      "label": "Roxbury",
-      "value": 1304
-    },
-    {
-      "label": "Brighton",
-      "value": 1300
-    },
-    {
       "label": "Jamaica Plain",
-      "value": 1155
+      "value": 1154
     },
     {
       "label": "South Boston",
       "value": 1077
     },
     {
-      "label": "Fenway / Longwood",
-      "value": 1064
-    },
-    {
-      "label": "Roxbury / Dorchester",
-      "value": 1057
-    },
-    {
       "label": "East Boston",
-      "value": 993
-    },
-    {
-      "label": "Fenway / Kenmore",
-      "value": 962
+      "value": 986
     },
     {
       "label": "Mattapan",
       "value": 800
+    },
+    {
+      "label": "Charlestown",
+      "value": 563
     }
   ],
   "nb_profile": [
     {
       "label": "Dorchester",
-      "incidents": 8366,
-      "fires": 649,
-      "building": 71,
-      "false_alarms": 2778,
-      "fire_pct": 7.8,
-      "false_pct": 33.2
+      "incidents": 10919,
+      "fires": 830,
+      "building": 92,
+      "false_alarms": 3835,
+      "fire_pct": 7.6,
+      "false_pct": 35.1
+    },
+    {
+      "label": "Downtown core",
+      "incidents": 7109,
+      "fires": 242,
+      "building": 27,
+      "false_alarms": 2562,
+      "fire_pct": 3.4,
+      "false_pct": 36.0
+    },
+    {
+      "label": "Roxbury",
+      "incidents": 5804,
+      "fires": 356,
+      "building": 40,
+      "false_alarms": 1964,
+      "fire_pct": 6.1,
+      "false_pct": 33.8
     },
     {
       "label": "South End",
@@ -1014,13 +1047,22 @@
       "false_pct": 28.7
     },
     {
-      "label": "Roxbury",
-      "incidents": 4198,
-      "fires": 189,
-      "building": 27,
-      "false_alarms": 1304,
-      "fire_pct": 4.5,
-      "false_pct": 31.1
+      "label": "Allston-Brighton",
+      "incidents": 4669,
+      "fires": 320,
+      "building": 30,
+      "false_alarms": 2058,
+      "fire_pct": 6.9,
+      "false_pct": 44.1
+    },
+    {
+      "label": "Fenway / Longwood / Kenmore",
+      "incidents": 4422,
+      "fires": 308,
+      "building": 20,
+      "false_alarms": 2026,
+      "fire_pct": 7.0,
+      "false_pct": 45.8
     },
     {
       "label": "Back Bay / Bay Village",
@@ -1032,22 +1074,13 @@
       "false_pct": 45.9
     },
     {
-      "label": "Brighton",
-      "incidents": 3131,
-      "fires": 230,
-      "building": 25,
-      "false_alarms": 1300,
-      "fire_pct": 7.3,
-      "false_pct": 41.5
-    },
-    {
       "label": "Jamaica Plain",
-      "incidents": 3114,
-      "fires": 198,
+      "incidents": 3106,
+      "fires": 197,
       "building": 30,
-      "false_alarms": 1155,
-      "fire_pct": 6.4,
-      "false_pct": 37.1
+      "false_alarms": 1154,
+      "fire_pct": 6.3,
+      "false_pct": 37.2
     },
     {
       "label": "South Boston",
@@ -1060,30 +1093,12 @@
     },
     {
       "label": "East Boston",
-      "incidents": 2902,
-      "fires": 161,
-      "building": 13,
-      "false_alarms": 993,
-      "fire_pct": 5.5,
-      "false_pct": 34.2
-    },
-    {
-      "label": "Roxbury / Dorchester",
-      "incidents": 2553,
-      "fires": 181,
-      "building": 21,
-      "false_alarms": 1057,
-      "fire_pct": 7.1,
-      "false_pct": 41.4
-    },
-    {
-      "label": "Fenway / Longwood",
-      "incidents": 2421,
-      "fires": 169,
-      "building": 13,
-      "false_alarms": 1064,
-      "fire_pct": 7.0,
-      "false_pct": 43.9
+      "incidents": 2878,
+      "fires": 160,
+      "building": 12,
+      "false_alarms": 986,
+      "fire_pct": 5.6,
+      "false_pct": 34.3
     },
     {
       "label": "Mattapan",
@@ -1096,30 +1111,12 @@
     },
     {
       "label": "West Roxbury",
-      "incidents": 2008,
-      "fires": 116,
-      "building": 10,
-      "false_alarms": 454,
-      "fire_pct": 5.8,
-      "false_pct": 22.6
-    },
-    {
-      "label": "Fenway / Kenmore",
-      "incidents": 2001,
-      "fires": 139,
-      "building": 7,
-      "false_alarms": 962,
-      "fire_pct": 6.9,
-      "false_pct": 48.1
-    },
-    {
-      "label": "West End / Beacon Hill",
-      "incidents": 1896,
-      "fires": 70,
-      "building": 10,
-      "false_alarms": 637,
-      "fire_pct": 3.7,
-      "false_pct": 33.6
+      "incidents": 1934,
+      "fires": 104,
+      "building": 9,
+      "false_alarms": 428,
+      "fire_pct": 5.4,
+      "false_pct": 22.1
     },
     {
       "label": "Hyde Park",
@@ -1131,41 +1128,41 @@
       "false_pct": 26.6
     },
     {
-      "label": "Mission Hill / Roxbury",
-      "incidents": 1606,
-      "fires": 167,
-      "building": 13,
-      "false_alarms": 660,
-      "fire_pct": 10.4,
-      "false_pct": 41.1
-    },
-    {
-      "label": "Chinatown / Leather District",
-      "incidents": 1561,
-      "fires": 59,
-      "building": 6,
-      "false_alarms": 542,
-      "fire_pct": 3.8,
-      "false_pct": 34.7
-    },
-    {
       "label": "Charlestown",
-      "incidents": 1547,
-      "fires": 69,
+      "incidents": 1536,
+      "fires": 67,
       "building": 4,
       "false_alarms": 563,
-      "fire_pct": 4.5,
-      "false_pct": 36.4
+      "fire_pct": 4.4,
+      "false_pct": 36.7
+    },
+    {
+      "label": "Roslindale",
+      "incidents": 1458,
+      "fires": 100,
+      "building": 13,
+      "false_alarms": 432,
+      "fire_pct": 6.9,
+      "false_pct": 29.6
+    },
+    {
+      "label": "Seaport / Fort Point",
+      "incidents": 984,
+      "fires": 53,
+      "building": 2,
+      "false_alarms": 453,
+      "fire_pct": 5.4,
+      "false_pct": 46.0
     }
   ],
   "service_types_2024": [
     {
       "label": "553 Public service",
-      "value": 18214
+      "value": 18160
     },
     {
       "label": "554 Assist invalid",
-      "value": 2593
+      "value": 2581
     },
     {
       "label": "552 Police matter",
@@ -1173,7 +1170,7 @@
     },
     {
       "label": "522 Water or steam leak",
-      "value": 943
+      "value": 941
     },
     {
       "label": "500 Service Call, other",
@@ -1181,15 +1178,15 @@
     },
     {
       "label": "511 Lock-out",
-      "value": 825
+      "value": 822
     },
     {
       "label": "551 Assist police or other governmental agency",
-      "value": 626
+      "value": 621
     },
     {
       "label": "550 Public service assistance, Other",
-      "value": 310
+      "value": 308
     }
   ],
   "districts_2024": [
@@ -1203,7 +1200,7 @@
     },
     {
       "label": "District 3",
-      "value": 7790
+      "value": 7778
     },
     {
       "label": "District 7",
@@ -1215,7 +1212,7 @@
     },
     {
       "label": "District 11",
-      "value": 4917
+      "value": 4829
     },
     {
       "label": "District 8",
@@ -1227,11 +1224,11 @@
     },
     {
       "label": "District 10",
-      "value": 3380
+      "value": 3298
     },
     {
       "label": "District 1",
-      "value": 2899
+      "value": 2875
     }
   ],
   "districts_fire_2024": [
@@ -1257,7 +1254,7 @@
     },
     {
       "label": "District 11",
-      "value": 332
+      "value": 329
     },
     {
       "label": "District 6",
@@ -1265,67 +1262,67 @@
     },
     {
       "label": "District 3",
-      "value": 274
+      "value": 272
     },
     {
       "label": "District 10",
-      "value": 251
+      "value": 238
     },
     {
       "label": "District 1",
-      "value": 161
+      "value": 160
     }
   ],
   "property_2024": [
     {
       "label": "Residential",
-      "value": 33013
+      "value": 32902
     },
     {
       "label": "Outside / special / street",
-      "value": 14935
+      "value": 14889
     },
     {
       "label": "Mercantile / business",
-      "value": 3320
+      "value": 3310
     },
     {
       "label": "Assembly (restaurants, worship, rec)",
-      "value": 2789
+      "value": 2777
     },
     {
       "label": "Unknown",
-      "value": 2340
+      "value": 2330
     },
     {
       "label": "Health care / detention",
-      "value": 1996
+      "value": 1992
     },
     {
       "label": "Educational",
-      "value": 1077
+      "value": 1073
     },
     {
       "label": "Storage",
-      "value": 358
+      "value": 356
     },
     {
       "label": "Industrial / manufacturing",
-      "value": 195
+      "value": 190
     },
     {
       "label": "Manufacturing (other)",
-      "value": 73
+      "value": 71
     }
   ],
   "property_fire_2024": [
     {
       "label": "Residential",
-      "value": 2479
+      "value": 2470
     },
     {
       "label": "Outside / special / street",
-      "value": 807
+      "value": 800
     },
     {
       "label": "Assembly (restaurants, worship, rec)",
@@ -1333,7 +1330,7 @@
     },
     {
       "label": "Mercantile / business",
-      "value": 106
+      "value": 105
     },
     {
       "label": "Unknown",
@@ -1349,11 +1346,11 @@
     },
     {
       "label": "Storage",
-      "value": 10
+      "value": 9
     },
     {
       "label": "Industrial / manufacturing",
-      "value": 7
+      "value": 6
     },
     {
       "label": "Manufacturing (other)",
@@ -1363,19 +1360,19 @@
   "property_desc_fire": [
     {
       "label": "Multifamily dwelling",
-      "value": 1311
+      "value": 1309
     },
     {
       "label": "Residential, Other",
-      "value": 620
+      "value": 617
     },
     {
       "label": "Outside or special property, Other",
-      "value": 351
+      "value": 347
     },
     {
       "label": "1 or 2 family dwelling",
-      "value": 268
+      "value": 265
     },
     {
       "label": "Dormitory-type residence, other",
@@ -1383,11 +1380,11 @@
     },
     {
       "label": "Street, Other",
-      "value": 112
+      "value": 111
     },
     {
       "label": "Residential street, road or residential driveway",
-      "value": 97
+      "value": 96
     },
     {
       "label": "Boarding/rooming house, residential hotels",
@@ -1473,7 +1470,7 @@
       "date": "2024-06-26",
       "type": "Building fire",
       "code": "111",
-      "neighborhood": "Mission Hill / Roxbury",
+      "neighborhood": "Roxbury",
       "property": "Bar or nightclub",
       "loss": 2000000
     },
@@ -1481,7 +1478,7 @@
       "date": "2024-03-02",
       "type": "Building fire",
       "code": "111",
-      "neighborhood": "Allston",
+      "neighborhood": "Allston-Brighton",
       "property": "Multifamily dwelling",
       "loss": 2000000
     },
@@ -1505,7 +1502,7 @@
       "date": "2024-08-18",
       "type": "Building fire",
       "code": "111",
-      "neighborhood": "Brighton",
+      "neighborhood": "Allston-Brighton",
       "property": "1 or 2 family dwelling",
       "loss": 780000
     }
@@ -1521,47 +1518,47 @@
     },
     {
       "year": 2014,
-      "value": 3543
+      "value": 3536
     },
     {
       "year": 2015,
-      "value": 3462
+      "value": 3440
     },
     {
       "year": 2016,
-      "value": 3409
+      "value": 3398
     },
     {
       "year": 2017,
-      "value": 3444
+      "value": 3431
     },
     {
       "year": 2018,
-      "value": 3134
+      "value": 3124
     },
     {
       "year": 2019,
-      "value": 2891
+      "value": 2880
     },
     {
       "year": 2020,
-      "value": 2610
+      "value": 2599
     },
     {
       "year": 2021,
-      "value": 2297
+      "value": 2289
     },
     {
       "year": 2022,
-      "value": 2313
+      "value": 2304
     },
     {
       "year": 2023,
-      "value": 2298
+      "value": 2290
     },
     {
       "year": 2024,
-      "value": 2180
+      "value": 2174
     }
   ],
   "confined_by_year": [
@@ -1575,72 +1572,72 @@
     },
     {
       "year": 2014,
-      "value": 3749
+      "value": 3742
     },
     {
       "year": 2015,
-      "value": 3647
+      "value": 3625
     },
     {
       "year": 2016,
-      "value": 3589
+      "value": 3578
     },
     {
       "year": 2017,
-      "value": 3639
+      "value": 3626
     },
     {
       "year": 2018,
-      "value": 3320
+      "value": 3310
     },
     {
       "year": 2019,
-      "value": 3091
+      "value": 3080
     },
     {
       "year": 2020,
-      "value": 2817
+      "value": 2805
     },
     {
       "year": 2021,
-      "value": 2457
+      "value": 2448
     },
     {
       "year": 2022,
-      "value": 2484
+      "value": 2475
     },
     {
       "year": 2023,
-      "value": 2492
+      "value": 2482
     },
     {
       "year": 2024,
-      "value": 2364
+      "value": 2355
     }
   ],
   "geo_coverage": {
     "zip_ok_2024": 59890,
-    "nb_2024": 60096,
+    "nb_2024": 59890,
     "n_2024": 60236,
     "zip_ok_2012": 37290,
     "nb_2012": 37290
   },
   "district_series_2024": {
     "1": {
-      "False alarm / false call": 993,
-      "Service call": 1343,
-      "Good intent": 248,
+      "False alarm / false call": 986,
+      "Service call": 1336,
+      "Good intent": 240,
       "Hazardous condition": 143,
-      "Fire": 161,
+      "Fire": 160,
       "Explosion / overpressure (no fire)": 1,
-      "Special incident": 10
+      "Special incident": 9
     },
     "3": {
-      "False alarm / false call": 2808,
-      "Service call": 3625,
-      "Good intent": 848,
+      "False alarm / false call": 2807,
+      "Service call": 3619,
+      "Good intent": 845,
       "Hazardous condition": 210,
-      "Fire": 274,
+      "Fire": 272,
       "Explosion / overpressure (no fire)": 4,
       "Severe weather": 1,
       "Special incident": 20
@@ -1694,20 +1691,20 @@
       "Special incident": 19
     },
     "10": {
-      "False alarm / false call": 823,
-      "Service call": 1929,
-      "Good intent": 204,
-      "Hazardous condition": 161,
-      "Fire": 251,
+      "False alarm / false call": 796,
+      "Service call": 1899,
+      "Good intent": 196,
+      "Hazardous condition": 157,
+      "Fire": 238,
       "Severe weather": 1,
       "Special incident": 11
     },
     "11": {
-      "False alarm / false call": 2188,
-      "Service call": 1780,
-      "Good intent": 376,
+      "False alarm / false call": 2146,
+      "Service call": 1745,
+      "Good intent": 368,
       "Hazardous condition": 216,
-      "Fire": 332,
+      "Fire": 329,
       "Explosion / overpressure (no fire)": 3,
       "Special incident": 22
     },
@@ -1723,23 +1720,23 @@
     }
   },
   "focus_codes_2024": {
-    "111": 354,
-    "113": 2180,
-    "118": 123,
-    "131": 135,
+    "111": 352,
+    "113": 2174,
+    "118": 122,
+    "131": 134,
     "140": 20,
-    "142": 167,
-    "151": 291,
-    "154": 84,
-    "412": 392,
+    "142": 166,
+    "151": 289,
+    "154": 83,
+    "412": 390,
     "424": 425,
     "440": 138,
     "445": 189,
-    "700": 653,
-    "714": 2821,
-    "735": 2358,
-    "743": 4089,
-    "745": 5978,
-    "746": 587
+    "700": 652,
+    "714": 2815,
+    "735": 2346,
+    "743": 4075,
+    "745": 5958,
+    "746": 584
   }
 }

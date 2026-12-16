@@ -1,0 +1,57 @@
+{
+  "Parking / vehicles": [
+    "Parking Enforcement", "Abandoned Vehicles", "Parking on Front/Back Yards (Illegal Parking)",
+    "Parking Meter Repairs", "Municipal Parking Lot Complaints", "Valet Parking Problems",
+    "Private Parking Lot Complaints", "Abandoned Vehicles - Private Tow", "Illegal Yard Parking"
+  ],
+  "Sanitation / streets": [
+    "Requests for Street Cleaning", "Improper Storage of Trash (Barrels)",
+    "Missed Trash/Recycling/Yard Waste/Bulk Item", "CE Collection", "Needle Pickup",
+    "Request for Recycling Cart", "Graffiti Removal", "Recycling Cart Return",
+    "Empty Litter Basket", "PWD Graffiti", "Overflowing or Un-kept Dumpster", "Trash on Vacant Lot",
+    "Request for Litter Basket Installation", "Litter Basket Maintenance", "Recycling Cart Inquiry",
+    "Big Buildings Recycling (INTERNAL)", "Schedule a Bulk Item Pickup", "Schedule a Bulk Item Pickup SS",
+    "Mattress_Pickup", "Illegal Dumping", "Litter & Debris", "Improper Trash Storage", "Trash Placed Out Early",
+    "Overflowing Trash", "Illegal Graffiti", "Park Litter & Debris", "Park Overflowing Trash Can",
+    "Park Graffiti", "Student Move-In (Trash Collection)", "Missed Waste Pick-up", "Illegal Dumping or Disposal",
+    "Broken Public Waste Receptacle", "Code Enforcement Collection", "Request New Public Waste Receptacle"
+  ],
+  "Housing / ISD": [
+    "Unsatisfactory Living Conditions", "Pest Infestation - Residential",
+    "Unsanitary Conditions - Establishment", "Unsanitary Conditions - Food",
+    "Unsanitary Conditions - Employees", "Bed Bugs", "Squalid Living Conditions", "Lead",
+    "Occupying W/Out A Valid CO/CI", "Mice Infestation - Residential", "Heat - Excessive  Insufficient",
+    "Chronic Dampness/Mold", "Maintenance Complaint - Residential", "No Utilities Residential - Water",
+    "No Utilities Residential - Electricity", "No Utilities Residential - Gas", "Rental Unit Delivery Conditions"
+  ],
+  "Parks / trees": [
+    "Tree Maintenance Requests", "Ground Maintenance", "Equipment Repair", "New Tree Requests",
+    "Tree Emergencies", "Parks Lighting/Electrical Issues", "Park Improvement Requests",
+    "Parks General Request", "Tree in Park", "Cemetery Maintenance Request", "Planting",
+    "Capital Improvement Long Term", "Fallen Tree or Branches", "Park Groundskeeping", "Tree or Stump Removal",
+    "Broken Park Equipment", "Park Light Outage", "Park Suggestions", "Pruning Request", "Planting Request",
+    "Ballfield Issue", "Cemetery Maintenance"
+  ],
+  "Lights / signs": [
+    "Sign Repair", "Traffic Signal Inspection", "Street Light Outages", "New Sign  Crosswalk or Pavement Marking",
+    "Missing Sign", "Requests for Traffic Signal Studies or Reviews", "Street Light Knock Downs",
+    "Traffic Signal Repair", "Illegal Posting of Signs", "Sign Shop WO", "Street Light Longterm Repair",
+    "HP Sign Application New", "Street Light Outage", "Street Light Other", "Street Light Knockdown",
+    "General Lighting Request", "StreetLight Pole WO", "Install New Lighting", "Upgrade Existing Lighting"
+  ],
+  "Animals": [
+    "Pick up Dead Animal", "Rodent Activity", "Animal Generic Request", "Animal Noise Disturbances",
+    "Domestic Animal Issue", "Wild Animal Issue", "Dead Animal General", "Park Dead Animal", "Lost Pet"
+  ],
+  "Snow": [
+    "Request for Snow Plowing", "Misc. Snow Complaint", "Request for Snow Plowing (Emergency Responder)",
+    "City/State Snow Issues", "Snow/Ice Control", "Snow Plowing", "Emergency Responder Snow Plowing",
+    "Unshoveled Sidewalk"
+  ],
+  "Fire / CO": ["Carbon Monoxide", "Fire in Food Establishment", "Fire Department Request"],
+  "Road defects": [
+    "Request for Pothole Repair", "Sidewalk Repair (Make Safe)", "Sidewalk Repair", "Sidewalk Cover / Manhole",
+    "Pothole Repair (Internal)", "BWSC Pothole", "Highway Maintenance", "Sidewalk Repair (Internal)",
+    "Roadway Repair", "Pothole", "Missing Manhole Cover"
+  ]
+}

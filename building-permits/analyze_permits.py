@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Clean approved building permits and ZBA tracker; produce briefing stats."""
+
 from __future__ import annotations
 
 import csv
 import json
 from collections import Counter, defaultdict
 from datetime import date
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from common import DOWNLOADS, OUT, ZIP_NEIGHBORHOOD, download_dump, parse_dt, strip_null
@@ -51,24 +53,22 @@ ZBA_DECISION = {
 }
 
 QUALITY_NOTE = (
-    "Approved building permits and ZBA cases are separate files. Do not add "
-    "ZBA counts into the permit year series. Complete permit years are "
-    "2012–2025. 2026 is year-to-date through 29 August — not a full year. "
-    "2020 is COVID. After-hours construction is not in this briefing. "
-    "mode_type-style substring matching is not used: occupancy and ZBA "
-    "decisions are exact codes."
+    "Count permit numbers and appeal IDs separately. One appeal may relate to several parent "
+    "applications. Values are nominal and can repeat across project documents. "
+    "Timestamps follow the offset-free issue fields as recorded. 2026 is partial."
 )
 
 
-def parse_money(raw: str) -> float | None:
-    text = strip_null(raw)
-    if text == "":
-        return 0.0
-    text = text.replace("$", "").replace(",", "")
+def parse_money(raw: str) -> int:
+    """Parse dollars as integer cents. Never convert invalid source text to zero."""
+    text = strip_null(raw).replace("$", "").replace(",", "")
     try:
-        return float(text)
-    except ValueError:
-        return None
+        value = Decimal(text or "0") * 100
+        if not value.is_finite() or value != value.to_integral_value():
+            raise ValueError
+        return int(value)
+    except (InvalidOperation, ValueError) as error:
+        raise ValueError(f"Invalid money field {raw!r}") from error
 
 
 def zip5_of(raw: str) -> str:
@@ -97,7 +97,7 @@ def _in_span(dt) -> bool:
 
 def load_permits(path: Path) -> tuple[list[dict], dict]:
     quality = Counter()
-    rows: list[dict] = []
+    seen = {}
     first = last = None
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
         for raw in csv.DictReader(handle):
@@ -107,18 +107,19 @@ def load_permits(path: Path) -> tuple[list[dict], dict]:
                 quality["permit_drop"] += 1
                 continue
             value = parse_money(raw.get("declared_valuation", ""))
-            if value is None:
-                value = 0.0
+
             fees = parse_money(raw.get("total_fees", ""))
-            if fees is None:
-                fees = 0.0
+
             zip5 = zip5_of(raw.get("zip", ""))
-            quality["permit_kept"] += 1
+            number = strip_null(raw.get("permitnumber"))
+            if not number:
+                raise ValueError("Missing permit number")
             if first is None or dt < first:
                 first = dt
             if last is None or dt > last:
                 last = dt
-            rows.append({
+            item = {
+                "issued": dt.isoformat(),
                 "year": dt.year,
                 "month": dt.month,
                 "hour": dt.hour,
@@ -131,17 +132,38 @@ def load_permits(path: Path) -> tuple[list[dict], dict]:
                 "zip": zip5,
                 "neighborhood": ZIP_NEIGHBORHOOD.get(zip5, ""),
                 "ward": strip_null(raw.get("ward", "")),
-            })
+            }
+            if number in seen:
+                if seen[number] != item:
+                    raise ValueError(f"Conflicting permit records for {number}")
+                quality["permit_duplicates"] += 1
+                continue
+            seen[number] = item
+            quality["permit_kept"] += 1
+            if value < 0:
+                quality["negative_valuations"] += 1
+            if value >= 100_000_000_000:
+                quality["billion_plus_valuations"] += 1
     out = dict(quality)
+    out["review_values"] = [
+        dict(
+            id=number,
+            year=item["year"],
+            amount=item["valuation"] / 100,
+            kind=item["type"],
+        )
+        for number, item in sorted(seen.items())
+        if item["valuation"] < 0 or item["valuation"] >= 100_000_000_000
+    ]
     if first is not None and last is not None:
         out["permit_min"] = first.date().isoformat()
         out["permit_max"] = last.date().isoformat()
-    return rows, out
+    return list(seen.values()), out
 
 
 def load_zba(path: Path) -> tuple[list[dict], dict]:
     quality = Counter()
-    rows: list[dict] = []
+    seen = {}
     first = last = None
     with path.open(newline="", encoding="utf-8", errors="replace") as handle:
         for raw in csv.DictReader(handle):
@@ -160,23 +182,41 @@ def load_zba(path: Path) -> tuple[list[dict], dict]:
                 first = dt
             if last is None or dt > last:
                 last = dt
-            rows.append({
+            appeal = strip_null(raw.get("boa_apno"))
+            if not appeal:
+                raise ValueError("Missing appeal ID")
+            item = {
+                "date": dt.date().isoformat(),
                 "year": dt.year,
                 "decision": zba_decision_of(raw.get("decision", "")),
                 "zip": zip5,
                 "neighborhood": ZIP_NEIGHBORHOOD.get(zip5, ""),
                 "ward": strip_null(raw.get("ward", "")),
                 "zoning_district": strip_null(raw.get("zoning_district", "")),
-            })
+            }
+            missing = int(not strip_null(raw.get("parent_apno")))
+            found = seen.get(appeal)
+            if found is None:
+                seen[appeal] = {**item, "tracker_rows": 1, "missing_parent": missing}
+            else:
+                if any(found[k] != v for k, v in item.items()):
+                    raise ValueError(f"Conflicting appeal records for {appeal}")
+                found["tracker_rows"] += 1
+                found["missing_parent"] += missing
     out = dict(quality)
+    out["zba_appeals"] = len(seen)
     if first is not None and last is not None:
         out["zba_min"] = first.date().isoformat()
         out["zba_max"] = last.date().isoformat()
-    return rows, out
+    return list(seen.values()), out
 
 
 def _top(counter: Counter, n: int = 12) -> list[dict]:
-    return [{"label": k, "value": v} for k, v in counter.most_common(n) if k]
+    return [
+        {"label": k, "value": v}
+        for k, v in sorted(counter.items(), key=lambda x: (-x[1], x[0]))
+        if k
+    ][:n]
 
 
 def _days_in_year(year: int) -> int:
@@ -199,37 +239,63 @@ def _year_slice(rows: list[dict], year: int) -> dict:
     hours = Counter(r["hour"] for r in rows)
     peak = max(range(24), key=lambda h: hours.get(h, 0)) if n else 0
     quiet = min(range(24), key=lambda h: hours.get(h, 0)) if n else 0
+    last = max((r["issued"][:10] for r in rows), default="")
+    valuation = sum(r["valuation"] for r in rows)
+    certificates = sum(
+        r["valuation"] for r in rows if r["type"] == "Certificate of Occupancy"
+    )
     return {
         "n": n,
-        "per_day": round(n / (_days_in_year(year) if year < 2026 else max(n and 1, 1)), 1) if year < 2026 else 0.0,
+        "per_day": _per_day(n, year, last),
         "peak_hour": peak,
         "quiet_hour": quiet,
-        "valuation": round(sum(r["valuation"] for r in rows), 0),
-        "fees": round(sum(r["fees"] for r in rows), 0),
+        "valuation": valuation / 100,
+        "certificates": certificates / 100,
+        "without_certificates": (valuation - certificates) / 100,
+        "fees": sum(r["fees"] for r in rows) / 100,
     }
 
 
 def briefing_from_rows(permits: list[dict], zba: list[dict], quality: dict) -> dict:
-    y2019 = [r for r in permits if r["year"] == 2019]
-    y2020 = [r for r in permits if r["year"] == 2020]
-    y2025 = [r for r in permits if r["year"] == 2025]
-    y2026 = [r for r in permits if r["year"] == 2026]
-    permit_years = Counter(r["year"] for r in permits)
-    zba_years = Counter(r["year"] for r in zba)
-    years_for_by = sorted(set(COMPLETE_YEARS) | {y for y in permit_years if y >= 2012})
+    groups = defaultdict(list)
+    for permit in permits:
+        groups[permit["year"]].append(permit)
+    y2025 = groups[2025]
+    slices = {year: _year_slice(groups[year], year) for year in [*COMPLETE_YEARS, 2026]}
     by_year = [
-        {"year": y, "permits": permit_years[y], "valuation": round(sum(r["valuation"] for r in permits if r["year"] == y), 0)}
-        for y in years_for_by
+        {
+            "year": y,
+            "permits": r["n"],
+            "valuation": r["valuation"],
+            "without_certificates": r["without_certificates"],
+        }
+        for y, r in slices.items()
     ]
+    zba_years = Counter(r["year"] for r in zba)
+    tracker = Counter()
+    missing_parent = Counter()
+    for appeal in zba:
+        tracker[appeal["year"]] += appeal["tracker_rows"]
+        missing_parent[appeal["year"]] += appeal["missing_parent"]
+
+    def appeal_counts(year):
+        return {
+            "n": zba_years[year],
+            "tracker_rows": tracker[year],
+            "missing_parent": missing_parent[year],
+        }
 
     type_year = defaultdict(Counter)
-    occ_year = defaultdict(Counter)
     for r in permits:
         if r["year"] in COMPLETE_YEARS:
             if r["type"]:
                 type_year[r["year"]][r["type"]] += 1
-            occ_year[r["year"]][r["occupancy"]] += 1
-    type_names = [name for name, _ in Counter(r["type"] for r in permits if r["year"] in COMPLETE_YEARS and r["type"]).most_common(8)]
+    type_names = [
+        name
+        for name, _ in Counter(
+            r["type"] for r in permits if r["year"] in COMPLETE_YEARS and r["type"]
+        ).most_common(8)
+    ]
     stacked = {
         "years": COMPLETE_YEARS,
         "series": [
@@ -244,68 +310,54 @@ def briefing_from_rows(permits: list[dict], zba: list[dict], quality: dict) -> d
         occ_2025[r["occupancy"]] += 1
         val_2025[r["occupancy"]] += r["valuation"]
 
-    n19 = len(y2019)
-    n25 = len(y2025)
-    quality_out = dict(quality)
-    quality_out["note"] = QUALITY_NOTE
+    def change(key):
+        base = slices[2019][key]
+        return round(100 * (slices[2025][key] / base - 1), 1) if base else None
 
-    zba_2019 = [r for r in zba if r["year"] == 2019]
+    quality_out = {**quality, "note": QUALITY_NOTE}
     zba_2025 = [r for r in zba if r["year"] == 2025]
-    zba_2026 = [r for r in zba if r["year"] == 2026]
-
-    dates_2026 = ""
-    # per_day for 2026 filled below if we have issued dates on rows — year slice uses calendar 2026 YTD after main()
-    y2026_slice = {
-        "n": len(y2026),
-        "per_day": round(len(y2026) / 241, 1) if y2026 else 0.0,  # 1 Jan–29 Aug 2026 = 241 days
-        "valuation": round(sum(r["valuation"] for r in y2026), 0),
-    }
-
     return {
         "quality": quality_out,
         "years": COMPLETE_YEARS,
         "by_year": by_year,
         "zba_by_year": [
-            {"year": y, "n": zba_years[y]}
+            {"year": y, **appeal_counts(y)}
             for y in sorted(y for y in zba_years if 2013 <= y <= 2026)
         ],
         "stacked": stacked,
-        "y2019": _year_slice(y2019, 2019),
-        "y2020": _year_slice(y2020, 2020),
-        "y2025": _year_slice(y2025, 2025),
-        "y2026_ytd": y2026_slice,
+        "y2019": slices[2019],
+        "y2020": slices[2020],
+        "y2025": slices[2025],
+        "y2026_ytd": slices[2026],
         "hour_2025": [Counter(r["hour"] for r in y2025).get(h, 0) for h in range(24)],
-        "weekday_2025": [Counter(r["weekday"] for r in y2025).get(d, 0) for d in range(7)],
-        "month_2025": [Counter(r["month"] for r in y2025).get(m, 0) for m in range(1, 13)],
+        "weekday_2025": [
+            Counter(r["weekday"] for r in y2025).get(d, 0) for d in range(7)
+        ],
+        "month_2025": [
+            Counter(r["month"] for r in y2025).get(m, 0) for m in range(1, 13)
+        ],
         "types_2025": _top(Counter(r["type"] for r in y2025), 12),
         "occupancy_2025": _top(occ_2025, 12),
         "valuation_2025": [
-            {"label": k, "value": round(v, 0)}
+            {"label": k, "value": v / 100}
             for k, v in sorted(val_2025.items(), key=lambda kv: (-kv[1], kv[0]))
             if k
         ],
         "neighborhoods_2025": _top(Counter(r["neighborhood"] for r in y2025), 12),
         "status_2025": _top(Counter(r["status"] for r in y2025), 8),
-        "zba_2019": {"n": len(zba_2019)},
-        "zba_2025": {"n": len(zba_2025)},
-        "zba_2026_ytd": {"n": len(zba_2026)},
-        "zba_decisions": _top(Counter(r["decision"] for r in zba if r["decision"]), 8),
+        "zba_2019": appeal_counts(2019),
+        "zba_2025": appeal_counts(2025),
+        "zba_2026_ytd": appeal_counts(2026),
+        "zba_decisions": _top(
+            Counter(r["decision"] or "No decision recorded" for r in zba), 8
+        ),
         "zba_districts_2025": _top(Counter(r["zoning_district"] for r in zba_2025), 8),
         "vs_2019": {
-            "permits_pct": round(100.0 * (n25 - n19) / n19, 1) if n19 else 0.0,
-            "valuation_pct": round(
-                100.0
-                * (
-                    sum(r["valuation"] for r in y2025)
-                    - sum(r["valuation"] for r in y2019)
-                )
-                / sum(r["valuation"] for r in y2019),
-                1,
-            )
-            if y2019 and sum(r["valuation"] for r in y2019)
-            else 0.0,
-            "n2019": n19,
-            "n2025": n25,
+            "permits_pct": change("n"),
+            "valuation_pct": change("valuation"),
+            "without_certificates_pct": change("without_certificates"),
+            "n2019": slices[2019]["n"],
+            "n2025": slices[2025]["n"],
         },
     }
 
@@ -320,25 +372,26 @@ def main() -> None:
     permits, pq = load_permits(permit_path)
     zba, zq = load_zba(zba_path)
     briefing = briefing_from_rows(permits, zba, {**pq, **zq})
-    y2026 = [r for r in permits if r["year"] == 2026]
-    if y2026:
-        # issued through 29 Aug 2026 on the live file
-        briefing["y2026_ytd"]["per_day"] = round(len(y2026) / 241, 1)
     (OUT / "permits_stats.json").write_text(json.dumps(briefing, indent=2))
-    print(json.dumps({
-        "quality": briefing["quality"],
-        "y2019": briefing["y2019"],
-        "y2020": briefing["y2020"],
-        "y2025": briefing["y2025"],
-        "y2026_ytd": briefing["y2026_ytd"],
-        "vs_2019": briefing["vs_2019"],
-        "types_2025": briefing["types_2025"][:6],
-        "occupancy_2025": briefing["occupancy_2025"],
-        "valuation_2025": briefing["valuation_2025"][:6],
-        "neighborhoods_2025": briefing["neighborhoods_2025"][:8],
-        "zba_2025": briefing["zba_2025"],
-        "zba_decisions": briefing["zba_decisions"],
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "quality": briefing["quality"],
+                "y2019": briefing["y2019"],
+                "y2020": briefing["y2020"],
+                "y2025": briefing["y2025"],
+                "y2026_ytd": briefing["y2026_ytd"],
+                "vs_2019": briefing["vs_2019"],
+                "types_2025": briefing["types_2025"][:6],
+                "occupancy_2025": briefing["occupancy_2025"],
+                "valuation_2025": briefing["valuation_2025"][:6],
+                "neighborhoods_2025": briefing["neighborhoods_2025"][:8],
+                "zba_2025": briefing["zba_2025"],
+                "zba_decisions": briefing["zba_decisions"],
+            },
+            indent=2,
+        )
+    )
     print("\nby_year", briefing["by_year"])
 
 
